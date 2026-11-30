@@ -1,0 +1,84 @@
+module Telnyx
+  module Resources
+    class AI
+      class Sandboxes
+        attr_reader execs: Telnyx::Resources::AI::Sandboxes::Execs
+
+        attr_reader files: Telnyx::Resources::AI::Sandboxes::Files
+
+        attr_reader stdin: Telnyx::Resources::AI::Sandboxes::Stdin
+
+        def create: (
+          gpu: Telnyx::AI::GPUSpec,
+          image: Telnyx::AI::ImageSpec,
+          ?block_network: bool,
+          ?cidr_allowlist: ::Array[String]?,
+          ?command: ::Array[String]?,
+          ?env: ::Hash[Symbol, String],
+          ?idle_timeout: Integer?,
+          ?log_bucket: String?,
+          ?name: String?,
+          ?queue_timeout: Integer,
+          ?readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ?tags: ::Hash[Symbol, String],
+          ?timeout: Integer?,
+          ?workdir: String?,
+          ?idempotency_key: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AI::SandboxRespData
+
+        def retrieve: (
+          String sandbox_id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AI::SandboxRespData
+
+        def update: (
+          String sandbox_id,
+          tags: ::Hash[Symbol, String],
+          ?idempotency_key: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AI::SandboxRespData
+
+        def list: (
+          ?name: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?state: ::Array[Telnyx::Models::AI::sandbox_state],
+          ?tag: ::Hash[Symbol, String],
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::AI::Sandbox]
+
+        def retrieve_logs: (
+          String sandbox_id,
+          ?follow: bool,
+          ?page_after: String,
+          ?page_size: Integer,
+          ?stream: Telnyx::Models::AI::log_stream,
+          ?last_event_id: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AI::SandboxRetrieveLogsResponse
+
+        def retrieve_metrics: (
+          String sandbox_id,
+          ?from: Time,
+          ?to: Time,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AI::SandboxRetrieveMetricsResponse
+
+        def retrieve_wait: (
+          String sandbox_id,
+          ?timeout: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AI::SandboxRespData
+
+        def terminate: (
+          String sandbox_id,
+          ?idempotency_key: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AI::SandboxRespData
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

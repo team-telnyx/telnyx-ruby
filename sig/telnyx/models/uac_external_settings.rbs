@@ -8,6 +8,7 @@ module Telnyx
         outbound_proxy: String?,
         password: String,
         proxy: String,
+        secure_media: Telnyx::Models::UacExternalSettings::secure_media,
         transport: Telnyx::Models::UacExternalSettings::transport?,
         user_agent: String?,
         username: String
@@ -30,6 +31,12 @@ module Telnyx
 
       def proxy=: (String) -> String
 
+      attr_reader secure_media: Telnyx::Models::UacExternalSettings::secure_media?
+
+      def secure_media=: (
+        Telnyx::Models::UacExternalSettings::secure_media
+      ) -> Telnyx::Models::UacExternalSettings::secure_media
+
       attr_accessor transport: Telnyx::Models::UacExternalSettings::transport?
 
       attr_accessor user_agent: String?
@@ -45,6 +52,7 @@ module Telnyx
         ?outbound_proxy: String?,
         ?password: String,
         ?proxy: String,
+        ?secure_media: Telnyx::Models::UacExternalSettings::secure_media,
         ?transport: Telnyx::Models::UacExternalSettings::transport?,
         ?user_agent: String?,
         ?username: String
@@ -57,10 +65,23 @@ module Telnyx
         outbound_proxy: String?,
         password: String,
         proxy: String,
+        secure_media: Telnyx::Models::UacExternalSettings::secure_media,
         transport: Telnyx::Models::UacExternalSettings::transport?,
         user_agent: String?,
         username: String
       }
+
+      type secure_media = :auto | :always | :never
+
+      module SecureMedia
+        extend Telnyx::Internal::Type::Enum
+
+        AUTO: :auto
+        ALWAYS: :always
+        NEVER: :never
+
+        def self?.values: -> ::Array[Telnyx::Models::UacExternalSettings::secure_media]
+      end
 
       type transport = :UDP | :TLS | :TCP
 

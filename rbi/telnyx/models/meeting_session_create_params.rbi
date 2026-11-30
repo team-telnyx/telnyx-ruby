@@ -36,7 +36,8 @@ module Telnyx
       sig { params(barge_in: T::Boolean).void }
       attr_writer :barge_in
 
-      # Display name for the bot in the meeting. Defaults to "Meeting Bot".
+      # Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain
+      # at least one non-whitespace character.
       sig { returns(T.nilable(String)) }
       attr_reader :bot_name
 
@@ -124,11 +125,11 @@ module Telnyx
       sig { params(metadata: T::Hash[Symbol, T.anything]).void }
       attr_writer :metadata
 
-      # Google Meet and Teams only. Defaults to true when recording_export is supplied
-      # and false otherwise. True requires recording_export.bucket; false cannot be
-      # combined with recording_export. Fixed at creation, with no pause/resume action.
-      # Zoom rejects recording, recording_view, and recording_export with 422
-      # unsupported_capability; omit these fields for Zoom.
+      # Google Meet and Teams: defaults to true when recording_export is supplied and
+      # false otherwise. True requires recording_export.bucket; false cannot be combined
+      # with recording_export. Zoom: defaults to true, and the recording is held by the
+      # Meeting service; false disables the saved recording, and recording_export is
+      # ignored. Fixed at creation, with no pause/resume action.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :recording
 
@@ -148,8 +149,69 @@ module Telnyx
       end
       attr_writer :recording_export
 
-      # Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted
+      # Deletes the recording automatically. Supply exactly one of hours, days, or
+      # delete_at. Requires recording to be enabled: on Google Meet and Teams that means
+      # recording_export.bucket, and recording: false with a retention policy is
+      # rejected with 400. On Zoom the recording held by the Meeting service is deleted;
+      # that recording is removed after 167 hours at the latest, so a longer policy does
+      # not keep it longer. Fixed at creation. Only the recording is deleted; the
+      # session, transcript, events, and artifacts are kept. Returns 503 not_configured
+      # when automatic deletion is unavailable.
+      sig do
+        returns(
+          T.nilable(
+            T.any(
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Days,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt
+            )
+          )
+        )
+      end
+      attr_reader :recording_retention
+
+      sig do
+        params(
+          recording_retention:
+            T.any(
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours::OrHash,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Days::OrHash,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt::OrHash
+            )
+        ).void
+      end
+      attr_writer :recording_retention
+
+      # Where participant video goes in the recording while a screen is shared, on
+      # Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in
+      # which participant video can cover part of the shared screen. beside places
+      # participant video in a column next to the shared screen. hide records the shared
+      # screen alone. When nobody is sharing, the frame follows recording_view. Accepted
       # at creation only; does not enable recording by itself.
+      sig do
+        returns(
+          T.nilable(
+            Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol
+          )
+        )
+      end
+      attr_reader :recording_screenshare_participants
+
+      sig do
+        params(
+          recording_screenshare_participants:
+            Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol
+        ).void
+      end
+      attr_writer :recording_screenshare_participants
+
+      # Recording layout while nobody is sharing a screen. Defaults to speaker_view.
+      # gallery_view_v2 is a Zoom grid that also draws a named tile for participants
+      # whose camera is off; Google Meet and Teams treat it as gallery_view and return
+      # it as gallery_view. audio_only records a Zoom meeting without video; Google Meet
+      # and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar
+      # applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
+      # only; does not enable recording by itself.
       sig do
         returns(
           T.nilable(Telnyx::MeetingSessionCreateParams::RecordingView::OrSymbol)
@@ -218,6 +280,14 @@ module Telnyx
           metadata: T::Hash[Symbol, T.anything],
           recording: T::Boolean,
           recording_export: Telnyx::MeetingSessionRecordingDestination::OrHash,
+          recording_retention:
+            T.any(
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours::OrHash,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Days::OrHash,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt::OrHash
+            ),
+          recording_screenshare_participants:
+            Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol,
           recording_view:
             Telnyx::MeetingSessionCreateParams::RecordingView::OrSymbol,
           speak_on_enter: String,
@@ -237,7 +307,8 @@ module Telnyx
         # current bot audio; it does not bypass admission or initiate speech. Assistant
         # sessions reject `barge_in: true`.
         barge_in: nil,
-        # Display name for the bot in the meeting. Defaults to "Meeting Bot".
+        # Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain
+        # at least one non-whitespace character.
         bot_name: nil,
         # Not supported for Google Meet and Teams joins (422 unsupported_capability).
         # Write-only static camera-tile image for this session, not an account or
@@ -271,18 +342,39 @@ module Telnyx
         # Arbitrary key-value metadata attached to the session. The serialized JSON
         # representation must not exceed 16384 characters at runtime.
         metadata: nil,
-        # Google Meet and Teams only. Defaults to true when recording_export is supplied
-        # and false otherwise. True requires recording_export.bucket; false cannot be
-        # combined with recording_export. Fixed at creation, with no pause/resume action.
-        # Zoom rejects recording, recording_view, and recording_export with 422
-        # unsupported_capability; omit these fields for Zoom.
+        # Google Meet and Teams: defaults to true when recording_export is supplied and
+        # false otherwise. True requires recording_export.bucket; false cannot be combined
+        # with recording_export. Zoom: defaults to true, and the recording is held by the
+        # Meeting service; false disables the saved recording, and recording_export is
+        # ignored. Fixed at creation, with no pause/resume action.
         recording: nil,
         # Customer-owned Telnyx Storage destination for recording exports. Uses the
         # authenticated organization and user; do not supply credentials, region,
         # organization ID or object key.
         recording_export: nil,
-        # Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted
+        # Deletes the recording automatically. Supply exactly one of hours, days, or
+        # delete_at. Requires recording to be enabled: on Google Meet and Teams that means
+        # recording_export.bucket, and recording: false with a retention policy is
+        # rejected with 400. On Zoom the recording held by the Meeting service is deleted;
+        # that recording is removed after 167 hours at the latest, so a longer policy does
+        # not keep it longer. Fixed at creation. Only the recording is deleted; the
+        # session, transcript, events, and artifacts are kept. Returns 503 not_configured
+        # when automatic deletion is unavailable.
+        recording_retention: nil,
+        # Where participant video goes in the recording while a screen is shared, on
+        # Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in
+        # which participant video can cover part of the shared screen. beside places
+        # participant video in a column next to the shared screen. hide records the shared
+        # screen alone. When nobody is sharing, the frame follows recording_view. Accepted
         # at creation only; does not enable recording by itself.
+        recording_screenshare_participants: nil,
+        # Recording layout while nobody is sharing a screen. Defaults to speaker_view.
+        # gallery_view_v2 is a Zoom grid that also draws a named tile for participants
+        # whose camera is off; Google Meet and Teams treat it as gallery_view and return
+        # it as gallery_view. audio_only records a Zoom meeting without video; Google Meet
+        # and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar
+        # applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
+        # only; does not enable recording by itself.
         recording_view: nil,
         # Text the bot speaks after joining. Available for sessions without a digital
         # avatar. With an AI Assistant, the greeting waits until the assistant is
@@ -322,6 +414,14 @@ module Telnyx
             metadata: T::Hash[Symbol, T.anything],
             recording: T::Boolean,
             recording_export: Telnyx::MeetingSessionRecordingDestination,
+            recording_retention:
+              T.any(
+                Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours,
+                Telnyx::MeetingSessionCreateParams::RecordingRetention::Days,
+                Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt
+              ),
+            recording_screenshare_participants:
+              Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol,
             recording_view:
               Telnyx::MeetingSessionCreateParams::RecordingView::OrSymbol,
             speak_on_enter: String,
@@ -368,7 +468,7 @@ module Telnyx
         end
         attr_writer :audio_gate
 
-        # Beta. Show the avatar configured on the assistant (its `avatar_settings`; see
+        # Show the avatar configured on the assistant (its `avatar_settings`; see
         # [AI Assistant avatars](/docs/inference/ai-assistants/avatars)) as the bot's
         # camera, lip-synced to the assistant's own speech. The request carries no avatar
         # ID or key: the assistant is read at creation and the request is rejected with
@@ -424,7 +524,7 @@ module Telnyx
           # full_duplex to allow participants to interrupt. Full-duplex pricing depends on
           # participant audio usage; see the Meeting pricing guide.
           audio_gate: nil,
-          # Beta. Show the avatar configured on the assistant (its `avatar_settings`; see
+          # Show the avatar configured on the assistant (its `avatar_settings`; see
           # [AI Assistant avatars](/docs/inference/ai-assistants/avatars)) as the bot's
           # camera, lip-synced to the assistant's own speech. The request carries no avatar
           # ID or key: the assistant is read at creation and the request is rejected with
@@ -617,8 +717,170 @@ module Telnyx
         end
       end
 
-      # Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted
+      # Deletes the recording automatically. Supply exactly one of hours, days, or
+      # delete_at. Requires recording to be enabled: on Google Meet and Teams that means
+      # recording_export.bucket, and recording: false with a retention policy is
+      # rejected with 400. On Zoom the recording held by the Meeting service is deleted;
+      # that recording is removed after 167 hours at the latest, so a longer policy does
+      # not keep it longer. Fixed at creation. Only the recording is deleted; the
+      # session, transcript, events, and artifacts are kept. Returns 503 not_configured
+      # when automatic deletion is unavailable.
+      module RecordingRetention
+        extend Telnyx::Internal::Type::Union
+
+        Variants =
+          T.type_alias do
+            T.any(
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Days,
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt
+            )
+          end
+
+        class Hours < Telnyx::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Delete the recording this many hours after the meeting session ends.
+          sig { returns(Integer) }
+          attr_accessor :hours
+
+          sig { params(hours: Integer).returns(T.attached_class) }
+          def self.new(
+            # Delete the recording this many hours after the meeting session ends.
+            hours:
+          )
+          end
+
+          sig { override.returns({ hours: Integer }) }
+          def to_hash
+          end
+        end
+
+        class Days < Telnyx::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::MeetingSessionCreateParams::RecordingRetention::Days,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Delete the recording this many days after the meeting session ends. Stored and
+          # returned as hours.
+          sig { returns(Integer) }
+          attr_accessor :days
+
+          sig { params(days: Integer).returns(T.attached_class) }
+          def self.new(
+            # Delete the recording this many days after the meeting session ends. Stored and
+            # returned as hours.
+            days:
+          )
+          end
+
+          sig { override.returns({ days: Integer }) }
+          def to_hash
+          end
+        end
+
+        class DeleteAt < Telnyx::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Delete the recording at this instant (RFC 3339 with an offset). Must be at least
+          # one hour after the meeting starts (join_at, or the time of the request) and at
+          # most 365 days after it.
+          sig { returns(Time) }
+          attr_accessor :delete_at
+
+          sig { params(delete_at: Time).returns(T.attached_class) }
+          def self.new(
+            # Delete the recording at this instant (RFC 3339 with an offset). Must be at least
+            # one hour after the meeting starts (join_at, or the time of the request) and at
+            # most 365 days after it.
+            delete_at:
+          )
+          end
+
+          sig { override.returns({ delete_at: Time }) }
+          def to_hash
+          end
+        end
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::MeetingSessionCreateParams::RecordingRetention::Variants
+            ]
+          )
+        end
+        def self.variants
+        end
+      end
+
+      # Where participant video goes in the recording while a screen is shared, on
+      # Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in
+      # which participant video can cover part of the shared screen. beside places
+      # participant video in a column next to the shared screen. hide records the shared
+      # screen alone. When nobody is sharing, the frame follows recording_view. Accepted
       # at creation only; does not enable recording by itself.
+      module RecordingScreenshareParticipants
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(
+              Symbol,
+              Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants
+            )
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        OVERLAP =
+          T.let(
+            :overlap,
+            Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::TaggedSymbol
+          )
+        BESIDE =
+          T.let(
+            :beside,
+            Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::TaggedSymbol
+          )
+        HIDE =
+          T.let(
+            :hide,
+            Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # Recording layout while nobody is sharing a screen. Defaults to speaker_view.
+      # gallery_view_v2 is a Zoom grid that also draws a named tile for participants
+      # whose camera is off; Google Meet and Teams treat it as gallery_view and return
+      # it as gallery_view. audio_only records a Zoom meeting without video; Google Meet
+      # and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar
+      # applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
+      # only; does not enable recording by itself.
       module RecordingView
         extend Telnyx::Internal::Type::Enum
 
@@ -636,6 +898,16 @@ module Telnyx
         GALLERY_VIEW =
           T.let(
             :gallery_view,
+            Telnyx::MeetingSessionCreateParams::RecordingView::TaggedSymbol
+          )
+        GALLERY_VIEW_V2 =
+          T.let(
+            :gallery_view_v2,
+            Telnyx::MeetingSessionCreateParams::RecordingView::TaggedSymbol
+          )
+        AUDIO_ONLY =
+          T.let(
+            :audio_only,
             Telnyx::MeetingSessionCreateParams::RecordingView::TaggedSymbol
           )
         SPEAKER_VIEW_NO_SIDEBAR =

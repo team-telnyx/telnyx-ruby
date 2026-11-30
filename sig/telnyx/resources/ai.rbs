@@ -37,6 +37,8 @@ module Telnyx
 
       attr_reader tests: Telnyx::Resources::AI::Tests
 
+      attr_reader sandboxes: Telnyx::Resources::AI::Sandboxes
+
       def retrieve_conversation_histories: (
         q: String,
         ?filter_ingested_at_gte: Time,
@@ -53,6 +55,16 @@ module Telnyx
         ?region: Telnyx::Models::AIRetrieveConversationHistoriesParams::region,
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Models::AIRetrieveConversationHistoriesResponse]
+
+      def retrieve_sandbox_access: (
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::AIRetrieveSandboxAccessResponse
+
+      def retrieve_sandbox_gpu_types: (
+        ?page_number: Integer,
+        ?page_size: Integer,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::AIRetrieveSandboxGPUTypesResponse
 
       def summarize: (
         bucket: String,

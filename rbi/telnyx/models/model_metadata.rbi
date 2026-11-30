@@ -55,8 +55,8 @@ module Telnyx
       sig { returns(T.nilable(String)) }
       attr_accessor :base_model
 
-      # Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
-      # the label is removed once the model is established.
+      # Whether the model is in preview. New Telnyx-hosted models launch in preview; the
+      # label is removed once the model is established.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :beta
 
@@ -218,8 +218,8 @@ module Telnyx
         # Base model the fine-tuned model was trained from. Only set for fine-tuned
         # models.
         base_model: nil,
-        # Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
-        # the label is removed once the model is established.
+        # Whether the model is in preview. New Telnyx-hosted models launch in preview; the
+        # label is removed once the model is established.
         beta: nil,
         # Short, human-readable summary of what the model is best suited for.
         description: nil,

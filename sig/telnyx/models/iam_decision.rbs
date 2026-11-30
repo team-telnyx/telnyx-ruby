@@ -1,0 +1,72 @@
+module Telnyx
+  module Models
+    type iam_decision =
+      {
+        action: String,
+        allowed_role_ids: ::Array[String],
+        decision: Telnyx::Models::IamDecision::decision,
+        denied_role_ids: ::Array[String],
+        detail: String,
+        reason: String,
+        record_type: Telnyx::Models::IamDecision::record_type
+      }
+
+    class IamDecision < Telnyx::Internal::Type::BaseModel
+      attr_accessor action: String
+
+      attr_accessor allowed_role_ids: ::Array[String]
+
+      attr_accessor decision: Telnyx::Models::IamDecision::decision
+
+      attr_accessor denied_role_ids: ::Array[String]
+
+      attr_accessor detail: String
+
+      attr_accessor reason: String
+
+      attr_accessor record_type: Telnyx::Models::IamDecision::record_type
+
+      def initialize: (
+        action: String,
+        allowed_role_ids: ::Array[String],
+        decision: Telnyx::Models::IamDecision::decision,
+        denied_role_ids: ::Array[String],
+        detail: String,
+        reason: String,
+        record_type: Telnyx::Models::IamDecision::record_type
+      ) -> void
+
+      def to_hash: -> {
+        action: String,
+        allowed_role_ids: ::Array[String],
+        decision: Telnyx::Models::IamDecision::decision,
+        denied_role_ids: ::Array[String],
+        detail: String,
+        reason: String,
+        record_type: Telnyx::Models::IamDecision::record_type
+      }
+
+      type decision = :allow | :deny | :not_iam_managed
+
+      module Decision
+        extend Telnyx::Internal::Type::Enum
+
+        ALLOW: :allow
+        DENY: :deny
+        NOT_IAM_MANAGED: :not_iam_managed
+
+        def self?.values: -> ::Array[Telnyx::Models::IamDecision::decision]
+      end
+
+      type record_type = :iam_decision
+
+      module RecordType
+        extend Telnyx::Internal::Type::Enum
+
+        IAM_DECISION: :iam_decision
+
+        def self?.values: -> ::Array[Telnyx::Models::IamDecision::record_type]
+      end
+    end
+  end
+end

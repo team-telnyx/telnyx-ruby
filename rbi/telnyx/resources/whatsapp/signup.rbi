@@ -12,6 +12,7 @@ module Telnyx
             filter_created_at_gte: Time,
             filter_created_at_lte: Time,
             filter_customer_id: String,
+            filter_hosted_signup_id: String,
             filter_waba_id: String,
             page_number: Integer,
             page_size: Integer,
@@ -29,6 +30,8 @@ module Telnyx
           filter_created_at_lte: nil,
           # Filter by the tech provider customer reference
           filter_customer_id: nil,
+          # Filter by the hosted signup ID that produced the session
+          filter_hosted_signup_id: nil,
           # Filter by Meta WABA ID
           filter_waba_id: nil,
           page_number: nil,

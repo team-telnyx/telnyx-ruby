@@ -1,0 +1,134 @@
+module Telnyx
+  module Models
+    type community_stt_engine =
+      {
+        id: String,
+        default_model: String,
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        organization_id: String,
+        status: Telnyx::Models::community_stt_engine_status,
+        user_id: String,
+        visibility: Telnyx::Models::community_stt_engine_visibility,
+        websocket_url: String,
+        connect_timeout_ms: Integer,
+        contact_email: String?,
+        created_at: Time?,
+        data_retention_policy_url: String?,
+        documentation_url: String?,
+        fallback_engine: String?,
+        review_notes: String?,
+        review_status: Telnyx::Models::CommunitySttEngine::review_status?,
+        reviewed_at: Time?,
+        supported_encodings: ::Array[String]?,
+        supported_sample_rates: ::Array[Integer]?,
+        updated_at: Time?
+      }
+
+    class CommunitySttEngine < Telnyx::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor default_model: String
+
+      attr_accessor models: ::Array[Telnyx::CommunitySttEngineModel]
+
+      attr_accessor name: String
+
+      attr_accessor organization_id: String
+
+      attr_accessor status: Telnyx::Models::community_stt_engine_status
+
+      attr_accessor user_id: String
+
+      attr_accessor visibility: Telnyx::Models::community_stt_engine_visibility
+
+      attr_accessor websocket_url: String
+
+      attr_reader connect_timeout_ms: Integer?
+
+      def connect_timeout_ms=: (Integer) -> Integer
+
+      attr_accessor contact_email: String?
+
+      attr_accessor created_at: Time?
+
+      attr_accessor data_retention_policy_url: String?
+
+      attr_accessor documentation_url: String?
+
+      attr_accessor fallback_engine: String?
+
+      attr_accessor review_notes: String?
+
+      attr_accessor review_status: Telnyx::Models::CommunitySttEngine::review_status?
+
+      attr_accessor reviewed_at: Time?
+
+      attr_accessor supported_encodings: ::Array[String]?
+
+      attr_accessor supported_sample_rates: ::Array[Integer]?
+
+      attr_accessor updated_at: Time?
+
+      def initialize: (
+        id: String,
+        default_model: String,
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        organization_id: String,
+        status: Telnyx::Models::community_stt_engine_status,
+        user_id: String,
+        visibility: Telnyx::Models::community_stt_engine_visibility,
+        websocket_url: String,
+        ?connect_timeout_ms: Integer,
+        ?contact_email: String?,
+        ?created_at: Time?,
+        ?data_retention_policy_url: String?,
+        ?documentation_url: String?,
+        ?fallback_engine: String?,
+        ?review_notes: String?,
+        ?review_status: Telnyx::Models::CommunitySttEngine::review_status?,
+        ?reviewed_at: Time?,
+        ?supported_encodings: ::Array[String]?,
+        ?supported_sample_rates: ::Array[Integer]?,
+        ?updated_at: Time?
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        default_model: String,
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        organization_id: String,
+        status: Telnyx::Models::community_stt_engine_status,
+        user_id: String,
+        visibility: Telnyx::Models::community_stt_engine_visibility,
+        websocket_url: String,
+        connect_timeout_ms: Integer,
+        contact_email: String?,
+        created_at: Time?,
+        data_retention_policy_url: String?,
+        documentation_url: String?,
+        fallback_engine: String?,
+        review_notes: String?,
+        review_status: Telnyx::Models::CommunitySttEngine::review_status?,
+        reviewed_at: Time?,
+        supported_encodings: ::Array[String]?,
+        supported_sample_rates: ::Array[Integer]?,
+        updated_at: Time?
+      }
+
+      type review_status = :pending | :approved | :rejected
+
+      module ReviewStatus
+        extend Telnyx::Internal::Type::Enum
+
+        PENDING: :pending
+        APPROVED: :approved
+        REJECTED: :rejected
+
+        def self?.values: -> ::Array[Telnyx::Models::CommunitySttEngine::review_status]
+      end
+    end
+  end
+end

@@ -105,6 +105,19 @@ module Telnyx
         sig { params(dtmf_detection: T::Boolean).void }
         attr_writer :dtmf_detection
 
+        # An opt-in array of outbound WebSocket message streams to subscribe to.
+        # Recognized values are `speaker-events` (sends `agentSpeaking` and
+        # `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+        # carrying the text just played over text-to-speech). When omitted, none of these
+        # messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+        # `<ConversationRelay events="...">` attribute accepts the equivalent
+        # space-separated string, which is normalized to this array.)
+        sig { returns(T.nilable(T::Array[String])) }
+        attr_reader :events
+
+        sig { params(events: T::Array[String]).void }
+        attr_writer :events
+
         # Text played when the relay session starts.
         sig { returns(T.nilable(String)) }
         attr_reader :greeting
@@ -208,11 +221,17 @@ module Telnyx
         # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
         # `Telnyx` are supported for backward compatibility. For Conversation Relay, use
         # this field with `transcription_engine_config`; the `transcription` object is not
-        # supported.
+        # supported. Any other name is the unique name of a community-registered STT
+        # engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+        # if any, in `transcription_engine_config.transcription_model` — see
+        # [Community STT engines](/docs/voice/stt/community-engines).
         sig do
           returns(
             T.nilable(
-              Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol
+              T.any(
+                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+                String
+              )
             )
           )
         end
@@ -221,7 +240,10 @@ module Telnyx
         sig do
           params(
             transcription_engine:
-              Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol
+              T.any(
+                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+                String
+              )
           ).void
         end
         attr_writer :transcription_engine
@@ -290,8 +312,8 @@ module Telnyx
         #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
         #   `Max`, `TTS2`.
         # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-        #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-        #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+        #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+        #   `VoiceId` is a Fish Voice-Library reference ID.
         # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
         #   Supported model: `tts-rt-v2`. Browse the catalog via the
         #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -361,6 +383,7 @@ module Telnyx
             conversation_relay_url: String,
             custom_parameters: T::Hash[Symbol, T.anything],
             dtmf_detection: T::Boolean,
+            events: T::Array[String],
             greeting: String,
             interruptible:
               Telnyx::Calls::ConversationRelayInterruptible::OrSymbol,
@@ -374,7 +397,10 @@ module Telnyx
             structured_provider: T::Hash[Symbol, T.anything],
             transcription: T::Hash[Symbol, T.anything],
             transcription_engine:
-              Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+              T.any(
+                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+                String
+              ),
             transcription_engine_config:
               Telnyx::Calls::ConversationRelayTranscriptionEngineConfig::OrHash,
             tts_provider: String,
@@ -422,6 +448,14 @@ module Telnyx
           # Public alias for `conversation_relay_dtmf_detection`. If both are present, this
           # value wins.
           dtmf_detection: nil,
+          # An opt-in array of outbound WebSocket message streams to subscribe to.
+          # Recognized values are `speaker-events` (sends `agentSpeaking` and
+          # `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+          # carrying the text just played over text-to-speech). When omitted, none of these
+          # messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+          # `<ConversationRelay events="...">` attribute accepts the equivalent
+          # space-separated string, which is normalized to this array.)
+          events: nil,
           # Text played when the relay session starts.
           greeting: nil,
           # Controls when caller input can interrupt assistant speech. `any` allows speech
@@ -451,7 +485,10 @@ module Telnyx
           # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
           # `Telnyx` are supported for backward compatibility. For Conversation Relay, use
           # this field with `transcription_engine_config`; the `transcription` object is not
-          # supported.
+          # supported. Any other name is the unique name of a community-registered STT
+          # engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+          # if any, in `transcription_engine_config.transcription_model` — see
+          # [Community STT engines](/docs/voice/stt/community-engines).
           transcription_engine: nil,
           # Engine-specific transcription settings for Conversation Relay. This accepts the
           # same provider-specific options used by the Call Transcription Start command,
@@ -493,8 +530,8 @@ module Telnyx
           #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-          #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+          #   `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -528,6 +565,7 @@ module Telnyx
               conversation_relay_url: String,
               custom_parameters: T::Hash[Symbol, T.anything],
               dtmf_detection: T::Boolean,
+              events: T::Array[String],
               greeting: String,
               interruptible:
                 Telnyx::Calls::ConversationRelayInterruptible::OrSymbol,
@@ -541,7 +579,10 @@ module Telnyx
               structured_provider: T::Hash[Symbol, T.anything],
               transcription: T::Hash[Symbol, T.anything],
               transcription_engine:
-                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+                T.any(
+                  Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+                  String
+                ),
               transcription_engine_config:
                 Telnyx::Calls::ConversationRelayTranscriptionEngineConfig,
               tts_provider: String,
@@ -623,6 +664,19 @@ module Telnyx
           sig { params(dtmf_detection: T::Boolean).void }
           attr_writer :dtmf_detection
 
+          # An opt-in array of outbound WebSocket message streams to subscribe to.
+          # Recognized values are `speaker-events` (sends `agentSpeaking` and
+          # `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+          # carrying the text just played over text-to-speech). When omitted, none of these
+          # messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+          # `<ConversationRelay events="...">` attribute accepts the equivalent
+          # space-separated string, which is normalized to this array.)
+          sig { returns(T.nilable(T::Array[String])) }
+          attr_reader :events
+
+          sig { params(events: T::Array[String]).void }
+          attr_writer :events
+
           # Controls when caller input can interrupt assistant speech. `any` allows speech
           # or DTMF interruptions; `none` disables interruptions; `speech` allows speech
           # only; `dtmf` allows DTMF only.
@@ -679,6 +733,7 @@ module Telnyx
             params(
               url: String,
               dtmf_detection: T::Boolean,
+              events: T::Array[String],
               interruptible:
                 Telnyx::Calls::ConversationRelayInterruptible::OrSymbol,
               interruptible_greeting:
@@ -692,6 +747,14 @@ module Telnyx
             url:,
             # Whether to enable DTMF detection during the relay session.
             dtmf_detection: nil,
+            # An opt-in array of outbound WebSocket message streams to subscribe to.
+            # Recognized values are `speaker-events` (sends `agentSpeaking` and
+            # `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+            # carrying the text just played over text-to-speech). When omitted, none of these
+            # messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+            # `<ConversationRelay events="...">` attribute accepts the equivalent
+            # space-separated string, which is normalized to this array.)
+            events: nil,
             # Controls when caller input can interrupt assistant speech. `any` allows speech
             # or DTMF interruptions; `none` disables interruptions; `speech` allows speech
             # only; `dtmf` allows DTMF only.
@@ -710,6 +773,7 @@ module Telnyx
               {
                 url: String,
                 dtmf_detection: T::Boolean,
+                events: T::Array[String],
                 interruptible:
                   Telnyx::Calls::ConversationRelayInterruptible::OrSymbol,
                 interruptible_greeting:
@@ -725,9 +789,30 @@ module Telnyx
         # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
         # `Telnyx` are supported for backward compatibility. For Conversation Relay, use
         # this field with `transcription_engine_config`; the `transcription` object is not
-        # supported.
+        # supported. Any other name is the unique name of a community-registered STT
+        # engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+        # if any, in `transcription_engine_config.transcription_model` — see
+        # [Community STT engines](/docs/voice/stt/community-engines).
         module TranscriptionEngine
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          Variants =
+            T.type_alias do
+              T.any(
+                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::TaggedSymbol,
+                String
+              )
+            end
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::Variants
+              ]
+            )
+          end
+          def self.variants
+          end
 
           TaggedSymbol =
             T.type_alias do
@@ -788,16 +873,6 @@ module Telnyx
               :B,
               Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::TaggedSymbol
             )
-
-          sig do
-            override.returns(
-              T::Array[
-                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::TaggedSymbol
-              ]
-            )
-          end
-          def self.values
-          end
         end
 
         # The settings associated with the voice selected

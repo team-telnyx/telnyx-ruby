@@ -1,0 +1,18 @@
+module Telnyx
+  module Models
+    module Iam
+      module APIKeys
+        type iam_api_key_scope_response =
+          { data: Telnyx::Iam::APIKeys::IamAPIKeyScope }
+
+        class IamAPIKeyScopeResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::Iam::APIKeys::IamAPIKeyScope
+
+          def initialize: (data: Telnyx::Iam::APIKeys::IamAPIKeyScope) -> void
+
+          def to_hash: -> { data: Telnyx::Iam::APIKeys::IamAPIKeyScope }
+        end
+      end
+    end
+  end
+end

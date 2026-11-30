@@ -95,6 +95,20 @@ module Telnyx
         end
         attr_writer :deepfake_detection
 
+        # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+        # unexpectedly. A reconnect uses the same `stream_url`, including its query
+        # string, and the same authentication token. Telnyx currently makes up to 4
+        # connection attempts per disconnect, over several seconds. If the connection
+        # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+        # continues. When `false`, a disconnect ends the stream; if streaming had already
+        # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+        # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :enable_reconnect
+
+        sig { params(enable_reconnect: T::Boolean).void }
+        attr_writer :enable_reconnect
+
         # The list of comma-separated codecs in a preferred order for the forked media to
         # be received.
         sig do
@@ -458,6 +472,7 @@ module Telnyx
             custom_headers: T::Array[Telnyx::CustomSipHeader::OrHash],
             deepfake_detection:
               Telnyx::Calls::ActionAnswerParams::DeepfakeDetection::OrHash,
+            enable_reconnect: T::Boolean,
             preferred_codecs:
               Telnyx::Calls::ActionAnswerParams::PreferredCodecs::OrSymbol,
             record: Telnyx::Calls::ActionAnswerParams::Record::OrSymbol,
@@ -537,6 +552,15 @@ module Telnyx
           # AI-generated. Results are delivered via the `call.deepfake_detection.result`
           # webhook.
           deepfake_detection: nil,
+          # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+          # unexpectedly. A reconnect uses the same `stream_url`, including its query
+          # string, and the same authentication token. Telnyx currently makes up to 4
+          # connection attempts per disconnect, over several seconds. If the connection
+          # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+          # continues. When `false`, a disconnect ends the stream; if streaming had already
+          # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+          # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+          enable_reconnect: nil,
           # The list of comma-separated codecs in a preferred order for the forked media to
           # be received.
           preferred_codecs: nil,
@@ -633,6 +657,7 @@ module Telnyx
               custom_headers: T::Array[Telnyx::CustomSipHeader],
               deepfake_detection:
                 Telnyx::Calls::ActionAnswerParams::DeepfakeDetection,
+              enable_reconnect: T::Boolean,
               preferred_codecs:
                 Telnyx::Calls::ActionAnswerParams::PreferredCodecs::OrSymbol,
               record: Telnyx::Calls::ActionAnswerParams::Record::OrSymbol,

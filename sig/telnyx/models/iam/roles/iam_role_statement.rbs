@@ -1,0 +1,75 @@
+module Telnyx
+  module Models
+    module Iam
+      module Roles
+        type iam_role_statement =
+          {
+            id: String,
+            actions: ::Array[String],
+            created_at: Time,
+            effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect,
+            record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type,
+            role_id: String,
+            updated_at: Time
+          }
+
+        class IamRoleStatement < Telnyx::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor actions: ::Array[String]
+
+          attr_accessor created_at: Time
+
+          attr_accessor effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect
+
+          attr_accessor record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type
+
+          attr_accessor role_id: String
+
+          attr_accessor updated_at: Time
+
+          def initialize: (
+            id: String,
+            actions: ::Array[String],
+            created_at: Time,
+            effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect,
+            record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type,
+            role_id: String,
+            updated_at: Time
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            actions: ::Array[String],
+            created_at: Time,
+            effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect,
+            record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type,
+            role_id: String,
+            updated_at: Time
+          }
+
+          type effect = :allow | :deny
+
+          module Effect
+            extend Telnyx::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Roles::IamRoleStatement::effect]
+          end
+
+          type record_type = :iam_role_statement
+
+          module RecordType
+            extend Telnyx::Internal::Type::Enum
+
+            IAM_ROLE_STATEMENT: :iam_role_statement
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Roles::IamRoleStatement::record_type]
+          end
+        end
+      end
+    end
+  end
+end

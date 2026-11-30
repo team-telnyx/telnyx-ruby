@@ -13,20 +13,24 @@ module Telnyx
           end
 
         sig do
-          returns(T.nilable(Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings))
+          returns(
+            T.nilable(Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings)
+          )
         end
         attr_reader :data
 
         sig do
           params(
-            data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::OrHash
+            data:
+              Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::OrHash
           ).void
         end
         attr_writer :data
 
         sig do
           params(
-            data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::OrHash
+            data:
+              Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::OrHash
           ).returns(T.attached_class)
         end
         def self.new(data: nil)
@@ -34,7 +38,7 @@ module Telnyx
 
         sig do
           override.returns(
-            { data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings }
+            { data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings }
           )
         end
         def to_hash

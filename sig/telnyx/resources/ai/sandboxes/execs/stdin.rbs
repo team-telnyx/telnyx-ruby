@@ -1,0 +1,20 @@
+module Telnyx
+  module Resources
+    class AI
+      class Sandboxes
+        class Execs
+          class Stdin
+            def close: (
+              String exec_id,
+              sandbox_id: String,
+              ?idempotency_key: String,
+              ?request_options: Telnyx::request_opts
+            ) -> Telnyx::AI::Sandboxes::ExecRespData
+
+            def initialize: (client: Telnyx::Client) -> void
+          end
+        end
+      end
+    end
+  end
+end

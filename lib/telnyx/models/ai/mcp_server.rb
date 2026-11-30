@@ -40,14 +40,38 @@ module Telnyx
         #   @return [String, nil]
         optional :api_key_ref, String, nil?: true
 
-        # @!method initialize(id:, created_at:, name:, type:, url:, allowed_tools: nil, api_key_ref: nil)
+        # @!attribute store_fields_as_variables
+        #   Store fields of this server's tool results as dynamic variables, like a webhook
+        #   tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+        #   variable, and a dot-separated path into the tool's JSON result (read from its
+        #   text content). A missing path or a non-JSON result leaves the variable unset;
+        #   the tool result the assistant receives is unchanged. Variable names starting
+        #   with `telnyx_` are reserved. Applies to voice conversations.
+        #
+        #   @return [Array<Telnyx::Models::AI::McpStoreFieldMapping>, nil]
+        optional :store_fields_as_variables,
+                 -> { Telnyx::Internal::Type::ArrayOf[Telnyx::AI::McpStoreFieldMapping] },
+                 nil?: true
+
+        # @!method initialize(id:, created_at:, name:, type:, url:, allowed_tools: nil, api_key_ref: nil, store_fields_as_variables: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::AI::McpServer} for more details.
+        #
         #   @param id [String]
+        #
         #   @param created_at [Time]
+        #
         #   @param name [String]
+        #
         #   @param type [String]
+        #
         #   @param url [String]
+        #
         #   @param allowed_tools [Array<String>, nil]
+        #
         #   @param api_key_ref [String, nil]
+        #
+        #   @param store_fields_as_variables [Array<Telnyx::Models::AI::McpStoreFieldMapping>, nil] Store fields of this server's tool results as dynamic variables, like a webhook
       end
     end
   end

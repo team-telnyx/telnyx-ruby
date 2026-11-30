@@ -82,9 +82,12 @@ module Telnyx
         | :Soniox
         | :A
         | :B
+        | String
 
       module TranscriptionEngine
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        def self?.variants: -> ::Array[Telnyx::Models::ConversationRelayLanguage::transcription_engine]
 
         GOOGLE: :Google
         TELNYX: :Telnyx
@@ -96,8 +99,6 @@ module Telnyx
         SONIOX: :Soniox
         A: :A
         B: :B
-
-        def self?.values: -> ::Array[Telnyx::Models::ConversationRelayLanguage::transcription_engine]
       end
 
       type voice_settings =

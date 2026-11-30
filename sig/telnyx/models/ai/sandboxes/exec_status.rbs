@@ -1,0 +1,22 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type exec_status =
+          :starting | :running | :exited | :failed | :terminated
+
+        module ExecStatus
+          extend Telnyx::Internal::Type::Enum
+
+          STARTING: :starting
+          RUNNING: :running
+          EXITED: :exited
+          FAILED: :failed
+          TERMINATED: :terminated
+
+          def self?.values: -> ::Array[Telnyx::Models::AI::Sandboxes::exec_status]
+        end
+      end
+    end
+  end
+end

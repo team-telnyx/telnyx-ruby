@@ -8,6 +8,7 @@ module Telnyx
           url: String,
           ?allowed_tools: ::Array[String]?,
           ?api_key_ref: String?,
+          ?store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?,
           ?idempotency_key: String,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::AI::McpServer
@@ -24,6 +25,7 @@ module Telnyx
           ?api_key_ref: String?,
           ?created_at: Time,
           ?name: String,
+          ?store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?,
           ?type: String,
           ?url: String,
           ?request_options: Telnyx::request_opts

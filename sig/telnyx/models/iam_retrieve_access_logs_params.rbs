@@ -1,0 +1,118 @@
+module Telnyx
+  module Models
+    type iam_retrieve_access_logs_params =
+      {
+        end_time: Time,
+        filter_action: ::Array[String],
+        filter_cred_id: ::Array[String],
+        filter_decision_reason: ::Array[String],
+        filter_decision: Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision,
+        filter_request_id: ::Array[String],
+        filter_role_id: ::Array[String],
+        filter_service_account_id: ::Array[String],
+        filter_user_id: ::Array[String],
+        page_after: String,
+        page_size: Integer,
+        start_time: Time
+      }
+      & Telnyx::Internal::Type::request_parameters
+
+    class IamRetrieveAccessLogsParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      attr_reader end_time: Time?
+
+      def end_time=: (Time) -> Time
+
+      attr_reader filter_action: ::Array[String]?
+
+      def filter_action=: (::Array[String]) -> ::Array[String]
+
+      attr_reader filter_cred_id: ::Array[String]?
+
+      def filter_cred_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader filter_decision_reason: ::Array[String]?
+
+      def filter_decision_reason=: (::Array[String]) -> ::Array[String]
+
+      attr_reader filter_decision: Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision?
+
+      def filter_decision=: (
+        Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision
+      ) -> Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision
+
+      attr_reader filter_request_id: ::Array[String]?
+
+      def filter_request_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader filter_role_id: ::Array[String]?
+
+      def filter_role_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader filter_service_account_id: ::Array[String]?
+
+      def filter_service_account_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader filter_user_id: ::Array[String]?
+
+      def filter_user_id=: (::Array[String]) -> ::Array[String]
+
+      attr_reader page_after: String?
+
+      def page_after=: (String) -> String
+
+      attr_reader page_size: Integer?
+
+      def page_size=: (Integer) -> Integer
+
+      attr_reader start_time: Time?
+
+      def start_time=: (Time) -> Time
+
+      def initialize: (
+        ?end_time: Time,
+        ?filter_action: ::Array[String],
+        ?filter_cred_id: ::Array[String],
+        ?filter_decision_reason: ::Array[String],
+        ?filter_decision: Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision,
+        ?filter_request_id: ::Array[String],
+        ?filter_role_id: ::Array[String],
+        ?filter_service_account_id: ::Array[String],
+        ?filter_user_id: ::Array[String],
+        ?page_after: String,
+        ?page_size: Integer,
+        ?start_time: Time,
+        ?request_options: Telnyx::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        end_time: Time,
+        filter_action: ::Array[String],
+        filter_cred_id: ::Array[String],
+        filter_decision_reason: ::Array[String],
+        filter_decision: Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision,
+        filter_request_id: ::Array[String],
+        filter_role_id: ::Array[String],
+        filter_service_account_id: ::Array[String],
+        filter_user_id: ::Array[String],
+        page_after: String,
+        page_size: Integer,
+        start_time: Time,
+        request_options: Telnyx::RequestOptions
+      }
+
+      type filter_decision = :allow | :deny
+
+      module FilterDecision
+        extend Telnyx::Internal::Type::Enum
+
+        ALLOW: :allow
+        DENY: :deny
+
+        def self?.values: -> ::Array[Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision]
+      end
+    end
+  end
+end

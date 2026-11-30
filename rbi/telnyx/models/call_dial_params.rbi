@@ -233,6 +233,20 @@ module Telnyx
       sig { params(enable_dialogflow: T::Boolean).void }
       attr_writer :enable_dialogflow
 
+      # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+      # unexpectedly. A reconnect uses the same `stream_url`, including its query
+      # string, and the same authentication token. Telnyx currently makes up to 4
+      # connection attempts per disconnect, over several seconds. If the connection
+      # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+      # continues. When `false`, a disconnect ends the stream; if streaming had already
+      # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+      # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :enable_reconnect
+
+      sig { params(enable_reconnect: T::Boolean).void }
+      attr_writer :enable_reconnect
+
       # The `from_display_name` string to be used as the caller id name (SIP From
       # Display Name) presented to the destination (`to` number). The string should have
       # a maximum of 128 characters, containing only letters, numbers, spaces, and
@@ -760,6 +774,7 @@ module Telnyx
           dialogflow_config: Telnyx::DialogflowConfig::OrHash,
           diversion: String,
           enable_dialogflow: T::Boolean,
+          enable_reconnect: T::Boolean,
           from_display_name: String,
           link_to: String,
           media_encryption: Telnyx::CallDialParams::MediaEncryption::OrSymbol,
@@ -926,6 +941,15 @@ module Telnyx
         diversion: nil,
         # Enables Dialogflow for the current call. The default value is false.
         enable_dialogflow: nil,
+        # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+        # unexpectedly. A reconnect uses the same `stream_url`, including its query
+        # string, and the same authentication token. Telnyx currently makes up to 4
+        # connection attempts per disconnect, over several seconds. If the connection
+        # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+        # continues. When `false`, a disconnect ends the stream; if streaming had already
+        # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+        # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+        enable_reconnect: nil,
         # The `from_display_name` string to be used as the caller id name (SIP From
         # Display Name) presented to the destination (`to` number). The string should have
         # a maximum of 128 characters, containing only letters, numbers, spaces, and
@@ -1119,6 +1143,7 @@ module Telnyx
             dialogflow_config: Telnyx::DialogflowConfig,
             diversion: String,
             enable_dialogflow: T::Boolean,
+            enable_reconnect: T::Boolean,
             from_display_name: String,
             link_to: String,
             media_encryption: Telnyx::CallDialParams::MediaEncryption::OrSymbol,

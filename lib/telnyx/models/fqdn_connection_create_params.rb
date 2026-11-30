@@ -150,6 +150,17 @@ module Telnyx
       #   @return [Array<String>, nil]
       optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
+      # @!attribute transfer_caller_id
+      #   Selects the caller ID presented to the destination of a SIP REFER transfer:
+      #   from-transferee uses the number of the party being transferred, from-transferor
+      #   the number of the party initiating the transfer. Optional; defaults to
+      #   from-transferee when omitted on creation. Only from-transferee and
+      #   from-transferor are accepted; null and other values are rejected. This API
+      #   provisions the preference; dialplan behavior is implemented separately.
+      #
+      #   @return [Symbol, Telnyx::Models::FqdnConnectionCreateParams::TransferCallerID, nil]
+      optional :transfer_caller_id, enum: -> { Telnyx::FqdnConnectionCreateParams::TransferCallerID }
+
       # @!attribute transport_protocol
       #   One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
       #   FQDN authentication.
@@ -183,7 +194,7 @@ module Telnyx
       #   @return [Integer, nil]
       optional :webhook_timeout_secs, Integer, nil?: true
 
-      # @!method initialize(connection_name:, active: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_in_webhooks: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, microsoft_teams_sbc: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, rtcp_settings: nil, tags: nil, transport_protocol: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil, request_options: {})
+      # @!method initialize(connection_name:, active: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_in_webhooks: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, microsoft_teams_sbc: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, rtcp_settings: nil, tags: nil, transfer_caller_id: nil, transport_protocol: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::FqdnConnectionCreateParams} for more details.
       #
@@ -227,6 +238,8 @@ module Telnyx
       #
       #   @param tags [Array<String>] Tags associated with the connection.
       #
+      #   @param transfer_caller_id [Symbol, Telnyx::Models::FqdnConnectionCreateParams::TransferCallerID] Selects the caller ID presented to the destination of a SIP REFER transfer: from
+      #
       #   @param transport_protocol [Symbol, Telnyx::Models::TransportProtocol] One of UDP, TLS, or TCP. Applies only to connections with IP authentication or F
       #
       #   @param webhook_api_version [Symbol, Telnyx::Models::WebhookAPIVersion] Determines which webhook format will be used, Telnyx API v1 or v2.
@@ -238,6 +251,22 @@ module Telnyx
       #   @param webhook_timeout_secs [Integer, nil] Specifies how many seconds to wait before timing out a webhook.
       #
       #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Optional; defaults to
+      # from-transferee when omitted on creation. Only from-transferee and
+      # from-transferor are accepted; null and other values are rejected. This API
+      # provisions the preference; dialplan behavior is implemented separately.
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        FROM_TRANSFEREE = :"from-transferee"
+        FROM_TRANSFEROR = :"from-transferor"
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
     end
   end
 end

@@ -168,6 +168,17 @@ module Telnyx
       #   @return [Array<String>, nil]
       optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
+      # @!attribute transfer_caller_id
+      #   Selects the caller ID presented to the destination of a SIP REFER transfer:
+      #   from-transferee uses the number of the party being transferred, from-transferor
+      #   the number of the party initiating the transfer. Optional; defaults to
+      #   from-transferee when omitted on creation. Only from-transferee and
+      #   from-transferor are accepted; null and other values are rejected. This API
+      #   provisions the preference; dialplan behavior is implemented separately.
+      #
+      #   @return [Symbol, Telnyx::Models::CredentialConnectionCreateParams::TransferCallerID, nil]
+      optional :transfer_caller_id, enum: -> { Telnyx::CredentialConnectionCreateParams::TransferCallerID }
+
       # @!attribute webhook_api_version
       #   Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
       #   texml can only be set when the outbound object parameter call_parking_enabled is
@@ -196,7 +207,7 @@ module Telnyx
       #   @return [Integer, nil]
       optional :webhook_timeout_secs, Integer, nil?: true
 
-      # @!method initialize(connection_name:, password:, user_name:, active: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_in_webhooks: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, rtcp_settings: nil, sip_uri_calling_preference: nil, tags: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil, request_options: {})
+      # @!method initialize(connection_name:, password:, user_name:, active: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_in_webhooks: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, rtcp_settings: nil, sip_uri_calling_preference: nil, tags: nil, transfer_caller_id: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::CredentialConnectionCreateParams} for more details.
       #
@@ -244,6 +255,8 @@ module Telnyx
       #
       #   @param tags [Array<String>] Tags associated with the connection.
       #
+      #   @param transfer_caller_id [Symbol, Telnyx::Models::CredentialConnectionCreateParams::TransferCallerID] Selects the caller ID presented to the destination of a SIP REFER transfer: from
+      #
       #   @param webhook_api_version [Symbol, Telnyx::Models::CredentialConnectionCreateParams::WebhookAPIVersion] Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
       #
       #   @param webhook_event_failover_url [String, nil] The failover URL where webhooks related to this connection will be sent if sendi
@@ -265,6 +278,22 @@ module Telnyx
         DISABLED = :disabled
         UNRESTRICTED = :unrestricted
         INTERNAL = :internal
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Optional; defaults to
+      # from-transferee when omitted on creation. Only from-transferee and
+      # from-transferor are accepted; null and other values are rejected. This API
+      # provisions the preference; dialplan behavior is implemented separately.
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        FROM_TRANSFEREE = :"from-transferee"
+        FROM_TRANSFEROR = :"from-transferor"
 
         # @!method self.values
         #   @return [Array<Symbol>]

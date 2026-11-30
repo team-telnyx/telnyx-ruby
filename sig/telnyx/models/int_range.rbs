@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    type int_range = { default: Integer, max: Integer }
+
+    class IntRange < Telnyx::Internal::Type::BaseModel
+      attr_accessor default: Integer
+
+      attr_accessor max: Integer
+
+      def initialize: (default: Integer, max: Integer) -> void
+
+      def to_hash: -> { default: Integer, max: Integer }
+    end
+  end
+end

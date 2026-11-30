@@ -24,6 +24,7 @@ class Telnyx::Test::Resources::Whatsapp::SignupTest < Telnyx::Test::ResourceTest
         created_at: Time | nil,
         customer_id: String | nil,
         errors: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
+        hosted_signup_id: String | nil,
         record_type: Telnyx::Models::Whatsapp::SignupListResponse::RecordType | nil,
         session_id: String | nil,
         state: Telnyx::Models::Whatsapp::SignupListResponse::State | nil,

@@ -40,15 +40,15 @@ module Telnyx
           def retrieve_calls: (
             String account_sid,
             ?end_time: String,
-            ?end_time_gt: String,
             ?end_time_lt: String,
+            ?end_time_gt: String,
             ?from: String,
             ?page: Integer,
             ?page_size: Integer,
             ?page_token: String,
             ?start_time: String,
-            ?start_time_gt: String,
             ?start_time_lt: String,
+            ?start_time_gt: String,
             ?status: Telnyx::Models::Texml::Accounts::CallRetrieveCallsParams::status,
             ?to: String,
             ?request_options: Telnyx::request_opts

@@ -48,6 +48,17 @@ module Telnyx
       #   @return [String, nil]
       optional :proxy, String
 
+      # @!attribute secure_media
+      #   Controls media encryption for calls from Telnyx to the external PBX. auto
+      #   follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always
+      #   requires SRTP on any transport. never uses plain RTP on any transport, including
+      #   TLS. This does not change SIP signaling transport or PBX-to-Telnyx media
+      #   behavior. Omit on update to preserve the saved value; send auto to restore
+      #   transport-based behavior. Null and values outside the enum are rejected.
+      #
+      #   @return [Symbol, Telnyx::Models::UacExternalSettings::SecureMedia, nil]
+      optional :secure_media, enum: -> { Telnyx::UacExternalSettings::SecureMedia }
+
       # @!attribute transport
       #   The transport protocol used for SIP signaling when communicating with the
       #   external SIP peer. One of UDP, TLS, or TCP.
@@ -70,7 +81,7 @@ module Telnyx
       #   @return [String, nil]
       optional :username, String
 
-      # @!method initialize(auth_username: nil, expiration_sec: nil, from_user: nil, outbound_proxy: nil, password: nil, proxy: nil, transport: nil, user_agent: nil, username: nil)
+      # @!method initialize(auth_username: nil, expiration_sec: nil, from_user: nil, outbound_proxy: nil, password: nil, proxy: nil, secure_media: nil, transport: nil, user_agent: nil, username: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::UacExternalSettings} for more details.
       #
@@ -89,11 +100,32 @@ module Telnyx
       #
       #   @param proxy [String] The SIP proxy address of the external SIP peer used for registrations and outbou
       #
+      #   @param secure_media [Symbol, Telnyx::Models::UacExternalSettings::SecureMedia] Controls media encryption for calls from Telnyx to the external PBX. auto follow
+      #
       #   @param transport [Symbol, Telnyx::Models::UacExternalSettings::Transport, nil] The transport protocol used for SIP signaling when communicating with the extern
       #
       #   @param user_agent [String, nil] Custom SIP User-Agent header value that Telnyx uses on outbound REGISTER and INV
       #
       #   @param username [String] The SIP username used to authenticate with the external SIP peer for registratio
+
+      # Controls media encryption for calls from Telnyx to the external PBX. auto
+      # follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always
+      # requires SRTP on any transport. never uses plain RTP on any transport, including
+      # TLS. This does not change SIP signaling transport or PBX-to-Telnyx media
+      # behavior. Omit on update to preserve the saved value; send auto to restore
+      # transport-based behavior. Null and values outside the enum are rejected.
+      #
+      # @see Telnyx::Models::UacExternalSettings#secure_media
+      module SecureMedia
+        extend Telnyx::Internal::Type::Enum
+
+        AUTO = :auto
+        ALWAYS = :always
+        NEVER = :never
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
 
       # The transport protocol used for SIP signaling when communicating with the
       # external SIP peer. One of UDP, TLS, or TCP.

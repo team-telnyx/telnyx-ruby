@@ -69,6 +69,20 @@ module Telnyx
         sig { params(enable_dialogflow: T::Boolean).void }
         attr_writer :enable_dialogflow
 
+        # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+        # unexpectedly. A reconnect uses the same `stream_url`, including its query
+        # string, and the same authentication token. Telnyx currently makes up to 4
+        # connection attempts per disconnect, over several seconds. If the connection
+        # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+        # continues. When `false`, a disconnect ends the stream; if streaming had already
+        # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+        # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :enable_reconnect
+
+        sig { params(enable_reconnect: T::Boolean).void }
+        attr_writer :enable_reconnect
+
         # An authentication token to be sent as part of the WebSocket connection. Maximum
         # length is 4000 characters.
         sig { returns(T.nilable(String)) }
@@ -173,6 +187,7 @@ module Telnyx
               ],
             dialogflow_config: Telnyx::DialogflowConfig::OrHash,
             enable_dialogflow: T::Boolean,
+            enable_reconnect: T::Boolean,
             stream_auth_token: String,
             stream_bidirectional_codec:
               Telnyx::StreamBidirectionalCodec::OrSymbol,
@@ -202,6 +217,15 @@ module Telnyx
           dialogflow_config: nil,
           # Enables Dialogflow for the current call. The default value is false.
           enable_dialogflow: nil,
+          # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+          # unexpectedly. A reconnect uses the same `stream_url`, including its query
+          # string, and the same authentication token. Telnyx currently makes up to 4
+          # connection attempts per disconnect, over several seconds. If the connection
+          # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+          # continues. When `false`, a disconnect ends the stream; if streaming had already
+          # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+          # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+          enable_reconnect: nil,
           # An authentication token to be sent as part of the WebSocket connection. Maximum
           # length is 4000 characters.
           stream_auth_token: nil,
@@ -237,6 +261,7 @@ module Telnyx
                 ],
               dialogflow_config: Telnyx::DialogflowConfig,
               enable_dialogflow: T::Boolean,
+              enable_reconnect: T::Boolean,
               stream_auth_token: String,
               stream_bidirectional_codec:
                 Telnyx::StreamBidirectionalCodec::OrSymbol,

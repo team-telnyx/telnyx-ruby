@@ -173,6 +173,8 @@ Methods:
 Methods:
 
 - <code title="get /ai/conversation_histories">client.ai.<a href="./lib/telnyx/resources/ai.rb">retrieve_conversation_histories</a>(\*\*params)</code>
+- <code title="get /ai/sandbox-access">client.ai.<a href="./lib/telnyx/resources/ai.rb">retrieve_sandbox_access</a>()</code>
+- <code title="get /ai/sandbox-gpu-types">client.ai.<a href="./lib/telnyx/resources/ai.rb">retrieve_sandbox_gpu_types</a>(\*\*params)</code>
 - <code title="post /ai/summarize">client.ai.<a href="./lib/telnyx/resources/ai.rb">summarize</a>(\*\*params)</code>
 
 ## Assistants
@@ -679,6 +681,48 @@ Methods:
 - <code title="get /ai/tests/test_framework/v1/scenarios/scenario-agent-progress">client.ai.tests.test_framework.v1.scenarios.<a href="./lib/telnyx/resources/ai/tests/test_framework/v1/scenarios.rb">retrieve_scenario_agent_progress</a>(\*\*params)</code>
 - <code title="post /ai/tests/test_framework/v1/scenarios/run_scenarios">client.ai.tests.test_framework.v1.scenarios.<a href="./lib/telnyx/resources/ai/tests/test_framework/v1/scenarios.rb">run_scenarios</a>(\*\*params)</code>
 - <code title="post /ai/tests/test_framework/v1/scenarios/scenario-agent">client.ai.tests.test_framework.v1.scenarios.<a href="./lib/telnyx/resources/ai/tests/test_framework/v1/scenarios.rb">scenario_agent</a>(\*\*params)</code>
+
+## Sandboxes
+
+Methods:
+
+- <code title="post /ai/sandboxes">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">create</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /ai/sandboxes/{sandbox_id}">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">update</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">list</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/logs">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">retrieve_logs</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/metrics">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">retrieve_metrics</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/wait">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">retrieve_wait</a>(\*\*params)</code>
+- <code title="post /ai/sandboxes/{sandbox_id}/terminate">client.ai.sandboxes.<a href="./lib/telnyx/resources/ai/sandboxes.rb">terminate</a>(\*\*params)</code>
+
+### Execs
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/execs">client.ai.sandboxes.execs.<a href="./lib/telnyx/resources/ai/sandboxes/execs.rb">create</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/execs/{exec_id}">client.ai.sandboxes.execs.<a href="./lib/telnyx/resources/ai/sandboxes/execs.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/execs">client.ai.sandboxes.execs.<a href="./lib/telnyx/resources/ai/sandboxes/execs.rb">list</a>(\*\*params)</code>
+- <code title="post /ai/sandboxes/{sandbox_id}/execs/{exec_id}/kill">client.ai.sandboxes.execs.<a href="./lib/telnyx/resources/ai/sandboxes/execs.rb">kill</a>(\*\*params)</code>
+
+#### Stdin
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/execs/{exec_id}/stdin/close">client.ai.sandboxes.execs.stdin.<a href="./lib/telnyx/resources/ai/sandboxes/execs/stdin.rb">close</a>(\*\*params)</code>
+
+### Files
+
+Methods:
+
+- <code title="put /ai/sandboxes/{sandbox_id}/files">client.ai.sandboxes.files.<a href="./lib/telnyx/resources/ai/sandboxes/files.rb">create</a>(\*\*params)</code>
+- <code title="get /ai/sandboxes/{sandbox_id}/files">client.ai.sandboxes.files.<a href="./lib/telnyx/resources/ai/sandboxes/files.rb">list</a>(\*\*params)</code>
+- <code title="delete /ai/sandboxes/{sandbox_id}/files">client.ai.sandboxes.files.<a href="./lib/telnyx/resources/ai/sandboxes/files.rb">delete_all</a>(\*\*params)</code>
+
+### Stdin
+
+Methods:
+
+- <code title="post /ai/sandboxes/{sandbox_id}/stdin/close">client.ai.sandboxes.stdin.<a href="./lib/telnyx/resources/ai/sandboxes/stdin.rb">close</a>(\*\*params)</code>
 
 # AuditEvents
 
@@ -3293,7 +3337,9 @@ Methods:
 - <code title="get /meeting_sessions">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">list</a>(\*\*params)</code>
 - <code title="delete /meeting_sessions/{id}">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">delete</a>(\*\*params)</code>
 - <code title="delete /meeting_sessions/{id}/recording_media">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">delete_recording_media</a>(\*\*params)</code>
+- <code title="delete /meeting_sessions/{id}/transcript">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">delete_transcript</a>(\*\*params)</code>
 - <code title="get /meeting_sessions/{id}/events">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">retrieve_events</a>(\*\*params)</code>
+- <code title="get /meeting_sessions/{id}/meeting">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">retrieve_meeting</a>(\*\*params)</code>
 - <code title="get /meeting_sessions/{id}/recordings">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">retrieve_recordings</a>(\*\*params)</code>
 - <code title="get /meeting_sessions/{id}/transcript">client.meeting_sessions.<a href="./lib/telnyx/resources/meeting_sessions.rb">retrieve_transcript</a>(\*\*params)</code>
 
@@ -3641,3 +3687,133 @@ Methods:
 Methods:
 
 - <code title="get /meeting_bot/calendar/oauth_callback">client.meeting_bot.calendar.<a href="./lib/telnyx/resources/meeting_bot/calendar.rb">retrieve_oauth_callback</a>(\*\*params)</code>
+
+# DNSServers
+
+Methods:
+
+- <code title="post /dns_servers">client.dns_servers.<a href="./lib/telnyx/resources/dns_servers.rb">create</a>(\*\*params)</code>
+- <code title="get /dns_servers/{id}">client.dns_servers.<a href="./lib/telnyx/resources/dns_servers.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /dns_servers/{id}">client.dns_servers.<a href="./lib/telnyx/resources/dns_servers.rb">update</a>(\*\*params)</code>
+- <code title="get /dns_servers">client.dns_servers.<a href="./lib/telnyx/resources/dns_servers.rb">list</a>(\*\*params)</code>
+- <code title="delete /dns_servers/{id}">client.dns_servers.<a href="./lib/telnyx/resources/dns_servers.rb">delete</a>(\*\*params)</code>
+
+# Iam
+
+Methods:
+
+- <code title="post /iam/explain">client.iam.<a href="./lib/telnyx/resources/iam.rb">explain</a>(\*\*params)</code>
+- <code title="get /iam/access_logs">client.iam.<a href="./lib/telnyx/resources/iam.rb">retrieve_access_logs</a>(\*\*params)</code>
+- <code title="post /iam/simulate">client.iam.<a href="./lib/telnyx/resources/iam.rb">simulate</a>(\*\*params)</code>
+
+## Actions
+
+Methods:
+
+- <code title="get /iam/actions/{id}">client.iam.actions.<a href="./lib/telnyx/resources/iam/actions.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /iam/actions">client.iam.actions.<a href="./lib/telnyx/resources/iam/actions.rb">list</a>(\*\*params)</code>
+
+## APIKeys
+
+Methods:
+
+- <code title="get /iam/api_keys">client.iam.api_keys.<a href="./lib/telnyx/resources/iam/api_keys.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/api_keys/{id}">client.iam.api_keys.<a href="./lib/telnyx/resources/iam/api_keys.rb">delete</a>(\*\*params)</code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/api_keys/{id}/actions/activate">client.iam.api_keys.actions.<a href="./lib/telnyx/resources/iam/api_keys/actions.rb">activate</a>(\*\*params)</code>
+- <code title="post /iam/api_keys/{id}/actions/deactivate">client.iam.api_keys.actions.<a href="./lib/telnyx/resources/iam/api_keys/actions.rb">deactivate</a>(\*\*params)</code>
+
+### Scopes
+
+Methods:
+
+- <code title="post /iam/api_keys/{id}/scopes">client.iam.api_keys.scopes.<a href="./lib/telnyx/resources/iam/api_keys/scopes.rb">create</a>(\*\*params)</code>
+- <code title="put /iam/api_keys/{id}/scopes/{scope_id}">client.iam.api_keys.scopes.<a href="./lib/telnyx/resources/iam/api_keys/scopes.rb">update</a>(\*\*params)</code>
+- <code title="get /iam/api_keys/{id}/scopes">client.iam.api_keys.scopes.<a href="./lib/telnyx/resources/iam/api_keys/scopes.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/api_keys/{id}/scopes/{scope_id}">client.iam.api_keys.scopes.<a href="./lib/telnyx/resources/iam/api_keys/scopes.rb">delete</a>(\*\*params)</code>
+
+## Grants
+
+Methods:
+
+- <code title="post /iam/grants">client.iam.grants.<a href="./lib/telnyx/resources/iam/grants.rb">create</a>(\*\*params)</code>
+- <code title="get /iam/grants">client.iam.grants.<a href="./lib/telnyx/resources/iam/grants.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/grants/{id}">client.iam.grants.<a href="./lib/telnyx/resources/iam/grants.rb">delete</a>(\*\*params)</code>
+
+## Roles
+
+Methods:
+
+- <code title="post /iam/roles">client.iam.roles.<a href="./lib/telnyx/resources/iam/roles.rb">create</a>(\*\*params)</code>
+- <code title="get /iam/roles/{id}">client.iam.roles.<a href="./lib/telnyx/resources/iam/roles.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /iam/roles/{id}">client.iam.roles.<a href="./lib/telnyx/resources/iam/roles.rb">update</a>(\*\*params)</code>
+- <code title="get /iam/roles">client.iam.roles.<a href="./lib/telnyx/resources/iam/roles.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/roles/{id}">client.iam.roles.<a href="./lib/telnyx/resources/iam/roles.rb">delete</a>(\*\*params)</code>
+
+### Statements
+
+Methods:
+
+- <code title="post /iam/roles/{role_id}/statements">client.iam.roles.statements.<a href="./lib/telnyx/resources/iam/roles/statements.rb">create</a>(\*\*params)</code>
+- <code title="put /iam/roles/{role_id}/statements/{statement_id}">client.iam.roles.statements.<a href="./lib/telnyx/resources/iam/roles/statements.rb">update</a>(\*\*params)</code>
+- <code title="get /iam/roles/{role_id}/statements">client.iam.roles.statements.<a href="./lib/telnyx/resources/iam/roles/statements.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/roles/{role_id}/statements/{statement_id}">client.iam.roles.statements.<a href="./lib/telnyx/resources/iam/roles/statements.rb">delete</a>(\*\*params)</code>
+
+## ServiceAccounts
+
+Methods:
+
+- <code title="post /iam/service_accounts">client.iam.service_accounts.<a href="./lib/telnyx/resources/iam/service_accounts.rb">create</a>(\*\*params)</code>
+- <code title="get /iam/service_accounts/{id}">client.iam.service_accounts.<a href="./lib/telnyx/resources/iam/service_accounts.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /iam/service_accounts/{id}">client.iam.service_accounts.<a href="./lib/telnyx/resources/iam/service_accounts.rb">update</a>(\*\*params)</code>
+- <code title="get /iam/service_accounts">client.iam.service_accounts.<a href="./lib/telnyx/resources/iam/service_accounts.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/service_accounts/{id}">client.iam.service_accounts.<a href="./lib/telnyx/resources/iam/service_accounts.rb">delete</a>(\*\*params)</code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/actions/disable">client.iam.service_accounts.actions.<a href="./lib/telnyx/resources/iam/service_accounts/actions.rb">disable</a>(\*\*params)</code>
+- <code title="post /iam/service_accounts/{id}/actions/enable">client.iam.service_accounts.actions.<a href="./lib/telnyx/resources/iam/service_accounts/actions.rb">enable</a>(\*\*params)</code>
+
+### Tokens
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/tokens">client.iam.service_accounts.tokens.<a href="./lib/telnyx/resources/iam/service_accounts/tokens.rb">create</a>(\*\*params)</code>
+- <code title="get /iam/service_accounts/{id}/tokens/{token_id}">client.iam.service_accounts.tokens.<a href="./lib/telnyx/resources/iam/service_accounts/tokens.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /iam/service_accounts/{id}/tokens/{token_id}">client.iam.service_accounts.tokens.<a href="./lib/telnyx/resources/iam/service_accounts/tokens.rb">update</a>(\*\*params)</code>
+- <code title="get /iam/service_accounts/{id}/tokens">client.iam.service_accounts.tokens.<a href="./lib/telnyx/resources/iam/service_accounts/tokens.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/service_accounts/{id}/tokens/{token_id}">client.iam.service_accounts.tokens.<a href="./lib/telnyx/resources/iam/service_accounts/tokens.rb">delete</a>(\*\*params)</code>
+
+#### Actions
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/activate">client.iam.service_accounts.tokens.actions.<a href="./lib/telnyx/resources/iam/service_accounts/tokens/actions.rb">activate</a>(\*\*params)</code>
+- <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/deactivate">client.iam.service_accounts.tokens.actions.<a href="./lib/telnyx/resources/iam/service_accounts/tokens/actions.rb">deactivate</a>(\*\*params)</code>
+
+## Settings
+
+Methods:
+
+- <code title="get /iam/settings">client.iam.settings.<a href="./lib/telnyx/resources/iam/settings.rb">list</a>()</code>
+- <code title="patch /iam/settings">client.iam.settings.<a href="./lib/telnyx/resources/iam/settings.rb">patch_all</a>(\*\*params)</code>
+
+# SttIntegrations
+
+Methods:
+
+- <code title="post /stt_integrations">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">create</a>(\*\*params)</code>
+- <code title="get /stt_integrations/{id}">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /stt_integrations/{id}">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">update</a>(\*\*params)</code>
+- <code title="get /stt_integrations">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">list</a>(\*\*params)</code>
+- <code title="delete /stt_integrations/{id}">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">delete</a>(\*\*params)</code>
+- <code title="post /stt_integrations/{id}/disable">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">disable</a>(\*\*params)</code>
+- <code title="post /stt_integrations/{id}/enable">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">enable</a>(\*\*params)</code>
+- <code title="put /stt_integrations/{id}">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">replace</a>(\*\*params)</code>
+- <code title="get /stt_integrations/discoverable">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">retrieve_discoverable</a>(\*\*params)</code>

@@ -1,0 +1,13 @@
+module Telnyx
+  module Models
+    type iam_simulate_response = { data: ::Array[Telnyx::IamDecision] }
+
+    class IamSimulateResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Telnyx::IamDecision]
+
+      def initialize: (data: ::Array[Telnyx::IamDecision]) -> void
+
+      def to_hash: -> { data: ::Array[Telnyx::IamDecision] }
+    end
+  end
+end

@@ -21,10 +21,14 @@ module Telnyx
       #   Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
       #   `Telnyx` are supported for backward compatibility. When provided in a
       #   Conversation Relay language entry, Telnyx derives `transcription_provider` and
-      #   `speech_model` for that language.
+      #   `speech_model` for that language. Any other name is the unique name of a
+      #   community-registered STT engine: its key goes in
+      #   `transcription_engine_config.api_key_ref` and its model, if any, in
+      #   `transcription_engine_config.transcription_model` — see
+      #   [Community STT engines](/docs/voice/stt/community-engines).
       #
-      #   @return [Symbol, Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine, nil]
-      optional :transcription_engine, enum: -> { Telnyx::ConversationRelayLanguage::TranscriptionEngine }
+      #   @return [Symbol, String, Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine, nil]
+      optional :transcription_engine, union: -> { Telnyx::ConversationRelayLanguage::TranscriptionEngine }
 
       # @!attribute transcription_engine_config
       #   Engine-specific transcription settings for Conversation Relay. This accepts the
@@ -68,13 +72,11 @@ module Telnyx
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::ConversationRelayLanguage} for more details.
       #
-      #   Language-specific TTS and transcription settings for Conversation Relay.
-      #
       #   @param language [String] BCP 47 language tag for this language configuration.
       #
       #   @param speech_model [String] Conversation Relay speech model. Prefer `transcription_engine_config.transcripti
       #
-      #   @param transcription_engine [Symbol, Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine] Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telny
+      #   @param transcription_engine [Symbol, String, Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine] Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telny
       #
       #   @param transcription_engine_config [Telnyx::Models::Calls::ConversationRelayTranscriptionEngineConfig] Engine-specific transcription settings for Conversation Relay. This accepts the
       #
@@ -89,11 +91,46 @@ module Telnyx
       # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
       # `Telnyx` are supported for backward compatibility. When provided in a
       # Conversation Relay language entry, Telnyx derives `transcription_provider` and
-      # `speech_model` for that language.
+      # `speech_model` for that language. Any other name is the unique name of a
+      # community-registered STT engine: its key goes in
+      # `transcription_engine_config.api_key_ref` and its model, if any, in
+      # `transcription_engine_config.transcription_model` — see
+      # [Community STT engines](/docs/voice/stt/community-engines).
       #
       # @see Telnyx::Models::ConversationRelayLanguage#transcription_engine
       module TranscriptionEngine
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::GOOGLE }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::TELNYX }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::DEEPGRAM }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::AZURE }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::X_AI }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::ASSEMBLY_AI }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::SPEECHMATICS }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::SONIOX }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::A }
+
+        variant const: -> { Telnyx::Models::ConversationRelayLanguage::TranscriptionEngine::B }
+
+        variant String
+
+        # @!method self.variants
+        #   @return [Array(Symbol, String)]
+
+        define_sorbet_constant!(:Variants) do
+          T.type_alias { T.any(Telnyx::ConversationRelayLanguage::TranscriptionEngine::TaggedSymbol, String) }
+        end
+
+        # @!group
 
         GOOGLE = :Google
         TELNYX = :Telnyx
@@ -106,8 +143,7 @@ module Telnyx
         A = :A
         B = :B
 
-        # @!method self.values
-        #   @return [Array<Symbol>]
+        # @!endgroup
       end
 
       # The settings associated with the voice selected

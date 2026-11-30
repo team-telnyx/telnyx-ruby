@@ -992,6 +992,25 @@ module Telnyx
                 sig { params(extension: String).void }
                 attr_writer :extension
 
+                # Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+                # Applies when `to` is a SIP URI; ignored for phone numbers.
+                sig do
+                  returns(
+                    T.nilable(
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::OrSymbol
+                    )
+                  )
+                end
+                attr_reader :media_encryption
+
+                sig do
+                  params(
+                    media_encryption:
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::OrSymbol
+                  ).void
+                end
+                attr_writer :media_encryption
+
                 # The warm transfer message to deliver to this specific target. When set, it takes
                 # precedence over the message the assistant composes from
                 # `warm_transfer_instructions`.
@@ -1024,14 +1043,38 @@ module Telnyx
                 sig { params(sip_auth_username: String).void }
                 attr_writer :sip_auth_username
 
+                # SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only
+                # accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a
+                # SIP URI; ignored for phone numbers.
+                sig do
+                  returns(
+                    T.nilable(
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::OrSymbol
+                    )
+                  )
+                end
+                attr_reader :sip_transport_protocol
+
+                sig do
+                  params(
+                    sip_transport_protocol:
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::OrSymbol
+                  ).void
+                end
+                attr_writer :sip_transport_protocol
+
                 sig do
                   params(
                     to: String,
                     extension: String,
+                    media_encryption:
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::OrSymbol,
                     message: String,
                     name: String,
                     sip_auth_password: String,
-                    sip_auth_username: String
+                    sip_auth_username: String,
+                    sip_transport_protocol:
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::OrSymbol
                   ).returns(T.attached_class)
                 end
                 def self.new(
@@ -1043,6 +1086,9 @@ module Telnyx
                   # `W` (1s pause), `*`, `#`. Maximum 64 characters. When omitted, no automatic DTMF
                   # is sent.
                   extension: nil,
+                  # Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+                  # Applies when `to` is a SIP URI; ignored for phone numbers.
+                  media_encryption: nil,
                   # The warm transfer message to deliver to this specific target. When set, it takes
                   # precedence over the message the assistant composes from
                   # `warm_transfer_instructions`.
@@ -1054,7 +1100,11 @@ module Telnyx
                   sip_auth_password: nil,
                   # SIP Authentication username used for SIP challenges. Applies when `to` is a SIP
                   # URI.
-                  sip_auth_username: nil
+                  sip_auth_username: nil,
+                  # SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only
+                  # accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a
+                  # SIP URI; ignored for phone numbers.
+                  sip_transport_protocol: nil
                 )
                 end
 
@@ -1063,14 +1113,101 @@ module Telnyx
                     {
                       to: String,
                       extension: String,
+                      media_encryption:
+                        Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::OrSymbol,
                       message: String,
                       name: String,
                       sip_auth_password: String,
-                      sip_auth_username: String
+                      sip_auth_username: String,
+                      sip_transport_protocol:
+                        Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::OrSymbol
                     }
                   )
                 end
                 def to_hash
+                end
+
+                # Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+                # Applies when `to` is a SIP URI; ignored for phone numbers.
+                module MediaEncryption
+                  extend Telnyx::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  DISABLED =
+                    T.let(
+                      :disabled,
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::TaggedSymbol
+                    )
+                  SRTP =
+                    T.let(
+                      :SRTP,
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::TaggedSymbol
+                    )
+                  DTLS =
+                    T.let(
+                      :DTLS,
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
+                end
+
+                # SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only
+                # accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a
+                # SIP URI; ignored for phone numbers.
+                module SipTransportProtocol
+                  extend Telnyx::Internal::Type::Enum
+
+                  TaggedSymbol =
+                    T.type_alias do
+                      T.all(
+                        Symbol,
+                        Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol
+                      )
+                    end
+                  OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+                  UDP =
+                    T.let(
+                      :UDP,
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::TaggedSymbol
+                    )
+                  TCP =
+                    T.let(
+                      :TCP,
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::TaggedSymbol
+                    )
+                  TLS =
+                    T.let(
+                      :TLS,
+                      Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::TaggedSymbol
+                    )
+
+                  sig do
+                    override.returns(
+                      T::Array[
+                        Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol::TaggedSymbol
+                      ]
+                    )
+                  end
+                  def self.values
+                  end
                 end
               end
 
@@ -3118,7 +3255,7 @@ module Telnyx
           sig { params(shared: T::Boolean).void }
           attr_writer :shared
 
-          # (BETA) Lets the assistant look at recent image frames the client sent into the
+          # Lets the assistant look at recent image frames the client sent into the
           # conversation (for example webcam or screen-share frames). Frames are sent with
           # `conversation.item.create` and `item.buffer: true`; they never trigger a
           # response on their own. The assistant decides when to look and which frames it
@@ -3185,10 +3322,10 @@ module Telnyx
           sig { params(shared: T::Boolean).void }
           attr_writer :shared
 
-          # (BETA) The pay tool allows the assistant to collect card payments from the
-          # caller via DTMF during the conversation. Recording is automatically paused while
-          # the pay tool is active and resumes when the payment flow completes. The
-          # connector_name must reference a pay connector configured in the Telnyx API.
+          # The pay tool allows the assistant to collect card payments from the caller via
+          # DTMF during the conversation. Recording is automatically paused while the pay
+          # tool is active and resumes when the payment flow completes. The connector_name
+          # must reference a pay connector configured in the Telnyx API.
           sig do
             params(
               pay: Telnyx::AI::PayToolParams::OrHash,

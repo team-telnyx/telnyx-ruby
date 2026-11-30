@@ -1,0 +1,25 @@
+module Telnyx
+  module Models
+    type stt_integration_list_response =
+      {
+        data: ::Array[Telnyx::CommunitySttEngine],
+        meta: Telnyx::CommunitySttEngineListMeta
+      }
+
+    class SttIntegrationListResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Telnyx::CommunitySttEngine]
+
+      attr_accessor meta: Telnyx::CommunitySttEngineListMeta
+
+      def initialize: (
+        data: ::Array[Telnyx::CommunitySttEngine],
+        meta: Telnyx::CommunitySttEngineListMeta
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Telnyx::CommunitySttEngine],
+        meta: Telnyx::CommunitySttEngineListMeta
+      }
+    end
+  end
+end

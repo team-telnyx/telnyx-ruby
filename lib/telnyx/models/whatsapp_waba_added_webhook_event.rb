@@ -86,6 +86,13 @@ module Telnyx
           #   @return [Array<String>, nil]
           optional :errors, Telnyx::Internal::Type::ArrayOf[String]
 
+          # @!attribute hosted_signup_id
+          #   ID of the hosted signup URL that produced the session. Omitted for sessions not
+          #   started from a hosted signup URL.
+          #
+          #   @return [String, nil]
+          optional :hosted_signup_id, String
+
           # @!attribute phone_numbers
           #   Phone numbers found on the WABA. Omitted for standard sessions started with a
           #   phone_number_id, and for sessions that fail before Telnyx fetches the numbers.
@@ -93,7 +100,7 @@ module Telnyx
           #   @return [Array<String>, nil]
           optional :phone_numbers, Telnyx::Internal::Type::ArrayOf[String]
 
-          # @!method initialize(event_id:, record_type:, status:, waba_id:, errors: nil, phone_numbers: nil)
+          # @!method initialize(event_id:, record_type:, status:, waba_id:, errors: nil, hosted_signup_id: nil, phone_numbers: nil)
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::WhatsappWabaAddedWebhookEvent::Data::Payload} for more details.
           #
@@ -106,6 +113,8 @@ module Telnyx
           #   @param waba_id [String] Meta WhatsApp Business Account identifier.
           #
           #   @param errors [Array<String>] Errors recorded during provisioning.
+          #
+          #   @param hosted_signup_id [String] ID of the hosted signup URL that produced the session. Omitted for sessions not
           #
           #   @param phone_numbers [Array<String>] Phone numbers found on the WABA. Omitted for standard sessions started with a ph
 

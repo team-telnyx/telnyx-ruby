@@ -1,0 +1,27 @@
+module Telnyx
+  module Resources
+    class Iam
+      class APIKeys
+        attr_reader actions: Telnyx::Resources::Iam::APIKeys::Actions
+
+        attr_reader scopes: Telnyx::Resources::Iam::APIKeys::Scopes
+
+        def list: (
+          ?filter_status: ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status],
+          ?filter_status_ne: Telnyx::Models::Iam::APIKeyListParams::filter_status_ne,
+          ?filter_user_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::IamAPIKey]
+
+        def delete: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamAPIKeyResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

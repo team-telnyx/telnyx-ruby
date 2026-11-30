@@ -5,6 +5,7 @@ module Telnyx
         url: String,
         custom_parameters: ::Hash[Symbol, top],
         dtmf_detection: bool,
+        events: ::Array[String],
         greeting: String,
         interruptible: Telnyx::Models::Calls::conversation_relay_interruptible,
         interruptible_greeting: Telnyx::Models::Calls::conversation_relay_interruptible,
@@ -30,6 +31,10 @@ module Telnyx
       attr_reader dtmf_detection: bool?
 
       def dtmf_detection=: (bool) -> bool
+
+      attr_reader events: ::Array[String]?
+
+      def events=: (::Array[String]) -> ::Array[String]
 
       attr_reader greeting: String?
 
@@ -101,6 +106,7 @@ module Telnyx
         url: String,
         ?custom_parameters: ::Hash[Symbol, top],
         ?dtmf_detection: bool,
+        ?events: ::Array[String],
         ?greeting: String,
         ?interruptible: Telnyx::Models::Calls::conversation_relay_interruptible,
         ?interruptible_greeting: Telnyx::Models::Calls::conversation_relay_interruptible,
@@ -120,6 +126,7 @@ module Telnyx
         url: String,
         custom_parameters: ::Hash[Symbol, top],
         dtmf_detection: bool,
+        events: ::Array[String],
         greeting: String,
         interruptible: Telnyx::Models::Calls::conversation_relay_interruptible,
         interruptible_greeting: Telnyx::Models::Calls::conversation_relay_interruptible,
@@ -146,9 +153,12 @@ module Telnyx
         | :Soniox
         | :A
         | :B
+        | String
 
       module TranscriptionEngine
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        def self?.variants: -> ::Array[Telnyx::Models::ConversationRelayEmbeddedConfig::transcription_engine]
 
         GOOGLE: :Google
         TELNYX: :Telnyx
@@ -160,8 +170,6 @@ module Telnyx
         SONIOX: :Soniox
         A: :A
         B: :B
-
-        def self?.values: -> ::Array[Telnyx::Models::ConversationRelayEmbeddedConfig::transcription_engine]
       end
 
       type voice_settings =

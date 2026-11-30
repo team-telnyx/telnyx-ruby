@@ -77,6 +77,11 @@ module Telnyx
         module OpenAI
         end
 
+        module Sandboxes
+          module Execs
+          end
+        end
+
         module Tests
           module Schedules
             module V1
@@ -94,6 +99,9 @@ module Telnyx
       end
 
       module Anthropic
+      end
+
+      module APIKeys
       end
 
       module Assistants
@@ -206,6 +214,9 @@ module Telnyx
         end
       end
 
+      module Execs
+      end
+
       module ExternalConnections
       end
 
@@ -219,6 +230,19 @@ module Telnyx
       end
 
       module Funcs
+      end
+
+      module Iam
+        module APIKeys
+        end
+
+        module Roles
+        end
+
+        module ServiceAccounts
+          module Tokens
+          end
+        end
       end
 
       module InsightGroups
@@ -385,6 +409,9 @@ module Telnyx
       module Reputation
       end
 
+      module Roles
+      end
+
       module Rooms
         module Sessions
         end
@@ -393,8 +420,18 @@ module Telnyx
       module Runs
       end
 
+      module Sandboxes
+        module Execs
+        end
+      end
+
       module Schedules
         module V1
+        end
+      end
+
+      module ServiceAccounts
+        module Tokens
         end
       end
 
@@ -476,6 +513,9 @@ module Telnyx
       end
 
       module Threads
+      end
+
+      module Tokens
       end
 
       module Transcriptions

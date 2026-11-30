@@ -79,8 +79,11 @@ module Telnyx
       def schedule(
         # Receiving address (+E.164 formatted phone number or short code).
         to:,
-        # Automatically detect if an SMS message is unusually long and exceeds a
-        # recommended limit of message parts.
+        # When `true`, rejects the request with error `40328` if `text` is longer than 765
+        # characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+        # This is a character limit on `text` as submitted, before smart encoding is
+        # applied, not a count of the parts the message is sent in. Not applied to MMS or
+        # to messages sent from an alphanumeric sender ID.
         auto_detect: nil,
         # Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
         # code).
@@ -148,8 +151,11 @@ module Telnyx
       def send_(
         # Body param: Receiving address (+E.164 formatted phone number or short code).
         to:,
-        # Body param: Automatically detect if an SMS message is unusually long and exceeds
-        # a recommended limit of message parts.
+        # Body param: When `true`, rejects the request with error `40328` if `text` is
+        # longer than 765 characters and can be encoded as GSM-7, or longer than 670
+        # characters otherwise. This is a character limit on `text` as submitted, before
+        # `encoding` or smart encoding is applied, not a count of the parts the message is
+        # sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.
         auto_detect: nil,
         # Body param: Encoding to use for the message. `auto` (default) uses smart
         # encoding to automatically select the most efficient encoding. `gsm7` forces
@@ -277,8 +283,11 @@ module Telnyx
         from:,
         # Body param: Receiving address (+E.164 formatted phone number or short code).
         to:,
-        # Body param: Automatically detect if an SMS message is unusually long and exceeds
-        # a recommended limit of message parts.
+        # Body param: When `true`, rejects the request with error `40328` if `text` is
+        # longer than 765 characters and can be encoded as GSM-7, or longer than 670
+        # characters otherwise. This is a character limit on `text` as submitted, before
+        # `encoding` or smart encoding is applied, not a count of the parts the message is
+        # sent in. Not applied to MMS.
         auto_detect: nil,
         # Body param: Encoding to use for the message. `auto` (default) uses smart
         # encoding to automatically select the most efficient encoding. `gsm7` forces
@@ -344,8 +353,11 @@ module Telnyx
         messaging_profile_id:,
         # Body param: Receiving address (+E.164 formatted phone number or short code).
         to:,
-        # Body param: Automatically detect if an SMS message is unusually long and exceeds
-        # a recommended limit of message parts.
+        # Body param: When `true`, rejects the request with error `40328` if `text` is
+        # longer than 765 characters and can be encoded as GSM-7, or longer than 670
+        # characters otherwise. This is a character limit on `text` as submitted, before
+        # `encoding` or smart encoding is applied, not a count of the parts the message is
+        # sent in. Not applied to MMS.
         auto_detect: nil,
         # Body param: Encoding to use for the message. `auto` (default) uses smart
         # encoding to automatically select the most efficient encoding. `gsm7` forces
@@ -411,8 +423,11 @@ module Telnyx
         from:,
         # Body param: Receiving address (+E.164 formatted phone number or short code).
         to:,
-        # Body param: Automatically detect if an SMS message is unusually long and exceeds
-        # a recommended limit of message parts.
+        # Body param: When `true`, rejects the request with error `40328` if `text` is
+        # longer than 765 characters and can be encoded as GSM-7, or longer than 670
+        # characters otherwise. This is a character limit on `text` as submitted, before
+        # `encoding` or smart encoding is applied, not a count of the parts the message is
+        # sent in. Not applied to MMS.
         auto_detect: nil,
         # Body param: Encoding to use for the message. `auto` (default) uses smart
         # encoding to automatically select the most efficient encoding. `gsm7` forces

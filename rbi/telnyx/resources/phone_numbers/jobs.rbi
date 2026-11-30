@@ -83,7 +83,8 @@ module Telnyx
             external_pin: String,
             hd_voice_enabled: T::Boolean,
             tags: T::Array[String],
-            voice: Telnyx::PhoneNumbers::UpdateVoiceSettings::OrHash,
+            voice:
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::OrHash,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::PhoneNumbers::JobUpdateBatchResponse)
         end

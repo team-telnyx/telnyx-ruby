@@ -83,9 +83,12 @@ module Telnyx
           | :"telnyx/basira"
           | :"distil-whisper/distil-large-v2"
           | :"openai/whisper-large-v3-turbo"
+          | String
 
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Telnyx::Models::AI::TranscriptionSettings::model]
 
           DEEPGRAM_FLUX: :"deepgram/flux"
           DEEPGRAM_NOVA_3: :"deepgram/nova-3"
@@ -108,8 +111,6 @@ module Telnyx
           TELNYX_BASIRA: :"telnyx/basira"
           DISTIL_WHISPER_DISTIL_LARGE_V2: :"distil-whisper/distil-large-v2"
           OPENAI_WHISPER_LARGE_V3_TURBO: :"openai/whisper-large-v3-turbo"
-
-          def self?.values: -> ::Array[Telnyx::Models::AI::TranscriptionSettings::model]
         end
       end
     end

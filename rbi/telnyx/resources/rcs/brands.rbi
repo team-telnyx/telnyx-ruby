@@ -54,8 +54,10 @@ module Telnyx
         )
         end
 
-        # Updates one or more fields on a brand while its status is `CREATED`. Submitted
-        # brands cannot be changed.
+        # Updates one or more fields on a brand while its status is `CREATED`, `REJECTED`,
+        # or `FAILED`. Updating a `REJECTED` or `FAILED` brand must change at least one
+        # field. It clears the failure reason and returns the brand to `CREATED` so it can
+        # be submitted again. A brand in any other status cannot be changed.
         sig do
           params(
             id: String,

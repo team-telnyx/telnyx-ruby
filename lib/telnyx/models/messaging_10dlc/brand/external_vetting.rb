@@ -4,7 +4,6 @@ module Telnyx
   module Models
     module Messaging10dlc
       module Brand
-        # @see Telnyx::Resources::Messaging10dlc::Brand::ExternalVetting#imports
         class BrandExternalVetting < Telnyx::Internal::Type::BaseModel
           # @!attribute create_date
           #   Vetting submission date. This is the date when the vetting request is generated

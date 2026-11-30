@@ -23,6 +23,7 @@ module Telnyx
         outbound: Telnyx::OutboundFqdn,
         rtcp_settings: Telnyx::ConnectionRtcpSettings,
         tags: ::Array[String],
+        transfer_caller_id: Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id,
         transport_protocol: Telnyx::Models::transport_protocol,
         webhook_api_version: Telnyx::Models::webhook_api_version,
         webhook_event_failover_url: String?,
@@ -121,6 +122,12 @@ module Telnyx
 
       def tags=: (::Array[String]) -> ::Array[String]
 
+      attr_reader transfer_caller_id: Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id?
+
+      def transfer_caller_id=: (
+        Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id
+      ) -> Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id
+
       attr_reader transport_protocol: Telnyx::Models::transport_protocol?
 
       def transport_protocol=: (
@@ -163,6 +170,7 @@ module Telnyx
         ?outbound: Telnyx::OutboundFqdn,
         ?rtcp_settings: Telnyx::ConnectionRtcpSettings,
         ?tags: ::Array[String],
+        ?transfer_caller_id: Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id,
         ?transport_protocol: Telnyx::Models::transport_protocol,
         ?webhook_api_version: Telnyx::Models::webhook_api_version,
         ?webhook_event_failover_url: String?,
@@ -193,6 +201,7 @@ module Telnyx
         outbound: Telnyx::OutboundFqdn,
         rtcp_settings: Telnyx::ConnectionRtcpSettings,
         tags: ::Array[String],
+        transfer_caller_id: Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id,
         transport_protocol: Telnyx::Models::transport_protocol,
         webhook_api_version: Telnyx::Models::webhook_api_version,
         webhook_event_failover_url: String?,
@@ -200,6 +209,17 @@ module Telnyx
         webhook_timeout_secs: Integer?,
         request_options: Telnyx::RequestOptions
       }
+
+      type transfer_caller_id = :"from-transferee" | :"from-transferor"
+
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        FROM_TRANSFEREE: :"from-transferee"
+        FROM_TRANSFEROR: :"from-transferor"
+
+        def self?.values: -> ::Array[Telnyx::Models::FqdnConnectionUpdateParams::transfer_caller_id]
+      end
     end
   end
 end

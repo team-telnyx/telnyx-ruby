@@ -1,0 +1,220 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox_retrieve_metrics_response =
+        { data: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data }
+
+      class SandboxRetrieveMetricsResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data
+
+        def initialize: (
+          data: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data
+        ) -> void
+
+        def to_hash: -> {
+          data: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data
+        }
+
+        type data =
+          {
+            from: Time,
+            latest: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest?,
+            sandbox_id: String,
+            series: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series],
+            step_seconds: Integer,
+            to: Time
+          }
+
+        class Data < Telnyx::Internal::Type::BaseModel
+          attr_accessor from: Time
+
+          attr_accessor latest: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest?
+
+          attr_accessor sandbox_id: String
+
+          attr_accessor series: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series]
+
+          attr_accessor step_seconds: Integer
+
+          attr_accessor to: Time
+
+          def initialize: (
+            from: Time,
+            latest: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest?,
+            sandbox_id: String,
+            series: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series],
+            step_seconds: Integer,
+            to: Time
+          ) -> void
+
+          def to_hash: -> {
+            from: Time,
+            latest: Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest?,
+            sandbox_id: String,
+            series: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series],
+            step_seconds: Integer,
+            to: Time
+          }
+
+          type latest =
+            {
+              cpu_cores: Float?,
+              disk_bytes: Integer?,
+              gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU]?,
+              mem_bytes: Integer?,
+              net_rx_bytes: Integer?,
+              net_tx_bytes: Integer?,
+              ts: Time
+            }
+
+          class Latest < Telnyx::Internal::Type::BaseModel
+            attr_accessor cpu_cores: Float?
+
+            attr_accessor disk_bytes: Integer?
+
+            attr_accessor gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU]?
+
+            attr_accessor mem_bytes: Integer?
+
+            attr_accessor net_rx_bytes: Integer?
+
+            attr_accessor net_tx_bytes: Integer?
+
+            attr_accessor ts: Time
+
+            def initialize: (
+              cpu_cores: Float?,
+              disk_bytes: Integer?,
+              gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU]?,
+              mem_bytes: Integer?,
+              net_rx_bytes: Integer?,
+              net_tx_bytes: Integer?,
+              ts: Time
+            ) -> void
+
+            def to_hash: -> {
+              cpu_cores: Float?,
+              disk_bytes: Integer?,
+              gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU]?,
+              mem_bytes: Integer?,
+              net_rx_bytes: Integer?,
+              net_tx_bytes: Integer?,
+              ts: Time
+            }
+
+            type gpu = { index: Integer, mem_bytes: Integer?, util: Float? }
+
+            class GPU < Telnyx::Internal::Type::BaseModel
+              attr_accessor index: Integer
+
+              attr_accessor mem_bytes: Integer?
+
+              attr_accessor util: Float?
+
+              def initialize: (
+                index: Integer,
+                mem_bytes: Integer?,
+                util: Float?
+              ) -> void
+
+              def to_hash: -> {
+                index: Integer,
+                mem_bytes: Integer?,
+                util: Float?
+              }
+            end
+          end
+
+          type series =
+            {
+              cpu_cores_avg: Float?,
+              cpu_cores_max: Float?,
+              disk_bytes: Integer?,
+              gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU]?,
+              mem_bytes_avg: Integer?,
+              mem_bytes_max: Integer?,
+              net_rx_bytes: Integer?,
+              net_tx_bytes: Integer?,
+              ts: Time
+            }
+
+          class Series < Telnyx::Internal::Type::BaseModel
+            attr_accessor cpu_cores_avg: Float?
+
+            attr_accessor cpu_cores_max: Float?
+
+            attr_accessor disk_bytes: Integer?
+
+            attr_accessor gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU]?
+
+            attr_accessor mem_bytes_avg: Integer?
+
+            attr_accessor mem_bytes_max: Integer?
+
+            attr_accessor net_rx_bytes: Integer?
+
+            attr_accessor net_tx_bytes: Integer?
+
+            attr_accessor ts: Time
+
+            def initialize: (
+              cpu_cores_avg: Float?,
+              cpu_cores_max: Float?,
+              disk_bytes: Integer?,
+              gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU]?,
+              mem_bytes_avg: Integer?,
+              mem_bytes_max: Integer?,
+              net_rx_bytes: Integer?,
+              net_tx_bytes: Integer?,
+              ts: Time
+            ) -> void
+
+            def to_hash: -> {
+              cpu_cores_avg: Float?,
+              cpu_cores_max: Float?,
+              disk_bytes: Integer?,
+              gpus: ::Array[Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU]?,
+              mem_bytes_avg: Integer?,
+              mem_bytes_max: Integer?,
+              net_rx_bytes: Integer?,
+              net_tx_bytes: Integer?,
+              ts: Time
+            }
+
+            type gpu =
+              {
+                index: Integer,
+                mem_bytes: Integer?,
+                util_avg: Float?,
+                util_max: Float?
+              }
+
+            class GPU < Telnyx::Internal::Type::BaseModel
+              attr_accessor index: Integer
+
+              attr_accessor mem_bytes: Integer?
+
+              attr_accessor util_avg: Float?
+
+              attr_accessor util_max: Float?
+
+              def initialize: (
+                index: Integer,
+                mem_bytes: Integer?,
+                util_avg: Float?,
+                util_max: Float?
+              ) -> void
+
+              def to_hash: -> {
+                index: Integer,
+                mem_bytes: Integer?,
+                util_avg: Float?,
+                util_max: Float?
+              }
+            end
+          end
+        end
+      end
+    end
+  end
+end

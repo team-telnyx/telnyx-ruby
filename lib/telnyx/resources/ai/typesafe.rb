@@ -4,8 +4,8 @@ module Telnyx
   module Resources
     class AI
       class Typesafe
-        # Beta API for evaluating shared context with typed questions and structured
-        # answers using Flash or Pro.
+        # API for evaluating shared context with typed questions and structured answers
+        # using Flash or Pro.
         # @return [Telnyx::Resources::AI::Typesafe::V1]
         attr_reader :v1
 

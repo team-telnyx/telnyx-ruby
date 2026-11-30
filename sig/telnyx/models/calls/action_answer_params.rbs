@@ -11,6 +11,7 @@ module Telnyx
           conversation_relay_config: Telnyx::ConversationRelayEmbeddedConfig,
           custom_headers: ::Array[Telnyx::CustomSipHeader],
           deepfake_detection: Telnyx::Calls::ActionAnswerParams::DeepfakeDetection,
+          enable_reconnect: bool,
           preferred_codecs: Telnyx::Models::Calls::ActionAnswerParams::preferred_codecs,
           record: Telnyx::Models::Calls::ActionAnswerParams::record,
           record_channels: Telnyx::Models::Calls::ActionAnswerParams::record_channels,
@@ -81,6 +82,10 @@ module Telnyx
         def deepfake_detection=: (
           Telnyx::Calls::ActionAnswerParams::DeepfakeDetection
         ) -> Telnyx::Calls::ActionAnswerParams::DeepfakeDetection
+
+        attr_reader enable_reconnect: bool?
+
+        def enable_reconnect=: (bool) -> bool
 
         attr_reader preferred_codecs: Telnyx::Models::Calls::ActionAnswerParams::preferred_codecs?
 
@@ -233,6 +238,7 @@ module Telnyx
           ?conversation_relay_config: Telnyx::ConversationRelayEmbeddedConfig,
           ?custom_headers: ::Array[Telnyx::CustomSipHeader],
           ?deepfake_detection: Telnyx::Calls::ActionAnswerParams::DeepfakeDetection,
+          ?enable_reconnect: bool,
           ?preferred_codecs: Telnyx::Models::Calls::ActionAnswerParams::preferred_codecs,
           ?record: Telnyx::Models::Calls::ActionAnswerParams::record,
           ?record_channels: Telnyx::Models::Calls::ActionAnswerParams::record_channels,
@@ -271,6 +277,7 @@ module Telnyx
           conversation_relay_config: Telnyx::ConversationRelayEmbeddedConfig,
           custom_headers: ::Array[Telnyx::CustomSipHeader],
           deepfake_detection: Telnyx::Calls::ActionAnswerParams::DeepfakeDetection,
+          enable_reconnect: bool,
           preferred_codecs: Telnyx::Models::Calls::ActionAnswerParams::preferred_codecs,
           record: Telnyx::Models::Calls::ActionAnswerParams::record,
           record_channels: Telnyx::Models::Calls::ActionAnswerParams::record_channels,

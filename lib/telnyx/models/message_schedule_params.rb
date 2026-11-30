@@ -14,8 +14,11 @@ module Telnyx
       required :to, String
 
       # @!attribute auto_detect
-      #   Automatically detect if an SMS message is unusually long and exceeds a
-      #   recommended limit of message parts.
+      #   When `true`, rejects the request with error `40328` if `text` is longer than 765
+      #   characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+      #   This is a character limit on `text` as submitted, before smart encoding is
+      #   applied, not a count of the parts the message is sent in. Not applied to MMS or
+      #   to messages sent from an alphanumeric sender ID.
       #
       #   @return [Boolean, nil]
       optional :auto_detect, Telnyx::Internal::Type::Boolean
@@ -100,7 +103,7 @@ module Telnyx
       #
       #   @param to [String] Receiving address (+E.164 formatted phone number or short code).
       #
-      #   @param auto_detect [Boolean] Automatically detect if an SMS message is unusually long and exceeds a recommend
+      #   @param auto_detect [Boolean] When `true`, rejects the request with error `40328` if `text` is longer than 765
       #
       #   @param from [String] Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
       #

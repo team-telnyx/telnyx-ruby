@@ -169,6 +169,29 @@ module Telnyx
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Optional; defaults to
+      # from-transferee when omitted on creation. Only from-transferee and
+      # from-transferor are accepted; null and other values are rejected. This API
+      # provisions the preference; dialplan behavior is implemented separately.
+      sig do
+        returns(
+          T.nilable(
+            Telnyx::IPConnectionCreateParams::TransferCallerID::OrSymbol
+          )
+        )
+      end
+      attr_reader :transfer_caller_id
+
+      sig do
+        params(
+          transfer_caller_id:
+            Telnyx::IPConnectionCreateParams::TransferCallerID::OrSymbol
+        ).void
+      end
+      attr_writer :transfer_caller_id
+
       # One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
       # FQDN authentication.
       sig do
@@ -245,6 +268,8 @@ module Telnyx
           outbound: Telnyx::OutboundIP::OrHash,
           rtcp_settings: Telnyx::ConnectionRtcpSettings::OrHash,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::IPConnectionCreateParams::TransferCallerID::OrSymbol,
           transport_protocol:
             Telnyx::IPConnectionCreateParams::TransportProtocol::OrSymbol,
           webhook_api_version:
@@ -315,6 +340,13 @@ module Telnyx
         rtcp_settings: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Optional; defaults to
+        # from-transferee when omitted on creation. Only from-transferee and
+        # from-transferor are accepted; null and other values are rejected. This API
+        # provisions the preference; dialplan behavior is implemented separately.
+        transfer_caller_id: nil,
         # One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
         # FQDN authentication.
         transport_protocol: nil,
@@ -355,6 +387,8 @@ module Telnyx
             outbound: Telnyx::OutboundIP,
             rtcp_settings: Telnyx::ConnectionRtcpSettings,
             tags: T::Array[String],
+            transfer_caller_id:
+              Telnyx::IPConnectionCreateParams::TransferCallerID::OrSymbol,
             transport_protocol:
               Telnyx::IPConnectionCreateParams::TransportProtocol::OrSymbol,
             webhook_api_version:
@@ -862,6 +896,43 @@ module Telnyx
           end
           def self.values
           end
+        end
+      end
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Optional; defaults to
+      # from-transferee when omitted on creation. Only from-transferee and
+      # from-transferor are accepted; null and other values are rejected. This API
+      # provisions the preference; dialplan behavior is implemented separately.
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::IPConnectionCreateParams::TransferCallerID)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        FROM_TRANSFEREE =
+          T.let(
+            :"from-transferee",
+            Telnyx::IPConnectionCreateParams::TransferCallerID::TaggedSymbol
+          )
+        FROM_TRANSFEROR =
+          T.let(
+            :"from-transferor",
+            Telnyx::IPConnectionCreateParams::TransferCallerID::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::IPConnectionCreateParams::TransferCallerID::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
         end
       end
 

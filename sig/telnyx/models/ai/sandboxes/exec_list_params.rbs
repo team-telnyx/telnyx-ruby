@@ -1,0 +1,53 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type exec_list_params =
+          {
+            sandbox_id: String,
+            page_number: Integer,
+            page_size: Integer,
+            status: ::Array[Telnyx::Models::AI::Sandboxes::exec_status]
+          }
+          & Telnyx::Internal::Type::request_parameters
+
+        class ExecListParams < Telnyx::Internal::Type::BaseModel
+          extend Telnyx::Internal::Type::RequestParameters::Converter
+          include Telnyx::Internal::Type::RequestParameters
+
+          attr_accessor sandbox_id: String
+
+          attr_reader page_number: Integer?
+
+          def page_number=: (Integer) -> Integer
+
+          attr_reader page_size: Integer?
+
+          def page_size=: (Integer) -> Integer
+
+          attr_reader status: ::Array[Telnyx::Models::AI::Sandboxes::exec_status]?
+
+          def status=: (
+            ::Array[Telnyx::Models::AI::Sandboxes::exec_status]
+          ) -> ::Array[Telnyx::Models::AI::Sandboxes::exec_status]
+
+          def initialize: (
+            sandbox_id: String,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?status: ::Array[Telnyx::Models::AI::Sandboxes::exec_status],
+            ?request_options: Telnyx::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            sandbox_id: String,
+            page_number: Integer,
+            page_size: Integer,
+            status: ::Array[Telnyx::Models::AI::Sandboxes::exec_status],
+            request_options: Telnyx::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

@@ -122,9 +122,25 @@ module Telnyx
         type caller_identity =
           {
             address: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address,
+            alternate_names: ::Array[String]?,
+            carrier: String?,
             confidence_score: Float?,
+            country_calling_code: String?,
+            demographics: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics?,
+            entity_linked_since: String?,
+            entity_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::entity_type?,
             error_code: String?,
-            name: String?
+            first_name: String?,
+            industry: ::Array[String]?,
+            is_commercial: bool?,
+            is_prepaid: bool?,
+            is_valid: bool?,
+            last_name: String?,
+            line_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::line_type?,
+            middle_name: String?,
+            name: String?,
+            phone_number: String?,
+            warnings: ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::warning]?
           }
 
         class CallerIdentity < Telnyx::Internal::Type::BaseModel
@@ -134,30 +150,98 @@ module Telnyx
             Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address
           ) -> Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address
 
+          attr_accessor alternate_names: ::Array[String]?
+
+          attr_accessor carrier: String?
+
           attr_accessor confidence_score: Float?
+
+          attr_accessor country_calling_code: String?
+
+          attr_accessor demographics: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics?
+
+          attr_accessor entity_linked_since: String?
+
+          attr_accessor entity_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::entity_type?
 
           attr_accessor error_code: String?
 
+          attr_accessor first_name: String?
+
+          attr_accessor industry: ::Array[String]?
+
+          attr_accessor is_commercial: bool?
+
+          attr_accessor is_prepaid: bool?
+
+          attr_accessor is_valid: bool?
+
+          attr_accessor last_name: String?
+
+          attr_accessor line_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::line_type?
+
+          attr_accessor middle_name: String?
+
           attr_accessor name: String?
+
+          attr_accessor phone_number: String?
+
+          attr_accessor warnings: ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::warning]?
 
           def initialize: (
             ?address: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address,
+            ?alternate_names: ::Array[String]?,
+            ?carrier: String?,
             ?confidence_score: Float?,
+            ?country_calling_code: String?,
+            ?demographics: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics?,
+            ?entity_linked_since: String?,
+            ?entity_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::entity_type?,
             ?error_code: String?,
-            ?name: String?
+            ?first_name: String?,
+            ?industry: ::Array[String]?,
+            ?is_commercial: bool?,
+            ?is_prepaid: bool?,
+            ?is_valid: bool?,
+            ?last_name: String?,
+            ?line_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::line_type?,
+            ?middle_name: String?,
+            ?name: String?,
+            ?phone_number: String?,
+            ?warnings: ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::warning]?
           ) -> void
 
           def to_hash: -> {
             address: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address,
+            alternate_names: ::Array[String]?,
+            carrier: String?,
             confidence_score: Float?,
+            country_calling_code: String?,
+            demographics: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics?,
+            entity_linked_since: String?,
+            entity_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::entity_type?,
             error_code: String?,
-            name: String?
+            first_name: String?,
+            industry: ::Array[String]?,
+            is_commercial: bool?,
+            is_prepaid: bool?,
+            is_valid: bool?,
+            last_name: String?,
+            line_type: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::line_type?,
+            middle_name: String?,
+            name: String?,
+            phone_number: String?,
+            warnings: ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::warning]?
           }
 
           type address =
             {
               city: String?,
               country_code: String?,
+              delivery_point: String?,
+              entity_linked_since: String?,
+              is_active: bool?,
+              location_type: String?,
               postal_code: String?,
               state_code: String?,
               :street_line_1 => String?,
@@ -169,6 +253,14 @@ module Telnyx
             attr_accessor city: String?
 
             attr_accessor country_code: String?
+
+            attr_accessor delivery_point: String?
+
+            attr_accessor entity_linked_since: String?
+
+            attr_accessor is_active: bool?
+
+            attr_accessor location_type: String?
 
             attr_accessor postal_code: String?
 
@@ -183,6 +275,10 @@ module Telnyx
             def initialize: (
               ?city: String?,
               ?country_code: String?,
+              ?delivery_point: String?,
+              ?entity_linked_since: String?,
+              ?is_active: bool?,
+              ?location_type: String?,
               ?postal_code: String?,
               ?state_code: String?,
               ?street_line_1: String?,
@@ -193,12 +289,81 @@ module Telnyx
             def to_hash: -> {
               city: String?,
               country_code: String?,
+              delivery_point: String?,
+              entity_linked_since: String?,
+              is_active: bool?,
+              location_type: String?,
               postal_code: String?,
               state_code: String?,
               :street_line_1 => String?,
               :street_line_2 => String?,
               :zip4 => String?
             }
+          end
+
+          type demographics = { age_range: String?, gender: String? }
+
+          class Demographics < Telnyx::Internal::Type::BaseModel
+            attr_accessor age_range: String?
+
+            attr_accessor gender: String?
+
+            def initialize: (?age_range: String?, ?gender: String?) -> void
+
+            def to_hash: -> { age_range: String?, gender: String? }
+          end
+
+          type entity_type = :person | :business
+
+          module EntityType
+            extend Telnyx::Internal::Type::Enum
+
+            PERSON: :person
+            BUSINESS: :business
+
+            def self?.values: -> ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::entity_type]
+          end
+
+          type line_type =
+            :landline
+            | :mobile
+            | :fixed_voip
+            | :non_fixed_voip
+            | :premium
+            | :toll_free
+            | :voicemail
+            | :other
+
+          module LineType
+            extend Telnyx::Internal::Type::Enum
+
+            LANDLINE: :landline
+            MOBILE: :mobile
+            FIXED_VOIP: :fixed_voip
+            NON_FIXED_VOIP: :non_fixed_voip
+            PREMIUM: :premium
+            TOLL_FREE: :toll_free
+            VOICEMAIL: :voicemail
+            OTHER: :other
+
+            def self?.values: -> ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::line_type]
+          end
+
+          type warning =
+            :invalid_input
+            | :missing_input
+            | :international_not_authorized
+            | :not_available
+
+          module Warning
+            extend Telnyx::Internal::Type::Enum
+
+            INVALID_INPUT: :invalid_input
+            MISSING_INPUT: :missing_input
+            INTERNATIONAL_NOT_AUTHORIZED: :international_not_authorized
+            NOT_AVAILABLE: :not_available
+
+            def self?.values: -> ::Array[Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::warning]
           end
         end
 

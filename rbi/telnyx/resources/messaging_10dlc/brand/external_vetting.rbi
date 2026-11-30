@@ -6,10 +6,15 @@ module Telnyx
       class Brand
         # Brand operations
         class ExternalVetting
-          # Get list of valid external vetting record for a given brand
+          # Get list of external vetting records for a given brand. Only ACTIVE records are
+          # returned unless `vettingStatus` is set.
           sig do
             params(
               brand_id: String,
+              vetting_status:
+                T::Array[
+                  Telnyx::Messaging10dlc::Brand::ExternalVettingListParams::VettingStatus::OrSymbol
+                ],
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(
               T::Array[Telnyx::Messaging10dlc::Brand::BrandExternalVetting]
@@ -18,6 +23,9 @@ module Telnyx
           def list(
             # Unique identifier of the brand.
             brand_id,
+            # Filter vetting records by status. Repeat the parameter to include multiple
+            # statuses, for example `?vettingStatus=ACTIVE&vettingStatus=EXPIRED`.
+            vetting_status: nil,
             request_options: {}
           )
           end
@@ -33,7 +41,7 @@ module Telnyx
               vetting_id: String,
               vetting_token: String,
               request_options: Telnyx::RequestOptions::OrHash
-            ).returns(Telnyx::Messaging10dlc::Brand::BrandExternalVetting)
+            ).returns(Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc)
           end
           def imports(
             # Unique identifier of the brand.
@@ -60,7 +68,7 @@ module Telnyx
               evp_id: String,
               vetting_class: String,
               request_options: Telnyx::RequestOptions::OrHash
-            ).returns(Telnyx::Messaging10dlc::Brand::BrandExternalVetting)
+            ).returns(Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc)
           end
           def order(
             # Unique identifier of the brand.

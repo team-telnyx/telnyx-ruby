@@ -12,8 +12,8 @@ module Telnyx
           sig { returns(Telnyx::Resources::AI::Memory::Namespaces::Settings) }
           attr_reader :settings
 
-          # Create a namespace. An organization can have at most five, `default` among them
-          # — a sixth returns `403`.
+          # Create a namespace. An organization can have at most three, `default` among them
+          # — a fourth returns `403`.
           sig do
             params(
               name: String,

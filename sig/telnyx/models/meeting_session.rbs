@@ -27,7 +27,10 @@ module Telnyx
         updated_at: Time,
         webhook_url: String?,
         recording_export: Telnyx::MeetingSessionRecordingExport?,
-        remote_state_observed_at: Time
+        remote_state_observed_at: Time,
+        title: String?,
+        title_source: Telnyx::Models::MeetingSession::title_source?,
+        transcript_deleted_at: Time
       }
 
     class MeetingSession < Telnyx::Internal::Type::BaseModel
@@ -85,6 +88,14 @@ module Telnyx
 
       def remote_state_observed_at=: (Time) -> Time
 
+      attr_accessor title: String?
+
+      attr_accessor title_source: Telnyx::Models::MeetingSession::title_source?
+
+      attr_reader transcript_deleted_at: Time?
+
+      def transcript_deleted_at=: (Time) -> Time
+
       def initialize: (
         id: String,
         account_id: String,
@@ -111,6 +122,9 @@ module Telnyx
         webhook_url: String?,
         ?recording_export: Telnyx::MeetingSessionRecordingExport?,
         ?remote_state_observed_at: Time,
+        ?title: String?,
+        ?title_source: Telnyx::Models::MeetingSession::title_source?,
+        ?transcript_deleted_at: Time,
         ?provider: :telnyx
       ) -> void
 
@@ -140,7 +154,10 @@ module Telnyx
         updated_at: Time,
         webhook_url: String?,
         recording_export: Telnyx::MeetingSessionRecordingExport?,
-        remote_state_observed_at: Time
+        remote_state_observed_at: Time,
+        title: String?,
+        title_source: Telnyx::Models::MeetingSession::title_source?,
+        transcript_deleted_at: Time
       }
 
       type assistant_state = :starting | :connected | :failed | :ended
@@ -211,6 +228,8 @@ module Telnyx
           voice: String?,
           leave_policy: Telnyx::MeetingSessionLeavePolicy,
           recording: bool,
+          recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention,
+          recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants,
           recording_view: Telnyx::Models::MeetingSession::Config::recording_view
         }
 
@@ -237,6 +256,18 @@ module Telnyx
 
         def recording=: (bool) -> bool
 
+        attr_reader recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention?
+
+        def recording_retention=: (
+          Telnyx::Models::MeetingSession::Config::recording_retention
+        ) -> Telnyx::Models::MeetingSession::Config::recording_retention
+
+        attr_reader recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants?
+
+        def recording_screenshare_participants=: (
+          Telnyx::Models::MeetingSession::Config::recording_screenshare_participants
+        ) -> Telnyx::Models::MeetingSession::Config::recording_screenshare_participants
+
         attr_reader recording_view: Telnyx::Models::MeetingSession::Config::recording_view?
 
         def recording_view=: (
@@ -252,6 +283,8 @@ module Telnyx
           voice: String?,
           ?leave_policy: Telnyx::MeetingSessionLeavePolicy,
           ?recording: bool,
+          ?recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention,
+          ?recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants,
           ?recording_view: Telnyx::Models::MeetingSession::Config::recording_view
         ) -> void
 
@@ -264,6 +297,8 @@ module Telnyx
           voice: String?,
           leave_policy: Telnyx::MeetingSessionLeavePolicy,
           recording: bool,
+          recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention,
+          recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants,
           recording_view: Telnyx::Models::MeetingSession::Config::recording_view
         }
 
@@ -279,12 +314,59 @@ module Telnyx
           def to_hash: -> { audio: bool, video: bool }
         end
 
-        type recording_view = :gallery_view | :speaker_view_no_sidebar
+        type recording_retention =
+          Telnyx::MeetingSession::Config::RecordingRetention::Hours
+          | Telnyx::MeetingSession::Config::RecordingRetention::DeleteAt
+
+        module RecordingRetention
+          extend Telnyx::Internal::Type::Union
+
+          type hours = { hours: Integer }
+
+          class Hours < Telnyx::Internal::Type::BaseModel
+            attr_accessor hours: Integer
+
+            def initialize: (hours: Integer) -> void
+
+            def to_hash: -> { hours: Integer }
+          end
+
+          type delete_at = { delete_at: Time }
+
+          class DeleteAt < Telnyx::Internal::Type::BaseModel
+            attr_accessor delete_at: Time
+
+            def initialize: (delete_at: Time) -> void
+
+            def to_hash: -> { delete_at: Time }
+          end
+
+          def self?.variants: -> ::Array[Telnyx::Models::MeetingSession::Config::recording_retention]
+        end
+
+        type recording_screenshare_participants = :beside | :hide
+
+        module RecordingScreenshareParticipants
+          extend Telnyx::Internal::Type::Enum
+
+          BESIDE: :beside
+          HIDE: :hide
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingSession::Config::recording_screenshare_participants]
+        end
+
+        type recording_view =
+          :gallery_view
+          | :gallery_view_v2
+          | :audio_only
+          | :speaker_view_no_sidebar
 
         module RecordingView
           extend Telnyx::Internal::Type::Enum
 
           GALLERY_VIEW: :gallery_view
+          GALLERY_VIEW_V2: :gallery_view_v2
+          AUDIO_ONLY: :audio_only
           SPEAKER_VIEW_NO_SIDEBAR: :speaker_view_no_sidebar
 
           def self?.values: -> ::Array[Telnyx::Models::MeetingSession::Config::recording_view]
@@ -328,6 +410,17 @@ module Telnyx
         ADMISSION_DENIED: :admission_denied
 
         def self?.values: -> ::Array[Telnyx::Models::MeetingSession::status]
+      end
+
+      type title_source = :calendar | :meeting
+
+      module TitleSource
+        extend Telnyx::Internal::Type::Enum
+
+        CALENDAR: :calendar
+        MEETING: :meeting
+
+        def self?.values: -> ::Array[Telnyx::Models::MeetingSession::title_source]
       end
     end
   end

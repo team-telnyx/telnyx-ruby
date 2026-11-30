@@ -45,6 +45,19 @@ module Telnyx
         #   @return [Boolean, nil]
         optional :enable_dialogflow, Telnyx::Internal::Type::Boolean
 
+        # @!attribute enable_reconnect
+        #   Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+        #   unexpectedly. A reconnect uses the same `stream_url`, including its query
+        #   string, and the same authentication token. Telnyx currently makes up to 4
+        #   connection attempts per disconnect, over several seconds. If the connection
+        #   can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+        #   continues. When `false`, a disconnect ends the stream; if streaming had already
+        #   started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+        #   [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+        #
+        #   @return [Boolean, nil]
+        optional :enable_reconnect, Telnyx::Internal::Type::Boolean
+
         # @!attribute stream_auth_token
         #   An authentication token to be sent as part of the WebSocket connection. Maximum
         #   length is 4000 characters.
@@ -96,7 +109,7 @@ module Telnyx
         #   @return [String, nil]
         optional :stream_url, String
 
-        # @!method initialize(call_control_id:, client_state: nil, command_id: nil, custom_parameters: nil, dialogflow_config: nil, enable_dialogflow: nil, stream_auth_token: nil, stream_bidirectional_codec: nil, stream_bidirectional_mode: nil, stream_bidirectional_sampling_rate: nil, stream_bidirectional_target_legs: nil, stream_codec: nil, stream_track: nil, stream_url: nil, request_options: {})
+        # @!method initialize(call_control_id:, client_state: nil, command_id: nil, custom_parameters: nil, dialogflow_config: nil, enable_dialogflow: nil, enable_reconnect: nil, stream_auth_token: nil, stream_bidirectional_codec: nil, stream_bidirectional_mode: nil, stream_bidirectional_sampling_rate: nil, stream_bidirectional_target_legs: nil, stream_codec: nil, stream_track: nil, stream_url: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::ActionStartStreamingParams} for more details.
         #
@@ -111,6 +124,8 @@ module Telnyx
         #   @param dialogflow_config [Telnyx::Models::DialogflowConfig]
         #
         #   @param enable_dialogflow [Boolean] Enables Dialogflow for the current call. The default value is false.
+        #
+        #   @param enable_reconnect [Boolean] Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops un
         #
         #   @param stream_auth_token [String] An authentication token to be sent as part of the WebSocket connection. Maximum
         #

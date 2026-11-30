@@ -20,6 +20,7 @@ module Telnyx
           ?conversation_relay_config: Telnyx::ConversationRelayEmbeddedConfig,
           ?custom_headers: ::Array[Telnyx::CustomSipHeader],
           ?deepfake_detection: Telnyx::Calls::ActionAnswerParams::DeepfakeDetection,
+          ?enable_reconnect: bool,
           ?preferred_codecs: Telnyx::Models::Calls::ActionAnswerParams::preferred_codecs,
           ?record: Telnyx::Models::Calls::ActionAnswerParams::record,
           ?record_channels: Telnyx::Models::Calls::ActionAnswerParams::record_channels,
@@ -199,7 +200,7 @@ module Telnyx
           ?client_state: String,
           ?command_id: String,
           ?connector_name: String,
-          ?currency: Telnyx::Models::Calls::ActionPayParams::currency,
+          ?currency: String,
           ?description: String,
           ?inter_digit_timeout_millis: Integer,
           ?language: String,
@@ -216,6 +217,7 @@ module Telnyx
           ?transaction_type: Telnyx::Models::Calls::ActionPayParams::transaction_type,
           ?valid_card_types: ::Array[Telnyx::Models::Calls::ActionPayParams::valid_card_type],
           ?voice: String,
+          ?voice_settings: Telnyx::Calls::ActionPayParams::VoiceSettings,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Models::Calls::ActionPayResponse
 
@@ -305,6 +307,7 @@ module Telnyx
           ?conversation_relay_url: String,
           ?custom_parameters: ::Hash[Symbol, top],
           ?dtmf_detection: bool,
+          ?events: ::Array[String],
           ?greeting: String,
           ?interruptible: Telnyx::Models::Calls::conversation_relay_interruptible,
           ?interruptible_greeting: Telnyx::Models::Calls::conversation_relay_interruptible,
@@ -401,6 +404,7 @@ module Telnyx
           ?custom_parameters: ::Array[Telnyx::Calls::ActionStartStreamingParams::CustomParameter],
           ?dialogflow_config: Telnyx::DialogflowConfig,
           ?enable_dialogflow: bool,
+          ?enable_reconnect: bool,
           ?stream_auth_token: String,
           ?stream_bidirectional_codec: Telnyx::Models::stream_bidirectional_codec,
           ?stream_bidirectional_mode: Telnyx::Models::stream_bidirectional_mode,

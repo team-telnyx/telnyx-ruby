@@ -1,0 +1,18 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Settings
+        def list: (
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamSettingsResponse
+
+        def patch_all: (
+          ?enabled: bool,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamSettingsResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

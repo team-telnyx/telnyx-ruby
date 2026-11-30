@@ -1,0 +1,86 @@
+module Telnyx
+  module Models
+    module Iam
+      module ServiceAccounts
+        type token_list_params =
+          {
+            id: String,
+            filter_name_contains: String,
+            filter_status: ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status],
+            filter_tags_overlaps: ::Array[String],
+            filter_used: bool,
+            page_number: Integer,
+            page_size: Integer
+          }
+          & Telnyx::Internal::Type::request_parameters
+
+        class TokenListParams < Telnyx::Internal::Type::BaseModel
+          extend Telnyx::Internal::Type::RequestParameters::Converter
+          include Telnyx::Internal::Type::RequestParameters
+
+          attr_accessor id: String
+
+          attr_reader filter_name_contains: String?
+
+          def filter_name_contains=: (String) -> String
+
+          attr_reader filter_status: ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status]?
+
+          def filter_status=: (
+            ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status]
+          ) -> ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status]
+
+          attr_reader filter_tags_overlaps: ::Array[String]?
+
+          def filter_tags_overlaps=: (::Array[String]) -> ::Array[String]
+
+          attr_reader filter_used: bool?
+
+          def filter_used=: (bool) -> bool
+
+          attr_reader page_number: Integer?
+
+          def page_number=: (Integer) -> Integer
+
+          attr_reader page_size: Integer?
+
+          def page_size=: (Integer) -> Integer
+
+          def initialize: (
+            id: String,
+            ?filter_name_contains: String,
+            ?filter_status: ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status],
+            ?filter_tags_overlaps: ::Array[String],
+            ?filter_used: bool,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            filter_name_contains: String,
+            filter_status: ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status],
+            filter_tags_overlaps: ::Array[String],
+            filter_used: bool,
+            page_number: Integer,
+            page_size: Integer,
+            request_options: Telnyx::RequestOptions
+          }
+
+          type filter_status = :active | :inactive | :expired
+
+          module FilterStatus
+            extend Telnyx::Internal::Type::Enum
+
+            ACTIVE: :active
+            INACTIVE: :inactive
+            EXPIRED: :expired
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::ServiceAccounts::TokenListParams::filter_status]
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,165 @@
+module Telnyx
+  module Models
+    type iam_retrieve_access_logs_response =
+      {
+        data: ::Array[Telnyx::Models::IamRetrieveAccessLogsResponse::Data],
+        metadata: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata
+      }
+
+    class IamRetrieveAccessLogsResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Telnyx::Models::IamRetrieveAccessLogsResponse::Data]
+
+      attr_accessor metadata: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata
+
+      def initialize: (
+        data: ::Array[Telnyx::Models::IamRetrieveAccessLogsResponse::Data],
+        metadata: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Telnyx::Models::IamRetrieveAccessLogsResponse::Data],
+        metadata: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata
+      }
+
+      type data =
+        {
+          id: String,
+          action: String?,
+          allowed_role_ids: ::Array[String],
+          cred_id: String,
+          cred_type: String,
+          decision: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::decision,
+          decision_reason: String,
+          denied_role_ids: ::Array[String],
+          ip_ingress: String?,
+          method_: String,
+          path: String,
+          record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type,
+          request_id: String?,
+          service_account_id: String?,
+          timestamp: Time,
+          user_id: String
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor action: String?
+
+        attr_accessor allowed_role_ids: ::Array[String]
+
+        attr_accessor cred_id: String
+
+        attr_accessor cred_type: String
+
+        attr_accessor decision: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::decision
+
+        attr_accessor decision_reason: String
+
+        attr_accessor denied_role_ids: ::Array[String]
+
+        attr_accessor ip_ingress: String?
+
+        attr_accessor method_: String
+
+        attr_accessor path: String
+
+        attr_accessor record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type
+
+        attr_accessor request_id: String?
+
+        attr_accessor service_account_id: String?
+
+        attr_accessor timestamp: Time
+
+        attr_accessor user_id: String
+
+        def initialize: (
+          id: String,
+          action: String?,
+          allowed_role_ids: ::Array[String],
+          cred_id: String,
+          cred_type: String,
+          decision: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::decision,
+          decision_reason: String,
+          denied_role_ids: ::Array[String],
+          ip_ingress: String?,
+          method_: String,
+          path: String,
+          record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type,
+          request_id: String?,
+          service_account_id: String?,
+          timestamp: Time,
+          user_id: String
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          action: String?,
+          allowed_role_ids: ::Array[String],
+          cred_id: String,
+          cred_type: String,
+          decision: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::decision,
+          decision_reason: String,
+          denied_role_ids: ::Array[String],
+          ip_ingress: String?,
+          method_: String,
+          path: String,
+          record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type,
+          request_id: String?,
+          service_account_id: String?,
+          timestamp: Time,
+          user_id: String
+        }
+
+        type decision = :allow | :deny
+
+        module Decision
+          extend Telnyx::Internal::Type::Enum
+
+          ALLOW: :allow
+          DENY: :deny
+
+          def self?.values: -> ::Array[Telnyx::Models::IamRetrieveAccessLogsResponse::Data::decision]
+        end
+
+        type record_type = :iam_access_log
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          IAM_ACCESS_LOG: :iam_access_log
+
+          def self?.values: -> ::Array[Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type]
+        end
+      end
+
+      type metadata =
+        {
+          cursors: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata::Cursors
+        }
+
+      class Metadata < Telnyx::Internal::Type::BaseModel
+        attr_accessor cursors: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata::Cursors
+
+        def initialize: (
+          cursors: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata::Cursors
+        ) -> void
+
+        def to_hash: -> {
+          cursors: Telnyx::Models::IamRetrieveAccessLogsResponse::Metadata::Cursors
+        }
+
+        type cursors = { after: String? }
+
+        class Cursors < Telnyx::Internal::Type::BaseModel
+          attr_accessor after: String?
+
+          def initialize: (after: String?) -> void
+
+          def to_hash: -> { after: String? }
+        end
+      end
+    end
+  end
+end

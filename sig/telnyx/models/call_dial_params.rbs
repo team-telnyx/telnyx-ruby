@@ -21,6 +21,7 @@ module Telnyx
         dialogflow_config: Telnyx::DialogflowConfig,
         diversion: String,
         enable_dialogflow: bool,
+        enable_reconnect: bool,
         from_display_name: String,
         link_to: String,
         media_encryption: Telnyx::Models::CallDialParams::media_encryption,
@@ -160,6 +161,10 @@ module Telnyx
       attr_reader enable_dialogflow: bool?
 
       def enable_dialogflow=: (bool) -> bool
+
+      attr_reader enable_reconnect: bool?
+
+      def enable_reconnect=: (bool) -> bool
 
       attr_reader from_display_name: String?
 
@@ -417,6 +422,7 @@ module Telnyx
         ?dialogflow_config: Telnyx::DialogflowConfig,
         ?diversion: String,
         ?enable_dialogflow: bool,
+        ?enable_reconnect: bool,
         ?from_display_name: String,
         ?link_to: String,
         ?media_encryption: Telnyx::Models::CallDialParams::media_encryption,
@@ -487,6 +493,7 @@ module Telnyx
         dialogflow_config: Telnyx::DialogflowConfig,
         diversion: String,
         enable_dialogflow: bool,
+        enable_reconnect: bool,
         from_display_name: String,
         link_to: String,
         media_encryption: Telnyx::Models::CallDialParams::media_encryption,

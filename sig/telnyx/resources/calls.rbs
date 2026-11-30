@@ -23,6 +23,7 @@ module Telnyx
         ?dialogflow_config: Telnyx::DialogflowConfig,
         ?diversion: String,
         ?enable_dialogflow: bool,
+        ?enable_reconnect: bool,
         ?from_display_name: String,
         ?link_to: String,
         ?media_encryption: Telnyx::Models::CallDialParams::media_encryption,

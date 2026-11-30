@@ -12,7 +12,7 @@ module Telnyx
           external_pin: String,
           hd_voice_enabled: bool,
           tags: ::Array[String],
-          voice: Telnyx::PhoneNumbers::UpdateVoiceSettings
+          voice: Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest
         }
         & Telnyx::Internal::Type::request_parameters
 
@@ -56,11 +56,11 @@ module Telnyx
 
         def tags=: (::Array[String]) -> ::Array[String]
 
-        attr_reader voice: Telnyx::PhoneNumbers::UpdateVoiceSettings?
+        attr_reader voice: Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest?
 
         def voice=: (
-          Telnyx::PhoneNumbers::UpdateVoiceSettings
-        ) -> Telnyx::PhoneNumbers::UpdateVoiceSettings
+          Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest
+        ) -> Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest
 
         def initialize: (
           phone_numbers: ::Array[String],
@@ -72,7 +72,7 @@ module Telnyx
           ?external_pin: String,
           ?hd_voice_enabled: bool,
           ?tags: ::Array[String],
-          ?voice: Telnyx::PhoneNumbers::UpdateVoiceSettings,
+          ?voice: Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest,
           ?request_options: Telnyx::request_opts
         ) -> void
 
@@ -86,7 +86,7 @@ module Telnyx
           external_pin: String,
           hd_voice_enabled: bool,
           tags: ::Array[String],
-          voice: Telnyx::PhoneNumbers::UpdateVoiceSettings,
+          voice: Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest,
           request_options: Telnyx::RequestOptions
         }
 

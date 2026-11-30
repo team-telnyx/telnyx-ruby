@@ -78,6 +78,7 @@ module Telnyx
                 recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_status_callback_method,
                 recording_timeout: Integer,
                 recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_track,
+                send_digits: String,
                 send_recording_url: bool,
                 sip_auth_password: String,
                 sip_auth_username: String,
@@ -284,6 +285,10 @@ module Telnyx
                 Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_track
               ) -> Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_track
 
+              attr_reader send_digits: String?
+
+              def send_digits=: (String) -> String
+
               attr_reader send_recording_url: bool?
 
               def send_recording_url=: (bool) -> bool
@@ -434,6 +439,7 @@ module Telnyx
                 ?recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_status_callback_method,
                 ?recording_timeout: Integer,
                 ?recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_track,
+                ?send_digits: String,
                 ?send_recording_url: bool,
                 ?sip_auth_password: String,
                 ?sip_auth_username: String,
@@ -499,6 +505,7 @@ module Telnyx
                 recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_status_callback_method,
                 recording_timeout: Integer,
                 recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithURL::recording_track,
+                send_digits: String,
                 send_recording_url: bool,
                 sip_auth_password: String,
                 sip_auth_username: String,
@@ -823,6 +830,7 @@ module Telnyx
                 recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_status_callback_method,
                 recording_timeout: Integer,
                 recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_track,
+                send_digits: String,
                 send_recording_url: bool,
                 sip_auth_password: String,
                 sip_auth_username: String,
@@ -1029,6 +1037,10 @@ module Telnyx
                 Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_track
               ) -> Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_track
 
+              attr_reader send_digits: String?
+
+              def send_digits=: (String) -> String
+
               attr_reader send_recording_url: bool?
 
               def send_recording_url=: (bool) -> bool
@@ -1179,6 +1191,7 @@ module Telnyx
                 ?recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_status_callback_method,
                 ?recording_timeout: Integer,
                 ?recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_track,
+                ?send_digits: String,
                 ?send_recording_url: bool,
                 ?sip_auth_password: String,
                 ?sip_auth_username: String,
@@ -1244,6 +1257,7 @@ module Telnyx
                 recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_status_callback_method,
                 recording_timeout: Integer,
                 recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::WithTeXml::recording_track,
+                send_digits: String,
                 send_recording_url: bool,
                 sip_auth_password: String,
                 sip_auth_username: String,
@@ -1567,6 +1581,7 @@ module Telnyx
                 recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_status_callback_method,
                 recording_timeout: Integer,
                 recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_track,
+                send_digits: String,
                 send_recording_url: bool,
                 sip_auth_password: String,
                 sip_auth_username: String,
@@ -1772,6 +1787,10 @@ module Telnyx
                 Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_track
               ) -> Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_track
 
+              attr_reader send_digits: String?
+
+              def send_digits=: (String) -> String
+
               attr_reader send_recording_url: bool?
 
               def send_recording_url=: (bool) -> bool
@@ -1923,6 +1942,7 @@ module Telnyx
                 ?recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_status_callback_method,
                 ?recording_timeout: Integer,
                 ?recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_track,
+                ?send_digits: String,
                 ?send_recording_url: bool,
                 ?sip_auth_password: String,
                 ?sip_auth_username: String,
@@ -1988,6 +2008,7 @@ module Telnyx
                 recording_status_callback_method: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_status_callback_method,
                 recording_timeout: Integer,
                 recording_track: Telnyx::Models::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::recording_track,
+                send_digits: String,
                 send_recording_url: bool,
                 sip_auth_password: String,
                 sip_auth_username: String,

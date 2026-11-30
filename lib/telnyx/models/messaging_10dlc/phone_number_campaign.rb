@@ -35,6 +35,13 @@ module Telnyx
                  enum: -> { Telnyx::Messaging10dlc::PhoneNumberCampaign::AssignmentStatus },
                  api_name: :assignmentStatus
 
+        # @!attribute att_number_mapping_status
+        #   The AT&T assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`,
+        #   or `DELETED`.
+        #
+        #   @return [String, nil]
+        optional :att_number_mapping_status, String, api_name: :attNumberMappingStatus
+
         # @!attribute brand_id
         #   Brand ID. Empty if the number is associated to a shared campaign.
         #
@@ -49,7 +56,8 @@ module Telnyx
         optional :failure_reasons, String, api_name: :failureReasons
 
         # @!attribute non_tmobile_number_mapping_status
-        #   The assignment status of the number towards other carriers.
+        #   The assignment status of the number with carriers other than T-Mobile and AT&T,
+        #   such as Verizon. The only value is `ADDED`.
         #
         #   @return [String, nil]
         optional :non_tmobile_number_mapping_status, String, api_name: :nonTmobileNumberMappingStatus
@@ -73,12 +81,13 @@ module Telnyx
         optional :telnyx_campaign_id, String, api_name: :telnyxCampaignId
 
         # @!attribute tmobile_number_mapping_status
-        #   The T-Mobile assignment status of the number.
+        #   The T-Mobile assignment status of the number. One of `PENDING`, `ADDED`,
+        #   `FAILED`, or `DELETED`.
         #
         #   @return [String, nil]
         optional :tmobile_number_mapping_status, String, api_name: :tmobileNumberMappingStatus
 
-        # @!method initialize(campaign_id:, created_at:, phone_number:, updated_at:, assignment_status: nil, brand_id: nil, failure_reasons: nil, non_tmobile_number_mapping_status: nil, tcr_brand_id: nil, tcr_campaign_id: nil, telnyx_campaign_id: nil, tmobile_number_mapping_status: nil)
+        # @!method initialize(campaign_id:, created_at:, phone_number:, updated_at:, assignment_status: nil, att_number_mapping_status: nil, brand_id: nil, failure_reasons: nil, non_tmobile_number_mapping_status: nil, tcr_brand_id: nil, tcr_campaign_id: nil, telnyx_campaign_id: nil, tmobile_number_mapping_status: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Messaging10dlc::PhoneNumberCampaign} for more details.
         #
@@ -92,11 +101,13 @@ module Telnyx
         #
         #   @param assignment_status [Symbol, Telnyx::Models::Messaging10dlc::PhoneNumberCampaign::AssignmentStatus] The assignment status of the number.
         #
+        #   @param att_number_mapping_status [String] The AT&T assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, o
+        #
         #   @param brand_id [String] Brand ID. Empty if the number is associated to a shared campaign.
         #
         #   @param failure_reasons [String] Extra info about a failure to assign/unassign a number. Relevant only if the ass
         #
-        #   @param non_tmobile_number_mapping_status [String] The assignment status of the number towards other carriers.
+        #   @param non_tmobile_number_mapping_status [String] The assignment status of the number with carriers other than T-Mobile and AT&T,
         #
         #   @param tcr_brand_id [String] TCR's alphanumeric ID for the brand.
         #
@@ -104,7 +115,7 @@ module Telnyx
         #
         #   @param telnyx_campaign_id [String] Campaign ID. Empty if the number is associated to a shared campaign.
         #
-        #   @param tmobile_number_mapping_status [String] The T-Mobile assignment status of the number.
+        #   @param tmobile_number_mapping_status [String] The T-Mobile assignment status of the number. One of `PENDING`, `ADDED`, `FAILED
 
         # The assignment status of the number.
         #

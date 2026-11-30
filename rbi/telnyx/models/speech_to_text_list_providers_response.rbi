@@ -62,16 +62,23 @@ module Telnyx
             )
           end
 
+        # Whether this entry is a community STT engine (`true`), registered by a Telnyx
+        # customer, rather than a built-in provider (`false`). Your organization's own
+        # engines are listed in every status they can be used in, drafts included.
+        sig { returns(T::Boolean) }
+        attr_accessor :community
+
         # Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided
-        # by a third-party vendor (`false`).
+        # by a third-party vendor or a community engine (`false`).
         sig { returns(T::Boolean) }
         attr_accessor :hosted
 
-        # Provider-scoped model name.
+        # Provider-scoped model name, `<provider>/<model>`. For a community engine,
+        # `<engine>/<model>`.
         sig { returns(String) }
         attr_accessor :model
 
-        # STT provider name.
+        # STT provider name: a built-in provider, or a community engine's registered name.
         sig { returns(String) }
         attr_accessor :provider
 
@@ -91,6 +98,7 @@ module Telnyx
         # entry in `service_types` describes one surface and the languages accepted on it.
         sig do
           params(
+            community: T::Boolean,
             hosted: T::Boolean,
             model: String,
             provider: String,
@@ -101,12 +109,17 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
+          # Whether this entry is a community STT engine (`true`), registered by a Telnyx
+          # customer, rather than a built-in provider (`false`). Your organization's own
+          # engines are listed in every status they can be used in, drafts included.
+          community:,
           # Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided
-          # by a third-party vendor (`false`).
+          # by a third-party vendor or a community engine (`false`).
           hosted:,
-          # Provider-scoped model name.
+          # Provider-scoped model name, `<provider>/<model>`. For a community engine,
+          # `<engine>/<model>`.
           model:,
-          # STT provider name.
+          # STT provider name: a built-in provider, or a community engine's registered name.
           provider:,
           # Service surfaces this (provider, model) supports. When the request filters by
           # `service_type`, only the matching nested entry is returned for each matching
@@ -118,6 +131,7 @@ module Telnyx
         sig do
           override.returns(
             {
+              community: T::Boolean,
               hosted: T::Boolean,
               model: String,
               provider: String,
@@ -141,7 +155,9 @@ module Telnyx
             end
 
           # Languages accepted on this service surface, in the provider's native code
-          # format. `auto` indicates the provider performs language detection.
+          # format. `auto` indicates the provider performs language detection. For a
+          # community engine's model that lists no languages, the array is empty: the engine
+          # accepts any language code.
           sig { returns(T::Array[String]) }
           attr_accessor :languages
 
@@ -164,7 +180,9 @@ module Telnyx
           end
           def self.new(
             # Languages accepted on this service surface, in the provider's native code
-            # format. `auto` indicates the provider performs language detection.
+            # format. `auto` indicates the provider performs language detection. For a
+            # community engine's model that lists no languages, the array is empty: the engine
+            # accepts any language code.
             languages:,
             # Service surface a model is available on. `ai_assistant` is the STT surface
             # configured via Call Control voice-assistant transcription; it covers both

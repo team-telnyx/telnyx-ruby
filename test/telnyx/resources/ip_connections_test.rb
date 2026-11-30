@@ -92,6 +92,7 @@ class Telnyx::Test::Resources::IPConnectionsTest < Telnyx::Test::ResourceTest
         record_type: String | nil,
         rtcp_settings: Telnyx::ConnectionRtcpSettings | nil,
         tags: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
+        transfer_caller_id: Telnyx::IPConnection::TransferCallerID | nil,
         transport_protocol: Telnyx::IPConnection::TransportProtocol | nil,
         updated_at: String | nil,
         webhook_api_version: Telnyx::IPConnection::WebhookAPIVersion | nil,

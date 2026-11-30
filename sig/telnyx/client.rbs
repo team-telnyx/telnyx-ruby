@@ -422,6 +422,12 @@ module Telnyx
 
     attr_reader meeting_bot: Telnyx::Resources::MeetingBot
 
+    attr_reader dns_servers: Telnyx::Resources::DNSServers
+
+    attr_reader iam: Telnyx::Resources::Iam
+
+    attr_reader stt_integrations: Telnyx::Resources::SttIntegrations
+
     private def auth_headers: -> ::Hash[String, String]
 
     private def bearer_auth: -> ::Hash[String, String]

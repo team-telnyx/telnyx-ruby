@@ -9,7 +9,8 @@ module Telnyx
           type: String,
           url: String,
           allowed_tools: ::Array[String]?,
-          api_key_ref: String?
+          api_key_ref: String?,
+          store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?
         }
 
       class McpServer < Telnyx::Internal::Type::BaseModel
@@ -27,6 +28,8 @@ module Telnyx
 
         attr_accessor api_key_ref: String?
 
+        attr_accessor store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?
+
         def initialize: (
           id: String,
           created_at: Time,
@@ -34,7 +37,8 @@ module Telnyx
           type: String,
           url: String,
           ?allowed_tools: ::Array[String]?,
-          ?api_key_ref: String?
+          ?api_key_ref: String?,
+          ?store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?
         ) -> void
 
         def to_hash: -> {
@@ -44,7 +48,8 @@ module Telnyx
           type: String,
           url: String,
           allowed_tools: ::Array[String]?,
-          api_key_ref: String?
+          api_key_ref: String?,
+          store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?
         }
       end
     end

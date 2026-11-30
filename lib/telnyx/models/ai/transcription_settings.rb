@@ -5,8 +5,10 @@ module Telnyx
     module AI
       class TranscriptionSettings < Telnyx::Internal::Type::BaseModel
         # @!attribute api_key_ref
-        #   Integration secret identifier for the transcription provider API key. Currently
-        #   used for Azure transcription regions that require a customer-provided API key.
+        #   Integration secret identifier for the key the transcription provider is called
+        #   with. Required with a community STT engine, whose key belongs to that engine
+        #   (switching engines needs the new engine's key). Also used for Azure
+        #   transcription regions that require a customer-provided API key.
         #
         #   @return [String, nil]
         optional :api_key_ref, String
@@ -93,9 +95,15 @@ module Telnyx
         #     with automatic language detection.
         #   - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
         #   - `telnyx/basira` is a non-streaming Arabic transcription model.
+        #   - Any other `model` is the name of a community STT engine published by another
+        #     organization or registered by you (its default model is used), or
+        #     `<engine>/<model>` for one of that engine's own models, called with your own
+        #     key (`api_key_ref`, required). See
+        #     [Community STT engines](/docs/voice/stt/community-engines) and the
+        #     [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
         #
-        #   @return [Symbol, Telnyx::Models::AI::TranscriptionSettings::Model, nil]
-        optional :model, enum: -> { Telnyx::AI::TranscriptionSettings::Model }
+        #   @return [Symbol, String, Telnyx::Models::AI::TranscriptionSettings::Model, nil]
+        optional :model, union: -> { Telnyx::AI::TranscriptionSettings::Model }
 
         # @!attribute region
         #   Region on third party cloud providers (currently Azure) if using one of their
@@ -113,7 +121,7 @@ module Telnyx
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::AI::TranscriptionSettings} for more details.
         #
-        #   @param api_key_ref [String] Integration secret identifier for the transcription provider API key. Currently
+        #   @param api_key_ref [String] Integration secret identifier for the key the transcription provider is called w
         #
         #   @param challenger [Telnyx::Models::AI::TranscriptionChallenger, nil] A second speech-to-text model that transcribes alongside `transcription.model`,
         #
@@ -121,7 +129,7 @@ module Telnyx
         #
         #   @param language [String] The language of the audio to be transcribed. If not set, or if set to `auto`, su
         #
-        #   @param model [Symbol, Telnyx::Models::AI::TranscriptionSettings::Model] The speech to text model to be used by the voice assistant. All Deepgram models
+        #   @param model [Symbol, String, Telnyx::Models::AI::TranscriptionSettings::Model] The speech to text model to be used by the voice assistant. All Deepgram models
         #
         #   @param region [String] Region on third party cloud providers (currently Azure) if using one of their mo
         #
@@ -158,10 +166,70 @@ module Telnyx
         #   with automatic language detection.
         # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
         # - `telnyx/basira` is a non-streaming Arabic transcription model.
+        # - Any other `model` is the name of a community STT engine published by another
+        #   organization or registered by you (its default model is used), or
+        #   `<engine>/<model>` for one of that engine's own models, called with your own
+        #   key (`api_key_ref`, required). See
+        #   [Community STT engines](/docs/voice/stt/community-engines) and the
+        #   [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
         #
         # @see Telnyx::Models::AI::TranscriptionSettings#model
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::DEEPGRAM_FLUX }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::DEEPGRAM_NOVA_3 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::DEEPGRAM_NOVA_2 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::SPEECHMATICS_STANDARD }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::SPEECHMATICS_LINDEN_1 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::AZURE_FAST }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::ASSEMBLYAI_UNIVERSAL_3_6_PRO }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::ASSEMBLYAI_UNIVERSAL_3_5_PRO }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::ASSEMBLYAI_UNIVERSAL_STREAMING }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::XAI_GROK_STT }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::SONIOX_STT_RT_V4 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::SONIOX_STT_RT_V5 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::SONIOX_STT_RT_V6 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::NVIDIA_PARAKEET_V3 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::OMI_HEALTH_OMI_MED_STT_V1 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::HUMAIN_REALTIME }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::RESON8_TURNS }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::COHERE_AR_STT }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::TELNYX_BASIRA }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::DISTIL_WHISPER_DISTIL_LARGE_V2 }
+
+          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::OPENAI_WHISPER_LARGE_V3_TURBO }
+
+          # A name that is not a built-in model's provider is a community engine: its registered name (its default model is used), or `<engine>/<model>` for one of its own models as listed in its `models`, the way a built-in model is `<provider>/<model>`. Requires `api_key_ref`.
+          variant String
+
+          # @!method self.variants
+          #   @return [Array(Symbol, String)]
+
+          define_sorbet_constant!(:Variants) do
+            T.type_alias { T.any(Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol, String) }
+          end
+
+          # @!group
 
           DEEPGRAM_FLUX = :"deepgram/flux"
           DEEPGRAM_NOVA_3 = :"deepgram/nova-3"
@@ -185,8 +253,7 @@ module Telnyx
           DISTIL_WHISPER_DISTIL_LARGE_V2 = :"distil-whisper/distil-large-v2"
           OPENAI_WHISPER_LARGE_V3_TURBO = :"openai/whisper-large-v3-turbo"
 
-          # @!method self.values
-          #   @return [Array<Symbol>]
+          # @!endgroup
         end
       end
     end

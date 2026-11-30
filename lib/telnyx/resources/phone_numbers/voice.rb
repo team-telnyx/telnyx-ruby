@@ -32,7 +32,7 @@ module Telnyx
         # Updates the voice configuration for the specified phone number. The response
         # contains the phone number with its updated voice settings.
         #
-        # @overload update(id, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, inbound_call_screening: nil, media_features: nil, tech_prefix_enabled: nil, translated_number: nil, usage_payment_method: nil, request_options: {})
+        # @overload update(id, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, caller_id_name_lookup_tier: nil, cnam_listing: nil, inbound_call_screening: nil, media_features: nil, tech_prefix_enabled: nil, translated_number: nil, usage_payment_method: nil, request_options: {})
         #
         # @param id [String] Identifies the resource.
         #
@@ -40,11 +40,13 @@ module Telnyx
         #
         # @param call_recording [Telnyx::Models::PhoneNumbers::CallRecording] The call recording settings for a phone number.
         #
-        # @param caller_id_name_enabled [Boolean] Controls whether the caller ID name is enabled for this phone number.
+        # @param caller_id_name_enabled [Boolean] Enables inbound caller name lookup for calls to this phone number. Turning looku
+        #
+        # @param caller_id_name_lookup_tier [Symbol, Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::CallerIDNameLookupTier] The inbound caller name lookup tier. The initial tier is `standard`. This settin
         #
         # @param cnam_listing [Telnyx::Models::PhoneNumbers::CnamListing] The CNAM listing settings for a phone number.
         #
-        # @param inbound_call_screening [Symbol, Telnyx::Models::PhoneNumbers::UpdateVoiceSettings::InboundCallScreening] The inbound_call_screening setting is a phone number configuration option variab
+        # @param inbound_call_screening [Symbol, Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::InboundCallScreening] The inbound_call_screening setting is a phone number configuration option variab
         #
         # @param media_features [Telnyx::Models::PhoneNumbers::MediaFeatures] The media features settings for a phone number.
         #
@@ -52,7 +54,7 @@ module Telnyx
         #
         # @param translated_number [String] This field allows you to rewrite the destination number of an inbound call befor
         #
-        # @param usage_payment_method [Symbol, Telnyx::Models::PhoneNumbers::UpdateVoiceSettings::UsagePaymentMethod] Controls whether a number is billed per minute or uses your concurrent channels.
+        # @param usage_payment_method [Symbol, Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::UsagePaymentMethod] Controls whether a number is billed per minute or uses your concurrent channels.
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -89,7 +91,7 @@ module Telnyx
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings>]
+        # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings>]
         #
         # @see Telnyx::Models::PhoneNumbers::VoiceListParams
         def list(params = {})
@@ -100,7 +102,7 @@ module Telnyx
             path: "phone_numbers/voice",
             query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
             page: Telnyx::Internal::DefaultFlatPagination,
-            model: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings,
+            model: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings,
             options: options
           )
         end

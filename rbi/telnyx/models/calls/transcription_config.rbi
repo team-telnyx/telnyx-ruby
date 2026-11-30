@@ -9,6 +9,15 @@ module Telnyx
             T.any(Telnyx::Calls::TranscriptionConfig, Telnyx::Internal::AnyHash)
           end
 
+        # Integration secret identifier for the key the transcription provider is called
+        # with. Required with a community STT engine, whose key belongs to that engine.
+        # Also used for Azure transcription regions that require a customer-provided key.
+        sig { returns(T.nilable(String)) }
+        attr_reader :api_key_ref
+
+        sig { params(api_key_ref: String).void }
+        attr_writer :api_key_ref
+
         # The language of the audio to be transcribed. If not set, or if set to `auto`,
         # supported models will automatically detect the language. Supported and
         # meaningful values depend on the selected transcription `model`. For
@@ -75,16 +84,24 @@ module Telnyx
         #   transcription.
         # - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription
         #   with automatic language detection.
+        # - Any other `model` is the name of a community STT engine published by another
+        #   organization or registered by you (its default model is used), or
+        #   `<engine>/<model>` for one of that engine's own models, called with your own
+        #   key (`api_key_ref`, required). See
+        #   [Community STT engines](/docs/voice/stt/community-engines).
         sig do
           returns(
-            T.nilable(Telnyx::Calls::TranscriptionConfig::Model::OrSymbol)
+            T.nilable(
+              T.any(Telnyx::Calls::TranscriptionConfig::Model::OrSymbol, String)
+            )
           )
         end
         attr_reader :model
 
         sig do
           params(
-            model: Telnyx::Calls::TranscriptionConfig::Model::OrSymbol
+            model:
+              T.any(Telnyx::Calls::TranscriptionConfig::Model::OrSymbol, String)
           ).void
         end
         attr_writer :model
@@ -95,11 +112,17 @@ module Telnyx
         # ignore this field.
         sig do
           params(
+            api_key_ref: String,
             language: String,
-            model: Telnyx::Calls::TranscriptionConfig::Model::OrSymbol
+            model:
+              T.any(Telnyx::Calls::TranscriptionConfig::Model::OrSymbol, String)
           ).returns(T.attached_class)
         end
         def self.new(
+          # Integration secret identifier for the key the transcription provider is called
+          # with. Required with a community STT engine, whose key belongs to that engine.
+          # Also used for Azure transcription regions that require a customer-provided key.
+          api_key_ref: nil,
           # The language of the audio to be transcribed. If not set, or if set to `auto`,
           # supported models will automatically detect the language. Supported and
           # meaningful values depend on the selected transcription `model`. For
@@ -161,6 +184,11 @@ module Telnyx
           #   transcription.
           # - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription
           #   with automatic language detection.
+          # - Any other `model` is the name of a community STT engine published by another
+          #   organization or registered by you (its default model is used), or
+          #   `<engine>/<model>` for one of that engine's own models, called with your own
+          #   key (`api_key_ref`, required). See
+          #   [Community STT engines](/docs/voice/stt/community-engines).
           model: nil
         )
         end
@@ -168,8 +196,13 @@ module Telnyx
         sig do
           override.returns(
             {
+              api_key_ref: String,
               language: String,
-              model: Telnyx::Calls::TranscriptionConfig::Model::OrSymbol
+              model:
+                T.any(
+                  Telnyx::Calls::TranscriptionConfig::Model::OrSymbol,
+                  String
+                )
             }
           )
         end
@@ -209,8 +242,29 @@ module Telnyx
         #   transcription.
         # - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription
         #   with automatic language detection.
+        # - Any other `model` is the name of a community STT engine published by another
+        #   organization or registered by you (its default model is used), or
+        #   `<engine>/<model>` for one of that engine's own models, called with your own
+        #   key (`api_key_ref`, required). See
+        #   [Community STT engines](/docs/voice/stt/community-engines).
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          Variants =
+            T.type_alias do
+              T.any(
+                Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol,
+                String
+              )
+            end
+
+          sig do
+            override.returns(
+              T::Array[Telnyx::Calls::TranscriptionConfig::Model::Variants]
+            )
+          end
+          def self.variants
+          end
 
           TaggedSymbol =
             T.type_alias do
@@ -333,14 +387,6 @@ module Telnyx
               :"openai/whisper-large-v3-turbo",
               Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol
             )
-
-          sig do
-            override.returns(
-              T::Array[Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol]
-            )
-          end
-          def self.values
-          end
         end
       end
     end

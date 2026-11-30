@@ -37,6 +37,39 @@ class Telnyx::Test::Resources::AITest < Telnyx::Test::ResourceTest
     end
   end
 
+  def test_retrieve_sandbox_access
+    skip("Mock server tests are disabled")
+
+    response = @telnyx.ai.retrieve_sandbox_access
+
+    assert_pattern do
+      response => Telnyx::Models::AIRetrieveSandboxAccessResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: Telnyx::Models::AIRetrieveSandboxAccessResponse::Data
+      }
+    end
+  end
+
+  def test_retrieve_sandbox_gpu_types
+    skip("Mock server tests are disabled")
+
+    response = @telnyx.ai.retrieve_sandbox_gpu_types
+
+    assert_pattern do
+      response => Telnyx::Models::AIRetrieveSandboxGPUTypesResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data]),
+        meta: Telnyx::SandboxesMeta
+      }
+    end
+  end
+
   def test_summarize_required_params
     skip("Mock server tests are disabled")
 

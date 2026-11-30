@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox_resp_data = { data: Telnyx::AI::Sandbox }
+
+      class SandboxRespData < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::AI::Sandbox
+
+        def initialize: (data: Telnyx::AI::Sandbox) -> void
+
+        def to_hash: -> { data: Telnyx::AI::Sandbox }
+      end
+    end
+  end
+end

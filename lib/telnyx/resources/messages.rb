@@ -85,7 +85,7 @@ module Telnyx
       #
       # @param to [String] Receiving address (+E.164 formatted phone number or short code).
       #
-      # @param auto_detect [Boolean] Automatically detect if an SMS message is unusually long and exceeds a recommend
+      # @param auto_detect [Boolean] When `true`, rejects the request with error `40328` if `text` is longer than 765
       #
       # @param from [String] Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
       #
@@ -137,7 +137,7 @@ module Telnyx
       #
       # @param to [String] Body param: Receiving address (+E.164 formatted phone number or short code).
       #
-      # @param auto_detect [Boolean] Body param: Automatically detect if an SMS message is unusually long and exceeds
+      # @param auto_detect [Boolean] Body param: When `true`, rejects the request with error `40328` if `text` is lon
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #
@@ -237,7 +237,7 @@ module Telnyx
       #
       # @param to [String] Body param: Receiving address (+E.164 formatted phone number or short code).
       #
-      # @param auto_detect [Boolean] Body param: Automatically detect if an SMS message is unusually long and exceeds
+      # @param auto_detect [Boolean] Body param: When `true`, rejects the request with error `40328` if `text` is lon
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendLongCodeParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #
@@ -287,7 +287,7 @@ module Telnyx
       #
       # @param to [String] Body param: Receiving address (+E.164 formatted phone number or short code).
       #
-      # @param auto_detect [Boolean] Body param: Automatically detect if an SMS message is unusually long and exceeds
+      # @param auto_detect [Boolean] Body param: When `true`, rejects the request with error `40328` if `text` is lon
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendNumberPoolParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #
@@ -337,7 +337,7 @@ module Telnyx
       #
       # @param to [String] Body param: Receiving address (+E.164 formatted phone number or short code).
       #
-      # @param auto_detect [Boolean] Body param: Automatically detect if an SMS message is unusually long and exceeds
+      # @param auto_detect [Boolean] Body param: When `true`, rejects the request with error `40328` if `text` is lon
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendShortCodeParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #

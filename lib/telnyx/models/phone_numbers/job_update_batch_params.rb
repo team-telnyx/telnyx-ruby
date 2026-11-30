@@ -84,8 +84,8 @@ module Telnyx
 
         # @!attribute voice
         #
-        #   @return [Telnyx::Models::PhoneNumbers::UpdateVoiceSettings, nil]
-        optional :voice, -> { Telnyx::PhoneNumbers::UpdateVoiceSettings }
+        #   @return [Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest, nil]
+        optional :voice, -> { Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest }
 
         # @!method initialize(phone_numbers:, filter: nil, billing_group_id: nil, connection_id: nil, customer_reference: nil, deletion_lock_enabled: nil, external_pin: nil, hd_voice_enabled: nil, tags: nil, voice: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
@@ -109,7 +109,7 @@ module Telnyx
         #
         #   @param tags [Array<String>] A list of user-assigned tags to help organize phone numbers.
         #
-        #   @param voice [Telnyx::Models::PhoneNumbers::UpdateVoiceSettings]
+        #   @param voice [Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest]
         #
         #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 

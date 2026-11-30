@@ -101,6 +101,7 @@ class Telnyx::Test::Resources::FqdnConnectionsTest < Telnyx::Test::ResourceTest
         send_normalized_timestamps: Telnyx::Internal::Type::Boolean | nil,
         tags: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
         third_party_control_enabled: Telnyx::Internal::Type::Boolean | nil,
+        transfer_caller_id: Telnyx::FqdnConnection::TransferCallerID | nil,
         transport_protocol: Telnyx::TransportProtocol | nil,
         txt_name: String | nil,
         txt_ttl: Integer | nil,

@@ -12,12 +12,13 @@ module Telnyx
           ?call_forwarding: Telnyx::PhoneNumbers::CallForwarding,
           ?call_recording: Telnyx::PhoneNumbers::CallRecording,
           ?caller_id_name_enabled: bool,
+          ?caller_id_name_lookup_tier: Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::caller_id_name_lookup_tier,
           ?cnam_listing: Telnyx::PhoneNumbers::CnamListing,
-          ?inbound_call_screening: Telnyx::Models::PhoneNumbers::UpdateVoiceSettings::inbound_call_screening,
+          ?inbound_call_screening: Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::inbound_call_screening,
           ?media_features: Telnyx::PhoneNumbers::MediaFeatures,
           ?tech_prefix_enabled: bool,
           ?translated_number: String,
-          ?usage_payment_method: Telnyx::Models::PhoneNumbers::UpdateVoiceSettings::usage_payment_method,
+          ?usage_payment_method: Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::usage_payment_method,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Models::PhoneNumbers::VoiceUpdateResponse
 
@@ -27,7 +28,7 @@ module Telnyx
           ?page_size: Integer,
           ?sort: Telnyx::Models::PhoneNumbers::VoiceListParams::sort,
           ?request_options: Telnyx::request_opts
-        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings]
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings]
 
         def initialize: (client: Telnyx::Client) -> void
       end

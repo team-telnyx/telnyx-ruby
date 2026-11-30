@@ -49,9 +49,12 @@ module Telnyx
         | :openai
         | :google
         | :telnyx
+        | String
 
       module Provider
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        def self?.variants: -> ::Array[Telnyx::Models::SpeechToTextListProvidersParams::provider]
 
         DEEPGRAM: :deepgram
         SPEECHMATICS: :speechmatics
@@ -66,8 +69,6 @@ module Telnyx
         OPENAI: :openai
         GOOGLE: :google
         TELNYX: :telnyx
-
-        def self?.values: -> ::Array[Telnyx::Models::SpeechToTextListProvidersParams::provider]
       end
     end
   end

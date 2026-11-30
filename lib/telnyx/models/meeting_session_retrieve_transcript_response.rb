@@ -55,7 +55,15 @@ module Telnyx
         #   @return [String]
         required :text, String
 
-        # @!method initialize(confidence:, occurred_at:, relative_ts:, seq:, speaker_label:, text:)
+        # @!attribute participant_id
+        #   ID of the participant who spoke. Matches `participants[].id` on the meeting
+        #   details operation. Null when the speaker is unknown, for the bot's own speech,
+        #   and for segments stored before this field was introduced.
+        #
+        #   @return [String, nil]
+        optional :participant_id, String, nil?: true
+
+        # @!method initialize(confidence:, occurred_at:, relative_ts:, seq:, speaker_label:, text:, participant_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::MeetingSessionRetrieveTranscriptResponse::Data} for more
         #   details.
@@ -71,6 +79,8 @@ module Telnyx
         #   @param speaker_label [String, nil] Recorded participant or bot label, or null when unavailable. Labels are attribut
         #
         #   @param text [String]
+        #
+        #   @param participant_id [String, nil] ID of the participant who spoke. Matches `participants[].id` on the meeting deta
       end
 
       # @see Telnyx::Models::MeetingSessionRetrieveTranscriptResponse#meta

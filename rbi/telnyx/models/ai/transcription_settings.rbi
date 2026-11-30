@@ -9,8 +9,10 @@ module Telnyx
             T.any(Telnyx::AI::TranscriptionSettings, Telnyx::Internal::AnyHash)
           end
 
-        # Integration secret identifier for the transcription provider API key. Currently
-        # used for Azure transcription regions that require a customer-provided API key.
+        # Integration secret identifier for the key the transcription provider is called
+        # with. Required with a community STT engine, whose key belongs to that engine
+        # (switching engines needs the new engine's key). Also used for Azure
+        # transcription regions that require a customer-provided API key.
         sig { returns(T.nilable(String)) }
         attr_reader :api_key_ref
 
@@ -102,13 +104,26 @@ module Telnyx
         #   with automatic language detection.
         # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
         # - `telnyx/basira` is a non-streaming Arabic transcription model.
+        # - Any other `model` is the name of a community STT engine published by another
+        #   organization or registered by you (its default model is used), or
+        #   `<engine>/<model>` for one of that engine's own models, called with your own
+        #   key (`api_key_ref`, required). See
+        #   [Community STT engines](/docs/voice/stt/community-engines) and the
+        #   [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
         sig do
-          returns(T.nilable(Telnyx::AI::TranscriptionSettings::Model::OrSymbol))
+          returns(
+            T.nilable(
+              T.any(Telnyx::AI::TranscriptionSettings::Model::OrSymbol, String)
+            )
+          )
         end
         attr_reader :model
 
         sig do
-          params(model: Telnyx::AI::TranscriptionSettings::Model::OrSymbol).void
+          params(
+            model:
+              T.any(Telnyx::AI::TranscriptionSettings::Model::OrSymbol, String)
+          ).void
         end
         attr_writer :model
 
@@ -137,14 +152,17 @@ module Telnyx
                 T::Array[Telnyx::AI::TranscriptionFallbackModel::OrHash]
               ),
             language: String,
-            model: Telnyx::AI::TranscriptionSettings::Model::OrSymbol,
+            model:
+              T.any(Telnyx::AI::TranscriptionSettings::Model::OrSymbol, String),
             region: String,
             settings: Telnyx::AI::TranscriptionSettingsConfig::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
-          # Integration secret identifier for the transcription provider API key. Currently
-          # used for Azure transcription regions that require a customer-provided API key.
+          # Integration secret identifier for the key the transcription provider is called
+          # with. Required with a community STT engine, whose key belongs to that engine
+          # (switching engines needs the new engine's key). Also used for Azure
+          # transcription regions that require a customer-provided API key.
           api_key_ref: nil,
           # A second speech-to-text model that transcribes alongside `transcription.model`,
           # and the rule that decides which transcript the assistant uses.
@@ -213,6 +231,12 @@ module Telnyx
           #   with automatic language detection.
           # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
           # - `telnyx/basira` is a non-streaming Arabic transcription model.
+          # - Any other `model` is the name of a community STT engine published by another
+          #   organization or registered by you (its default model is used), or
+          #   `<engine>/<model>` for one of that engine's own models, called with your own
+          #   key (`api_key_ref`, required). See
+          #   [Community STT engines](/docs/voice/stt/community-engines) and the
+          #   [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
           model: nil,
           # Region on third party cloud providers (currently Azure) if using one of their
           # models. Some regions require `api_key_ref`.
@@ -229,7 +253,11 @@ module Telnyx
               fallback_models:
                 T.nilable(T::Array[Telnyx::AI::TranscriptionFallbackModel]),
               language: String,
-              model: Telnyx::AI::TranscriptionSettings::Model::OrSymbol,
+              model:
+                T.any(
+                  Telnyx::AI::TranscriptionSettings::Model::OrSymbol,
+                  String
+                ),
               region: String,
               settings: Telnyx::AI::TranscriptionSettingsConfig
             }
@@ -269,8 +297,30 @@ module Telnyx
         #   with automatic language detection.
         # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
         # - `telnyx/basira` is a non-streaming Arabic transcription model.
+        # - Any other `model` is the name of a community STT engine published by another
+        #   organization or registered by you (its default model is used), or
+        #   `<engine>/<model>` for one of that engine's own models, called with your own
+        #   key (`api_key_ref`, required). See
+        #   [Community STT engines](/docs/voice/stt/community-engines) and the
+        #   [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          Variants =
+            T.type_alias do
+              T.any(
+                Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol,
+                String
+              )
+            end
+
+          sig do
+            override.returns(
+              T::Array[Telnyx::AI::TranscriptionSettings::Model::Variants]
+            )
+          end
+          def self.variants
+          end
 
           TaggedSymbol =
             T.type_alias do
@@ -383,14 +433,6 @@ module Telnyx
               :"openai/whisper-large-v3-turbo",
               Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol
             )
-
-          sig do
-            override.returns(
-              T::Array[Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol]
-            )
-          end
-          def self.values
-          end
         end
       end
     end

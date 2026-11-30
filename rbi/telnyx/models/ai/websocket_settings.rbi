@@ -39,7 +39,7 @@ module Telnyx
         # accepts messages injected back into the conversation. Telnyx opens the
         # connection as a client, once per conversation. Delivery is best effort
         # throughout: while the connection is down events are dropped rather than queued,
-        # and no socket failure is ever allowed to affect the call. Beta feature.
+        # and no socket failure is ever allowed to affect the call.
         sig do
           params(auth_ref: String, enabled: T::Boolean, url: String).returns(
             T.attached_class

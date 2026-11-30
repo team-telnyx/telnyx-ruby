@@ -73,8 +73,8 @@ module Telnyx
       optional :base_model, String, nil?: true
 
       # @!attribute beta
-      #   Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
-      #   the label is removed once the model is established.
+      #   Whether the model is in preview. New Telnyx-hosted models launch in preview; the
+      #   label is removed once the model is established.
       #
       #   @return [Boolean, nil]
       optional :beta, Telnyx::Internal::Type::Boolean
@@ -193,7 +193,7 @@ module Telnyx
       #
       #   @param base_model [String, nil] Base model the fine-tuned model was trained from. Only set for fine-tuned models
       #
-      #   @param beta [Boolean] Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
+      #   @param beta [Boolean] Whether the model is in preview. New Telnyx-hosted models launch in preview; the
       #
       #   @param description [String, nil] Short, human-readable summary of what the model is best suited for.
       #

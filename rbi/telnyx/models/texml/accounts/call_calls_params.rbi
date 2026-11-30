@@ -548,6 +548,15 @@ module Telnyx
               end
               attr_writer :recording_track
 
+              # DTMF digits to send automatically after the called party answers, e.g. to reach
+              # an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
+              # `W` (1s pause), `*`, `#`. Maximum 64 characters.
+              sig { returns(T.nilable(String)) }
+              attr_reader :send_digits
+
+              sig { params(send_digits: String).void }
+              attr_writer :send_digits
+
               # Whether to send RecordingUrl in webhooks.
               sig { returns(T.nilable(T::Boolean)) }
               attr_reader :send_recording_url
@@ -895,6 +904,7 @@ module Telnyx
                   recording_timeout: Integer,
                   recording_track:
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::RecordingTrack::OrSymbol,
+                  send_digits: String,
                   send_recording_url: T::Boolean,
                   sip_auth_password: String,
                   sip_auth_username: String,
@@ -1059,6 +1069,10 @@ module Telnyx
                 recording_timeout: nil,
                 # The audio track to record for the call. The default is `both`.
                 recording_track: nil,
+                # DTMF digits to send automatically after the called party answers, e.g. to reach
+                # an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
+                # `W` (1s pause), `*`, `#`. Maximum 64 characters.
+                send_digits: nil,
                 # Whether to send RecordingUrl in webhooks.
                 send_recording_url: nil,
                 # The password to use for SIP authentication.
@@ -1186,6 +1200,7 @@ module Telnyx
                     recording_timeout: Integer,
                     recording_track:
                       Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::RecordingTrack::OrSymbol,
+                    send_digits: String,
                     send_recording_url: T::Boolean,
                     sip_auth_password: String,
                     sip_auth_username: String,
@@ -2553,6 +2568,15 @@ module Telnyx
               end
               attr_writer :recording_track
 
+              # DTMF digits to send automatically after the called party answers, e.g. to reach
+              # an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
+              # `W` (1s pause), `*`, `#`. Maximum 64 characters.
+              sig { returns(T.nilable(String)) }
+              attr_reader :send_digits
+
+              sig { params(send_digits: String).void }
+              attr_writer :send_digits
+
               # Whether to send RecordingUrl in webhooks.
               sig { returns(T.nilable(T::Boolean)) }
               attr_reader :send_recording_url
@@ -2900,6 +2924,7 @@ module Telnyx
                   recording_timeout: Integer,
                   recording_track:
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::RecordingTrack::OrSymbol,
+                  send_digits: String,
                   send_recording_url: T::Boolean,
                   sip_auth_password: String,
                   sip_auth_username: String,
@@ -3065,6 +3090,10 @@ module Telnyx
                 recording_timeout: nil,
                 # The audio track to record for the call. The default is `both`.
                 recording_track: nil,
+                # DTMF digits to send automatically after the called party answers, e.g. to reach
+                # an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
+                # `W` (1s pause), `*`, `#`. Maximum 64 characters.
+                send_digits: nil,
                 # Whether to send RecordingUrl in webhooks.
                 send_recording_url: nil,
                 # The password to use for SIP authentication.
@@ -3192,6 +3221,7 @@ module Telnyx
                     recording_timeout: Integer,
                     recording_track:
                       Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::RecordingTrack::OrSymbol,
+                    send_digits: String,
                     send_recording_url: T::Boolean,
                     sip_auth_password: String,
                     sip_auth_username: String,
@@ -4554,6 +4584,15 @@ module Telnyx
               end
               attr_writer :recording_track
 
+              # DTMF digits to send automatically after the called party answers, e.g. to reach
+              # an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
+              # `W` (1s pause), `*`, `#`. Maximum 64 characters.
+              sig { returns(T.nilable(String)) }
+              attr_reader :send_digits
+
+              sig { params(send_digits: String).void }
+              attr_writer :send_digits
+
               # Whether to send RecordingUrl in webhooks.
               sig { returns(T.nilable(T::Boolean)) }
               attr_reader :send_recording_url
@@ -4903,6 +4942,7 @@ module Telnyx
                   recording_timeout: Integer,
                   recording_track:
                     Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::RecordingTrack::OrSymbol,
+                  send_digits: String,
                   send_recording_url: T::Boolean,
                   sip_auth_password: String,
                   sip_auth_username: String,
@@ -5066,6 +5106,10 @@ module Telnyx
                 recording_timeout: nil,
                 # The audio track to record for the call. The default is `both`.
                 recording_track: nil,
+                # DTMF digits to send automatically after the called party answers, e.g. to reach
+                # an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
+                # `W` (1s pause), `*`, `#`. Maximum 64 characters.
+                send_digits: nil,
                 # Whether to send RecordingUrl in webhooks.
                 send_recording_url: nil,
                 # The password to use for SIP authentication.
@@ -5193,6 +5237,7 @@ module Telnyx
                     recording_timeout: Integer,
                     recording_track:
                       Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::RecordingTrack::OrSymbol,
+                    send_digits: String,
                     send_recording_url: T::Boolean,
                     sip_auth_password: String,
                     sip_auth_username: String,

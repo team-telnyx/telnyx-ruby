@@ -4,7 +4,7 @@ module Telnyx
   module Models
     module PhoneNumbers
       # @see Telnyx::Resources::PhoneNumbers::Voice#update
-      class VoiceUpdateParams < Telnyx::Models::PhoneNumbers::UpdateVoiceSettings
+      class VoiceUpdateParams < Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest
         extend Telnyx::Internal::Type::RequestParameters::Converter
         include Telnyx::Internal::Type::RequestParameters
 
