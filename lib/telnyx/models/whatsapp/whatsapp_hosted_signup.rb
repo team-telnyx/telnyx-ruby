@@ -6,7 +6,8 @@ module Telnyx
       # @see Telnyx::Resources::Whatsapp::HostedSignups#list
       class WhatsappHostedSignup < Telnyx::Internal::Type::BaseModel
         # @!attribute id
-        #   Hosted signup ID
+        #   Hosted signup ID. Not a signup session ID. Telnyx returns it as
+        #   `hosted_signup_id` on the signup session the URL produces.
         #
         #   @return [String, nil]
         optional :id, String
@@ -56,7 +57,7 @@ module Telnyx
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Whatsapp::WhatsappHostedSignup} for more details.
         #
-        #   @param id [String] Hosted signup ID
+        #   @param id [String] Hosted signup ID. Not a signup session ID. Telnyx returns it as `hosted_signup_i
         #
         #   @param app_id [String] Meta App ID the hosted signup onboards customers into
         #

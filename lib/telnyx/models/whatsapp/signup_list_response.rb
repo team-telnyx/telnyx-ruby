@@ -22,6 +22,13 @@ module Telnyx
         #   @return [Array<String>, nil]
         optional :errors, Telnyx::Internal::Type::ArrayOf[String]
 
+        # @!attribute hosted_signup_id
+        #   ID of the hosted signup URL that produced the session. Omitted for sessions not
+        #   started from a hosted signup URL.
+        #
+        #   @return [String, nil]
+        optional :hosted_signup_id, String
+
         # @!attribute record_type
         #
         #   @return [Symbol, Telnyx::Models::Whatsapp::SignupListResponse::RecordType, nil]
@@ -64,7 +71,7 @@ module Telnyx
         #   @return [String, nil]
         optional :waba_id, String
 
-        # @!method initialize(created_at: nil, customer_id: nil, errors: nil, record_type: nil, session_id: nil, state: nil, status: nil, updated_at: nil, user_id: nil, waba_id: nil)
+        # @!method initialize(created_at: nil, customer_id: nil, errors: nil, hosted_signup_id: nil, record_type: nil, session_id: nil, state: nil, status: nil, updated_at: nil, user_id: nil, waba_id: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Whatsapp::SignupListResponse} for more details.
         #
@@ -73,6 +80,8 @@ module Telnyx
         #   @param customer_id [String] Tech provider customer reference submitted with the signup
         #
         #   @param errors [Array<String>] Errors recorded during provisioning
+        #
+        #   @param hosted_signup_id [String] ID of the hosted signup URL that produced the session. Omitted for sessions not
         #
         #   @param record_type [Symbol, Telnyx::Models::Whatsapp::SignupListResponse::RecordType]
         #

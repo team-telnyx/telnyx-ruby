@@ -65,6 +65,10 @@ module Telnyx
 
   class AIRetrieveConversationHistoriesParams = Telnyx::Models::AIRetrieveConversationHistoriesParams
 
+  class AIRetrieveSandboxAccessParams = Telnyx::Models::AIRetrieveSandboxAccessParams
+
+  class AIRetrieveSandboxGPUTypesParams = Telnyx::Models::AIRetrieveSandboxGPUTypesParams
+
   class AISummarizeParams = Telnyx::Models::AISummarizeParams
 
   class AlphanumericSenderID = Telnyx::Models::AlphanumericSenderID
@@ -411,6 +415,16 @@ module Telnyx
 
   class CommentRetrieveParams = Telnyx::Models::CommentRetrieveParams
 
+  class CommunitySttEngine = Telnyx::Models::CommunitySttEngine
+
+  class CommunitySttEngineListMeta = Telnyx::Models::CommunitySttEngineListMeta
+
+  class CommunitySttEngineModel = Telnyx::Models::CommunitySttEngineModel
+
+  module CommunitySttEngineStatus = Telnyx::Models::CommunitySttEngineStatus
+
+  module CommunitySttEngineVisibility = Telnyx::Models::CommunitySttEngineVisibility
+
   module Compute = Telnyx::Models::Compute
 
   class ComputeRetrieveParams = Telnyx::Models::ComputeRetrieveParams
@@ -623,7 +637,21 @@ module Telnyx
 
   class DirWrapped = Telnyx::Models::DirWrapped
 
+  class DNSForwardZone = Telnyx::Models::DNSForwardZone
+
   class DNSRecord = Telnyx::Models::DNSRecord
+
+  class DNSServer = Telnyx::Models::DNSServer
+
+  class DNSServerCreateParams = Telnyx::Models::DNSServerCreateParams
+
+  class DNSServerDeleteParams = Telnyx::Models::DNSServerDeleteParams
+
+  class DNSServerListParams = Telnyx::Models::DNSServerListParams
+
+  class DNSServerRetrieveParams = Telnyx::Models::DNSServerRetrieveParams
+
+  class DNSServerUpdateParams = Telnyx::Models::DNSServerUpdateParams
 
   class DocReqsRequirement = Telnyx::Models::DocReqsRequirement
 
@@ -983,6 +1011,16 @@ module Telnyx
 
   class HTTP = Telnyx::Models::HTTP
 
+  module Iam = Telnyx::Models::Iam
+
+  class IamDecision = Telnyx::Models::IamDecision
+
+  class IamExplainParams = Telnyx::Models::IamExplainParams
+
+  class IamRetrieveAccessLogsParams = Telnyx::Models::IamRetrieveAccessLogsParams
+
+  class IamSimulateParams = Telnyx::Models::IamSimulateParams
+
   class InboundChannelListParams = Telnyx::Models::InboundChannelListParams
 
   class InboundChannelUpdateParams = Telnyx::Models::InboundChannelUpdateParams
@@ -1024,6 +1062,8 @@ module Telnyx
   class IntegrationSecretListParams = Telnyx::Models::IntegrationSecretListParams
 
   module InterfaceStatus = Telnyx::Models::InterfaceStatus
+
+  class IntRange = Telnyx::Models::IntRange
 
   class InventoryCoverageListParams = Telnyx::Models::InventoryCoverageListParams
 
@@ -1117,6 +1157,8 @@ module Telnyx
 
   class MeetingSessionDeleteRecordingMediaParams = Telnyx::Models::MeetingSessionDeleteRecordingMediaParams
 
+  class MeetingSessionDeleteTranscriptParams = Telnyx::Models::MeetingSessionDeleteTranscriptParams
+
   class MeetingSessionLeavePolicy = Telnyx::Models::MeetingSessionLeavePolicy
 
   class MeetingSessionListParams = Telnyx::Models::MeetingSessionListParams
@@ -1128,6 +1170,8 @@ module Telnyx
   class MeetingSessionResponse = Telnyx::Models::MeetingSessionResponse
 
   class MeetingSessionRetrieveEventsParams = Telnyx::Models::MeetingSessionRetrieveEventsParams
+
+  class MeetingSessionRetrieveMeetingParams = Telnyx::Models::MeetingSessionRetrieveMeetingParams
 
   class MeetingSessionRetrieveParams = Telnyx::Models::MeetingSessionRetrieveParams
 
@@ -1719,7 +1763,11 @@ module Telnyx
 
   class Record = Telnyx::Models::Record
 
+  class RecordingDeletedWebhookEvent = Telnyx::Models::RecordingDeletedWebhookEvent
+
   class RecordingDeleteParams = Telnyx::Models::RecordingDeleteParams
+
+  class RecordingDeletionFailedWebhookEvent = Telnyx::Models::RecordingDeletionFailedWebhookEvent
 
   class RecordingExportedWebhookEvent = Telnyx::Models::RecordingExportedWebhookEvent
 
@@ -1836,6 +1884,8 @@ module Telnyx
   class S3ConfigurationData = Telnyx::Models::S3ConfigurationData
 
   class S3GenericConfigurationData = Telnyx::Models::S3GenericConfigurationData
+
+  class SandboxesMeta = Telnyx::Models::SandboxesMeta
 
   module ServicePlan = Telnyx::Models::ServicePlan
 
@@ -1973,6 +2023,24 @@ module Telnyx
 
   module StreamCodec = Telnyx::Models::StreamCodec
 
+  class SttIntegrationCreateParams = Telnyx::Models::SttIntegrationCreateParams
+
+  class SttIntegrationDeleteParams = Telnyx::Models::SttIntegrationDeleteParams
+
+  class SttIntegrationDisableParams = Telnyx::Models::SttIntegrationDisableParams
+
+  class SttIntegrationEnableParams = Telnyx::Models::SttIntegrationEnableParams
+
+  class SttIntegrationListParams = Telnyx::Models::SttIntegrationListParams
+
+  class SttIntegrationReplaceParams = Telnyx::Models::SttIntegrationReplaceParams
+
+  class SttIntegrationRetrieveDiscoverableParams = Telnyx::Models::SttIntegrationRetrieveDiscoverableParams
+
+  class SttIntegrationRetrieveParams = Telnyx::Models::SttIntegrationRetrieveParams
+
+  class SttIntegrationUpdateParams = Telnyx::Models::SttIntegrationUpdateParams
+
   module SttServiceType = Telnyx::Models::SttServiceType
 
   class SubNumberOrder = Telnyx::Models::SubNumberOrder
@@ -2085,6 +2153,8 @@ module Telnyx
 
   class TranscriptCompletedWebhookEvent = Telnyx::Models::TranscriptCompletedWebhookEvent
 
+  class TranscriptDeletedWebhookEvent = Telnyx::Models::TranscriptDeletedWebhookEvent
+
   class Transcription = Telnyx::Models::Transcription
 
   class TranscriptionWebhookEvent = Telnyx::Models::TranscriptionWebhookEvent
@@ -2136,6 +2206,8 @@ module Telnyx
   class UnsubscribeGroupResponse = Telnyx::Models::UnsubscribeGroupResponse
 
   module UnwrapWebhookEvent = Telnyx::Models::UnwrapWebhookEvent
+
+  class UpdateCommunitySttEngineRequest = Telnyx::Models::UpdateCommunitySttEngineRequest
 
   class UpdateEmailTemplateRequest = Telnyx::Models::UpdateEmailTemplateRequest
 

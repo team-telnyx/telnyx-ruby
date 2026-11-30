@@ -1,0 +1,92 @@
+module Telnyx
+  module Models
+    class IamAPIKey = Iam::IamAPIKey
+
+    module Iam
+      type iam_api_key =
+        {
+          id: String,
+          created_at: Time,
+          expires_at: Time?,
+          last_used_at: Time?,
+          organization_id: String,
+          record_type: Telnyx::Models::Iam::IamAPIKey::record_type,
+          status: Telnyx::Models::Iam::IamAPIKey::status,
+          tags: ::Array[String],
+          updated_at: Time,
+          user_id: String
+        }
+
+      class IamAPIKey < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor expires_at: Time?
+
+        attr_accessor last_used_at: Time?
+
+        attr_accessor organization_id: String
+
+        attr_accessor record_type: Telnyx::Models::Iam::IamAPIKey::record_type
+
+        attr_accessor status: Telnyx::Models::Iam::IamAPIKey::status
+
+        attr_accessor tags: ::Array[String]
+
+        attr_accessor updated_at: Time
+
+        attr_accessor user_id: String
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          expires_at: Time?,
+          last_used_at: Time?,
+          organization_id: String,
+          record_type: Telnyx::Models::Iam::IamAPIKey::record_type,
+          status: Telnyx::Models::Iam::IamAPIKey::status,
+          tags: ::Array[String],
+          updated_at: Time,
+          user_id: String
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          expires_at: Time?,
+          last_used_at: Time?,
+          organization_id: String,
+          record_type: Telnyx::Models::Iam::IamAPIKey::record_type,
+          status: Telnyx::Models::Iam::IamAPIKey::status,
+          tags: ::Array[String],
+          updated_at: Time,
+          user_id: String
+        }
+
+        type record_type = :api_key
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          API_KEY: :api_key
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::IamAPIKey::record_type]
+        end
+
+        type status = :active | :inactive | :expired | :deleted
+
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          ACTIVE: :active
+          INACTIVE: :inactive
+          EXPIRED: :expired
+          DELETED: :deleted
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::IamAPIKey::status]
+        end
+      end
+    end
+  end
+end

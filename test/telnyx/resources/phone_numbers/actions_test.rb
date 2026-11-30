@@ -18,7 +18,7 @@ class Telnyx::Test::Resources::PhoneNumbers::ActionsTest < Telnyx::Test::Resourc
 
     assert_pattern do
       response => {
-        data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings | nil
+        data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings | nil
       }
     end
   end
@@ -39,7 +39,7 @@ class Telnyx::Test::Resources::PhoneNumbers::ActionsTest < Telnyx::Test::Resourc
 
     assert_pattern do
       response => {
-        data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings | nil
+        data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings | nil
       }
     end
   end

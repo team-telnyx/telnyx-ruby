@@ -30,9 +30,6 @@ module Telnyx
       sig { returns(Telnyx::Resources::AI::Embeddings) }
       attr_reader :embeddings
 
-      sig { returns(Telnyx::Resources::AI::FineTuning) }
-      attr_reader :fine_tuning
-
       sig { returns(Telnyx::Resources::AI::Integrations) }
       attr_reader :integrations
 
@@ -67,6 +64,9 @@ module Telnyx
 
       sig { returns(Telnyx::Resources::AI::Tests) }
       attr_reader :tests
+
+      sig { returns(Telnyx::Resources::AI::Sandboxes) }
+      attr_reader :sandboxes
 
       # Performs semantic vector search across conversation history records.
       #
@@ -177,6 +177,45 @@ module Telnyx
         # Restrict search to a specific region. When omitted, all regions are queried in
         # parallel (fan-out) and results are merged by similarity score.
         region: nil,
+        request_options: {}
+      )
+      end
+
+      # Tells you whether Sandboxes is enabled for your organization. During the
+      # invite-only preview, only enabled organizations can use the other Sandboxes
+      # endpoints; for any other organization they answer
+      # `403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.
+      #
+      # `whitelisted: true` doesn't override the other checks: account verification,
+      # quotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.
+      sig do
+        params(request_options: Telnyx::RequestOptions::OrHash).returns(
+          Telnyx::Models::AIRetrieveSandboxAccessResponse
+        )
+      end
+      def retrieve_sandbox_access(request_options: {})
+      end
+
+      # Lists the GPU types you can rent: each with its GPU count per node, the CPU,
+      # memory and disk a sandbox of that type gets per GPU, and prices.
+      #
+      # A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently
+      # each type lists exactly one, its node's GPU count, so a sandbox rents the whole
+      # node; read the count from this list rather than hard-coding it. A sandbox's CPU,
+      # memory and disk are the type's per-GPU defaults × its GPU count. Requesting a
+      # type or count that isn't listed fails with `resources_not_allowed`.
+      sig do
+        params(
+          page_number: Integer,
+          page_size: Integer,
+          request_options: Telnyx::RequestOptions::OrHash
+        ).returns(Telnyx::Models::AIRetrieveSandboxGPUTypesResponse)
+      end
+      def retrieve_sandbox_gpu_types(
+        # Page number (1-based).
+        page_number: nil,
+        # Number of items per page (max 100).
+        page_size: nil,
         request_options: {}
       )
       end

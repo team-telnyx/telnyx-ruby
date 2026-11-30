@@ -1,0 +1,86 @@
+# typed: strong
+
+module Telnyx
+  module Models
+    class IamExplainParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      OrHash =
+        T.type_alias do
+          T.any(Telnyx::IamExplainParams, Telnyx::Internal::AnyHash)
+        end
+
+      # An exact action ID from the catalog. A wildcard is refused.
+      sig { returns(String) }
+      attr_accessor :action
+
+      # The ID of the user or service account to decide for.
+      sig { returns(String) }
+      attr_accessor :principal_id
+
+      # Whether the principal is a user or a service account.
+      sig { returns(Telnyx::IamExplainParams::PrincipalType::OrSymbol) }
+      attr_accessor :principal_type
+
+      sig do
+        params(
+          action: String,
+          principal_id: String,
+          principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
+          request_options: Telnyx::RequestOptions::OrHash
+        ).returns(T.attached_class)
+      end
+      def self.new(
+        # An exact action ID from the catalog. A wildcard is refused.
+        action:,
+        # The ID of the user or service account to decide for.
+        principal_id:,
+        # Whether the principal is a user or a service account.
+        principal_type:,
+        request_options: {}
+      )
+      end
+
+      sig do
+        override.returns(
+          {
+            action: String,
+            principal_id: String,
+            principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
+            request_options: Telnyx::RequestOptions
+          }
+        )
+      end
+      def to_hash
+      end
+
+      # Whether the principal is a user or a service account.
+      module PrincipalType
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::IamExplainParams::PrincipalType)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        USER =
+          T.let(:user, Telnyx::IamExplainParams::PrincipalType::TaggedSymbol)
+        SERVICE_ACCOUNT =
+          T.let(
+            :service_account,
+            Telnyx::IamExplainParams::PrincipalType::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[Telnyx::IamExplainParams::PrincipalType::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
+      end
+    end
+  end
+end

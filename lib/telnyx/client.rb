@@ -862,6 +862,20 @@ module Telnyx
     # @return [Telnyx::Resources::MeetingBot]
     attr_reader :meeting_bot
 
+    # DNS servers resolve private names and forward queries through a Network.
+    # @return [Telnyx::Resources::DNSServers]
+    attr_reader :dns_servers
+
+    # @return [Telnyx::Resources::Iam]
+    attr_reader :iam
+
+    # Register and manage speech-to-text (STT) engines you publish, and find the
+    # public engines other organizations published, so an AI Assistant, TeXML, Call
+    # Control or a WebSocket session can transcribe with one, using your own key for
+    # it, instead of a Telnyx-integrated vendor.
+    # @return [Telnyx::Resources::SttIntegrations]
+    attr_reader :stt_integrations
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -1174,6 +1188,9 @@ module Telnyx
       @agent_gateways = Telnyx::Resources::AgentGateways.new(client: self)
       @calendar_connections = Telnyx::Resources::CalendarConnections.new(client: self)
       @meeting_bot = Telnyx::Resources::MeetingBot.new(client: self)
+      @dns_servers = Telnyx::Resources::DNSServers.new(client: self)
+      @iam = Telnyx::Resources::Iam.new(client: self)
+      @stt_integrations = Telnyx::Resources::SttIntegrations.new(client: self)
     end
   end
 end

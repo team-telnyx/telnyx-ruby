@@ -28,6 +28,8 @@ module Telnyx
           outbound: Telnyx::OutboundIP::OrHash,
           rtcp_settings: Telnyx::ConnectionRtcpSettings::OrHash,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::IPConnectionCreateParams::TransferCallerID::OrSymbol,
           transport_protocol:
             Telnyx::IPConnectionCreateParams::TransportProtocol::OrSymbol,
           webhook_api_version:
@@ -98,6 +100,13 @@ module Telnyx
         rtcp_settings: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Optional; defaults to
+        # from-transferee when omitted on creation. Only from-transferee and
+        # from-transferor are accepted; null and other values are rejected. This API
+        # provisions the preference; dialplan behavior is implemented separately.
+        transfer_caller_id: nil,
         # One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
         # FQDN authentication.
         transport_protocol: nil,
@@ -154,6 +163,8 @@ module Telnyx
           outbound: Telnyx::OutboundIP::OrHash,
           rtcp_settings: Telnyx::ConnectionRtcpSettings::OrHash,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::IPConnectionUpdateParams::TransferCallerID::OrSymbol,
           transport_protocol:
             Telnyx::IPConnectionUpdateParams::TransportProtocol::OrSymbol,
           webhook_api_version:
@@ -230,6 +241,13 @@ module Telnyx
         rtcp_settings: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Optional; omitting this field
+        # preserves the saved value. Only from-transferee and from-transferor are
+        # accepted; null and other values are rejected. This API provisions the
+        # preference; dialplan behavior is implemented separately.
+        transfer_caller_id: nil,
         # One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
         # FQDN authentication.
         transport_protocol: nil,

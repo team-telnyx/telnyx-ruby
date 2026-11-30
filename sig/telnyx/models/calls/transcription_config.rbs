@@ -3,11 +3,16 @@ module Telnyx
     module Calls
       type transcription_config =
         {
+          api_key_ref: String,
           language: String,
           model: Telnyx::Models::Calls::TranscriptionConfig::model
         }
 
       class TranscriptionConfig < Telnyx::Internal::Type::BaseModel
+        attr_reader api_key_ref: String?
+
+        def api_key_ref=: (String) -> String
+
         attr_reader language: String?
 
         def language=: (String) -> String
@@ -19,11 +24,13 @@ module Telnyx
         ) -> Telnyx::Models::Calls::TranscriptionConfig::model
 
         def initialize: (
+          ?api_key_ref: String,
           ?language: String,
           ?model: Telnyx::Models::Calls::TranscriptionConfig::model
         ) -> void
 
         def to_hash: -> {
+          api_key_ref: String,
           language: String,
           model: Telnyx::Models::Calls::TranscriptionConfig::model
         }
@@ -41,6 +48,7 @@ module Telnyx
           | :"assemblyai/universal-streaming"
           | :"xai/grok-stt"
           | :"soniox/stt-rt-v4"
+          | :"soniox/stt-rt-v6"
           | :"nvidia/parakeet-v3"
           | :"omi-health/omi-med-stt-v1"
           | :"humain/realtime"
@@ -51,9 +59,12 @@ module Telnyx
           | :"google/latest_long"
           | :"distil-whisper/distil-large-v2"
           | :"openai/whisper-large-v3-turbo"
+          | String
 
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Telnyx::Models::Calls::TranscriptionConfig::model]
 
           DEEPGRAM_FLUX: :"deepgram/flux"
           FLUX: :flux
@@ -67,6 +78,7 @@ module Telnyx
           ASSEMBLYAI_UNIVERSAL_STREAMING: :"assemblyai/universal-streaming"
           XAI_GROK_STT: :"xai/grok-stt"
           SONIOX_STT_RT_V4: :"soniox/stt-rt-v4"
+          SONIOX_STT_RT_V6: :"soniox/stt-rt-v6"
           NVIDIA_PARAKEET_V3: :"nvidia/parakeet-v3"
           OMI_HEALTH_OMI_MED_STT_V1: :"omi-health/omi-med-stt-v1"
           HUMAIN_REALTIME: :"humain/realtime"
@@ -77,8 +89,6 @@ module Telnyx
           GOOGLE_LATEST_LONG: :"google/latest_long"
           DISTIL_WHISPER_DISTIL_LARGE_V2: :"distil-whisper/distil-large-v2"
           OPENAI_WHISPER_LARGE_V3_TURBO: :"openai/whisper-large-v3-turbo"
-
-          def self?.values: -> ::Array[Telnyx::Models::Calls::TranscriptionConfig::model]
         end
       end
     end

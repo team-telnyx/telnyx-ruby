@@ -1,0 +1,102 @@
+module Telnyx
+  module Models
+    type stt_integration_retrieve_discoverable_response =
+      {
+        data: ::Array[Telnyx::Models::SttIntegrationRetrieveDiscoverableResponse::Data],
+        meta: Telnyx::CommunitySttEngineListMeta
+      }
+
+    class SttIntegrationRetrieveDiscoverableResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Telnyx::Models::SttIntegrationRetrieveDiscoverableResponse::Data]
+
+      attr_accessor meta: Telnyx::CommunitySttEngineListMeta
+
+      def initialize: (
+        data: ::Array[Telnyx::Models::SttIntegrationRetrieveDiscoverableResponse::Data],
+        meta: Telnyx::CommunitySttEngineListMeta
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Telnyx::Models::SttIntegrationRetrieveDiscoverableResponse::Data],
+        meta: Telnyx::CommunitySttEngineListMeta
+      }
+
+      type data =
+        {
+          id: String,
+          default_model: String,
+          models: ::Array[Telnyx::CommunitySttEngineModel],
+          name: String,
+          status: Telnyx::Models::community_stt_engine_status,
+          visibility: Telnyx::Models::community_stt_engine_visibility,
+          websocket_url: String,
+          connect_timeout_ms: Integer?,
+          created_at: Time?,
+          data_retention_policy_url: String?,
+          documentation_url: String?,
+          supported_encodings: ::Array[String]?,
+          supported_sample_rates: ::Array[Integer]?
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor default_model: String
+
+        attr_accessor models: ::Array[Telnyx::CommunitySttEngineModel]
+
+        attr_accessor name: String
+
+        attr_accessor status: Telnyx::Models::community_stt_engine_status
+
+        attr_accessor visibility: Telnyx::Models::community_stt_engine_visibility
+
+        attr_accessor websocket_url: String
+
+        attr_accessor connect_timeout_ms: Integer?
+
+        attr_accessor created_at: Time?
+
+        attr_accessor data_retention_policy_url: String?
+
+        attr_accessor documentation_url: String?
+
+        attr_accessor supported_encodings: ::Array[String]?
+
+        attr_accessor supported_sample_rates: ::Array[Integer]?
+
+        def initialize: (
+          id: String,
+          default_model: String,
+          models: ::Array[Telnyx::CommunitySttEngineModel],
+          name: String,
+          status: Telnyx::Models::community_stt_engine_status,
+          visibility: Telnyx::Models::community_stt_engine_visibility,
+          websocket_url: String,
+          ?connect_timeout_ms: Integer?,
+          ?created_at: Time?,
+          ?data_retention_policy_url: String?,
+          ?documentation_url: String?,
+          ?supported_encodings: ::Array[String]?,
+          ?supported_sample_rates: ::Array[Integer]?
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          default_model: String,
+          models: ::Array[Telnyx::CommunitySttEngineModel],
+          name: String,
+          status: Telnyx::Models::community_stt_engine_status,
+          visibility: Telnyx::Models::community_stt_engine_visibility,
+          websocket_url: String,
+          connect_timeout_ms: Integer?,
+          created_at: Time?,
+          data_retention_policy_url: String?,
+          documentation_url: String?,
+          supported_encodings: ::Array[String]?,
+          supported_sample_rates: ::Array[Integer]?
+        }
+      end
+    end
+  end
+end

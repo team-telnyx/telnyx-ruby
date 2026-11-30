@@ -34,10 +34,10 @@ module Telnyx
           end
           attr_writer :a2a_agents
 
-          # **Beta:** Configuration for the Telnyx open-source avatar provider. Use a stock
-          # avatar or an organization-owned custom avatar returned by the Avatars API.
-          # Discover the available stock catalog with GET /v2/ai/avatars and
-          # filter[avatar_type]=stock; follow meta.total_pages to load every page.
+          # Configuration for the Telnyx open-source avatar provider. Use a stock avatar or
+          # an organization-owned custom avatar returned by the Avatars API. Discover the
+          # available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock;
+          # follow meta.total_pages to load every page.
           sig { returns(T.nilable(Telnyx::AI::AvatarSettingsRequest)) }
           attr_reader :avatar_settings
 
@@ -70,7 +70,7 @@ module Telnyx
           # and waits. On the chat completion route the frontend keeps a single `delegate`
           # tool that returns immediately, so the conversation carries on while the backend
           # works. Either way the backend's answer is spoken as commentary or kept as silent
-          # context, depending on `speak_results`. Beta feature.
+          # context, depending on `speak_results`.
           sig { returns(T.nilable(Telnyx::AI::DelegationSettings)) }
           attr_reader :delegation_settings
 
@@ -273,7 +273,7 @@ module Telnyx
           # execute final tool calls such as sending a summary or updating a record via
           # webhook or function tools. Integration and MCP server tools are not available
           # post-conversation; call-control tools (e.g. hangup, transfer) are also
-          # unavailable. Beta feature.
+          # unavailable.
           sig { returns(T.nilable(Telnyx::AI::PostConversationSettingsReq)) }
           attr_reader :post_conversation_settings
 
@@ -420,7 +420,7 @@ module Telnyx
           # accepts messages injected back into the conversation. Telnyx opens the
           # connection as a client, once per conversation. Delivery is best effort
           # throughout: while the connection is down events are dropped rather than queued,
-          # and no socket failure is ever allowed to affect the call. Beta feature.
+          # and no socket failure is ever allowed to affect the call.
           sig { returns(T.nilable(Telnyx::AI::WebsocketSettings)) }
           attr_reader :websocket_settings
 
@@ -511,10 +511,10 @@ module Telnyx
             # capability for the conversation; it does not fail the call. Omit this field to
             # leave the assistant's agents unchanged; send an empty array to remove them all.
             a2a_agents: nil,
-            # **Beta:** Configuration for the Telnyx open-source avatar provider. Use a stock
-            # avatar or an organization-owned custom avatar returned by the Avatars API.
-            # Discover the available stock catalog with GET /v2/ai/avatars and
-            # filter[avatar_type]=stock; follow meta.total_pages to load every page.
+            # Configuration for the Telnyx open-source avatar provider. Use a stock avatar or
+            # an organization-owned custom avatar returned by the Avatars API. Discover the
+            # available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock;
+            # follow meta.total_pages to load every page.
             avatar_settings: nil,
             # Conversation flow as supplied by API clients (create / update).
             #
@@ -528,7 +528,7 @@ module Telnyx
             # and waits. On the chat completion route the frontend keeps a single `delegate`
             # tool that returns immediately, so the conversation carries on while the backend
             # works. Either way the backend's answer is spoken as commentary or kept as silent
-            # context, depending on `speak_results`. Beta feature.
+            # context, depending on `speak_results`.
             delegation_settings: nil,
             description: nil,
             # Map of dynamic variables and their default values
@@ -597,7 +597,7 @@ module Telnyx
             # execute final tool calls such as sending a summary or updating a record via
             # webhook or function tools. Integration and MCP server tools are not available
             # post-conversation; call-control tools (e.g. hangup, transfer) are also
-            # unavailable. Beta feature.
+            # unavailable.
             post_conversation_settings: nil,
             privacy_settings: nil,
             # Tags associated with the assistant. Tags can also be managed with the assistant
@@ -630,7 +630,7 @@ module Telnyx
             # accepts messages injected back into the conversation. Telnyx opens the
             # connection as a client, once per conversation. Delivery is best effort
             # throughout: while the connection is down events are dropped rather than queued,
-            # and no socket failure is ever allowed to affect the call. Beta feature.
+            # and no socket failure is ever allowed to affect the call.
             websocket_settings: nil,
             # Configuration settings for the assistant's web widget.
             widget_settings: nil

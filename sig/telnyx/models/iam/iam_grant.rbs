@@ -1,0 +1,80 @@
+module Telnyx
+  module Models
+    class IamGrant = Iam::IamGrant
+
+    module Iam
+      type iam_grant =
+        {
+          id: String,
+          created_at: Time,
+          organization_id: String,
+          principal_id: String,
+          principal_type: Telnyx::Models::Iam::IamGrant::principal_type,
+          record_type: Telnyx::Models::Iam::IamGrant::record_type,
+          role_id: String,
+          updated_at: Time
+        }
+
+      class IamGrant < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor organization_id: String
+
+        attr_accessor principal_id: String
+
+        attr_accessor principal_type: Telnyx::Models::Iam::IamGrant::principal_type
+
+        attr_accessor record_type: Telnyx::Models::Iam::IamGrant::record_type
+
+        attr_accessor role_id: String
+
+        attr_accessor updated_at: Time
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          organization_id: String,
+          principal_id: String,
+          principal_type: Telnyx::Models::Iam::IamGrant::principal_type,
+          record_type: Telnyx::Models::Iam::IamGrant::record_type,
+          role_id: String,
+          updated_at: Time
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          organization_id: String,
+          principal_id: String,
+          principal_type: Telnyx::Models::Iam::IamGrant::principal_type,
+          record_type: Telnyx::Models::Iam::IamGrant::record_type,
+          role_id: String,
+          updated_at: Time
+        }
+
+        type principal_type = :user | :service_account
+
+        module PrincipalType
+          extend Telnyx::Internal::Type::Enum
+
+          USER: :user
+          SERVICE_ACCOUNT: :service_account
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::IamGrant::principal_type]
+        end
+
+        type record_type = :iam_grant
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          IAM_GRANT: :iam_grant
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::IamGrant::record_type]
+        end
+      end
+    end
+  end
+end

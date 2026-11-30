@@ -22,21 +22,30 @@ module Telnyx
       #   @param meta [Telnyx::Models::SpeechToTextListProvidersResponse::Meta]
 
       class Data < Telnyx::Internal::Type::BaseModel
+        # @!attribute community
+        #   Whether this entry is a community STT engine (`true`), registered by a Telnyx
+        #   customer, rather than a built-in provider (`false`). Your organization's own
+        #   engines are listed in every status they can be used in, drafts included.
+        #
+        #   @return [Boolean]
+        required :community, Telnyx::Internal::Type::Boolean
+
         # @!attribute hosted
         #   Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided
-        #   by a third-party vendor (`false`).
+        #   by a third-party vendor or a community engine (`false`).
         #
         #   @return [Boolean]
         required :hosted, Telnyx::Internal::Type::Boolean
 
         # @!attribute model
-        #   Provider-scoped model name.
+        #   Provider-scoped model name, `<provider>/<model>`. For a community engine,
+        #   `<engine>/<model>`.
         #
         #   @return [String]
         required :model, String
 
         # @!attribute provider
-        #   STT provider name.
+        #   STT provider name: a built-in provider, or a community engine's registered name.
         #
         #   @return [String]
         required :provider, String
@@ -50,25 +59,29 @@ module Telnyx
         required :service_types,
                  -> { Telnyx::Internal::Type::ArrayOf[Telnyx::Models::SpeechToTextListProvidersResponse::Data::ServiceType] }
 
-        # @!method initialize(hosted:, model:, provider:, service_types:)
+        # @!method initialize(community:, hosted:, model:, provider:, service_types:)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::SpeechToTextListProvidersResponse::Data} for more details.
         #
         #   A (provider, model) tuple along with the service surfaces it supports. Each
         #   entry in `service_types` describes one surface and the languages accepted on it.
         #
+        #   @param community [Boolean] Whether this entry is a community STT engine (`true`), registered by a Telnyx cu
+        #
         #   @param hosted [Boolean] Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided
         #
-        #   @param model [String] Provider-scoped model name.
+        #   @param model [String] Provider-scoped model name, `<provider>/<model>`. For a community engine, `<engi
         #
-        #   @param provider [String] STT provider name.
+        #   @param provider [String] STT provider name: a built-in provider, or a community engine's registered name.
         #
         #   @param service_types [Array<Telnyx::Models::SpeechToTextListProvidersResponse::Data::ServiceType>] Service surfaces this (provider, model) supports. When the request filters by `s
 
         class ServiceType < Telnyx::Internal::Type::BaseModel
           # @!attribute languages
           #   Languages accepted on this service surface, in the provider's native code
-          #   format. `auto` indicates the provider performs language detection.
+          #   format. `auto` indicates the provider performs language detection. For a
+          #   community engine's model that lists no languages, the array is empty: the engine
+          #   accepts any language code.
           #
           #   @return [Array<String>]
           required :languages, Telnyx::Internal::Type::ArrayOf[String]

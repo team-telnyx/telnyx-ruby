@@ -1,0 +1,21 @@
+module Telnyx
+  module Models
+    type community_stt_engine_model =
+      { name: String, supported_languages: ::Array[String] }
+
+    class CommunitySttEngineModel < Telnyx::Internal::Type::BaseModel
+      attr_accessor name: String
+
+      attr_reader supported_languages: ::Array[String]?
+
+      def supported_languages=: (::Array[String]) -> ::Array[String]
+
+      def initialize: (
+        name: String,
+        ?supported_languages: ::Array[String]
+      ) -> void
+
+      def to_hash: -> { name: String, supported_languages: ::Array[String] }
+    end
+  end
+end

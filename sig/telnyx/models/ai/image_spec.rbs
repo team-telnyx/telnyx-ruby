@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    module AI
+      type image_spec = { ref: String }
+
+      class ImageSpec < Telnyx::Internal::Type::BaseModel
+        attr_accessor ref: String
+
+        def initialize: (ref: String) -> void
+
+        def to_hash: -> { ref: String }
+      end
+    end
+  end
+end

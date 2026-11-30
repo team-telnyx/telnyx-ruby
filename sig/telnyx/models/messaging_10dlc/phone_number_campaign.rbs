@@ -8,6 +8,7 @@ module Telnyx
           phone_number: String,
           updated_at: String,
           assignment_status: Telnyx::Models::Messaging10dlc::PhoneNumberCampaign::assignment_status,
+          att_number_mapping_status: String,
           brand_id: String,
           failure_reasons: String,
           non_tmobile_number_mapping_status: String,
@@ -31,6 +32,10 @@ module Telnyx
         def assignment_status=: (
           Telnyx::Models::Messaging10dlc::PhoneNumberCampaign::assignment_status
         ) -> Telnyx::Models::Messaging10dlc::PhoneNumberCampaign::assignment_status
+
+        attr_reader att_number_mapping_status: String?
+
+        def att_number_mapping_status=: (String) -> String
 
         attr_reader brand_id: String?
 
@@ -66,6 +71,7 @@ module Telnyx
           phone_number: String,
           updated_at: String,
           ?assignment_status: Telnyx::Models::Messaging10dlc::PhoneNumberCampaign::assignment_status,
+          ?att_number_mapping_status: String,
           ?brand_id: String,
           ?failure_reasons: String,
           ?non_tmobile_number_mapping_status: String,
@@ -81,6 +87,7 @@ module Telnyx
           phone_number: String,
           updated_at: String,
           assignment_status: Telnyx::Models::Messaging10dlc::PhoneNumberCampaign::assignment_status,
+          att_number_mapping_status: String,
           brand_id: String,
           failure_reasons: String,
           non_tmobile_number_mapping_status: String,

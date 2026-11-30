@@ -1,0 +1,37 @@
+module Telnyx
+  module Resources
+    class AI
+      class Sandboxes
+        class Files
+          def create: (
+            String sandbox_id,
+            path: String,
+            body: Telnyx::Internal::file_input,
+            ?directory: bool,
+            ?idempotency_key: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AI::Sandboxes::FileCreateResponse
+
+          def list: (
+            String sandbox_id,
+            path: String,
+            ?list: bool,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::AI::Sandboxes::FileEntry]
+
+          def delete_all: (
+            String sandbox_id,
+            path: String,
+            ?recursive: bool,
+            ?idempotency_key: String,
+            ?request_options: Telnyx::request_opts
+          ) -> nil
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

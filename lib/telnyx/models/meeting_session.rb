@@ -185,7 +185,30 @@ module Telnyx
       #   @return [Time, nil]
       optional :remote_state_observed_at, Time
 
-      # @!method initialize(id:, account_id:, assistant:, assistant_state:, assistant_state_changed_at:, avatar:, avatar_state:, avatar_state_changed_at:, bot_name:, config:, created_at:, ended_at:, failure_reason:, join_at:, joined_at:, meeting_url:, metadata:, platform:, recording:, status:, status_detail:, updated_at:, webhook_url:, recording_export: nil, remote_state_observed_at: nil, provider: :telnyx)
+      # @!attribute title
+      #   Meeting title, or null when none is known. A title read from the meeting is
+      #   stored shortly after the bot joins, so it can be null on earlier reads.
+      #
+      #   @return [String, nil]
+      optional :title, String, nil?: true
+
+      # @!attribute title_source
+      #   Where `title` came from. `calendar` is the title of the calendar event the
+      #   session was scheduled from. `meeting` is the title the meeting showed the bot
+      #   after it joined, which can be a generic platform title. Null when `title` is
+      #   null.
+      #
+      #   @return [Symbol, Telnyx::Models::MeetingSession::TitleSource, nil]
+      optional :title_source, enum: -> { Telnyx::MeetingSession::TitleSource }, nil?: true
+
+      # @!attribute transcript_deleted_at
+      #   When the transcript was deleted with DELETE /meeting_sessions/{id}/transcript.
+      #   Present only after the transcript has been deleted.
+      #
+      #   @return [Time, nil]
+      optional :transcript_deleted_at, Time
+
+      # @!method initialize(id:, account_id:, assistant:, assistant_state:, assistant_state_changed_at:, avatar:, avatar_state:, avatar_state_changed_at:, bot_name:, config:, created_at:, ended_at:, failure_reason:, join_at:, joined_at:, meeting_url:, metadata:, platform:, recording:, status:, status_detail:, updated_at:, webhook_url:, recording_export: nil, remote_state_observed_at: nil, title: nil, title_source: nil, transcript_deleted_at: nil, provider: :telnyx)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::MeetingSession} for more details.
       #
@@ -242,6 +265,12 @@ module Telnyx
       #   @param recording_export [Telnyx::Models::MeetingSessionRecordingExport, nil] Customer Storage recording reference. Pending is not downloadable; exported mean
       #
       #   @param remote_state_observed_at [Time] Optional observation time on session list items. Retrieve the individual session
+      #
+      #   @param title [String, nil] Meeting title, or null when none is known. A title read from the meeting is stor
+      #
+      #   @param title_source [Symbol, Telnyx::Models::MeetingSession::TitleSource, nil] Where `title` came from. `calendar` is the title of the calendar event the sessi
+      #
+      #   @param transcript_deleted_at [Time] When the transcript was deleted with DELETE /meeting_sessions/{id}/transcript. P
       #
       #   @param provider [Symbol, :telnyx] Always telnyx.
 
@@ -366,11 +395,26 @@ module Telnyx
         optional :leave_policy, -> { Telnyx::MeetingSessionLeavePolicy }
 
         # @!attribute recording
-        #   Recording intent set at creation for Google Meet and Teams. Distinct from the
-        #   top-level recording field, which reports current activity.
+        #   Recording intent set at creation. Distinct from the top-level recording field,
+        #   which reports current activity.
         #
         #   @return [Boolean, nil]
         optional :recording, Telnyx::Internal::Type::Boolean
+
+        # @!attribute recording_retention
+        #   Automatic recording deletion policy set at creation. A days value is returned as
+        #   hours.
+        #
+        #   @return [Telnyx::Models::MeetingSession::Config::RecordingRetention::Hours, Telnyx::Models::MeetingSession::Config::RecordingRetention::DeleteAt, nil]
+        optional :recording_retention, union: -> { Telnyx::MeetingSession::Config::RecordingRetention }
+
+        # @!attribute recording_screenshare_participants
+        #   Non-default placement of participant video while a screen is shared. Omitted for
+        #   the default overlap behavior.
+        #
+        #   @return [Symbol, Telnyx::Models::MeetingSession::Config::RecordingScreenshareParticipants, nil]
+        optional :recording_screenshare_participants,
+                 enum: -> { Telnyx::MeetingSession::Config::RecordingScreenshareParticipants }
 
         # @!attribute recording_view
         #   Non-default recording layout. Omitted for the default speaker_view layout.
@@ -378,7 +422,7 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::MeetingSession::Config::RecordingView, nil]
         optional :recording_view, enum: -> { Telnyx::MeetingSession::Config::RecordingView }
 
-        # @!method initialize(barge_in:, chat_on_enter:, deepfake_detection:, speak_on_enter:, summarize_on_end:, voice:, leave_policy: nil, recording: nil, recording_view: nil)
+        # @!method initialize(barge_in:, chat_on_enter:, deepfake_detection:, speak_on_enter:, summarize_on_end:, voice:, leave_policy: nil, recording: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::MeetingSession::Config} for more details.
         #
@@ -396,7 +440,11 @@ module Telnyx
         #
         #   @param leave_policy [Telnyx::Models::MeetingSessionLeavePolicy] Automatic departure settings for Google Meet and Teams. Omitted fields use the d
         #
-        #   @param recording [Boolean] Recording intent set at creation for Google Meet and Teams. Distinct from the to
+        #   @param recording [Boolean] Recording intent set at creation. Distinct from the top-level recording field, w
+        #
+        #   @param recording_retention [Telnyx::Models::MeetingSession::Config::RecordingRetention::Hours, Telnyx::Models::MeetingSession::Config::RecordingRetention::DeleteAt] Automatic recording deletion policy set at creation. A days value is returned as
+        #
+        #   @param recording_screenshare_participants [Symbol, Telnyx::Models::MeetingSession::Config::RecordingScreenshareParticipants] Non-default placement of participant video while a screen is shared. Omitted for
         #
         #   @param recording_view [Symbol, Telnyx::Models::MeetingSession::Config::RecordingView] Non-default recording layout. Omitted for the default speaker_view layout.
 
@@ -419,6 +467,57 @@ module Telnyx
           #   @param video [Boolean]
         end
 
+        # Automatic recording deletion policy set at creation. A days value is returned as
+        # hours.
+        #
+        # @see Telnyx::Models::MeetingSession::Config#recording_retention
+        module RecordingRetention
+          extend Telnyx::Internal::Type::Union
+
+          variant -> { Telnyx::MeetingSession::Config::RecordingRetention::Hours }
+
+          variant -> { Telnyx::MeetingSession::Config::RecordingRetention::DeleteAt }
+
+          class Hours < Telnyx::Internal::Type::BaseModel
+            # @!attribute hours
+            #   Hours after the meeting session ends at which the recording is deleted.
+            #
+            #   @return [Integer]
+            required :hours, Integer
+
+            # @!method initialize(hours:)
+            #   @param hours [Integer] Hours after the meeting session ends at which the recording is deleted.
+          end
+
+          class DeleteAt < Telnyx::Internal::Type::BaseModel
+            # @!attribute delete_at
+            #   Instant at which the recording is deleted.
+            #
+            #   @return [Time]
+            required :delete_at, Time
+
+            # @!method initialize(delete_at:)
+            #   @param delete_at [Time] Instant at which the recording is deleted.
+          end
+
+          # @!method self.variants
+          #   @return [Array(Telnyx::Models::MeetingSession::Config::RecordingRetention::Hours, Telnyx::Models::MeetingSession::Config::RecordingRetention::DeleteAt)]
+        end
+
+        # Non-default placement of participant video while a screen is shared. Omitted for
+        # the default overlap behavior.
+        #
+        # @see Telnyx::Models::MeetingSession::Config#recording_screenshare_participants
+        module RecordingScreenshareParticipants
+          extend Telnyx::Internal::Type::Enum
+
+          BESIDE = :beside
+          HIDE = :hide
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
         # Non-default recording layout. Omitted for the default speaker_view layout.
         #
         # @see Telnyx::Models::MeetingSession::Config#recording_view
@@ -426,6 +525,8 @@ module Telnyx
           extend Telnyx::Internal::Type::Enum
 
           GALLERY_VIEW = :gallery_view
+          GALLERY_VIEW_V2 = :gallery_view_v2
+          AUDIO_ONLY = :audio_only
           SPEAKER_VIEW_NO_SIDEBAR = :speaker_view_no_sidebar
 
           # @!method self.values
@@ -468,6 +569,22 @@ module Telnyx
         ENDED = :ended
         FAILED = :failed
         ADMISSION_DENIED = :admission_denied
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Where `title` came from. `calendar` is the title of the calendar event the
+      # session was scheduled from. `meeting` is the title the meeting showed the bot
+      # after it joined, which can be a generic platform title. Null when `title` is
+      # null.
+      #
+      # @see Telnyx::Models::MeetingSession#title_source
+      module TitleSource
+        extend Telnyx::Internal::Type::Enum
+
+        CALENDAR = :calendar
+        MEETING = :meeting
 
         # @!method self.values
         #   @return [Array<Symbol>]

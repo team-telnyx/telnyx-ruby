@@ -200,6 +200,29 @@ module Telnyx
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Optional; defaults to
+      # from-transferee when omitted on creation. Only from-transferee and
+      # from-transferor are accepted; null and other values are rejected. This API
+      # provisions the preference; dialplan behavior is implemented separately.
+      sig do
+        returns(
+          T.nilable(
+            Telnyx::CredentialConnectionCreateParams::TransferCallerID::OrSymbol
+          )
+        )
+      end
+      attr_reader :transfer_caller_id
+
+      sig do
+        params(
+          transfer_caller_id:
+            Telnyx::CredentialConnectionCreateParams::TransferCallerID::OrSymbol
+        ).void
+      end
+      attr_writer :transfer_caller_id
+
       # Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
       # texml can only be set when the outbound object parameter call_parking_enabled is
       # included and set to true.
@@ -263,6 +286,8 @@ module Telnyx
           sip_uri_calling_preference:
             Telnyx::CredentialConnectionCreateParams::SipUriCallingPreference::OrSymbol,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::CredentialConnectionCreateParams::TransferCallerID::OrSymbol,
           webhook_api_version:
             Telnyx::CredentialConnectionCreateParams::WebhookAPIVersion::OrSymbol,
           webhook_event_failover_url: T.nilable(String),
@@ -344,6 +369,13 @@ module Telnyx
         sip_uri_calling_preference: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Optional; defaults to
+        # from-transferee when omitted on creation. Only from-transferee and
+        # from-transferor are accepted; null and other values are rejected. This API
+        # provisions the preference; dialplan behavior is implemented separately.
+        transfer_caller_id: nil,
         # Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
         # texml can only be set when the outbound object parameter call_parking_enabled is
         # included and set to true.
@@ -387,6 +419,8 @@ module Telnyx
             sip_uri_calling_preference:
               Telnyx::CredentialConnectionCreateParams::SipUriCallingPreference::OrSymbol,
             tags: T::Array[String],
+            transfer_caller_id:
+              Telnyx::CredentialConnectionCreateParams::TransferCallerID::OrSymbol,
             webhook_api_version:
               Telnyx::CredentialConnectionCreateParams::WebhookAPIVersion::OrSymbol,
             webhook_event_failover_url: T.nilable(String),
@@ -436,6 +470,46 @@ module Telnyx
           override.returns(
             T::Array[
               Telnyx::CredentialConnectionCreateParams::SipUriCallingPreference::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Optional; defaults to
+      # from-transferee when omitted on creation. Only from-transferee and
+      # from-transferor are accepted; null and other values are rejected. This API
+      # provisions the preference; dialplan behavior is implemented separately.
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(
+              Symbol,
+              Telnyx::CredentialConnectionCreateParams::TransferCallerID
+            )
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        FROM_TRANSFEREE =
+          T.let(
+            :"from-transferee",
+            Telnyx::CredentialConnectionCreateParams::TransferCallerID::TaggedSymbol
+          )
+        FROM_TRANSFEROR =
+          T.let(
+            :"from-transferor",
+            Telnyx::CredentialConnectionCreateParams::TransferCallerID::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::CredentialConnectionCreateParams::TransferCallerID::TaggedSymbol
             ]
           )
         end

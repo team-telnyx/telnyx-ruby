@@ -1,0 +1,114 @@
+module Telnyx
+  module Models
+    type update_community_stt_engine_request =
+      {
+        connect_timeout_ms: Integer,
+        contact_email: String?,
+        data_retention_policy_url: String?,
+        default_model: String,
+        documentation_url: String?,
+        fallback_engine: String?,
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        supported_encodings: ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding],
+        supported_sample_rates: ::Array[Integer],
+        visibility: Telnyx::Models::community_stt_engine_visibility,
+        websocket_url: String
+      }
+
+    class UpdateCommunitySttEngineRequest < Telnyx::Internal::Type::BaseModel
+      attr_reader connect_timeout_ms: Integer?
+
+      def connect_timeout_ms=: (Integer) -> Integer
+
+      attr_accessor contact_email: String?
+
+      attr_accessor data_retention_policy_url: String?
+
+      attr_reader default_model: String?
+
+      def default_model=: (String) -> String
+
+      attr_accessor documentation_url: String?
+
+      attr_accessor fallback_engine: String?
+
+      attr_reader models: ::Array[Telnyx::CommunitySttEngineModel]?
+
+      def models=: (
+        ::Array[Telnyx::CommunitySttEngineModel]
+      ) -> ::Array[Telnyx::CommunitySttEngineModel]
+
+      attr_reader name: String?
+
+      def name=: (String) -> String
+
+      attr_reader supported_encodings: ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding]?
+
+      def supported_encodings=: (
+        ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding]
+      ) -> ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding]
+
+      attr_reader supported_sample_rates: ::Array[Integer]?
+
+      def supported_sample_rates=: (::Array[Integer]) -> ::Array[Integer]
+
+      attr_reader visibility: Telnyx::Models::community_stt_engine_visibility?
+
+      def visibility=: (
+        Telnyx::Models::community_stt_engine_visibility
+      ) -> Telnyx::Models::community_stt_engine_visibility
+
+      attr_reader websocket_url: String?
+
+      def websocket_url=: (String) -> String
+
+      def initialize: (
+        ?connect_timeout_ms: Integer,
+        ?contact_email: String?,
+        ?data_retention_policy_url: String?,
+        ?default_model: String,
+        ?documentation_url: String?,
+        ?fallback_engine: String?,
+        ?models: ::Array[Telnyx::CommunitySttEngineModel],
+        ?name: String,
+        ?supported_encodings: ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding],
+        ?supported_sample_rates: ::Array[Integer],
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?websocket_url: String
+      ) -> void
+
+      def to_hash: -> {
+        connect_timeout_ms: Integer,
+        contact_email: String?,
+        data_retention_policy_url: String?,
+        default_model: String,
+        documentation_url: String?,
+        fallback_engine: String?,
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        supported_encodings: ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding],
+        supported_sample_rates: ::Array[Integer],
+        visibility: Telnyx::Models::community_stt_engine_visibility,
+        websocket_url: String
+      }
+
+      type supported_encoding =
+        :linear16 | :linear32 | :mulaw | :alaw | :opus | :amr_nb | :speex
+
+      module SupportedEncoding
+        extend Telnyx::Internal::Type::Enum
+
+        LINEAR16: :linear16
+        LINEAR32: :linear32
+        MULAW: :mulaw
+        ALAW: :alaw
+        OPUS: :opus
+        AMR_NB: :amr_nb
+        SPEEX: :speex
+
+        def self?.values: -> ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding]
+      end
+    end
+  end
+end

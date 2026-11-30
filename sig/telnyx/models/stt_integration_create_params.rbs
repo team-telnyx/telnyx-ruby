@@ -1,0 +1,118 @@
+module Telnyx
+  module Models
+    type stt_integration_create_params =
+      {
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        websocket_url: String,
+        connect_timeout_ms: Integer,
+        contact_email: String,
+        data_retention_policy_url: String,
+        default_model: String?,
+        documentation_url: String,
+        fallback_engine: String,
+        supported_encodings: ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding],
+        supported_sample_rates: ::Array[Integer],
+        visibility: Telnyx::Models::community_stt_engine_visibility
+      }
+      & Telnyx::Internal::Type::request_parameters
+
+    class SttIntegrationCreateParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      attr_accessor models: ::Array[Telnyx::CommunitySttEngineModel]
+
+      attr_accessor name: String
+
+      attr_accessor websocket_url: String
+
+      attr_reader connect_timeout_ms: Integer?
+
+      def connect_timeout_ms=: (Integer) -> Integer
+
+      attr_reader contact_email: String?
+
+      def contact_email=: (String) -> String
+
+      attr_reader data_retention_policy_url: String?
+
+      def data_retention_policy_url=: (String) -> String
+
+      attr_accessor default_model: String?
+
+      attr_reader documentation_url: String?
+
+      def documentation_url=: (String) -> String
+
+      attr_reader fallback_engine: String?
+
+      def fallback_engine=: (String) -> String
+
+      attr_reader supported_encodings: ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding]?
+
+      def supported_encodings=: (
+        ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding]
+      ) -> ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding]
+
+      attr_reader supported_sample_rates: ::Array[Integer]?
+
+      def supported_sample_rates=: (::Array[Integer]) -> ::Array[Integer]
+
+      attr_reader visibility: Telnyx::Models::community_stt_engine_visibility?
+
+      def visibility=: (
+        Telnyx::Models::community_stt_engine_visibility
+      ) -> Telnyx::Models::community_stt_engine_visibility
+
+      def initialize: (
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        websocket_url: String,
+        ?connect_timeout_ms: Integer,
+        ?contact_email: String,
+        ?data_retention_policy_url: String,
+        ?default_model: String?,
+        ?documentation_url: String,
+        ?fallback_engine: String,
+        ?supported_encodings: ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding],
+        ?supported_sample_rates: ::Array[Integer],
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?request_options: Telnyx::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        websocket_url: String,
+        connect_timeout_ms: Integer,
+        contact_email: String,
+        data_retention_policy_url: String,
+        default_model: String?,
+        documentation_url: String,
+        fallback_engine: String,
+        supported_encodings: ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding],
+        supported_sample_rates: ::Array[Integer],
+        visibility: Telnyx::Models::community_stt_engine_visibility,
+        request_options: Telnyx::RequestOptions
+      }
+
+      type supported_encoding =
+        :linear16 | :linear32 | :mulaw | :alaw | :opus | :amr_nb | :speex
+
+      module SupportedEncoding
+        extend Telnyx::Internal::Type::Enum
+
+        LINEAR16: :linear16
+        LINEAR32: :linear32
+        MULAW: :mulaw
+        ALAW: :alaw
+        OPUS: :opus
+        AMR_NB: :amr_nb
+        SPEEX: :speex
+
+        def self?.values: -> ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding]
+      end
+    end
+  end
+end

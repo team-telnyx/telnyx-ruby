@@ -14,21 +14,32 @@ module Telnyx
           )
         end
 
-      # Filter to entries for a specific STT provider. The enum mirrors the providers
-      # advertised across the speech-to-text spec (including `google` and `telnyx`,
-      # which are accepted as WebSocket transcription engines). A provider that has no
-      # models currently registered for any service type will return an empty `data`
-      # array rather than an error.
+      # Filter to entries for a specific STT provider: a built-in provider, or the name
+      # of a community STT engine your organization can use. The built-in values mirror
+      # the providers advertised across the speech-to-text spec (including `google` and
+      # `telnyx`, which are accepted as WebSocket transcription engines). A provider
+      # that has no models currently registered for any service type, or a name that
+      # matches no engine you can use, returns an empty `data` array rather than an
+      # error.
       sig do
         returns(
-          T.nilable(Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol)
+          T.nilable(
+            T.any(
+              Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol,
+              String
+            )
+          )
         )
       end
       attr_reader :provider
 
       sig do
         params(
-          provider: Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol
+          provider:
+            T.any(
+              Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol,
+              String
+            )
         ).void
       end
       attr_writer :provider
@@ -47,17 +58,23 @@ module Telnyx
 
       sig do
         params(
-          provider: Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol,
+          provider:
+            T.any(
+              Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol,
+              String
+            ),
           service_type: Telnyx::SttServiceType::OrSymbol,
           request_options: Telnyx::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
       def self.new(
-        # Filter to entries for a specific STT provider. The enum mirrors the providers
-        # advertised across the speech-to-text spec (including `google` and `telnyx`,
-        # which are accepted as WebSocket transcription engines). A provider that has no
-        # models currently registered for any service type will return an empty `data`
-        # array rather than an error.
+        # Filter to entries for a specific STT provider: a built-in provider, or the name
+        # of a community STT engine your organization can use. The built-in values mirror
+        # the providers advertised across the speech-to-text spec (including `google` and
+        # `telnyx`, which are accepted as WebSocket transcription engines). A provider
+        # that has no models currently registered for any service type, or a name that
+        # matches no engine you can use, returns an empty `data` array rather than an
+        # error.
         provider: nil,
         # Filter to entries that support the given service type. For backward
         # compatibility with the values that briefly shipped before the product-aligned
@@ -74,7 +91,10 @@ module Telnyx
         override.returns(
           {
             provider:
-              Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol,
+              T.any(
+                Telnyx::SpeechToTextListProvidersParams::Provider::OrSymbol,
+                String
+              ),
             service_type: Telnyx::SttServiceType::OrSymbol,
             request_options: Telnyx::RequestOptions
           }
@@ -83,13 +103,33 @@ module Telnyx
       def to_hash
       end
 
-      # Filter to entries for a specific STT provider. The enum mirrors the providers
-      # advertised across the speech-to-text spec (including `google` and `telnyx`,
-      # which are accepted as WebSocket transcription engines). A provider that has no
-      # models currently registered for any service type will return an empty `data`
-      # array rather than an error.
+      # Filter to entries for a specific STT provider: a built-in provider, or the name
+      # of a community STT engine your organization can use. The built-in values mirror
+      # the providers advertised across the speech-to-text spec (including `google` and
+      # `telnyx`, which are accepted as WebSocket transcription engines). A provider
+      # that has no models currently registered for any service type, or a name that
+      # matches no engine you can use, returns an empty `data` array rather than an
+      # error.
       module Provider
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        Variants =
+          T.type_alias do
+            T.any(
+              Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol,
+              String
+            )
+          end
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::SpeechToTextListProvidersParams::Provider::Variants
+            ]
+          )
+        end
+        def self.variants
+        end
 
         TaggedSymbol =
           T.type_alias do
@@ -162,16 +202,6 @@ module Telnyx
             :telnyx,
             Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol
           )
-
-        sig do
-          override.returns(
-            T::Array[
-              Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol
-            ]
-          )
-        end
-        def self.values
-        end
       end
     end
   end

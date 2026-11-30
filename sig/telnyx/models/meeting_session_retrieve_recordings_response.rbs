@@ -3,7 +3,8 @@ module Telnyx
     type meeting_session_retrieve_recordings_response =
       {
         data: ::Array[Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Data],
-        recording_export: Telnyx::MeetingSessionRecordingExport?
+        recording_export: Telnyx::MeetingSessionRecordingExport?,
+        retention: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
       }
 
     class MeetingSessionRetrieveRecordingsResponse < Telnyx::Internal::Type::BaseModel
@@ -11,14 +12,22 @@ module Telnyx
 
       attr_accessor recording_export: Telnyx::MeetingSessionRecordingExport?
 
+      attr_reader retention: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention?
+
+      def retention=: (
+        Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
+      ) -> Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
+
       def initialize: (
         data: ::Array[Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Data],
-        ?recording_export: Telnyx::MeetingSessionRecordingExport?
+        ?recording_export: Telnyx::MeetingSessionRecordingExport?,
+        ?retention: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
       ) -> void
 
       def to_hash: -> {
         data: ::Array[Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Data],
-        recording_export: Telnyx::MeetingSessionRecordingExport?
+        recording_export: Telnyx::MeetingSessionRecordingExport?,
+        retention: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
       }
 
       type data = { expires_at: Time?, type: String, url: String }
@@ -33,6 +42,53 @@ module Telnyx
         def initialize: (expires_at: Time?, type: String, url: String) -> void
 
         def to_hash: -> { expires_at: Time?, type: String, url: String }
+      end
+
+      type retention =
+        {
+          delete_after: Time?,
+          deleted_at: Time?,
+          status: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::status,
+          failure_reason: String
+        }
+
+      class Retention < Telnyx::Internal::Type::BaseModel
+        attr_accessor delete_after: Time?
+
+        attr_accessor deleted_at: Time?
+
+        attr_accessor status: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::status
+
+        attr_reader failure_reason: String?
+
+        def failure_reason=: (String) -> String
+
+        def initialize: (
+          delete_after: Time?,
+          deleted_at: Time?,
+          status: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::status,
+          ?failure_reason: String
+        ) -> void
+
+        def to_hash: -> {
+          delete_after: Time?,
+          deleted_at: Time?,
+          status: Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::status,
+          failure_reason: String
+        }
+
+        type status = :scheduled | :deleted | :skipped | :failed
+
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          SCHEDULED: :scheduled
+          DELETED: :deleted
+          SKIPPED: :skipped
+          FAILED: :failed
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::status]
+        end
       end
     end
   end

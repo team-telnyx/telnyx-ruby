@@ -8,14 +8,16 @@ module Telnyx
       include Telnyx::Internal::Type::RequestParameters
 
       # @!attribute provider
-      #   Filter to entries for a specific STT provider. The enum mirrors the providers
-      #   advertised across the speech-to-text spec (including `google` and `telnyx`,
-      #   which are accepted as WebSocket transcription engines). A provider that has no
-      #   models currently registered for any service type will return an empty `data`
-      #   array rather than an error.
+      #   Filter to entries for a specific STT provider: a built-in provider, or the name
+      #   of a community STT engine your organization can use. The built-in values mirror
+      #   the providers advertised across the speech-to-text spec (including `google` and
+      #   `telnyx`, which are accepted as WebSocket transcription engines). A provider
+      #   that has no models currently registered for any service type, or a name that
+      #   matches no engine you can use, returns an empty `data` array rather than an
+      #   error.
       #
-      #   @return [Symbol, Telnyx::Models::SpeechToTextListProvidersParams::Provider, nil]
-      optional :provider, enum: -> { Telnyx::SpeechToTextListProvidersParams::Provider }
+      #   @return [Symbol, String, Telnyx::Models::SpeechToTextListProvidersParams::Provider, nil]
+      optional :provider, union: -> { Telnyx::SpeechToTextListProvidersParams::Provider }
 
       # @!attribute service_type
       #   Filter to entries that support the given service type. For backward
@@ -32,19 +34,59 @@ module Telnyx
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::SpeechToTextListProvidersParams} for more details.
       #
-      #   @param provider [Symbol, Telnyx::Models::SpeechToTextListProvidersParams::Provider] Filter to entries for a specific STT provider. The enum mirrors the providers ad
+      #   @param provider [Symbol, String, Telnyx::Models::SpeechToTextListProvidersParams::Provider] Filter to entries for a specific STT provider: a built-in provider, or the name
       #
       #   @param service_type [Symbol, Telnyx::Models::SttServiceType] Filter to entries that support the given service type. For backward compatibilit
       #
       #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 
-      # Filter to entries for a specific STT provider. The enum mirrors the providers
-      # advertised across the speech-to-text spec (including `google` and `telnyx`,
-      # which are accepted as WebSocket transcription engines). A provider that has no
-      # models currently registered for any service type will return an empty `data`
-      # array rather than an error.
+      # Filter to entries for a specific STT provider: a built-in provider, or the name
+      # of a community STT engine your organization can use. The built-in values mirror
+      # the providers advertised across the speech-to-text spec (including `google` and
+      # `telnyx`, which are accepted as WebSocket transcription engines). A provider
+      # that has no models currently registered for any service type, or a name that
+      # matches no engine you can use, returns an empty `data` array rather than an
+      # error.
       module Provider
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::DEEPGRAM }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::SPEECHMATICS }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::ASSEMBLYAI }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::XAI }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::SONIOX }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::PARAKEET }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::HUMAIN }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::RESON8 }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::COHERE }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::AZURE }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::OPENAI }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::GOOGLE }
+
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::TELNYX }
+
+        # The registered name of a community STT engine.
+        variant String
+
+        # @!method self.variants
+        #   @return [Array(Symbol, String)]
+
+        define_sorbet_constant!(:Variants) do
+          T.type_alias { T.any(Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol, String) }
+        end
+
+        # @!group
 
         DEEPGRAM = :deepgram
         SPEECHMATICS = :speechmatics
@@ -60,8 +102,7 @@ module Telnyx
         GOOGLE = :google
         TELNYX = :telnyx
 
-        # @!method self.values
-        #   @return [Array<Symbol>]
+        # @!endgroup
       end
     end
   end

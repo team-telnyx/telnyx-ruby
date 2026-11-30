@@ -1,0 +1,46 @@
+module Telnyx
+  module Resources
+    class AI
+      class Sandboxes
+        class Execs
+          attr_reader stdin: Telnyx::Resources::AI::Sandboxes::Execs::Stdin
+
+          def create: (
+            String sandbox_id,
+            command: ::Array[String],
+            ?env: ::Hash[Symbol, String],
+            ?timeout: Integer?,
+            ?workdir: String?,
+            ?idempotency_key: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::AI::Sandboxes::ExecRespData
+
+          def retrieve: (
+            String exec_id,
+            sandbox_id: String,
+            ?wait: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::AI::Sandboxes::ExecRespData
+
+          def list: (
+            String sandbox_id,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?status: ::Array[Telnyx::Models::AI::Sandboxes::exec_status],
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::AI::Sandboxes::Exec]
+
+          def kill: (
+            String exec_id,
+            sandbox_id: String,
+            ?signal: Telnyx::Models::AI::Sandboxes::ExecKillParams::signal,
+            ?idempotency_key: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::AI::Sandboxes::ExecRespData
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

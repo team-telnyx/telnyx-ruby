@@ -1,0 +1,24 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Actions
+        def retrieve: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::Iam::ActionRetrieveResponse
+
+        def list: (
+          ?filter_path: String,
+          ?filter_path_contains: String,
+          ?filter_product_id: String,
+          ?filter_search: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::IamAction]
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

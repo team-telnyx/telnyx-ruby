@@ -5,6 +5,10 @@ module Telnyx
     class MessagingProfiles
       # Opt-Out Management
       class AutorespConfigs
+        # Some parameter documentations has been truncated, see
+        # {Telnyx::Models::MessagingProfiles::AutorespConfigCreateParams} for more
+        # details.
+        #
         # Creates an auto-response rule on the specified messaging profile. Matching
         # inbound messages trigger the configured response.
         #
@@ -12,13 +16,13 @@ module Telnyx
         #
         # @param profile_id [String] Unique identifier of the profile.
         #
-        # @param country_code [String]
+        # @param country_code [String] ISO 3166-1 alpha-2 code of the sender's country the rule applies to, or `*` for
         #
-        # @param keywords [Array<String>]
+        # @param keywords [Array<String>] Keywords that trigger this rule, 1 to 20 characters each. Matching ignores case
         #
-        # @param op [Symbol, Telnyx::Models::MessagingProfiles::AutoRespConfigCreate::Op]
+        # @param op [Symbol, Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema::Op] What a matching inbound message does: `stop` opts the sender out (creates a bloc
         #
-        # @param resp_text [String]
+        # @param resp_text [String] Reply sent to the sender when the rule matches.
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -64,6 +68,10 @@ module Telnyx
           )
         end
 
+        # Some parameter documentations has been truncated, see
+        # {Telnyx::Models::MessagingProfiles::AutorespConfigUpdateParams} for more
+        # details.
+        #
         # Replaces the configuration of the specified auto-response rule.
         #
         # @overload update(autoresp_cfg_id, profile_id:, country_code:, keywords:, op:, resp_text: nil, request_options: {})
@@ -72,13 +80,13 @@ module Telnyx
         #
         # @param profile_id [String] Path param: Unique identifier of the profile.
         #
-        # @param country_code [String] Body param
+        # @param country_code [String] Body param: ISO 3166-1 alpha-2 code of the sender's country the rule applies to,
         #
-        # @param keywords [Array<String>] Body param
+        # @param keywords [Array<String>] Body param: Keywords that trigger this rule, 1 to 20 characters each. Matching i
         #
-        # @param op [Symbol, Telnyx::Models::MessagingProfiles::AutoRespConfigCreate::Op] Body param
+        # @param op [Symbol, Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema::Op] Body param: What a matching inbound message does: `stop` opts the sender out (cr
         #
-        # @param resp_text [String] Body param
+        # @param resp_text [String] Body param: Reply sent to the sender when the rule matches.
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #

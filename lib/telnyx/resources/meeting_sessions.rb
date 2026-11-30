@@ -30,7 +30,7 @@ module Telnyx
       # and a failed lookup with 503 `assistant_lookup_unavailable`; no bot is created
       # in any of these cases.
       #
-      # @overload create(meeting_url:, assistant: nil, barge_in: nil, bot_name: nil, camera_image: nil, chat_on_enter: nil, idempotency_key: nil, join_at: nil, leave_policy: nil, metadata: nil, recording: nil, recording_export: nil, recording_view: nil, speak_on_enter: nil, summarize_on_end: nil, voice: nil, webhook_url: nil, request_options: {})
+      # @overload create(meeting_url:, assistant: nil, barge_in: nil, bot_name: nil, camera_image: nil, chat_on_enter: nil, idempotency_key: nil, join_at: nil, leave_policy: nil, metadata: nil, recording: nil, recording_export: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil, speak_on_enter: nil, summarize_on_end: nil, voice: nil, webhook_url: nil, request_options: {})
       #
       # @param meeting_url [String] The meeting URL the bot should join.
       #
@@ -38,7 +38,7 @@ module Telnyx
       #
       # @param barge_in [Boolean] When enabled, a human participant `speech_on` event interrupts and stops the cur
       #
-      # @param bot_name [String] Display name for the bot in the meeting. Defaults to "Meeting Bot".
+      # @param bot_name [String] Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain
       #
       # @param camera_image [Telnyx::Models::MeetingSessionCreateParams::CameraImage::MeetingSessionCameraImageBase64Source, Telnyx::Models::MeetingSessionCreateParams::CameraImage::MeetingSessionCameraImageURLSource] Not supported for Google Meet and Teams joins (422 unsupported_capability). Writ
       #
@@ -52,11 +52,15 @@ module Telnyx
       #
       # @param metadata [Hash{Symbol=>Object}] Arbitrary key-value metadata attached to the session. The serialized JSON repres
       #
-      # @param recording [Boolean] Google Meet and Teams only. Defaults to true when recording_export is supplied a
+      # @param recording [Boolean] Google Meet and Teams: defaults to true when recording_export is supplied and fa
       #
       # @param recording_export [Telnyx::Models::MeetingSessionRecordingDestination] Customer-owned Telnyx Storage destination for recording exports. Uses the authen
       #
-      # @param recording_view [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingView] Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted a
+      # @param recording_retention [Telnyx::Models::MeetingSessionCreateParams::RecordingRetention::Hours, Telnyx::Models::MeetingSessionCreateParams::RecordingRetention::Days, Telnyx::Models::MeetingSessionCreateParams::RecordingRetention::DeleteAt] Deletes the recording automatically. Supply exactly one of hours, days, or delet
+      #
+      # @param recording_screenshare_participants [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingScreenshareParticipants] Where participant video goes in the recording while a screen is shared, on Googl
+      #
+      # @param recording_view [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingView] Recording layout while nobody is sharing a screen. Defaults to speaker_view. gal
       #
       # @param speak_on_enter [String] Text the bot speaks after joining. Available for sessions without a digital avat
       #
@@ -103,6 +107,9 @@ module Telnyx
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Telnyx::Models::MeetingSessionUpdateParams} for more details.
+      #
       # Updates mutable properties of a meeting session. Only sessions in the scheduled
       # state can be updated; any other state returns 409 with the invalid_state error
       # code. All request fields are optional, and an empty object is a valid no-op
@@ -115,7 +122,7 @@ module Telnyx
       #
       # @param id [String] Unique identifier for the meeting session.
       #
-      # @param bot_name [String] Updated display name for the bot.
+      # @param bot_name [String] Updated display name for the bot. Must contain at least one non-whitespace chara
       #
       # @param join_at [Time] ISO-8601 timestamp for the bot to join. May be updated to reschedule.
       #
@@ -212,6 +219,37 @@ module Telnyx
         )
       end
 
+      # Irreversibly deletes the transcript of a meeting session: every transcript
+      # segment, and the transcript.segment entries in the session's event history. The
+      # session must have reached a terminal status and its transcript must be finalized
+      # (transcript.completed emitted); otherwise the request returns 409 invalid_state.
+      # A session that ended before the bot joined returns 200 with nothing to delete.
+      # The call is idempotent: repeating it returns 200 with the original
+      # transcript_deleted_at and segments_deleted 0. Afterwards the session carries
+      # transcript_deleted_at, a transcript.deleted event is emitted, GET
+      # /meeting_sessions/{id}/transcript returns an empty list, and POST
+      # /meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts
+      # generated before the deletion, webhook payloads already delivered, and
+      # recordings are not deleted. A missing or foreign session returns 404.
+      #
+      # @overload delete_transcript(id, request_options: {})
+      #
+      # @param id [String] Unique identifier for the meeting session.
+      #
+      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Telnyx::Models::MeetingSessionDeleteTranscriptResponse]
+      #
+      # @see Telnyx::Models::MeetingSessionDeleteTranscriptParams
+      def delete_transcript(id, params = {})
+        @client.request(
+          method: :delete,
+          path: ["meeting_sessions/%1$s/transcript", id],
+          model: Telnyx::Models::MeetingSessionDeleteTranscriptResponse,
+          options: params[:request_options]
+        )
+      end
+
       # Returns stored events ordered by ascending `seq`. To continue, pass the last
       # returned item's `seq` as `after`. An empty page means no later stored events
       # existed at read time; this operation returns no separate next-page cursor.
@@ -242,6 +280,30 @@ module Telnyx
         )
       end
 
+      # Returns the meeting title and timing for a session, a participant list with one
+      # entry per participant ID, and the ordered join and leave events. Available while
+      # the meeting is live and after it has ended. The bot itself is not listed, and
+      # the transcript is not included. `participants[].id` matches `participant_id` on
+      # transcript segments.
+      #
+      # @overload retrieve_meeting(id, request_options: {})
+      #
+      # @param id [String] Unique identifier for the meeting session.
+      #
+      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Telnyx::Models::MeetingSessionRetrieveMeetingResponse]
+      #
+      # @see Telnyx::Models::MeetingSessionRetrieveMeetingParams
+      def retrieve_meeting(id, params = {})
+        @client.request(
+          method: :get,
+          path: ["meeting_sessions/%1$s/meeting", id],
+          model: Telnyx::Models::MeetingSessionRetrieveMeetingResponse,
+          options: params[:request_options]
+        )
+      end
+
       # Retrieve recording export status. Customer Storage exports include
       # recording_export with the bucket, region, key and pending/exported/failed
       # status, or null when no reference is available. The data array is empty for
@@ -250,7 +312,10 @@ module Telnyx
       # held by the Meeting service continue returning temporary download links in data
       # through this same endpoint and session ID. Those recordings do not require
       # Storage setup or migration. Refresh this endpoint when a link expires. Select
-      # the download method from the returned fields, not the platform alone.
+      # the download method from the returned fields, not the platform alone. Sessions
+      # created with recording_retention also return a retention object with the
+      # automatic deletion state. recording_export keeps reporting exported after the
+      # recording has been deleted; read retention.status.
       #
       # @overload retrieve_recordings(id, request_options: {})
       #
@@ -277,7 +342,9 @@ module Telnyx
       # maximum 1000. Continue with after=meta.next_after. On an empty page,
       # meta.next_after preserves a positive supplied after cursor, or is null when no
       # positive cursor was supplied. wait_seconds holds an empty read for up to 25
-      # seconds; a timeout still returns 200.
+      # seconds; a timeout still returns 200. After the transcript has been deleted,
+      # this operation returns 200 with an empty list. Each segment carries
+      # `participant_id`, the ID of the participant who spoke.
       #
       # @overload retrieve_transcript(id, after: nil, limit: nil, wait_seconds: nil, request_options: {})
       #

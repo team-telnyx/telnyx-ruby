@@ -1,0 +1,108 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox_create_params =
+        {
+          gpu: Telnyx::AI::GPUSpec,
+          image: Telnyx::AI::ImageSpec,
+          block_network: bool,
+          cidr_allowlist: ::Array[String]?,
+          command: ::Array[String]?,
+          env: ::Hash[Symbol, String],
+          idle_timeout: Integer?,
+          log_bucket: String?,
+          name: String?,
+          queue_timeout: Integer,
+          readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          tags: ::Hash[Symbol, String],
+          timeout: Integer?,
+          workdir: String?,
+          idempotency_key: String
+        }
+        & Telnyx::Internal::Type::request_parameters
+
+      class SandboxCreateParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_accessor gpu: Telnyx::AI::GPUSpec
+
+        attr_accessor image: Telnyx::AI::ImageSpec
+
+        attr_reader block_network: bool?
+
+        def block_network=: (bool) -> bool
+
+        attr_accessor cidr_allowlist: ::Array[String]?
+
+        attr_accessor command: ::Array[String]?
+
+        attr_reader env: ::Hash[Symbol, String]?
+
+        def env=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+        attr_accessor idle_timeout: Integer?
+
+        attr_accessor log_bucket: String?
+
+        attr_accessor name: String?
+
+        attr_reader queue_timeout: Integer?
+
+        def queue_timeout=: (Integer) -> Integer
+
+        attr_accessor readiness_probe: Telnyx::Models::AI::readiness_probe?
+
+        attr_reader tags: ::Hash[Symbol, String]?
+
+        def tags=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
+
+        attr_accessor timeout: Integer?
+
+        attr_accessor workdir: String?
+
+        attr_reader idempotency_key: String?
+
+        def idempotency_key=: (String) -> String
+
+        def initialize: (
+          gpu: Telnyx::AI::GPUSpec,
+          image: Telnyx::AI::ImageSpec,
+          ?block_network: bool,
+          ?cidr_allowlist: ::Array[String]?,
+          ?command: ::Array[String]?,
+          ?env: ::Hash[Symbol, String],
+          ?idle_timeout: Integer?,
+          ?log_bucket: String?,
+          ?name: String?,
+          ?queue_timeout: Integer,
+          ?readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ?tags: ::Hash[Symbol, String],
+          ?timeout: Integer?,
+          ?workdir: String?,
+          ?idempotency_key: String,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          gpu: Telnyx::AI::GPUSpec,
+          image: Telnyx::AI::ImageSpec,
+          block_network: bool,
+          cidr_allowlist: ::Array[String]?,
+          command: ::Array[String]?,
+          env: ::Hash[Symbol, String],
+          idle_timeout: Integer?,
+          log_bucket: String?,
+          name: String?,
+          queue_timeout: Integer,
+          readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          tags: ::Hash[Symbol, String],
+          timeout: Integer?,
+          workdir: String?,
+          idempotency_key: String,
+          request_options: Telnyx::RequestOptions
+        }
+      end
+    end
+  end
+end

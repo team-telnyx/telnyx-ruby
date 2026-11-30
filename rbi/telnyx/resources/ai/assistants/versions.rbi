@@ -107,9 +107,9 @@ module Telnyx
             # to leave the assistant's agents unchanged; send an empty array to remove them
             # all.
             a2a_agents: nil,
-            # Body param: **Beta:** Configuration for the Telnyx open-source avatar provider.
-            # Use a stock avatar or an organization-owned custom avatar returned by the
-            # Avatars API. Discover the available stock catalog with GET /v2/ai/avatars and
+            # Body param: Configuration for the Telnyx open-source avatar provider. Use a
+            # stock avatar or an organization-owned custom avatar returned by the Avatars API.
+            # Discover the available stock catalog with GET /v2/ai/avatars and
             # filter[avatar_type]=stock; follow meta.total_pages to load every page.
             avatar_settings: nil,
             # Body param: Conversation flow as supplied by API clients (create / update).
@@ -124,7 +124,7 @@ module Telnyx
             # a delegation and waits. On the chat completion route the frontend keeps a single
             # `delegate` tool that returns immediately, so the conversation carries on while
             # the backend works. Either way the backend's answer is spoken as commentary or
-            # kept as silent context, depending on `speak_results`. Beta feature.
+            # kept as silent context, depending on `speak_results`.
             delegation_settings: nil,
             # Body param
             description: nil,
@@ -202,7 +202,7 @@ module Telnyx
             # it to execute final tool calls such as sending a summary or updating a record
             # via webhook or function tools. Integration and MCP server tools are not
             # available post-conversation; call-control tools (e.g. hangup, transfer) are also
-            # unavailable. Beta feature.
+            # unavailable.
             post_conversation_settings: nil,
             # Body param
             privacy_settings: nil,
@@ -239,7 +239,7 @@ module Telnyx
             # host, and accepts messages injected back into the conversation. Telnyx opens the
             # connection as a client, once per conversation. Delivery is best effort
             # throughout: while the connection is down events are dropped rather than queued,
-            # and no socket failure is ever allowed to affect the call. Beta feature.
+            # and no socket failure is ever allowed to affect the call.
             websocket_settings: nil,
             # Body param: Configuration settings for the assistant's web widget.
             widget_settings: nil,

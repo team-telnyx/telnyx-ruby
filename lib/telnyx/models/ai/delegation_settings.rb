@@ -77,7 +77,7 @@ module Telnyx
         #   and waits. On the chat completion route the frontend keeps a single `delegate`
         #   tool that returns immediately, so the conversation carries on while the backend
         #   works. Either way the backend's answer is spoken as commentary or kept as silent
-        #   context, depending on `speak_results`. Beta feature.
+        #   context, depending on `speak_results`.
         #
         #   @param enabled [Boolean] Whether the assistant delegates work to a backend model. Defaults to `true`: a G
         #

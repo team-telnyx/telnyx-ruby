@@ -4,13 +4,13 @@ module Telnyx
   module Resources
     class AI
       class Typesafe
-        # Beta API for evaluating shared context with typed questions and structured
-        # answers using Flash or Pro.
+        # API for evaluating shared context with typed questions and structured answers
+        # using Flash or Pro.
         class V1
           # Some parameter documentations has been truncated, see
           # {Telnyx::Models::AI::Typesafe::V1SystemoneParams} for more details.
           #
-          # **Beta API.** Choose telnyx/decision-flash for the lowest cost and latency, or
+          # Choose telnyx/decision-flash for the lowest cost and latency, or
           # telnyx/decision-pro for decisions that require long context, including inputs
           # beyond Jev’s 32k per-decision limit. Omitted model defaults to
           # telnyx/decision-flash.

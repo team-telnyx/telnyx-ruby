@@ -14,7 +14,8 @@ module Telnyx
             )
           end
 
-        # Hosted signup ID
+        # Hosted signup ID. Not a signup session ID. Telnyx returns it as
+        # `hosted_signup_id` on the signup session the URL produces.
         sig { returns(T.nilable(String)) }
         attr_reader :id
 
@@ -94,7 +95,8 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
-          # Hosted signup ID
+          # Hosted signup ID. Not a signup session ID. Telnyx returns it as
+          # `hosted_signup_id` on the signup session the URL produces.
           id: nil,
           # Meta App ID the hosted signup onboards customers into
           app_id: nil,

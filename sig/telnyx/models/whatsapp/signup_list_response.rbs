@@ -6,6 +6,7 @@ module Telnyx
           created_at: Time,
           customer_id: String,
           errors: ::Array[String],
+          hosted_signup_id: String,
           record_type: Telnyx::Models::Whatsapp::SignupListResponse::record_type,
           session_id: String,
           state: Telnyx::Models::Whatsapp::SignupListResponse::state,
@@ -27,6 +28,10 @@ module Telnyx
         attr_reader errors: ::Array[String]?
 
         def errors=: (::Array[String]) -> ::Array[String]
+
+        attr_reader hosted_signup_id: String?
+
+        def hosted_signup_id=: (String) -> String
 
         attr_reader record_type: Telnyx::Models::Whatsapp::SignupListResponse::record_type?
 
@@ -66,6 +71,7 @@ module Telnyx
           ?created_at: Time,
           ?customer_id: String,
           ?errors: ::Array[String],
+          ?hosted_signup_id: String,
           ?record_type: Telnyx::Models::Whatsapp::SignupListResponse::record_type,
           ?session_id: String,
           ?state: Telnyx::Models::Whatsapp::SignupListResponse::state,
@@ -79,6 +85,7 @@ module Telnyx
           created_at: Time,
           customer_id: String,
           errors: ::Array[String],
+          hosted_signup_id: String,
           record_type: Telnyx::Models::Whatsapp::SignupListResponse::record_type,
           session_id: String,
           state: Telnyx::Models::Whatsapp::SignupListResponse::state,

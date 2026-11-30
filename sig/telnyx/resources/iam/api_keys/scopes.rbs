@@ -1,0 +1,39 @@
+module Telnyx
+  module Resources
+    class Iam
+      class APIKeys
+        class Scopes
+          def create: (
+            String id,
+            actions: ::Array[String],
+            ?effect: Telnyx::Models::Iam::APIKeys::ScopeCreateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::APIKeys::IamAPIKeyScopeResponse
+
+          def update: (
+            String scope_id,
+            id: String,
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::APIKeys::ScopeUpdateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::APIKeys::IamAPIKeyScopeResponse
+
+          def list: (
+            String id,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::APIKeys::IamAPIKeyScope]
+
+          def delete: (
+            String scope_id,
+            id: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::APIKeys::IamAPIKeyScopeResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

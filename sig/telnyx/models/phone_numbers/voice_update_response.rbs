@@ -2,21 +2,21 @@ module Telnyx
   module Models
     module PhoneNumbers
       type voice_update_response =
-        { data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings }
+        { data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings }
 
       class VoiceUpdateResponse < Telnyx::Internal::Type::BaseModel
-        attr_reader data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings?
+        attr_reader data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings?
 
         def data=: (
-          Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings
-        ) -> Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings
+          Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
+        ) -> Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
 
         def initialize: (
-          ?data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings
+          ?data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
         ) -> void
 
         def to_hash: -> {
-          data: Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings
+          data: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
         }
       end
     end

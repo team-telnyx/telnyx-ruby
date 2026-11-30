@@ -74,6 +74,7 @@ module Telnyx
           | :"xai/grok-stt"
           | :"soniox/stt-rt-v4"
           | :"soniox/stt-rt-v5"
+          | :"soniox/stt-rt-v6"
           | :"nvidia/parakeet-v3"
           | :"omi-health/omi-med-stt-v1"
           | :"humain/realtime"
@@ -82,9 +83,12 @@ module Telnyx
           | :"telnyx/basira"
           | :"distil-whisper/distil-large-v2"
           | :"openai/whisper-large-v3-turbo"
+          | String
 
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Telnyx::Models::AI::TranscriptionSettings::model]
 
           DEEPGRAM_FLUX: :"deepgram/flux"
           DEEPGRAM_NOVA_3: :"deepgram/nova-3"
@@ -98,6 +102,7 @@ module Telnyx
           XAI_GROK_STT: :"xai/grok-stt"
           SONIOX_STT_RT_V4: :"soniox/stt-rt-v4"
           SONIOX_STT_RT_V5: :"soniox/stt-rt-v5"
+          SONIOX_STT_RT_V6: :"soniox/stt-rt-v6"
           NVIDIA_PARAKEET_V3: :"nvidia/parakeet-v3"
           OMI_HEALTH_OMI_MED_STT_V1: :"omi-health/omi-med-stt-v1"
           HUMAIN_REALTIME: :"humain/realtime"
@@ -106,8 +111,6 @@ module Telnyx
           TELNYX_BASIRA: :"telnyx/basira"
           DISTIL_WHISPER_DISTIL_LARGE_V2: :"distil-whisper/distil-large-v2"
           OPENAI_WHISPER_LARGE_V3_TURBO: :"openai/whisper-large-v3-turbo"
-
-          def self?.values: -> ::Array[Telnyx::Models::AI::TranscriptionSettings::model]
         end
       end
     end

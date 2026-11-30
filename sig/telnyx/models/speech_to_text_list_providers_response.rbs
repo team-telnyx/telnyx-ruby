@@ -23,6 +23,7 @@ module Telnyx
 
       type data =
         {
+          community: bool,
           hosted: bool,
           model: String,
           provider: String,
@@ -30,6 +31,8 @@ module Telnyx
         }
 
       class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor community: bool
+
         attr_accessor hosted: bool
 
         attr_accessor model: String
@@ -39,6 +42,7 @@ module Telnyx
         attr_accessor service_types: ::Array[Telnyx::Models::SpeechToTextListProvidersResponse::Data::ServiceType]
 
         def initialize: (
+          community: bool,
           hosted: bool,
           model: String,
           provider: String,
@@ -46,6 +50,7 @@ module Telnyx
         ) -> void
 
         def to_hash: -> {
+          community: bool,
           hosted: bool,
           model: String,
           provider: String,

@@ -34,6 +34,7 @@ module Telnyx
         send_normalized_timestamps: bool,
         tags: ::Array[String],
         third_party_control_enabled: bool,
+        transfer_caller_id: Telnyx::Models::FqdnConnection::transfer_caller_id,
         transport_protocol: Telnyx::Models::transport_protocol,
         txt_name: String,
         txt_ttl: Integer,
@@ -177,6 +178,12 @@ module Telnyx
 
       def third_party_control_enabled=: (bool) -> bool
 
+      attr_reader transfer_caller_id: Telnyx::Models::FqdnConnection::transfer_caller_id?
+
+      def transfer_caller_id=: (
+        Telnyx::Models::FqdnConnection::transfer_caller_id
+      ) -> Telnyx::Models::FqdnConnection::transfer_caller_id
+
       attr_reader transport_protocol: Telnyx::Models::transport_protocol?
 
       def transport_protocol=: (
@@ -250,6 +257,7 @@ module Telnyx
         ?send_normalized_timestamps: bool,
         ?tags: ::Array[String],
         ?third_party_control_enabled: bool,
+        ?transfer_caller_id: Telnyx::Models::FqdnConnection::transfer_caller_id,
         ?transport_protocol: Telnyx::Models::transport_protocol,
         ?txt_name: String,
         ?txt_ttl: Integer,
@@ -295,6 +303,7 @@ module Telnyx
         send_normalized_timestamps: bool,
         tags: ::Array[String],
         third_party_control_enabled: bool,
+        transfer_caller_id: Telnyx::Models::FqdnConnection::transfer_caller_id,
         transport_protocol: Telnyx::Models::transport_protocol,
         txt_name: String,
         txt_ttl: Integer,
@@ -306,6 +315,17 @@ module Telnyx
         webhook_event_url: String,
         webhook_timeout_secs: Integer?
       }
+
+      type transfer_caller_id = :"from-transferee" | :"from-transferor"
+
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        FROM_TRANSFEREE: :"from-transferee"
+        FROM_TRANSFEROR: :"from-transferor"
+
+        def self?.values: -> ::Array[Telnyx::Models::FqdnConnection::transfer_caller_id]
+      end
     end
   end
 end

@@ -172,6 +172,14 @@ module Telnyx
           sig { params(errors: T::Array[String]).void }
           attr_writer :errors
 
+          # ID of the hosted signup URL that produced the session. Omitted for sessions not
+          # started from a hosted signup URL.
+          sig { returns(T.nilable(String)) }
+          attr_reader :hosted_signup_id
+
+          sig { params(hosted_signup_id: String).void }
+          attr_writer :hosted_signup_id
+
           # Phone numbers found on the WABA. Omitted for standard sessions started with a
           # phone_number_id, and for sessions that fail before Telnyx fetches the numbers.
           sig { returns(T.nilable(T::Array[String])) }
@@ -189,6 +197,7 @@ module Telnyx
                 Telnyx::WhatsappWabaAddedWebhookEvent::Data::Payload::Status::OrSymbol,
               waba_id: String,
               errors: T::Array[String],
+              hosted_signup_id: String,
               phone_numbers: T::Array[String]
             ).returns(T.attached_class)
           end
@@ -202,6 +211,9 @@ module Telnyx
             waba_id:,
             # Errors recorded during provisioning.
             errors: nil,
+            # ID of the hosted signup URL that produced the session. Omitted for sessions not
+            # started from a hosted signup URL.
+            hosted_signup_id: nil,
             # Phone numbers found on the WABA. Omitted for standard sessions started with a
             # phone_number_id, and for sessions that fail before Telnyx fetches the numbers.
             phone_numbers: nil
@@ -218,6 +230,7 @@ module Telnyx
                   Telnyx::WhatsappWabaAddedWebhookEvent::Data::Payload::Status::TaggedSymbol,
                 waba_id: String,
                 errors: T::Array[String],
+                hosted_signup_id: String,
                 phone_numbers: T::Array[String]
               }
             )

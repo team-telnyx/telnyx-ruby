@@ -5,6 +5,7 @@ module Telnyx
         class ExternalVetting
           def list: (
             String brand_id,
+            ?vetting_status: ::Array[Telnyx::Models::Messaging10dlc::Brand::ExternalVettingListParams::vetting_status],
             ?request_options: Telnyx::request_opts
           ) -> Telnyx::Models::Messaging10dlc::Brand::external_vetting_list_response
 
@@ -14,14 +15,14 @@ module Telnyx
             vetting_id: String,
             ?vetting_token: String,
             ?request_options: Telnyx::request_opts
-          ) -> Telnyx::Messaging10dlc::Brand::BrandExternalVetting
+          ) -> Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc
 
           def order: (
             String brand_id,
             evp_id: String,
             vetting_class: String,
             ?request_options: Telnyx::request_opts
-          ) -> Telnyx::Messaging10dlc::Brand::BrandExternalVetting
+          ) -> Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc
 
           def initialize: (client: Telnyx::Client) -> void
         end

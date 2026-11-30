@@ -1,0 +1,111 @@
+module Telnyx
+  module Models
+    type ai_retrieve_sandbox_gpu_types_response =
+      {
+        data: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data],
+        meta: Telnyx::SandboxesMeta
+      }
+
+    class AIRetrieveSandboxGPUTypesResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data]
+
+      attr_accessor meta: Telnyx::SandboxesMeta
+
+      def initialize: (
+        data: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data],
+        meta: Telnyx::SandboxesMeta
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data],
+        meta: Telnyx::SandboxesMeta
+      }
+
+      type data =
+        {
+          allowed_counts: ::Array[Integer],
+          cpu: Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::CPU,
+          disk_gib: Telnyx::IntRange,
+          memory_mib: Telnyx::IntRange,
+          prices: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price]?,
+          root_disk_gib: Integer,
+          type: String
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor allowed_counts: ::Array[Integer]
+
+        attr_accessor cpu: Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::CPU
+
+        attr_accessor disk_gib: Telnyx::IntRange
+
+        attr_accessor memory_mib: Telnyx::IntRange
+
+        attr_accessor prices: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price]?
+
+        attr_accessor root_disk_gib: Integer
+
+        attr_accessor type: String
+
+        def initialize: (
+          allowed_counts: ::Array[Integer],
+          cpu: Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::CPU,
+          disk_gib: Telnyx::IntRange,
+          memory_mib: Telnyx::IntRange,
+          prices: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price]?,
+          root_disk_gib: Integer,
+          type: String
+        ) -> void
+
+        def to_hash: -> {
+          allowed_counts: ::Array[Integer],
+          cpu: Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::CPU,
+          disk_gib: Telnyx::IntRange,
+          memory_mib: Telnyx::IntRange,
+          prices: ::Array[Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price]?,
+          root_disk_gib: Integer,
+          type: String
+        }
+
+        type cpu = { default: Float, max: Float }
+
+        class CPU < Telnyx::Internal::Type::BaseModel
+          attr_accessor default: Float
+
+          attr_accessor max: Float
+
+          def initialize: (default: Float, max: Float) -> void
+
+          def to_hash: -> { default: Float, max: Float }
+        end
+
+        type price =
+          { amount: String, currency: String, sku: String, unit: String }
+
+        class Price < Telnyx::Internal::Type::BaseModel
+          attr_accessor amount: String
+
+          attr_accessor currency: String
+
+          attr_accessor sku: String
+
+          attr_accessor unit: String
+
+          def initialize: (
+            amount: String,
+            currency: String,
+            sku: String,
+            unit: String
+          ) -> void
+
+          def to_hash: -> {
+            amount: String,
+            currency: String,
+            sku: String,
+            unit: String
+          }
+        end
+      end
+    end
+  end
+end

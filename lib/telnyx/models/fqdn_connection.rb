@@ -223,6 +223,17 @@ module Telnyx
       #   @return [Boolean, nil]
       optional :third_party_control_enabled, Telnyx::Internal::Type::Boolean
 
+      # @!attribute transfer_caller_id
+      #   Selects the caller ID presented to the destination of a SIP REFER transfer:
+      #   from-transferee uses the number of the party being transferred, from-transferor
+      #   the number of the party initiating the transfer. Defaults to from-transferee and
+      #   returns the saved value. Only from-transferee and from-transferor are accepted;
+      #   null and other values are rejected. This API provisions the preference; dialplan
+      #   behavior is implemented separately.
+      #
+      #   @return [Symbol, Telnyx::Models::FqdnConnection::TransferCallerID, nil]
+      optional :transfer_caller_id, enum: -> { Telnyx::FqdnConnection::TransferCallerID }
+
       # @!attribute transport_protocol
       #   One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
       #   FQDN authentication.
@@ -286,7 +297,7 @@ module Telnyx
       #   @return [Integer, nil]
       optional :webhook_timeout_secs, Integer, nil?: true
 
-      # @!method initialize(connection_name:, id: nil, active: nil, adjust_dtmf_timestamp: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_enabled: nil, call_cost_in_webhooks: nil, conversation_persistence: nil, created_at: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, ignore_dtmf_duration: nil, ignore_mark_bit: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, microsoft_teams_sbc: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, password: nil, record_type: nil, rtcp_settings: nil, rtp_pass_codecs_on_stream_change: nil, send_normalized_timestamps: nil, tags: nil, third_party_control_enabled: nil, transport_protocol: nil, txt_name: nil, txt_ttl: nil, txt_value: nil, updated_at: nil, user_name: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil)
+      # @!method initialize(connection_name:, id: nil, active: nil, adjust_dtmf_timestamp: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_enabled: nil, call_cost_in_webhooks: nil, conversation_persistence: nil, created_at: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, ignore_dtmf_duration: nil, ignore_mark_bit: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, microsoft_teams_sbc: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, password: nil, record_type: nil, rtcp_settings: nil, rtp_pass_codecs_on_stream_change: nil, send_normalized_timestamps: nil, tags: nil, third_party_control_enabled: nil, transfer_caller_id: nil, transport_protocol: nil, txt_name: nil, txt_ttl: nil, txt_value: nil, updated_at: nil, user_name: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::FqdnConnection} for more details.
       #
@@ -354,6 +365,8 @@ module Telnyx
       #
       #   @param third_party_control_enabled [Boolean] Indicates whether third-party control is enabled.
       #
+      #   @param transfer_caller_id [Symbol, Telnyx::Models::FqdnConnection::TransferCallerID] Selects the caller ID presented to the destination of a SIP REFER transfer: from
+      #
       #   @param transport_protocol [Symbol, Telnyx::Models::TransportProtocol] One of UDP, TLS, or TCP. Applies only to connections with IP authentication or F
       #
       #   @param txt_name [String] The name for the TXT record associated with the FQDN connection.
@@ -373,6 +386,24 @@ module Telnyx
       #   @param webhook_event_url [String] The URL where webhooks related to this connection will be sent. Must include a s
       #
       #   @param webhook_timeout_secs [Integer, nil] Specifies how many seconds to wait before timing out a webhook.
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Defaults to from-transferee and
+      # returns the saved value. Only from-transferee and from-transferor are accepted;
+      # null and other values are rejected. This API provisions the preference; dialplan
+      # behavior is implemented separately.
+      #
+      # @see Telnyx::Models::FqdnConnection#transfer_caller_id
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        FROM_TRANSFEREE = :"from-transferee"
+        FROM_TRANSFEROR = :"from-transferor"
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
     end
   end
 end

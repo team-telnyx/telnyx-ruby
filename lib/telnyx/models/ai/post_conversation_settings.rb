@@ -21,7 +21,7 @@ module Telnyx
         #   execute final tool calls such as sending a summary or updating a record via
         #   webhook or function tools. Integration and MCP server tools are not available
         #   post-conversation; call-control tools (e.g. hangup, transfer) are also
-        #   unavailable. Beta feature.
+        #   unavailable.
         #
         #   @param enabled [Boolean] Whether post-conversation processing is enabled. When true, the assistant will b
       end

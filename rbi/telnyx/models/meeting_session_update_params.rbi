@@ -14,7 +14,8 @@ module Telnyx
       sig { returns(String) }
       attr_accessor :id
 
-      # Updated display name for the bot.
+      # Updated display name for the bot. Must contain at least one non-whitespace
+      # character.
       sig { returns(T.nilable(String)) }
       attr_reader :bot_name
 
@@ -38,7 +39,8 @@ module Telnyx
       end
       def self.new(
         id:,
-        # Updated display name for the bot.
+        # Updated display name for the bot. Must contain at least one non-whitespace
+        # character.
         bot_name: nil,
         # ISO-8601 timestamp for the bot to join. May be updated to reschedule.
         join_at: nil,

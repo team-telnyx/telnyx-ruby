@@ -1,0 +1,40 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Roles
+        attr_reader statements: Telnyx::Resources::Iam::Roles::Statements
+
+        def create: (
+          name: String,
+          ?description: String?,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamRoleResponse
+
+        def retrieve: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamRoleResponse
+
+        def update: (
+          String id,
+          ?description: String?,
+          ?name: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamRoleResponse
+
+        def list: (
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::IamRole]
+
+        def delete: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamRoleResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

@@ -1,0 +1,21 @@
+module Telnyx
+  module Resources
+    class Iam
+      class ServiceAccounts
+        class Actions
+          def disable: (
+            String id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::IamServiceAccountResponse
+
+          def enable: (
+            String id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::IamServiceAccountResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

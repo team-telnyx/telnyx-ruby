@@ -1,0 +1,75 @@
+module Telnyx
+  module Models
+    module Iam
+      module APIKeys
+        type iam_api_key_scope =
+          {
+            id: String,
+            actions: ::Array[String],
+            api_key_id: String,
+            created_at: Time,
+            effect: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::effect,
+            record_type: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::record_type,
+            updated_at: Time
+          }
+
+        class IamAPIKeyScope < Telnyx::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor actions: ::Array[String]
+
+          attr_accessor api_key_id: String
+
+          attr_accessor created_at: Time
+
+          attr_accessor effect: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::effect
+
+          attr_accessor record_type: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::record_type
+
+          attr_accessor updated_at: Time
+
+          def initialize: (
+            id: String,
+            actions: ::Array[String],
+            api_key_id: String,
+            created_at: Time,
+            effect: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::effect,
+            record_type: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::record_type,
+            updated_at: Time
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            actions: ::Array[String],
+            api_key_id: String,
+            created_at: Time,
+            effect: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::effect,
+            record_type: Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::record_type,
+            updated_at: Time
+          }
+
+          type effect = :allow | :deny
+
+          module Effect
+            extend Telnyx::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::effect]
+          end
+
+          type record_type = :api_key_scope
+
+          module RecordType
+            extend Telnyx::Internal::Type::Enum
+
+            API_KEY_SCOPE: :api_key_scope
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::APIKeys::IamAPIKeyScope::record_type]
+          end
+        end
+      end
+    end
+  end
+end

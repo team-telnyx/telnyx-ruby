@@ -6,6 +6,7 @@ module Telnyx
           ?filter_created_at_gte: Time,
           ?filter_created_at_lte: Time,
           ?filter_customer_id: String,
+          ?filter_hosted_signup_id: String,
           ?filter_waba_id: String,
           ?page_number: Integer,
           ?page_size: Integer,

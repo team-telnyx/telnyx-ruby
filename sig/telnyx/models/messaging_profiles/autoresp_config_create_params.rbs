@@ -4,7 +4,7 @@ module Telnyx
       type autoresp_config_create_params =
         { profile_id: String } & Telnyx::Internal::Type::request_parameters
 
-      class AutorespConfigCreateParams < Telnyx::Models::MessagingProfiles::AutoRespConfigCreate
+      class AutorespConfigCreateParams < Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema
         extend Telnyx::Internal::Type::RequestParameters::Converter
         include Telnyx::Internal::Type::RequestParameters
 

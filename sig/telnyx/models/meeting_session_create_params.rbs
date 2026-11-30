@@ -14,6 +14,8 @@ module Telnyx
         metadata: ::Hash[Symbol, top],
         recording: bool,
         recording_export: Telnyx::MeetingSessionRecordingDestination,
+        recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
+        recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
         speak_on_enter: String,
         summarize_on_end: bool,
@@ -80,6 +82,18 @@ module Telnyx
         Telnyx::MeetingSessionRecordingDestination
       ) -> Telnyx::MeetingSessionRecordingDestination
 
+      attr_reader recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention?
+
+      def recording_retention=: (
+        Telnyx::Models::MeetingSessionCreateParams::recording_retention
+      ) -> Telnyx::Models::MeetingSessionCreateParams::recording_retention
+
+      attr_reader recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants?
+
+      def recording_screenshare_participants=: (
+        Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants
+      ) -> Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants
+
       attr_reader recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view?
 
       def recording_view=: (
@@ -115,6 +129,8 @@ module Telnyx
         ?metadata: ::Hash[Symbol, top],
         ?recording: bool,
         ?recording_export: Telnyx::MeetingSessionRecordingDestination,
+        ?recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
+        ?recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         ?recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
         ?speak_on_enter: String,
         ?summarize_on_end: bool,
@@ -136,6 +152,8 @@ module Telnyx
         metadata: ::Hash[Symbol, top],
         recording: bool,
         recording_export: Telnyx::MeetingSessionRecordingDestination,
+        recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
+        recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
         speak_on_enter: String,
         summarize_on_end: bool,
@@ -240,14 +258,73 @@ module Telnyx
         def self?.variants: -> ::Array[Telnyx::Models::MeetingSessionCreateParams::camera_image]
       end
 
+      type recording_retention =
+        Telnyx::MeetingSessionCreateParams::RecordingRetention::Hours
+        | Telnyx::MeetingSessionCreateParams::RecordingRetention::Days
+        | Telnyx::MeetingSessionCreateParams::RecordingRetention::DeleteAt
+
+      module RecordingRetention
+        extend Telnyx::Internal::Type::Union
+
+        type hours = { hours: Integer }
+
+        class Hours < Telnyx::Internal::Type::BaseModel
+          attr_accessor hours: Integer
+
+          def initialize: (hours: Integer) -> void
+
+          def to_hash: -> { hours: Integer }
+        end
+
+        type days = { days: Integer }
+
+        class Days < Telnyx::Internal::Type::BaseModel
+          attr_accessor days: Integer
+
+          def initialize: (days: Integer) -> void
+
+          def to_hash: -> { days: Integer }
+        end
+
+        type delete_at = { delete_at: Time }
+
+        class DeleteAt < Telnyx::Internal::Type::BaseModel
+          attr_accessor delete_at: Time
+
+          def initialize: (delete_at: Time) -> void
+
+          def to_hash: -> { delete_at: Time }
+        end
+
+        def self?.variants: -> ::Array[Telnyx::Models::MeetingSessionCreateParams::recording_retention]
+      end
+
+      type recording_screenshare_participants = :overlap | :beside | :hide
+
+      module RecordingScreenshareParticipants
+        extend Telnyx::Internal::Type::Enum
+
+        OVERLAP: :overlap
+        BESIDE: :beside
+        HIDE: :hide
+
+        def self?.values: -> ::Array[Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants]
+      end
+
       type recording_view =
-        :speaker_view | :gallery_view | :speaker_view_no_sidebar
+        :speaker_view
+        | :gallery_view
+        | :gallery_view_v2
+        | :audio_only
+        | :speaker_view_no_sidebar
 
       module RecordingView
         extend Telnyx::Internal::Type::Enum
 
         SPEAKER_VIEW: :speaker_view
         GALLERY_VIEW: :gallery_view
+        GALLERY_VIEW_V2: :gallery_view_v2
+        AUDIO_ONLY: :audio_only
         SPEAKER_VIEW_NO_SIDEBAR: :speaker_view_no_sidebar
 
         def self?.values: -> ::Array[Telnyx::Models::MeetingSessionCreateParams::recording_view]

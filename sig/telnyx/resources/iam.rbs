@@ -1,0 +1,50 @@
+module Telnyx
+  module Resources
+    class Iam
+      attr_reader actions: Telnyx::Resources::Iam::Actions
+
+      attr_reader api_keys: Telnyx::Resources::Iam::APIKeys
+
+      attr_reader grants: Telnyx::Resources::Iam::Grants
+
+      attr_reader roles: Telnyx::Resources::Iam::Roles
+
+      attr_reader service_accounts: Telnyx::Resources::Iam::ServiceAccounts
+
+      attr_reader settings: Telnyx::Resources::Iam::Settings
+
+      def explain: (
+        action: String,
+        principal_id: String,
+        principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::IamExplainResponse
+
+      def retrieve_access_logs: (
+        ?end_time: Time,
+        ?filter_action: ::Array[String],
+        ?filter_cred_id: ::Array[String],
+        ?filter_decision_reason: ::Array[String],
+        ?filter_decision: Telnyx::Models::IamRetrieveAccessLogsParams::filter_decision,
+        ?filter_request_id: ::Array[String],
+        ?filter_role_id: ::Array[String],
+        ?filter_service_account_id: ::Array[String],
+        ?filter_user_id: ::Array[String],
+        ?page_after: String,
+        ?page_size: Integer,
+        ?start_time: Time,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::IamRetrieveAccessLogsResponse
+
+      def simulate: (
+        principal_id: String,
+        principal_type: Telnyx::Models::IamSimulateParams::principal_type,
+        requests: ::Array[Telnyx::IamSimulateParams::Request],
+        with_role_ids: ::Array[String],
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::IamSimulateResponse
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

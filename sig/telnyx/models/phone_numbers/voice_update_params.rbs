@@ -4,7 +4,7 @@ module Telnyx
       type voice_update_params =
         { id: String } & Telnyx::Internal::Type::request_parameters
 
-      class VoiceUpdateParams < Telnyx::Models::PhoneNumbers::UpdateVoiceSettings
+      class VoiceUpdateParams < Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest
         extend Telnyx::Internal::Type::RequestParameters::Converter
         include Telnyx::Internal::Type::RequestParameters
 

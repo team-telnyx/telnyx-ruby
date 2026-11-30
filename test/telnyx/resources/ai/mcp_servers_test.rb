@@ -20,7 +20,8 @@ class Telnyx::Test::Resources::AI::McpServersTest < Telnyx::Test::ResourceTest
         type: String,
         url: String,
         allowed_tools: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
-        api_key_ref: String | nil
+        api_key_ref: String | nil,
+        store_fields_as_variables: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::AI::McpStoreFieldMapping]) | nil
       }
     end
   end
@@ -42,7 +43,8 @@ class Telnyx::Test::Resources::AI::McpServersTest < Telnyx::Test::ResourceTest
         type: String,
         url: String,
         allowed_tools: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
-        api_key_ref: String | nil
+        api_key_ref: String | nil,
+        store_fields_as_variables: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::AI::McpStoreFieldMapping]) | nil
       }
     end
   end
@@ -64,7 +66,8 @@ class Telnyx::Test::Resources::AI::McpServersTest < Telnyx::Test::ResourceTest
         type: String,
         url: String,
         allowed_tools: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
-        api_key_ref: String | nil
+        api_key_ref: String | nil,
+        store_fields_as_variables: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::AI::McpStoreFieldMapping]) | nil
       }
     end
   end
@@ -93,7 +96,8 @@ class Telnyx::Test::Resources::AI::McpServersTest < Telnyx::Test::ResourceTest
         type: String,
         url: String,
         allowed_tools: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
-        api_key_ref: String | nil
+        api_key_ref: String | nil,
+        store_fields_as_variables: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::AI::McpStoreFieldMapping]) | nil
       }
     end
   end

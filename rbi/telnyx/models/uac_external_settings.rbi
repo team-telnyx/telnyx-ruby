@@ -47,6 +47,24 @@ module Telnyx
       sig { params(proxy: String).void }
       attr_writer :proxy
 
+      # Controls media encryption for calls from Telnyx to the external PBX. auto
+      # follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always
+      # requires SRTP on any transport. never uses plain RTP on any transport, including
+      # TLS. This does not change SIP signaling transport or PBX-to-Telnyx media
+      # behavior. Omit on update to preserve the saved value; send auto to restore
+      # transport-based behavior. Null and values outside the enum are rejected.
+      sig do
+        returns(T.nilable(Telnyx::UacExternalSettings::SecureMedia::OrSymbol))
+      end
+      attr_reader :secure_media
+
+      sig do
+        params(
+          secure_media: Telnyx::UacExternalSettings::SecureMedia::OrSymbol
+        ).void
+      end
+      attr_writer :secure_media
+
       # The transport protocol used for SIP signaling when communicating with the
       # external SIP peer. One of UDP, TLS, or TCP.
       sig do
@@ -78,6 +96,7 @@ module Telnyx
           outbound_proxy: T.nilable(String),
           password: String,
           proxy: String,
+          secure_media: Telnyx::UacExternalSettings::SecureMedia::OrSymbol,
           transport:
             T.nilable(Telnyx::UacExternalSettings::Transport::OrSymbol),
           user_agent: T.nilable(String),
@@ -106,6 +125,13 @@ module Telnyx
         # The SIP proxy address of the external SIP peer used for registrations and
         # outbound call routing.
         proxy: nil,
+        # Controls media encryption for calls from Telnyx to the external PBX. auto
+        # follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always
+        # requires SRTP on any transport. never uses plain RTP on any transport, including
+        # TLS. This does not change SIP signaling transport or PBX-to-Telnyx media
+        # behavior. Omit on update to preserve the saved value; send auto to restore
+        # transport-based behavior. Null and values outside the enum are rejected.
+        secure_media: nil,
         # The transport protocol used for SIP signaling when communicating with the
         # external SIP peer. One of UDP, TLS, or TCP.
         transport: nil,
@@ -128,6 +154,7 @@ module Telnyx
             outbound_proxy: T.nilable(String),
             password: String,
             proxy: String,
+            secure_media: Telnyx::UacExternalSettings::SecureMedia::OrSymbol,
             transport:
               T.nilable(Telnyx::UacExternalSettings::Transport::OrSymbol),
             user_agent: T.nilable(String),
@@ -136,6 +163,37 @@ module Telnyx
         )
       end
       def to_hash
+      end
+
+      # Controls media encryption for calls from Telnyx to the external PBX. auto
+      # follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always
+      # requires SRTP on any transport. never uses plain RTP on any transport, including
+      # TLS. This does not change SIP signaling transport or PBX-to-Telnyx media
+      # behavior. Omit on update to preserve the saved value; send auto to restore
+      # transport-based behavior. Null and values outside the enum are rejected.
+      module SecureMedia
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::UacExternalSettings::SecureMedia)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        AUTO =
+          T.let(:auto, Telnyx::UacExternalSettings::SecureMedia::TaggedSymbol)
+        ALWAYS =
+          T.let(:always, Telnyx::UacExternalSettings::SecureMedia::TaggedSymbol)
+        NEVER =
+          T.let(:never, Telnyx::UacExternalSettings::SecureMedia::TaggedSymbol)
+
+        sig do
+          override.returns(
+            T::Array[Telnyx::UacExternalSettings::SecureMedia::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
       end
 
       # The transport protocol used for SIP signaling when communicating with the

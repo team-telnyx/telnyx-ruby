@@ -1,0 +1,38 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type exec_retrieve_params =
+          { sandbox_id: String, exec_id: String, wait: Integer }
+          & Telnyx::Internal::Type::request_parameters
+
+        class ExecRetrieveParams < Telnyx::Internal::Type::BaseModel
+          extend Telnyx::Internal::Type::RequestParameters::Converter
+          include Telnyx::Internal::Type::RequestParameters
+
+          attr_accessor sandbox_id: String
+
+          attr_accessor exec_id: String
+
+          attr_reader wait: Integer?
+
+          def wait=: (Integer) -> Integer
+
+          def initialize: (
+            sandbox_id: String,
+            exec_id: String,
+            ?wait: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            sandbox_id: String,
+            exec_id: String,
+            wait: Integer,
+            request_options: Telnyx::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

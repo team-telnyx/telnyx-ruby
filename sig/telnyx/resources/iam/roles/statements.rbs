@@ -1,0 +1,39 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Roles
+        class Statements
+          def create: (
+            String role_id,
+            actions: ::Array[String],
+            ?effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::Roles::IamRoleStatementResponse
+
+          def update: (
+            String statement_id,
+            role_id: String,
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::Roles::IamRoleStatementResponse
+
+          def list: (
+            String role_id,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::Roles::IamRoleStatement]
+
+          def delete: (
+            String statement_id,
+            role_id: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::Roles::IamRoleStatementResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

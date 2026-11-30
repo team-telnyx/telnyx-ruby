@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    class IamGrantResponse = Iam::IamGrantResponse
+
+    module Iam
+      type iam_grant_response = { data: Telnyx::Iam::IamGrant }
+
+      class IamGrantResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::Iam::IamGrant
+
+        def initialize: (data: Telnyx::Iam::IamGrant) -> void
+
+        def to_hash: -> { data: Telnyx::Iam::IamGrant }
+      end
+    end
+  end
+end

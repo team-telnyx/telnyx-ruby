@@ -6,7 +6,7 @@ module Telnyx
           String profile_id,
           country_code: String,
           keywords: ::Array[String],
-          op: Telnyx::Models::MessagingProfiles::AutoRespConfigCreate::op,
+          op: Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema::op,
           ?resp_text: String,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::MessagingProfiles::AutoRespConfigResponse
@@ -22,7 +22,7 @@ module Telnyx
           profile_id: String,
           country_code: String,
           keywords: ::Array[String],
-          op: Telnyx::Models::MessagingProfiles::AutoRespConfigCreate::op,
+          op: Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema::op,
           ?resp_text: String,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::MessagingProfiles::AutoRespConfigResponse

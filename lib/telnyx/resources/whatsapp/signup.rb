@@ -8,13 +8,15 @@ module Telnyx
         # `FAILURE`, newest first. Use the `errors` of a failed session to see why
         # provisioning stopped.
         #
-        # @overload list(filter_created_at_gte: nil, filter_created_at_lte: nil, filter_customer_id: nil, filter_waba_id: nil, page_number: nil, page_size: nil, request_options: {})
+        # @overload list(filter_created_at_gte: nil, filter_created_at_lte: nil, filter_customer_id: nil, filter_hosted_signup_id: nil, filter_waba_id: nil, page_number: nil, page_size: nil, request_options: {})
         #
         # @param filter_created_at_gte [Time] Return sessions created at or after this time (RFC 3339)
         #
         # @param filter_created_at_lte [Time] Return sessions created at or before this time (RFC 3339)
         #
         # @param filter_customer_id [String] Filter by the tech provider customer reference
+        #
+        # @param filter_hosted_signup_id [String] Filter by the hosted signup ID that produced the session
         #
         # @param filter_waba_id [String] Filter by Meta WABA ID
         #
@@ -37,6 +39,7 @@ module Telnyx
               filter_created_at_gte: "filter[created_at][gte]",
               filter_created_at_lte: "filter[created_at][lte]",
               filter_customer_id: "filter[customer_id]",
+              filter_hosted_signup_id: "filter[hosted_signup_id]",
               filter_waba_id: "filter[waba_id]",
               page_number: "page[number]",
               page_size: "page[size]"

@@ -3,7 +3,7 @@
 module Telnyx
   module Models
     module MessagingProfiles
-      class AutorespConfigCreateParams < Telnyx::Models::MessagingProfiles::AutoRespConfigCreate
+      class AutorespConfigCreateParams < Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema
         extend Telnyx::Internal::Type::RequestParameters::Converter
         include Telnyx::Internal::Type::RequestParameters
 

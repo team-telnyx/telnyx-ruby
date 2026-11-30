@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    type dns_forward_zone = { forwarders: ::Array[String], zone: String }
+
+    class DNSForwardZone < Telnyx::Internal::Type::BaseModel
+      attr_accessor forwarders: ::Array[String]
+
+      attr_accessor zone: String
+
+      def initialize: (forwarders: ::Array[String], zone: String) -> void
+
+      def to_hash: -> { forwarders: ::Array[String], zone: String }
+    end
+  end
+end

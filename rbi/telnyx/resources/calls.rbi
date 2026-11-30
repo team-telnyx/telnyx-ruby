@@ -66,6 +66,7 @@ module Telnyx
           dialogflow_config: Telnyx::DialogflowConfig::OrHash,
           diversion: String,
           enable_dialogflow: T::Boolean,
+          enable_reconnect: T::Boolean,
           from_display_name: String,
           link_to: String,
           media_encryption: Telnyx::CallDialParams::MediaEncryption::OrSymbol,
@@ -79,6 +80,8 @@ module Telnyx
           record_custom_file_name: String,
           record_format: Telnyx::CallDialParams::RecordFormat::OrSymbol,
           record_max_length: Integer,
+          record_redaction:
+            T::Array[Telnyx::CallDialParams::RecordRedaction::OrSymbol],
           record_timeout_secs: Integer,
           record_track: Telnyx::CallDialParams::RecordTrack::OrSymbol,
           record_trim: Telnyx::CallDialParams::RecordTrim::OrSymbol,
@@ -230,6 +233,15 @@ module Telnyx
         diversion: nil,
         # Enables Dialogflow for the current call. The default value is false.
         enable_dialogflow: nil,
+        # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+        # unexpectedly. A reconnect uses the same `stream_url`, including its query
+        # string, and the same authentication token. Telnyx currently makes up to 4
+        # connection attempts per disconnect, over several seconds. If the connection
+        # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+        # continues. When `false`, a disconnect ends the stream; if streaming had already
+        # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+        # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+        enable_reconnect: nil,
         # The `from_display_name` string to be used as the caller id name (SIP From
         # Display Name) presented to the destination (`to` number). The string should have
         # a maximum of 128 characters, containing only letters, numbers, spaces, and
@@ -277,6 +289,13 @@ module Telnyx
         # specified. The minimum value is 0. The maximum value is 43200. The default value
         # is 0 (infinite).
         record_max_length: nil,
+        # Applies to the recording started with `record`. Silences spoken details of the
+        # given kinds in the recording: `pci` (card number, expiry date, security code),
+        # `pii` (personal details such as names, phone numbers, addresses and other
+        # identifying numbers) and `phi` (health details such as medications, doses and
+        # conditions). Redaction works on English speech only. Redacted recordings are
+        # charged at the Deepgram speech-to-text rate.
+        record_redaction: nil,
         # The number of seconds that Telnyx will wait for the recording to be stopped if
         # silence is detected when `record` is specified. The timer only starts when the
         # speech is detected. Please note that call transcription is used to detect

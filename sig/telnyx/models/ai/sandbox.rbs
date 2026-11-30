@@ -1,0 +1,253 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox =
+        {
+          id: String,
+          cidr_allowlist: ::Array[String]?,
+          command: ::Array[String]?,
+          cpu: Float,
+          created_at: Time,
+          disk_gib: Integer,
+          env: ::Hash[Symbol, String],
+          exit_code: Integer?,
+          gpu: Telnyx::AI::GPUSpec,
+          idle_timeout: Integer?,
+          image: Telnyx::AI::ImageSpec,
+          log_bucket: String?,
+          logs_incomplete: bool,
+          logs_incomplete_reason: Telnyx::Models::AI::Sandbox::logs_incomplete_reason?,
+          memory_mib: Integer,
+          name: String?,
+          network_mode: Telnyx::Models::AI::Sandbox::network_mode,
+          queue_timeout: Integer,
+          readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ready: bool,
+          resolved: Telnyx::AI::Sandbox::Resolved?,
+          started_at: Time?,
+          state: Telnyx::Models::AI::sandbox_state,
+          tags: ::Hash[Symbol, String],
+          terminated_at: Time?,
+          termination_message: String?,
+          termination_reason: Telnyx::Models::AI::Sandbox::termination_reason?,
+          timeout: Integer?,
+          workdir: String?
+        }
+
+      class Sandbox < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor cidr_allowlist: ::Array[String]?
+
+        attr_accessor command: ::Array[String]?
+
+        attr_accessor cpu: Float
+
+        attr_accessor created_at: Time
+
+        attr_accessor disk_gib: Integer
+
+        attr_accessor env: ::Hash[Symbol, String]
+
+        attr_accessor exit_code: Integer?
+
+        attr_accessor gpu: Telnyx::AI::GPUSpec
+
+        attr_accessor idle_timeout: Integer?
+
+        attr_accessor image: Telnyx::AI::ImageSpec
+
+        attr_accessor log_bucket: String?
+
+        attr_accessor logs_incomplete: bool
+
+        attr_accessor logs_incomplete_reason: Telnyx::Models::AI::Sandbox::logs_incomplete_reason?
+
+        attr_accessor memory_mib: Integer
+
+        attr_accessor name: String?
+
+        attr_accessor network_mode: Telnyx::Models::AI::Sandbox::network_mode
+
+        attr_accessor queue_timeout: Integer
+
+        attr_accessor readiness_probe: Telnyx::Models::AI::readiness_probe?
+
+        attr_accessor ready: bool
+
+        attr_accessor resolved: Telnyx::AI::Sandbox::Resolved?
+
+        attr_accessor started_at: Time?
+
+        attr_accessor state: Telnyx::Models::AI::sandbox_state
+
+        attr_accessor tags: ::Hash[Symbol, String]
+
+        attr_accessor terminated_at: Time?
+
+        attr_accessor termination_message: String?
+
+        attr_accessor termination_reason: Telnyx::Models::AI::Sandbox::termination_reason?
+
+        attr_accessor timeout: Integer?
+
+        attr_accessor workdir: String?
+
+        def initialize: (
+          id: String,
+          cidr_allowlist: ::Array[String]?,
+          command: ::Array[String]?,
+          cpu: Float,
+          created_at: Time,
+          disk_gib: Integer,
+          env: ::Hash[Symbol, String],
+          exit_code: Integer?,
+          gpu: Telnyx::AI::GPUSpec,
+          idle_timeout: Integer?,
+          image: Telnyx::AI::ImageSpec,
+          log_bucket: String?,
+          logs_incomplete: bool,
+          logs_incomplete_reason: Telnyx::Models::AI::Sandbox::logs_incomplete_reason?,
+          memory_mib: Integer,
+          name: String?,
+          network_mode: Telnyx::Models::AI::Sandbox::network_mode,
+          queue_timeout: Integer,
+          readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ready: bool,
+          resolved: Telnyx::AI::Sandbox::Resolved?,
+          started_at: Time?,
+          state: Telnyx::Models::AI::sandbox_state,
+          tags: ::Hash[Symbol, String],
+          terminated_at: Time?,
+          termination_message: String?,
+          termination_reason: Telnyx::Models::AI::Sandbox::termination_reason?,
+          timeout: Integer?,
+          workdir: String?
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          cidr_allowlist: ::Array[String]?,
+          command: ::Array[String]?,
+          cpu: Float,
+          created_at: Time,
+          disk_gib: Integer,
+          env: ::Hash[Symbol, String],
+          exit_code: Integer?,
+          gpu: Telnyx::AI::GPUSpec,
+          idle_timeout: Integer?,
+          image: Telnyx::AI::ImageSpec,
+          log_bucket: String?,
+          logs_incomplete: bool,
+          logs_incomplete_reason: Telnyx::Models::AI::Sandbox::logs_incomplete_reason?,
+          memory_mib: Integer,
+          name: String?,
+          network_mode: Telnyx::Models::AI::Sandbox::network_mode,
+          queue_timeout: Integer,
+          readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ready: bool,
+          resolved: Telnyx::AI::Sandbox::Resolved?,
+          started_at: Time?,
+          state: Telnyx::Models::AI::sandbox_state,
+          tags: ::Hash[Symbol, String],
+          terminated_at: Time?,
+          termination_message: String?,
+          termination_reason: Telnyx::Models::AI::Sandbox::termination_reason?,
+          timeout: Integer?,
+          workdir: String?
+        }
+
+        type logs_incomplete_reason =
+          :log_bucket_unavailable
+          | :node_lost
+          | :logs_missing
+          | :logs_unverified
+          | :size_cap_reached
+
+        module LogsIncompleteReason
+          extend Telnyx::Internal::Type::Enum
+
+          LOG_BUCKET_UNAVAILABLE: :log_bucket_unavailable
+          NODE_LOST: :node_lost
+          LOGS_MISSING: :logs_missing
+          LOGS_UNVERIFIED: :logs_unverified
+          SIZE_CAP_REACHED: :size_cap_reached
+
+          def self?.values: -> ::Array[Telnyx::Models::AI::Sandbox::logs_incomplete_reason]
+        end
+
+        type network_mode = :public | :blocked | :allowlist
+
+        module NetworkMode
+          extend Telnyx::Internal::Type::Enum
+
+          PUBLIC: :public
+          BLOCKED: :blocked
+          ALLOWLIST: :allowlist
+
+          def self?.values: -> ::Array[Telnyx::Models::AI::Sandbox::network_mode]
+        end
+
+        type resolved =
+          { command: ::Array[String], image: String, workdir: String }
+
+        class Resolved < Telnyx::Internal::Type::BaseModel
+          attr_accessor command: ::Array[String]
+
+          attr_accessor image: String
+
+          attr_accessor workdir: String
+
+          def initialize: (
+            command: ::Array[String],
+            image: String,
+            workdir: String
+          ) -> void
+
+          def to_hash: -> {
+            command: ::Array[String],
+            image: String,
+            workdir: String
+          }
+        end
+
+        type termination_reason =
+          :exit
+          | :timeout
+          | :idle_timeout
+          | :queue_timeout
+          | :terminated_by_user
+          | :image_pull_failed
+          | :no_command
+          | :oom_killed
+          | :disk_limit_exceeded
+          | :account_suspended
+          | :killed_by_operator
+          | :spend_limit_reached
+          | :node_lost
+          | :internal_error
+
+        module TerminationReason
+          extend Telnyx::Internal::Type::Enum
+
+          EXIT: :exit
+          TIMEOUT: :timeout
+          IDLE_TIMEOUT: :idle_timeout
+          QUEUE_TIMEOUT: :queue_timeout
+          TERMINATED_BY_USER: :terminated_by_user
+          IMAGE_PULL_FAILED: :image_pull_failed
+          NO_COMMAND: :no_command
+          OOM_KILLED: :oom_killed
+          DISK_LIMIT_EXCEEDED: :disk_limit_exceeded
+          ACCOUNT_SUSPENDED: :account_suspended
+          KILLED_BY_OPERATOR: :killed_by_operator
+          SPEND_LIMIT_REACHED: :spend_limit_reached
+          NODE_LOST: :node_lost
+          INTERNAL_ERROR: :internal_error
+
+          def self?.values: -> ::Array[Telnyx::Models::AI::Sandbox::termination_reason]
+        end
+      end
+    end
+  end
+end

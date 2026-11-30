@@ -7,11 +7,11 @@ module Telnyx
       class ActionEnableEmergencyResponse < Telnyx::Internal::Type::BaseModel
         # @!attribute data
         #
-        #   @return [Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings, nil]
-        optional :data, -> { Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings }
+        #   @return [Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings, nil]
+        optional :data, -> { Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings }
 
         # @!method initialize(data: nil)
-        #   @param data [Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings]
+        #   @param data [Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings]
       end
     end
   end

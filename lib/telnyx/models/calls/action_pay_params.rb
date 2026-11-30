@@ -39,10 +39,14 @@ module Telnyx
         optional :connector_name, String
 
         # @!attribute currency
-        #   Currency used for the transaction. Pay currently supports USD only.
+        #   ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+        #   Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+        #   without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+        #   `XXX`). Pay does not check whether the payment processor supports the currency;
+        #   the processor rejects unsupported currencies.
         #
-        #   @return [Symbol, Telnyx::Models::Calls::ActionPayParams::Currency, nil]
-        optional :currency, enum: -> { Telnyx::Calls::ActionPayParams::Currency }
+        #   @return [String, nil]
+        optional :currency, String
 
         # @!attribute description
         #   Optional description forwarded with the payment transaction.
@@ -153,13 +157,24 @@ module Telnyx
 
         # @!attribute voice
         #   Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
-        #   `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or
-        #   `Telnyx.KokoroTTS.af`.
+        #   `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`,
+        #   `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs
+        #   voices, including cloned and library voices referenced by their ElevenLabs voice
+        #   ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in
+        #   the Pay session, including custom `prompts`. Community TTS voices are not
+        #   supported for Pay prompts.
         #
         #   @return [String, nil]
         optional :voice, String
 
-        # @!method initialize(call_control_id:, amount: nil, client_state: nil, command_id: nil, connector_name: nil, currency: nil, description: nil, inter_digit_timeout_millis: nil, language: nil, max_attempts: nil, metadata: nil, min_postal_code_length: nil, parameters: nil, payment_method: nil, payment_token: nil, postal_code: nil, prompts: nil, service_level: nil, timeout_millis: nil, transaction_type: nil, valid_card_types: nil, voice: nil, request_options: {})
+        # @!attribute voice_settings
+        #   Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+        #   ignores every other key. Required for ElevenLabs voices.
+        #
+        #   @return [Telnyx::Models::Calls::ActionPayParams::VoiceSettings, nil]
+        optional :voice_settings, -> { Telnyx::Calls::ActionPayParams::VoiceSettings }
+
+        # @!method initialize(call_control_id:, amount: nil, client_state: nil, command_id: nil, connector_name: nil, currency: nil, description: nil, inter_digit_timeout_millis: nil, language: nil, max_attempts: nil, metadata: nil, min_postal_code_length: nil, parameters: nil, payment_method: nil, payment_token: nil, postal_code: nil, prompts: nil, service_level: nil, timeout_millis: nil, transaction_type: nil, valid_card_types: nil, voice: nil, voice_settings: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::ActionPayParams} for more details.
         #
@@ -173,7 +188,7 @@ module Telnyx
         #
         #   @param connector_name [String] Name of the Pay connector used to process the transaction.
         #
-        #   @param currency [Symbol, Telnyx::Models::Calls::ActionPayParams::Currency] Currency used for the transaction. Pay currently supports USD only.
+        #   @param currency [String] ISO 4217 alphabetic currency code for the transaction, in upper or lower case. P
         #
         #   @param description [String] Optional description forwarded with the payment transaction.
         #
@@ -207,18 +222,9 @@ module Telnyx
         #
         #   @param voice [String] Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
         #
+        #   @param voice_settings [Telnyx::Models::Calls::ActionPayParams::VoiceSettings] Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and ign
+        #
         #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
-
-        # Currency used for the transaction. Pay currently supports USD only.
-        module Currency
-          extend Telnyx::Internal::Type::Enum
-
-          USD_UPPERCASE = :USD
-          USD_LOWERCASE = :usd
-
-          # @!method self.values
-          #   @return [Array<Symbol>]
-        end
 
         # Payment method to collect.
         module PaymentMethod
@@ -336,6 +342,27 @@ module Telnyx
 
           # @!method self.values
           #   @return [Array<Symbol>]
+        end
+
+        class VoiceSettings < Telnyx::Internal::Type::BaseModel
+          # @!attribute api_key_ref
+          #   The `identifier` of an
+          #   [integration secret](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
+          #   that holds the ElevenLabs API key. The key must belong to a workspace on the
+          #   global ElevenLabs API; keys from ElevenLabs data-residency workspaces are not
+          #   supported for Pay prompts.
+          #
+          #   @return [String, nil]
+          optional :api_key_ref, String
+
+          # @!method initialize(api_key_ref: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {Telnyx::Models::Calls::ActionPayParams::VoiceSettings} for more details.
+          #
+          #   Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+          #   ignores every other key. Required for ElevenLabs voices.
+          #
+          #   @param api_key_ref [String] The `identifier` of an [integration secret](https://developers.telnyx.com/api-re
         end
       end
     end

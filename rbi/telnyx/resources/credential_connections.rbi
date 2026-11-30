@@ -36,6 +36,8 @@ module Telnyx
           sip_uri_calling_preference:
             Telnyx::CredentialConnectionCreateParams::SipUriCallingPreference::OrSymbol,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::CredentialConnectionCreateParams::TransferCallerID::OrSymbol,
           webhook_api_version:
             Telnyx::CredentialConnectionCreateParams::WebhookAPIVersion::OrSymbol,
           webhook_event_failover_url: T.nilable(String),
@@ -117,6 +119,13 @@ module Telnyx
         sip_uri_calling_preference: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Optional; defaults to
+        # from-transferee when omitted on creation. Only from-transferee and
+        # from-transferor are accepted; null and other values are rejected. This API
+        # provisions the preference; dialplan behavior is implemented separately.
+        transfer_caller_id: nil,
         # Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note -
         # texml can only be set when the outbound object parameter call_parking_enabled is
         # included and set to true.
@@ -175,6 +184,8 @@ module Telnyx
           sip_uri_calling_preference:
             Telnyx::CredentialConnectionUpdateParams::SipUriCallingPreference::OrSymbol,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::CredentialConnectionUpdateParams::TransferCallerID::OrSymbol,
           user_name: String,
           webhook_api_version:
             Telnyx::CredentialConnectionUpdateParams::WebhookAPIVersion::OrSymbol,
@@ -260,6 +271,13 @@ module Telnyx
         sip_uri_calling_preference: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Optional; omitting this field
+        # preserves the saved value. Only from-transferee and from-transferor are
+        # accepted; null and other values are rejected. This API provisions the
+        # preference; dialplan behavior is implemented separately.
+        transfer_caller_id: nil,
         # The user name to be used as part of the credentials. Must be 4-32 characters
         # long and alphanumeric values only (no spaces or special characters).
         user_name: nil,

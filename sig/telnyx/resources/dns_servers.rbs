@@ -1,0 +1,43 @@
+module Telnyx
+  module Resources
+    class DNSServers
+      def create: (
+        name: String,
+        network_id: String,
+        region_code: String,
+        ?forward_zones: ::Array[Telnyx::DNSForwardZone],
+        ?forwarders: ::Array[String],
+        ?zones: ::Array[String],
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::DNSServerCreateResponse
+
+      def retrieve: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::DNSServerRetrieveResponse
+
+      def update: (
+        String id,
+        ?forward_zones: ::Array[Telnyx::DNSForwardZone],
+        ?forwarders: ::Array[String],
+        ?name: String,
+        ?zones: ::Array[String],
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::DNSServerUpdateResponse
+
+      def list: (
+        ?filter: Telnyx::DNSServerListParams::Filter,
+        ?page_number: Integer,
+        ?page_size: Integer,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::DNSServer]
+
+      def delete: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::DNSServerDeleteResponse
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

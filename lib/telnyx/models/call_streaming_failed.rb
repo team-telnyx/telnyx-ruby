@@ -90,7 +90,16 @@ module Telnyx
         optional :connection_id, String
 
         # @!attribute failure_reason
-        #   A short description explaning why the media streaming failed.
+        #   Why the stream failed. Known values: `connection_failed` (Telnyx couldn't open
+        #   the first connection to `stream_url`), `disconnected` (the connection dropped
+        #   and couldn't be restored), `disconnected_no_reconnect` (the connection closed
+        #   before streaming started and wasn't reconnected), and
+        #   `rtp_streaming_create_failed:` followed by details (bidirectional RTP streaming
+        #   couldn't be set up). Streams that process the call audio, such as Dialogflow or
+        #   translation streams, can also report `unsupported_codec`,
+        #   `unsupported_sampling`, `stt_error`, `tts_error`, and
+        #   `max_translation_failures`. New values may be added. See
+        #   [Stream failures](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#stream-failures).
         #
         #   @return [String, nil]
         optional :failure_reason, String
@@ -127,7 +136,7 @@ module Telnyx
         #
         #   @param connection_id [String] Call Control App ID (formerly Telnyx connection ID) used in the call.
         #
-        #   @param failure_reason [String] A short description explaning why the media streaming failed.
+        #   @param failure_reason [String] Why the stream failed. Known values: `connection_failed` (Telnyx couldn't open t
         #
         #   @param stream_id [String] Identifies the streaming.
         #

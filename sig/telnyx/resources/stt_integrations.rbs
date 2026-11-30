@@ -1,0 +1,88 @@
+module Telnyx
+  module Resources
+    class SttIntegrations
+      def create: (
+        models: ::Array[Telnyx::CommunitySttEngineModel],
+        name: String,
+        websocket_url: String,
+        ?connect_timeout_ms: Integer,
+        ?contact_email: String,
+        ?data_retention_policy_url: String,
+        ?default_model: String?,
+        ?documentation_url: String,
+        ?fallback_engine: String,
+        ?supported_encodings: ::Array[Telnyx::Models::SttIntegrationCreateParams::supported_encoding],
+        ?supported_sample_rates: ::Array[Integer],
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::CommunitySttEngine
+
+      def retrieve: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::CommunitySttEngine
+
+      def update: (
+        String id,
+        ?connect_timeout_ms: Integer,
+        ?contact_email: String?,
+        ?data_retention_policy_url: String?,
+        ?default_model: String,
+        ?documentation_url: String?,
+        ?fallback_engine: String?,
+        ?models: ::Array[Telnyx::CommunitySttEngineModel],
+        ?name: String,
+        ?supported_encodings: ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding],
+        ?supported_sample_rates: ::Array[Integer],
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?websocket_url: String,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::CommunitySttEngine
+
+      def list: (
+        ?page: Telnyx::SttIntegrationListParams::Page,
+        ?status: Telnyx::Models::community_stt_engine_status,
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::SttIntegrationListResponse
+
+      def delete: (String id, ?request_options: Telnyx::request_opts) -> nil
+
+      def disable: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::CommunitySttEngine
+
+      def enable: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::CommunitySttEngine
+
+      def replace: (
+        String id,
+        ?connect_timeout_ms: Integer,
+        ?contact_email: String?,
+        ?data_retention_policy_url: String?,
+        ?default_model: String,
+        ?documentation_url: String?,
+        ?fallback_engine: String?,
+        ?models: ::Array[Telnyx::CommunitySttEngineModel],
+        ?name: String,
+        ?supported_encodings: ::Array[Telnyx::Models::UpdateCommunitySttEngineRequest::supported_encoding],
+        ?supported_sample_rates: ::Array[Integer],
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?websocket_url: String,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::CommunitySttEngine
+
+      def retrieve_discoverable: (
+        ?page: Telnyx::SttIntegrationRetrieveDiscoverableParams::Page,
+        ?status: Telnyx::Models::community_stt_engine_status,
+        ?visibility: Telnyx::Models::community_stt_engine_visibility,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::SttIntegrationRetrieveDiscoverableResponse
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type file_create_response = { data: Telnyx::AI::Sandboxes::FileEntry }
+
+        class FileCreateResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::AI::Sandboxes::FileEntry
+
+          def initialize: (data: Telnyx::AI::Sandboxes::FileEntry) -> void
+
+          def to_hash: -> { data: Telnyx::AI::Sandboxes::FileEntry }
+        end
+      end
+    end
+  end
+end

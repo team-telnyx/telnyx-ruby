@@ -185,6 +185,17 @@ module Telnyx
       #   @return [Array<String>, nil]
       optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
+      # @!attribute transfer_caller_id
+      #   Selects the caller ID presented to the destination of a SIP REFER transfer:
+      #   from-transferee uses the number of the party being transferred, from-transferor
+      #   the number of the party initiating the transfer. Defaults to from-transferee and
+      #   returns the saved value. Only from-transferee and from-transferor are accepted;
+      #   null and other values are rejected. This API provisions the preference; dialplan
+      #   behavior is implemented separately.
+      #
+      #   @return [Symbol, Telnyx::Models::CredentialConnection::TransferCallerID, nil]
+      optional :transfer_caller_id, enum: -> { Telnyx::CredentialConnection::TransferCallerID }
+
       # @!attribute updated_at
       #   ISO-8601 formatted date indicating when the resource was updated.
       #
@@ -225,7 +236,7 @@ module Telnyx
       #   @return [Integer, nil]
       optional :webhook_timeout_secs, Integer, nil?: true
 
-      # @!method initialize(id: nil, active: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_in_webhooks: nil, connection_name: nil, conversation_persistence: nil, created_at: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, password: nil, record_type: nil, rtcp_settings: nil, sip_uri_calling_preference: nil, tags: nil, updated_at: nil, user_name: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil)
+      # @!method initialize(id: nil, active: nil, anchorsite_override: nil, android_push_credential_id: nil, bridge_generate_comfort_noise_on_cn: nil, call_cost_in_webhooks: nil, connection_name: nil, conversation_persistence: nil, created_at: nil, default_on_hold_comfort_noise_enabled: nil, dtmf_type: nil, encode_contact_header_enabled: nil, encrypted_media: nil, inbound: nil, ios_push_credential_id: nil, jitter_buffer: nil, noise_suppression: nil, noise_suppression_details: nil, onnet_t38_passthrough_enabled: nil, outbound: nil, password: nil, record_type: nil, rtcp_settings: nil, sip_uri_calling_preference: nil, tags: nil, transfer_caller_id: nil, updated_at: nil, user_name: nil, webhook_api_version: nil, webhook_event_failover_url: nil, webhook_event_url: nil, webhook_timeout_secs: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::CredentialConnection} for more details.
       #
@@ -279,6 +290,8 @@ module Telnyx
       #
       #   @param tags [Array<String>] Tags associated with the connection.
       #
+      #   @param transfer_caller_id [Symbol, Telnyx::Models::CredentialConnection::TransferCallerID] Selects the caller ID presented to the destination of a SIP REFER transfer: from
+      #
       #   @param updated_at [String] ISO-8601 formatted date indicating when the resource was updated.
       #
       #   @param user_name [String] The user name to be used as part of the credentials. Must be 4-32 characters lon
@@ -304,6 +317,24 @@ module Telnyx
         DISABLED = :disabled
         UNRESTRICTED = :unrestricted
         INTERNAL = :internal
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Defaults to from-transferee and
+      # returns the saved value. Only from-transferee and from-transferor are accepted;
+      # null and other values are rejected. This API provisions the preference; dialplan
+      # behavior is implemented separately.
+      #
+      # @see Telnyx::Models::CredentialConnection#transfer_caller_id
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        FROM_TRANSFEREE = :"from-transferee"
+        FROM_TRANSFEROR = :"from-transferor"
 
         # @!method self.values
         #   @return [Array<Symbol>]

@@ -52,7 +52,7 @@ module Telnyx
       #   `outbound_profile_daily_spend_limit_exceeded`, `unverified_origination_number`,
       #   `unverified_destination_not_allowed`, `file_format_invalid`,
       #   `file_download_failed`, `file_size_limit_exceeded`, `page_count_limit_exceeded`,
-      #   `media_processing_exception`.
+      #   `page_dimension_limit_exceeded`, `media_processing_exception`.
       #
       #   @return [String, nil]
       optional :failure_reason, String, nil?: true

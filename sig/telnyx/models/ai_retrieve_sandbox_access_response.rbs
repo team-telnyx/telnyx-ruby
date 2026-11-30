@@ -1,0 +1,28 @@
+module Telnyx
+  module Models
+    type ai_retrieve_sandbox_access_response =
+      { data: Telnyx::Models::AIRetrieveSandboxAccessResponse::Data }
+
+    class AIRetrieveSandboxAccessResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: Telnyx::Models::AIRetrieveSandboxAccessResponse::Data
+
+      def initialize: (
+        data: Telnyx::Models::AIRetrieveSandboxAccessResponse::Data
+      ) -> void
+
+      def to_hash: -> {
+        data: Telnyx::Models::AIRetrieveSandboxAccessResponse::Data
+      }
+
+      type data = { whitelisted: bool }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor whitelisted: bool
+
+        def initialize: (whitelisted: bool) -> void
+
+        def to_hash: -> { whitelisted: bool }
+      end
+    end
+  end
+end

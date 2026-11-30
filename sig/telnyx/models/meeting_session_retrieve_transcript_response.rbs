@@ -28,7 +28,8 @@ module Telnyx
           relative_ts: Float?,
           seq: Integer,
           speaker_label: String?,
-          text: String
+          text: String,
+          participant_id: String?
         }
 
       class Data < Telnyx::Internal::Type::BaseModel
@@ -44,13 +45,16 @@ module Telnyx
 
         attr_accessor text: String
 
+        attr_accessor participant_id: String?
+
         def initialize: (
           confidence: Float?,
           occurred_at: Time,
           relative_ts: Float?,
           seq: Integer,
           speaker_label: String?,
-          text: String
+          text: String,
+          ?participant_id: String?
         ) -> void
 
         def to_hash: -> {
@@ -59,7 +63,8 @@ module Telnyx
           relative_ts: Float?,
           seq: Integer,
           speaker_label: String?,
-          text: String
+          text: String,
+          participant_id: String?
         }
       end
 

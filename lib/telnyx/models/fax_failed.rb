@@ -95,7 +95,8 @@ module Telnyx
 
           # @!attribute failure_reason
           #   Customer-facing cause of the fax failure. Mapped from the more granular
-          #   `internal_failure_reason`.
+          #   `internal_failure_reason`. For the possible values, see
+          #   [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).
           #
           #   @return [String, nil]
           optional :failure_reason, String

@@ -84,7 +84,7 @@ module Telnyx
         sig do
           returns(
             T.nilable(
-              Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::InboundCallScreening::TaggedSymbol
+              Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::InboundCallScreening::OrSymbol
             )
           )
         end
@@ -129,7 +129,7 @@ module Telnyx
         sig do
           returns(
             T.nilable(
-              Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::UsagePaymentMethod::TaggedSymbol
+              Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::UsagePaymentMethod::OrSymbol
             )
           )
         end
@@ -234,14 +234,14 @@ module Telnyx
               emergency:
                 Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency,
               inbound_call_screening:
-                Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::InboundCallScreening::TaggedSymbol,
+                Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::InboundCallScreening::OrSymbol,
               media_features: Telnyx::PhoneNumbers::MediaFeatures,
               phone_number: String,
               record_type: String,
               tech_prefix_enabled: T::Boolean,
               translated_number: String,
               usage_payment_method:
-                Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::UsagePaymentMethod::TaggedSymbol
+                Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::UsagePaymentMethod::OrSymbol
             }
           )
         end
@@ -276,7 +276,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus::TaggedSymbol
+                Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus::OrSymbol
               )
             )
           end
@@ -316,7 +316,7 @@ module Telnyx
                 emergency_address_id: String,
                 emergency_enabled: T::Boolean,
                 emergency_status:
-                  Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus::TaggedSymbol
+                  Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus::OrSymbol
               }
             )
           end

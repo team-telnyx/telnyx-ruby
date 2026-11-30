@@ -187,7 +187,8 @@ module Telnyx
           attr_writer :direction
 
           # Customer-facing cause of the fax failure. Mapped from the more granular
-          # `internal_failure_reason`.
+          # `internal_failure_reason`. For the possible values, see
+          # [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).
           sig { returns(T.nilable(String)) }
           attr_reader :failure_reason
 
@@ -287,7 +288,8 @@ module Telnyx
             # The direction of the fax.
             direction: nil,
             # Customer-facing cause of the fax failure. Mapped from the more granular
-            # `internal_failure_reason`.
+            # `internal_failure_reason`. For the possible values, see
+            # [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).
             failure_reason: nil,
             # Identifies the fax.
             fax_id: nil,

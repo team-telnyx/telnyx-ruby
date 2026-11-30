@@ -10,7 +10,7 @@ module Telnyx
         # Creates a new MCP server configuration on your account and returns the created
         # server.
         #
-        # @overload create(name:, type:, url:, allowed_tools: nil, api_key_ref: nil, idempotency_key: nil, request_options: {})
+        # @overload create(name:, type:, url:, allowed_tools: nil, api_key_ref: nil, store_fields_as_variables: nil, idempotency_key: nil, request_options: {})
         #
         # @param name [String] Body param
         #
@@ -21,6 +21,8 @@ module Telnyx
         # @param allowed_tools [Array<String>, nil] Body param
         #
         # @param api_key_ref [String, nil] Body param
+        #
+        # @param store_fields_as_variables [Array<Telnyx::Models::AI::McpStoreFieldMapping>, nil] Body param: Store fields of this server's tool results as dynamic variables, lik
         #
         # @param idempotency_key [String] Header param: Optional opaque, unquoted key for safely retrying the same logical
         #
@@ -62,9 +64,12 @@ module Telnyx
           )
         end
 
+        # Some parameter documentations has been truncated, see
+        # {Telnyx::Models::AI::McpServerUpdateParams} for more details.
+        #
         # Updates the specified MCP server's configuration and returns the updated server.
         #
-        # @overload update(mcp_server_id, id: nil, allowed_tools: nil, api_key_ref: nil, created_at: nil, name: nil, type: nil, url: nil, request_options: {})
+        # @overload update(mcp_server_id, id: nil, allowed_tools: nil, api_key_ref: nil, created_at: nil, name: nil, store_fields_as_variables: nil, type: nil, url: nil, request_options: {})
         #
         # @param mcp_server_id [String] Unique identifier of the mcp server.
         #
@@ -77,6 +82,8 @@ module Telnyx
         # @param created_at [Time]
         #
         # @param name [String]
+        #
+        # @param store_fields_as_variables [Array<Telnyx::Models::AI::McpStoreFieldMapping>, nil] Store fields of this server's tool results as dynamic variables, like a webhook
         #
         # @param type [String]
         #
