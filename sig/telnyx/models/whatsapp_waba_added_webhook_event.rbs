@@ -65,6 +65,7 @@ module Telnyx
             status: Telnyx::Models::WhatsappWabaAddedWebhookEvent::Data::Payload::status,
             waba_id: String,
             errors: ::Array[String],
+            hosted_signup_id: String,
             phone_numbers: ::Array[String]
           }
 
@@ -81,6 +82,10 @@ module Telnyx
 
           def errors=: (::Array[String]) -> ::Array[String]
 
+          attr_reader hosted_signup_id: String?
+
+          def hosted_signup_id=: (String) -> String
+
           attr_reader phone_numbers: ::Array[String]?
 
           def phone_numbers=: (::Array[String]) -> ::Array[String]
@@ -91,6 +96,7 @@ module Telnyx
             status: Telnyx::Models::WhatsappWabaAddedWebhookEvent::Data::Payload::status,
             waba_id: String,
             ?errors: ::Array[String],
+            ?hosted_signup_id: String,
             ?phone_numbers: ::Array[String]
           ) -> void
 
@@ -100,6 +106,7 @@ module Telnyx
             status: Telnyx::Models::WhatsappWabaAddedWebhookEvent::Data::Payload::status,
             waba_id: String,
             errors: ::Array[String],
+            hosted_signup_id: String,
             phone_numbers: ::Array[String]
           }
 

@@ -21,6 +21,7 @@ module Telnyx
         dialogflow_config: Telnyx::DialogflowConfig,
         diversion: String,
         enable_dialogflow: bool,
+        enable_reconnect: bool,
         from_display_name: String,
         link_to: String,
         media_encryption: Telnyx::Models::CallDialParams::media_encryption,
@@ -34,6 +35,7 @@ module Telnyx
         record_custom_file_name: String,
         record_format: Telnyx::Models::CallDialParams::record_format,
         record_max_length: Integer,
+        record_redaction: ::Array[Telnyx::Models::CallDialParams::record_redaction],
         record_timeout_secs: Integer,
         record_track: Telnyx::Models::CallDialParams::record_track,
         record_trim: Telnyx::Models::CallDialParams::record_trim,
@@ -160,6 +162,10 @@ module Telnyx
 
       def enable_dialogflow=: (bool) -> bool
 
+      attr_reader enable_reconnect: bool?
+
+      def enable_reconnect=: (bool) -> bool
+
       attr_reader from_display_name: String?
 
       def from_display_name=: (String) -> String
@@ -221,6 +227,12 @@ module Telnyx
       attr_reader record_max_length: Integer?
 
       def record_max_length=: (Integer) -> Integer
+
+      attr_reader record_redaction: ::Array[Telnyx::Models::CallDialParams::record_redaction]?
+
+      def record_redaction=: (
+        ::Array[Telnyx::Models::CallDialParams::record_redaction]
+      ) -> ::Array[Telnyx::Models::CallDialParams::record_redaction]
 
       attr_reader record_timeout_secs: Integer?
 
@@ -410,6 +422,7 @@ module Telnyx
         ?dialogflow_config: Telnyx::DialogflowConfig,
         ?diversion: String,
         ?enable_dialogflow: bool,
+        ?enable_reconnect: bool,
         ?from_display_name: String,
         ?link_to: String,
         ?media_encryption: Telnyx::Models::CallDialParams::media_encryption,
@@ -423,6 +436,7 @@ module Telnyx
         ?record_custom_file_name: String,
         ?record_format: Telnyx::Models::CallDialParams::record_format,
         ?record_max_length: Integer,
+        ?record_redaction: ::Array[Telnyx::Models::CallDialParams::record_redaction],
         ?record_timeout_secs: Integer,
         ?record_track: Telnyx::Models::CallDialParams::record_track,
         ?record_trim: Telnyx::Models::CallDialParams::record_trim,
@@ -479,6 +493,7 @@ module Telnyx
         dialogflow_config: Telnyx::DialogflowConfig,
         diversion: String,
         enable_dialogflow: bool,
+        enable_reconnect: bool,
         from_display_name: String,
         link_to: String,
         media_encryption: Telnyx::Models::CallDialParams::media_encryption,
@@ -492,6 +507,7 @@ module Telnyx
         record_custom_file_name: String,
         record_format: Telnyx::Models::CallDialParams::record_format,
         record_max_length: Integer,
+        record_redaction: ::Array[Telnyx::Models::CallDialParams::record_redaction],
         record_timeout_secs: Integer,
         record_track: Telnyx::Models::CallDialParams::record_track,
         record_trim: Telnyx::Models::CallDialParams::record_trim,
@@ -939,6 +955,18 @@ module Telnyx
         MP3: :mp3
 
         def self?.values: -> ::Array[Telnyx::Models::CallDialParams::record_format]
+      end
+
+      type record_redaction = :pci | :pii | :phi
+
+      module RecordRedaction
+        extend Telnyx::Internal::Type::Enum
+
+        PCI: :pci
+        PII: :pii
+        PHI: :phi
+
+        def self?.values: -> ::Array[Telnyx::Models::CallDialParams::record_redaction]
       end
 
       type record_track = :both | :inbound | :outbound

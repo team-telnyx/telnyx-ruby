@@ -71,6 +71,18 @@ module Telnyx
         #   @return [Boolean, nil]
         optional :dtmf_detection, Telnyx::Internal::Type::Boolean
 
+        # @!attribute events
+        #   An opt-in array of outbound WebSocket message streams to subscribe to.
+        #   Recognized values are `speaker-events` (sends `agentSpeaking` and
+        #   `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+        #   carrying the text just played over text-to-speech). When omitted, none of these
+        #   messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+        #   `<ConversationRelay events="...">` attribute accepts the equivalent
+        #   space-separated string, which is normalized to this array.)
+        #
+        #   @return [Array<String>, nil]
+        optional :events, Telnyx::Internal::Type::ArrayOf[String]
+
         # @!attribute greeting
         #   Text played when the relay session starts.
         #
@@ -139,11 +151,14 @@ module Telnyx
         #   Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
         #   `Telnyx` are supported for backward compatibility. For Conversation Relay, use
         #   this field with `transcription_engine_config`; the `transcription` object is not
-        #   supported.
+        #   supported. Any other name is the unique name of a community-registered STT
+        #   engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+        #   if any, in `transcription_engine_config.transcription_model` — see
+        #   [Community STT engines](/docs/voice/stt/community-engines).
         #
-        #   @return [Symbol, Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine, nil]
+        #   @return [Symbol, String, Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine, nil]
         optional :transcription_engine,
-                 enum: -> { Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine }
+                 union: -> { Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine }
 
         # @!attribute transcription_engine_config
         #   Engine-specific transcription settings for Conversation Relay. This accepts the
@@ -198,8 +213,8 @@ module Telnyx
         #     `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
         #     `Max`, `TTS2`.
         #   - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-        #     `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-        #     `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+        #     `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+        #     `VoiceId` is a Fish Voice-Library reference ID.
         #   - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
         #     Supported model: `tts-rt-v2`. Browse the catalog via the
         #     [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -219,10 +234,10 @@ module Telnyx
         # @!attribute voice_settings
         #   The settings associated with the voice selected
         #
-        #   @return [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings, Telnyx::Models::Calls::AssemblyAIVoiceSettings, nil]
+        #   @return [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings, nil]
         optional :voice_settings, union: -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings }
 
-        # @!method initialize(call_control_id:, assistant: nil, client_state: nil, command_id: nil, conversation_relay_dtmf_detection: nil, conversation_relay_settings: nil, conversation_relay_url: nil, custom_parameters: nil, dtmf_detection: nil, greeting: nil, interruptible: nil, interruptible_greeting: nil, interruption_settings: nil, language: nil, languages: nil, provider: nil, structured_provider: nil, transcription: nil, transcription_engine: nil, transcription_engine_config: nil, tts_provider: nil, url: nil, voice: nil, voice_settings: nil, request_options: {})
+        # @!method initialize(call_control_id:, assistant: nil, client_state: nil, command_id: nil, conversation_relay_dtmf_detection: nil, conversation_relay_settings: nil, conversation_relay_url: nil, custom_parameters: nil, dtmf_detection: nil, events: nil, greeting: nil, interruptible: nil, interruptible_greeting: nil, interruption_settings: nil, language: nil, languages: nil, provider: nil, structured_provider: nil, transcription: nil, transcription_engine: nil, transcription_engine_config: nil, tts_provider: nil, url: nil, voice: nil, voice_settings: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::ActionStartConversationRelayParams} for more details.
         #
@@ -244,6 +259,8 @@ module Telnyx
         #
         #   @param dtmf_detection [Boolean] Public alias for `conversation_relay_dtmf_detection`. If both are present, this
         #
+        #   @param events [Array<String>] An opt-in array of outbound WebSocket message streams to subscribe to. Recognize
+        #
         #   @param greeting [String] Text played when the relay session starts.
         #
         #   @param interruptible [Symbol, Telnyx::Models::Calls::ConversationRelayInterruptible] Controls when caller input can interrupt assistant speech. `any` allows speech o
@@ -262,7 +279,7 @@ module Telnyx
         #
         #   @param transcription [Hash{Symbol=>Object}] Not supported for Conversation Relay start requests. Use `transcription_engine`
         #
-        #   @param transcription_engine [Symbol, Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine] Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telny
+        #   @param transcription_engine [Symbol, String, Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine] Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telny
         #
         #   @param transcription_engine_config [Telnyx::Models::Calls::ConversationRelayTranscriptionEngineConfig] Engine-specific transcription settings for Conversation Relay. This accepts the
         #
@@ -272,7 +289,7 @@ module Telnyx
         #
         #   @param voice [String] The voice to be used by the voice assistant. Currently we support ElevenLabs, Te
         #
-        #   @param voice_settings [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings, Telnyx::Models::Calls::AssemblyAIVoiceSettings] The settings associated with the voice selected
+        #   @param voice_settings [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings] The settings associated with the voice selected
         #
         #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 
@@ -304,6 +321,18 @@ module Telnyx
           #   @return [Boolean, nil]
           optional :dtmf_detection, Telnyx::Internal::Type::Boolean
 
+          # @!attribute events
+          #   An opt-in array of outbound WebSocket message streams to subscribe to.
+          #   Recognized values are `speaker-events` (sends `agentSpeaking` and
+          #   `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+          #   carrying the text just played over text-to-speech). When omitted, none of these
+          #   messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+          #   `<ConversationRelay events="...">` attribute accepts the equivalent
+          #   space-separated string, which is normalized to this array.)
+          #
+          #   @return [Array<String>, nil]
+          optional :events, Telnyx::Internal::Type::ArrayOf[String]
+
           # @!attribute interruptible
           #   Controls when caller input can interrupt assistant speech. `any` allows speech
           #   or DTMF interruptions; `none` disables interruptions; `speech` allows speech
@@ -326,7 +355,7 @@ module Telnyx
           #   @return [Array<Telnyx::Models::ConversationRelayLanguage>, nil]
           optional :languages, -> { Telnyx::Internal::Type::ArrayOf[Telnyx::ConversationRelayLanguage] }
 
-          # @!method initialize(url:, dtmf_detection: nil, interruptible: nil, interruptible_greeting: nil, languages: nil)
+          # @!method initialize(url:, dtmf_detection: nil, events: nil, interruptible: nil, interruptible_greeting: nil, languages: nil)
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::ConversationRelaySettings}
           #   for more details.
@@ -339,6 +368,8 @@ module Telnyx
           #
           #   @param dtmf_detection [Boolean] Whether to enable DTMF detection during the relay session.
           #
+          #   @param events [Array<String>] An opt-in array of outbound WebSocket message streams to subscribe to. Recognize
+          #
           #   @param interruptible [Symbol, Telnyx::Models::Calls::ConversationRelayInterruptible] Controls when caller input can interrupt assistant speech. `any` allows speech o
           #
           #   @param interruptible_greeting [Symbol, Telnyx::Models::Calls::ConversationRelayInterruptible] Controls when caller input can interrupt assistant speech. `any` allows speech o
@@ -349,9 +380,43 @@ module Telnyx
         # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
         # `Telnyx` are supported for backward compatibility. For Conversation Relay, use
         # this field with `transcription_engine_config`; the `transcription` object is not
-        # supported.
+        # supported. Any other name is the unique name of a community-registered STT
+        # engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+        # if any, in `transcription_engine_config.transcription_model` — see
+        # [Community STT engines](/docs/voice/stt/community-engines).
         module TranscriptionEngine
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::GOOGLE }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::TELNYX }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::DEEPGRAM }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::AZURE }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::X_AI }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::ASSEMBLY_AI }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::SPEECHMATICS }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::SONIOX }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::A }
+
+          variant const: -> { Telnyx::Models::Calls::ActionStartConversationRelayParams::TranscriptionEngine::B }
+
+          variant String
+
+          # @!method self.variants
+          #   @return [Array(Symbol, String)]
+
+          define_sorbet_constant!(:Variants) do
+            T.type_alias { T.any(Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::TaggedSymbol, String) }
+          end
+
+          # @!group
 
           GOOGLE = :Google
           TELNYX = :Telnyx
@@ -364,8 +429,7 @@ module Telnyx
           A = :A
           B = :B
 
-          # @!method self.values
-          #   @return [Array<Symbol>]
+          # @!endgroup
         end
 
         # The settings associated with the voice selected
@@ -392,10 +456,8 @@ module Telnyx
 
           variant :soniox, -> { Telnyx::Calls::SonioxVoiceSettings }
 
-          variant :assemblyai, -> { Telnyx::Calls::AssemblyAIVoiceSettings }
-
           # @!method self.variants
-          #   @return [Array(Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings, Telnyx::Models::Calls::AssemblyAIVoiceSettings)]
+          #   @return [Array(Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings)]
         end
       end
     end

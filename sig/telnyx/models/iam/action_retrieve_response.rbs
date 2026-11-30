@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    module Iam
+      type action_retrieve_response = { data: Telnyx::Iam::IamAction }
+
+      class ActionRetrieveResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::Iam::IamAction
+
+        def initialize: (data: Telnyx::Iam::IamAction) -> void
+
+        def to_hash: -> { data: Telnyx::Iam::IamAction }
+      end
+    end
+  end
+end

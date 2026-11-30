@@ -376,10 +376,12 @@ module Telnyx
                 {
                   to: String,
                   extension: String,
+                  media_encryption: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption,
                   message: String,
                   name: String,
                   sip_auth_password: String,
-                  sip_auth_username: String
+                  sip_auth_username: String,
+                  sip_transport_protocol: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol
                 }
 
               class TargetsList < Telnyx::Internal::Type::BaseModel
@@ -388,6 +390,12 @@ module Telnyx
                 attr_reader extension: String?
 
                 def extension=: (String) -> String
+
+                attr_reader media_encryption: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption?
+
+                def media_encryption=: (
+                  Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption
+                ) -> Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption
 
                 attr_reader message: String?
 
@@ -405,23 +413,57 @@ module Telnyx
 
                 def sip_auth_username=: (String) -> String
 
+                attr_reader sip_transport_protocol: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol?
+
+                def sip_transport_protocol=: (
+                  Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol
+                ) -> Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol
+
                 def initialize: (
                   to: String,
                   ?extension: String,
+                  ?media_encryption: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption,
                   ?message: String,
                   ?name: String,
                   ?sip_auth_password: String,
-                  ?sip_auth_username: String
+                  ?sip_auth_username: String,
+                  ?sip_transport_protocol: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol
                 ) -> void
 
                 def to_hash: -> {
                   to: String,
                   extension: String,
+                  media_encryption: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption,
                   message: String,
                   name: String,
                   sip_auth_password: String,
-                  sip_auth_username: String
+                  sip_auth_username: String,
+                  sip_transport_protocol: Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol
                 }
+
+                type media_encryption = :disabled | :SRTP | :DTLS
+
+                module MediaEncryption
+                  extend Telnyx::Internal::Type::Enum
+
+                  DISABLED: :disabled
+                  SRTP: :SRTP
+                  DTLS: :DTLS
+
+                  def self?.values: -> ::Array[Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::media_encryption]
+                end
+
+                type sip_transport_protocol = :UDP | :TCP | :TLS
+
+                module SipTransportProtocol
+                  extend Telnyx::Internal::Type::Enum
+
+                  UDP: :UDP
+                  TCP: :TCP
+                  TLS: :TLS
+
+                  def self?.values: -> ::Array[Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::sip_transport_protocol]
+                end
               end
 
               def self?.variants: -> ::Array[Telnyx::Models::AI::AssistantTool::Transfer::Transfer::targets]

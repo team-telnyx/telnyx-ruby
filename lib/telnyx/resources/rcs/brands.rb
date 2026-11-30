@@ -70,8 +70,10 @@ module Telnyx
         # Some parameter documentations has been truncated, see
         # {Telnyx::Models::Rcs::BrandUpdateParams} for more details.
         #
-        # Updates one or more fields on a brand while its status is `CREATED`. Submitted
-        # brands cannot be changed.
+        # Updates one or more fields on a brand while its status is `CREATED`, `REJECTED`,
+        # or `FAILED`. Updating a `REJECTED` or `FAILED` brand must change at least one
+        # field. It clears the failure reason and returns the brand to `CREATED` so it can
+        # be submitted again. A brand in any other status cannot be changed.
         #
         # @overload update(id, addresses: nil, contacts: nil, display_name: nil, identifiers: nil, legal_entity_type: nil, legal_name: nil, organization_type: nil, profile_id: nil, website_url: nil, request_options: {})
         #

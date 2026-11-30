@@ -1,0 +1,289 @@
+module Telnyx
+  module Models
+    type meeting_session_retrieve_meeting_response =
+      { data: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data }
+
+    class MeetingSessionRetrieveMeetingResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data
+
+      def initialize: (
+        data: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data
+      ) -> void
+
+      def to_hash: -> {
+        data: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data
+      }
+
+      type data =
+        {
+          counts: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Counts,
+          ended_at: Time?,
+          joined_at: Time?,
+          meeting_url: String,
+          participant_events: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent],
+          participants: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant],
+          platform: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::platform,
+          session_id: String,
+          status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::status,
+          title: String?,
+          title_source: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::title_source?
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor counts: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Counts
+
+        attr_accessor ended_at: Time?
+
+        attr_accessor joined_at: Time?
+
+        attr_accessor meeting_url: String
+
+        attr_accessor participant_events: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent]
+
+        attr_accessor participants: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant]
+
+        attr_accessor platform: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::platform
+
+        attr_accessor session_id: String
+
+        attr_accessor status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::status
+
+        attr_accessor title: String?
+
+        attr_accessor title_source: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::title_source?
+
+        def initialize: (
+          counts: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Counts,
+          ended_at: Time?,
+          joined_at: Time?,
+          meeting_url: String,
+          participant_events: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent],
+          participants: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant],
+          platform: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::platform,
+          session_id: String,
+          status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::status,
+          title: String?,
+          title_source: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::title_source?
+        ) -> void
+
+        def to_hash: -> {
+          counts: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Counts,
+          ended_at: Time?,
+          joined_at: Time?,
+          meeting_url: String,
+          participant_events: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent],
+          participants: ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant],
+          platform: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::platform,
+          session_id: String,
+          status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::status,
+          title: String?,
+          title_source: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::title_source?
+        }
+
+        type counts =
+          {
+            chat_messages: Integer,
+            participants: Integer,
+            peak: Integer,
+            present: Integer,
+            truncated: bool
+          }
+
+        class Counts < Telnyx::Internal::Type::BaseModel
+          attr_accessor chat_messages: Integer
+
+          attr_accessor participants: Integer
+
+          attr_accessor peak: Integer
+
+          attr_accessor present: Integer
+
+          attr_accessor truncated: bool
+
+          def initialize: (
+            chat_messages: Integer,
+            participants: Integer,
+            peak: Integer,
+            present: Integer,
+            truncated: bool
+          ) -> void
+
+          def to_hash: -> {
+            chat_messages: Integer,
+            participants: Integer,
+            peak: Integer,
+            present: Integer,
+            truncated: bool
+          }
+        end
+
+        type participant_event =
+          {
+            is_host: bool,
+            name: String?,
+            occurred_at: Time,
+            participant_id: String,
+            relative_ts: Float?,
+            type: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent::type_
+          }
+
+        class ParticipantEvent < Telnyx::Internal::Type::BaseModel
+          attr_accessor is_host: bool
+
+          attr_accessor name: String?
+
+          attr_accessor occurred_at: Time
+
+          attr_accessor participant_id: String
+
+          attr_accessor relative_ts: Float?
+
+          attr_accessor type: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent::type_
+
+          def initialize: (
+            is_host: bool,
+            name: String?,
+            occurred_at: Time,
+            participant_id: String,
+            relative_ts: Float?,
+            type: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent::type_
+          ) -> void
+
+          def to_hash: -> {
+            is_host: bool,
+            name: String?,
+            occurred_at: Time,
+            participant_id: String,
+            relative_ts: Float?,
+            type: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent::type_
+          }
+
+          type type_ = :join | :leave
+
+          module Type
+            extend Telnyx::Internal::Type::Enum
+
+            JOIN: :join
+            LEAVE: :leave
+
+            def self?.values: -> ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::ParticipantEvent::type_]
+          end
+        end
+
+        type participant =
+          {
+            id: String,
+            email: String?,
+            first_joined_at: Time?,
+            is_host: bool,
+            last_left_at: Time?,
+            name: String?,
+            status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant::status,
+            talk_time_seconds: Integer
+          }
+
+        class Participant < Telnyx::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor email: String?
+
+          attr_accessor first_joined_at: Time?
+
+          attr_accessor is_host: bool
+
+          attr_accessor last_left_at: Time?
+
+          attr_accessor name: String?
+
+          attr_accessor status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant::status
+
+          attr_accessor talk_time_seconds: Integer
+
+          def initialize: (
+            id: String,
+            email: String?,
+            first_joined_at: Time?,
+            is_host: bool,
+            last_left_at: Time?,
+            name: String?,
+            status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant::status,
+            talk_time_seconds: Integer
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            email: String?,
+            first_joined_at: Time?,
+            is_host: bool,
+            last_left_at: Time?,
+            name: String?,
+            status: Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant::status,
+            talk_time_seconds: Integer
+          }
+
+          type status = :present | :left | :present_at_end
+
+          module Status
+            extend Telnyx::Internal::Type::Enum
+
+            PRESENT: :present
+            LEFT: :left
+            PRESENT_AT_END: :present_at_end
+
+            def self?.values: -> ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::Participant::status]
+          end
+        end
+
+        type platform = :zoom | :google_meet | :teams | :webex | :unknown
+
+        module Platform
+          extend Telnyx::Internal::Type::Enum
+
+          ZOOM: :zoom
+          GOOGLE_MEET: :google_meet
+          TEAMS: :teams
+          WEBEX: :webex
+          UNKNOWN: :unknown
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::platform]
+        end
+
+        type status =
+          :scheduled
+          | :joining
+          | :waiting_for_admission
+          | :active
+          | :leaving
+          | :ended
+          | :failed
+          | :admission_denied
+
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          SCHEDULED: :scheduled
+          JOINING: :joining
+          WAITING_FOR_ADMISSION: :waiting_for_admission
+          ACTIVE: :active
+          LEAVING: :leaving
+          ENDED: :ended
+          FAILED: :failed
+          ADMISSION_DENIED: :admission_denied
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::status]
+        end
+
+        type title_source = :calendar | :meeting
+
+        module TitleSource
+          extend Telnyx::Internal::Type::Enum
+
+          CALENDAR: :calendar
+          MEETING: :meeting
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingSessionRetrieveMeetingResponse::Data::title_source]
+        end
+      end
+    end
+  end
+end

@@ -13,7 +13,8 @@ module Telnyx
       required :id, String
 
       # @!attribute bot_name
-      #   Updated display name for the bot.
+      #   Updated display name for the bot. Must contain at least one non-whitespace
+      #   character.
       #
       #   @return [String, nil]
       optional :bot_name, String
@@ -25,9 +26,12 @@ module Telnyx
       optional :join_at, Time
 
       # @!method initialize(id:, bot_name: nil, join_at: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {Telnyx::Models::MeetingSessionUpdateParams} for more details.
+      #
       #   @param id [String]
       #
-      #   @param bot_name [String] Updated display name for the bot.
+      #   @param bot_name [String] Updated display name for the bot. Must contain at least one non-whitespace chara
       #
       #   @param join_at [Time] ISO-8601 timestamp for the bot to join. May be updated to reschedule.
       #

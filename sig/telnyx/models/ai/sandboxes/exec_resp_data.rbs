@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type exec_resp_data = { data: Telnyx::AI::Sandboxes::Exec }
+
+        class ExecRespData < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::AI::Sandboxes::Exec
+
+          def initialize: (data: Telnyx::AI::Sandboxes::Exec) -> void
+
+          def to_hash: -> { data: Telnyx::AI::Sandboxes::Exec }
+        end
+      end
+    end
+  end
+end

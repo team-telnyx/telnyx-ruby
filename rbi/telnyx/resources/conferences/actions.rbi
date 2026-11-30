@@ -418,6 +418,10 @@ module Telnyx
             command_id: String,
             custom_file_name: String,
             play_beep: T::Boolean,
+            redaction:
+              T::Array[
+                Telnyx::Conferences::ActionRecordStartParams::Redaction::OrSymbol
+              ],
             region: Telnyx::Conferences::ConferenceRegion::OrSymbol,
             trim: Telnyx::Conferences::ActionRecordStartParams::Trim::OrSymbol,
             request_options: Telnyx::RequestOptions::OrHash
@@ -440,6 +444,12 @@ module Telnyx
           custom_file_name: nil,
           # If enabled, a beep sound will be played at the start of a recording.
           play_beep: nil,
+          # Silences spoken details of the given kinds in the recording: `pci` (card number,
+          # expiry date, security code), `pii` (personal details such as names, phone
+          # numbers, addresses and other identifying numbers) and `phi` (health details such
+          # as medications, doses and conditions). Redaction works on English speech only.
+          # Redacted recordings are charged at the Deepgram speech-to-text rate.
+          redaction: nil,
           # Region where the conference data is located. Defaults to the region defined in
           # user's data locality settings (Europe or US).
           region: nil,
@@ -535,8 +545,7 @@ module Telnyx
                 Telnyx::ResembleVoiceSettings::OrHash,
                 Telnyx::InworldVoiceSettings::OrHash,
                 Telnyx::XaiVoiceSettings::OrHash,
-                Telnyx::Calls::SonioxVoiceSettings::OrHash,
-                Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+                Telnyx::Calls::SonioxVoiceSettings::OrHash
               ),
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Conferences::ActionSpeakResponse)
@@ -589,8 +598,8 @@ module Telnyx
           #   `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-          #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+          #   `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).

@@ -18,6 +18,8 @@ module Telnyx
         ?metadata: ::Hash[Symbol, top],
         ?recording: bool,
         ?recording_export: Telnyx::MeetingSessionRecordingDestination,
+        ?recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
+        ?recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         ?recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
         ?speak_on_enter: String,
         ?summarize_on_end: bool,
@@ -53,12 +55,22 @@ module Telnyx
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Models::MeetingSessionDeleteRecordingMediaResponse
 
+      def delete_transcript: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::MeetingSessionDeleteTranscriptResponse
+
       def retrieve_events: (
         String id,
         ?after: Integer,
         ?limit: Integer,
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Models::MeetingSessionRetrieveEventsResponse
+
+      def retrieve_meeting: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::MeetingSessionRetrieveMeetingResponse
 
       def retrieve_recordings: (
         String id,

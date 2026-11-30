@@ -9,6 +9,7 @@ module Telnyx
           api_key_ref: String?,
           created_at: Time,
           name: String,
+          store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?,
           type: String,
           url: String
         }
@@ -36,6 +37,8 @@ module Telnyx
 
         def name=: (String) -> String
 
+        attr_accessor store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?
+
         attr_reader type: String?
 
         def type=: (String) -> String
@@ -51,6 +54,7 @@ module Telnyx
           ?api_key_ref: String?,
           ?created_at: Time,
           ?name: String,
+          ?store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?,
           ?type: String,
           ?url: String,
           ?request_options: Telnyx::request_opts
@@ -63,6 +67,7 @@ module Telnyx
           api_key_ref: String?,
           created_at: Time,
           name: String,
+          store_fields_as_variables: ::Array[Telnyx::AI::McpStoreFieldMapping]?,
           type: String,
           url: String,
           request_options: Telnyx::RequestOptions

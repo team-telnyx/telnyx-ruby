@@ -1,0 +1,38 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox_retrieve_metrics_params =
+        { sandbox_id: String, from: Time, to: Time }
+        & Telnyx::Internal::Type::request_parameters
+
+      class SandboxRetrieveMetricsParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_accessor sandbox_id: String
+
+        attr_reader from: Time?
+
+        def from=: (Time) -> Time
+
+        attr_reader to: Time?
+
+        def to=: (Time) -> Time
+
+        def initialize: (
+          sandbox_id: String,
+          ?from: Time,
+          ?to: Time,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          sandbox_id: String,
+          from: Time,
+          to: Time,
+          request_options: Telnyx::RequestOptions
+        }
+      end
+    end
+  end
+end

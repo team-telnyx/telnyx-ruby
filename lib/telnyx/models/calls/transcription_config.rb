@@ -4,6 +4,14 @@ module Telnyx
   module Models
     module Calls
       class TranscriptionConfig < Telnyx::Internal::Type::BaseModel
+        # @!attribute api_key_ref
+        #   Integration secret identifier for the key the transcription provider is called
+        #   with. Required with a community STT engine, whose key belongs to that engine.
+        #   Also used for Azure transcription regions that require a customer-provided key.
+        #
+        #   @return [String, nil]
+        optional :api_key_ref, String
+
         # @!attribute language
         #   The language of the audio to be transcribed. If not set, or if set to `auto`,
         #   supported models will automatically detect the language. Supported and
@@ -11,9 +19,9 @@ module Telnyx
         #   `deepgram/flux`, supported values are: `auto` (Telnyx language detection
         #   controls the language hint), `multi` (no language hint), and language-specific
         #   hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For
-        #   `soniox/stt-rt-v4`, `auto` omits the language hint and lets Soniox auto-detect;
-        #   ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language. For
-        #   `assemblyai/universal-3-6-pro` (and its legacy aliases
+        #   `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and
+        #   lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward
+        #   that language. For `assemblyai/universal-3-6-pro` (and its legacy aliases
         #   `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`), `auto` (or
         #   unset) enables native multilingual code-switching; language codes (`en`, `es`,
         #   `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`,
@@ -52,8 +60,8 @@ module Telnyx
         #     `assemblyai/universal-streaming` are still accepted and run the same
         #     Universal-3.6 Pro model.
         #   - `xai/grok-stt` for live streaming transcription.
-        #   - `soniox/stt-rt-v4` for live streaming multilingual transcription with
-        #     automatic language detection.
+        #   - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual
+        #     transcription with automatic language detection.
         #   - `nvidia/parakeet-v3` for multilingual transcription with automatic language
         #     detection.
         #   - `omi-health/omi-med-stt-v1` for English-only medical transcription
@@ -70,11 +78,16 @@ module Telnyx
         #     transcription.
         #   - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription
         #     with automatic language detection.
+        #   - Any other `model` is the name of a community STT engine published by another
+        #     organization or registered by you (its default model is used), or
+        #     `<engine>/<model>` for one of that engine's own models, called with your own
+        #     key (`api_key_ref`, required). See
+        #     [Community STT engines](/docs/voice/stt/community-engines).
         #
-        #   @return [Symbol, Telnyx::Models::Calls::TranscriptionConfig::Model, nil]
-        optional :model, enum: -> { Telnyx::Calls::TranscriptionConfig::Model }
+        #   @return [Symbol, String, Telnyx::Models::Calls::TranscriptionConfig::Model, nil]
+        optional :model, union: -> { Telnyx::Calls::TranscriptionConfig::Model }
 
-        # @!method initialize(language: nil, model: nil)
+        # @!method initialize(api_key_ref: nil, language: nil, model: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::TranscriptionConfig} for more details.
         #
@@ -83,9 +96,11 @@ module Telnyx
         #   using a model with native audio support (e.g. `fixie-ai/ultravox-v0_4`) will
         #   ignore this field.
         #
+        #   @param api_key_ref [String] Integration secret identifier for the key the transcription provider is called w
+        #
         #   @param language [String] The language of the audio to be transcribed. If not set, or if set to `auto`, su
         #
-        #   @param model [Symbol, Telnyx::Models::Calls::TranscriptionConfig::Model] The speech to text model to be used by the voice assistant. Supported models inc
+        #   @param model [Symbol, String, Telnyx::Models::Calls::TranscriptionConfig::Model] The speech to text model to be used by the voice assistant. Supported models inc
 
         # The speech to text model to be used by the voice assistant. Supported models
         # include:
@@ -102,8 +117,8 @@ module Telnyx
         #   `assemblyai/universal-streaming` are still accepted and run the same
         #   Universal-3.6 Pro model.
         # - `xai/grok-stt` for live streaming transcription.
-        # - `soniox/stt-rt-v4` for live streaming multilingual transcription with
-        #   automatic language detection.
+        # - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual
+        #   transcription with automatic language detection.
         # - `nvidia/parakeet-v3` for multilingual transcription with automatic language
         #   detection.
         # - `omi-health/omi-med-stt-v1` for English-only medical transcription
@@ -120,10 +135,73 @@ module Telnyx
         #   transcription.
         # - `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription
         #   with automatic language detection.
+        # - Any other `model` is the name of a community STT engine published by another
+        #   organization or registered by you (its default model is used), or
+        #   `<engine>/<model>` for one of that engine's own models, called with your own
+        #   key (`api_key_ref`, required). See
+        #   [Community STT engines](/docs/voice/stt/community-engines).
         #
         # @see Telnyx::Models::Calls::TranscriptionConfig#model
         module Model
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::DEEPGRAM_FLUX }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::FLUX }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::DEEPGRAM_NOVA_3 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::DEEPGRAM_NOVA_2 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::SPEECHMATICS_STANDARD }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::SPEECHMATICS_ENHANCED }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::SPEECHMATICS_LINDEN_1 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::ASSEMBLYAI_UNIVERSAL_3_6_PRO }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::ASSEMBLYAI_UNIVERSAL_3_5_PRO }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::ASSEMBLYAI_UNIVERSAL_STREAMING }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::XAI_GROK_STT }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::SONIOX_STT_RT_V4 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::SONIOX_STT_RT_V6 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::NVIDIA_PARAKEET_V3 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::OMI_HEALTH_OMI_MED_STT_V1 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::HUMAIN_REALTIME }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::RESON8_TURNS }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::COHERE_AR_STT }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::AZURE_FAST }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::AZURE_REALTIME }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::GOOGLE_LATEST_LONG }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::DISTIL_WHISPER_DISTIL_LARGE_V2 }
+
+          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::OPENAI_WHISPER_LARGE_V3_TURBO }
+
+          # A name that is not a built-in model's provider is a community engine: its registered name (its default model is used), or `<engine>/<model>` for one of its own models as listed in its `models`, the way a built-in model is `<provider>/<model>`. Requires `api_key_ref`.
+          variant String
+
+          # @!method self.variants
+          #   @return [Array(Symbol, String)]
+
+          define_sorbet_constant!(:Variants) do
+            T.type_alias { T.any(Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol, String) }
+          end
+
+          # @!group
 
           DEEPGRAM_FLUX = :"deepgram/flux"
           FLUX = :flux
@@ -137,6 +215,7 @@ module Telnyx
           ASSEMBLYAI_UNIVERSAL_STREAMING = :"assemblyai/universal-streaming"
           XAI_GROK_STT = :"xai/grok-stt"
           SONIOX_STT_RT_V4 = :"soniox/stt-rt-v4"
+          SONIOX_STT_RT_V6 = :"soniox/stt-rt-v6"
           NVIDIA_PARAKEET_V3 = :"nvidia/parakeet-v3"
           OMI_HEALTH_OMI_MED_STT_V1 = :"omi-health/omi-med-stt-v1"
           HUMAIN_REALTIME = :"humain/realtime"
@@ -148,8 +227,7 @@ module Telnyx
           DISTIL_WHISPER_DISTIL_LARGE_V2 = :"distil-whisper/distil-large-v2"
           OPENAI_WHISPER_LARGE_V3_TURBO = :"openai/whisper-large-v3-turbo"
 
-          # @!method self.values
-          #   @return [Array<Symbol>]
+          # @!endgroup
         end
       end
     end

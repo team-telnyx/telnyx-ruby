@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    module AI
+      type gpu_spec = { count: Integer, type: String }
+
+      class GPUSpec < Telnyx::Internal::Type::BaseModel
+        attr_accessor count: Integer
+
+        attr_accessor type: String
+
+        def initialize: (count: Integer, type: String) -> void
+
+        def to_hash: -> { count: Integer, type: String }
+      end
+    end
+  end
+end

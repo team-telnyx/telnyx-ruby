@@ -229,6 +229,29 @@ module Telnyx
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Defaults to from-transferee and
+      # returns the saved value. Only from-transferee and from-transferor are accepted;
+      # null and other values are rejected. This API provisions the preference; dialplan
+      # behavior is implemented separately.
+      sig do
+        returns(
+          T.nilable(
+            Telnyx::CredentialConnection::TransferCallerID::TaggedSymbol
+          )
+        )
+      end
+      attr_reader :transfer_caller_id
+
+      sig do
+        params(
+          transfer_caller_id:
+            Telnyx::CredentialConnection::TransferCallerID::OrSymbol
+        ).void
+      end
+      attr_writer :transfer_caller_id
+
       # ISO-8601 formatted date indicating when the resource was updated.
       sig { returns(T.nilable(String)) }
       attr_reader :updated_at
@@ -309,6 +332,8 @@ module Telnyx
           sip_uri_calling_preference:
             Telnyx::CredentialConnection::SipUriCallingPreference::OrSymbol,
           tags: T::Array[String],
+          transfer_caller_id:
+            Telnyx::CredentialConnection::TransferCallerID::OrSymbol,
           updated_at: String,
           user_name: String,
           webhook_api_version:
@@ -400,6 +425,13 @@ module Telnyx
         sip_uri_calling_preference: nil,
         # Tags associated with the connection.
         tags: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Defaults to from-transferee and
+        # returns the saved value. Only from-transferee and from-transferor are accepted;
+        # null and other values are rejected. This API provisions the preference; dialplan
+        # behavior is implemented separately.
+        transfer_caller_id: nil,
         # ISO-8601 formatted date indicating when the resource was updated.
         updated_at: nil,
         # The user name to be used as part of the credentials. Must be 4-32 characters
@@ -449,6 +481,8 @@ module Telnyx
             sip_uri_calling_preference:
               Telnyx::CredentialConnection::SipUriCallingPreference::TaggedSymbol,
             tags: T::Array[String],
+            transfer_caller_id:
+              Telnyx::CredentialConnection::TransferCallerID::TaggedSymbol,
             updated_at: String,
             user_name: String,
             webhook_api_version:
@@ -496,6 +530,43 @@ module Telnyx
           override.returns(
             T::Array[
               Telnyx::CredentialConnection::SipUriCallingPreference::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Defaults to from-transferee and
+      # returns the saved value. Only from-transferee and from-transferor are accepted;
+      # null and other values are rejected. This API provisions the preference; dialplan
+      # behavior is implemented separately.
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::CredentialConnection::TransferCallerID)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        FROM_TRANSFEREE =
+          T.let(
+            :"from-transferee",
+            Telnyx::CredentialConnection::TransferCallerID::TaggedSymbol
+          )
+        FROM_TRANSFEROR =
+          T.let(
+            :"from-transferor",
+            Telnyx::CredentialConnection::TransferCallerID::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::CredentialConnection::TransferCallerID::TaggedSymbol
             ]
           )
         end

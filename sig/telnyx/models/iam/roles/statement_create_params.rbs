@@ -1,0 +1,55 @@
+module Telnyx
+  module Models
+    module Iam
+      module Roles
+        type statement_create_params =
+          {
+            role_id: String,
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect
+          }
+          & Telnyx::Internal::Type::request_parameters
+
+        class StatementCreateParams < Telnyx::Internal::Type::BaseModel
+          extend Telnyx::Internal::Type::RequestParameters::Converter
+          include Telnyx::Internal::Type::RequestParameters
+
+          attr_accessor role_id: String
+
+          attr_accessor actions: ::Array[String]
+
+          attr_reader effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect?
+
+          def effect=: (
+            Telnyx::Models::Iam::Roles::StatementCreateParams::effect
+          ) -> Telnyx::Models::Iam::Roles::StatementCreateParams::effect
+
+          def initialize: (
+            role_id: String,
+            actions: ::Array[String],
+            ?effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            role_id: String,
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect,
+            request_options: Telnyx::RequestOptions
+          }
+
+          type effect = :allow | :deny
+
+          module Effect
+            extend Telnyx::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Roles::StatementCreateParams::effect]
+          end
+        end
+      end
+    end
+  end
+end

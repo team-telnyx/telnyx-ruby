@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    class IamAPIKeyResponse = Iam::IamAPIKeyResponse
+
+    module Iam
+      type iam_api_key_response = { data: Telnyx::Iam::IamAPIKey }
+
+      class IamAPIKeyResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::Iam::IamAPIKey
+
+        def initialize: (data: Telnyx::Iam::IamAPIKey) -> void
+
+        def to_hash: -> { data: Telnyx::Iam::IamAPIKey }
+      end
+    end
+  end
+end

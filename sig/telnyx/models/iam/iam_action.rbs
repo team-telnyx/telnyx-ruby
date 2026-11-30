@@ -1,0 +1,66 @@
+module Telnyx
+  module Models
+    class IamAction = Iam::IamAction
+
+    module Iam
+      type iam_action =
+        {
+          id: String,
+          description: String,
+          endpoints: ::Array[Telnyx::Iam::IamAction::Endpoint],
+          product_id: String?,
+          record_type: Telnyx::Models::Iam::IamAction::record_type
+        }
+
+      class IamAction < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor description: String
+
+        attr_accessor endpoints: ::Array[Telnyx::Iam::IamAction::Endpoint]
+
+        attr_accessor product_id: String?
+
+        attr_accessor record_type: Telnyx::Models::Iam::IamAction::record_type
+
+        def initialize: (
+          id: String,
+          description: String,
+          endpoints: ::Array[Telnyx::Iam::IamAction::Endpoint],
+          product_id: String?,
+          record_type: Telnyx::Models::Iam::IamAction::record_type
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          description: String,
+          endpoints: ::Array[Telnyx::Iam::IamAction::Endpoint],
+          product_id: String?,
+          record_type: Telnyx::Models::Iam::IamAction::record_type
+        }
+
+        type endpoint = { method_: String?, path: String }
+
+        class Endpoint < Telnyx::Internal::Type::BaseModel
+          attr_accessor method_: String?
+
+          attr_accessor path: String
+
+          def initialize: (method_: String?, path: String) -> void
+
+          def to_hash: -> { method_: String?, path: String }
+        end
+
+        type record_type = :action
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          ACTION: :action
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::IamAction::record_type]
+        end
+      end
+    end
+  end
+end

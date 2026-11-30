@@ -1,0 +1,13 @@
+module Telnyx
+  module Models
+    type iam_explain_response = { data: Telnyx::IamDecision }
+
+    class IamExplainResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: Telnyx::IamDecision
+
+      def initialize: (data: Telnyx::IamDecision) -> void
+
+      def to_hash: -> { data: Telnyx::IamDecision }
+    end
+  end
+end

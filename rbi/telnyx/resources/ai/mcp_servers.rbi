@@ -13,6 +13,8 @@ module Telnyx
             url: String,
             allowed_tools: T.nilable(T::Array[String]),
             api_key_ref: T.nilable(String),
+            store_fields_as_variables:
+              T.nilable(T::Array[Telnyx::AI::McpStoreFieldMapping::OrHash]),
             idempotency_key: String,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::AI::McpServer)
@@ -28,6 +30,13 @@ module Telnyx
           allowed_tools: nil,
           # Body param
           api_key_ref: nil,
+          # Body param: Store fields of this server's tool results as dynamic variables,
+          # like a webhook tool's `store_fields_as_variables`. Each entry names the MCP
+          # tool, the dynamic variable, and a dot-separated path into the tool's JSON result
+          # (read from its text content). A missing path or a non-JSON result leaves the
+          # variable unset; the tool result the assistant receives is unchanged. Variable
+          # names starting with `telnyx_` are reserved. Applies to voice conversations.
+          store_fields_as_variables: nil,
           # Header param: Optional opaque, unquoted key for safely retrying the same logical
           # request. Keys must contain 1 to 255 letters, numbers, hyphens, or underscores.
           # Generate a unique UUID v4 for each operation and reuse it only when retrying
@@ -64,6 +73,8 @@ module Telnyx
             api_key_ref: T.nilable(String),
             created_at: Time,
             name: String,
+            store_fields_as_variables:
+              T.nilable(T::Array[Telnyx::AI::McpStoreFieldMapping::OrHash]),
             type: String,
             url: String,
             request_options: Telnyx::RequestOptions::OrHash
@@ -77,6 +88,13 @@ module Telnyx
           api_key_ref: nil,
           created_at: nil,
           name: nil,
+          # Store fields of this server's tool results as dynamic variables, like a webhook
+          # tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic
+          # variable, and a dot-separated path into the tool's JSON result (read from its
+          # text content). A missing path or a non-JSON result leaves the variable unset;
+          # the tool result the assistant receives is unchanged. Variable names starting
+          # with `telnyx_` are reserved. Applies to voice conversations.
+          store_fields_as_variables: nil,
           type: nil,
           url: nil,
           request_options: {}

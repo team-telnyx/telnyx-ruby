@@ -73,8 +73,8 @@ module Telnyx
       optional :base_model, String, nil?: true
 
       # @!attribute beta
-      #   Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
-      #   the label is removed once the model is established.
+      #   Whether the model is in preview. New Telnyx-hosted models launch in preview; the
+      #   label is removed once the model is established.
       #
       #   @return [Boolean, nil]
       optional :beta, Telnyx::Internal::Type::Boolean
@@ -86,8 +86,8 @@ module Telnyx
       optional :description, String, nil?: true
 
       # @!attribute is_fine_tunable
-      #   Whether the model can be used as a base for a fine-tuning job via
-      #   `POST /v2/ai/fine_tuning/jobs`.
+      #   Whether the model can be used as a base for fine-tuning. Fine-tuning jobs are no
+      #   longer served by the Telnyx API.
       #
       #   @return [Boolean, nil]
       optional :is_fine_tunable, Telnyx::Internal::Type::Boolean
@@ -193,11 +193,11 @@ module Telnyx
       #
       #   @param base_model [String, nil] Base model the fine-tuned model was trained from. Only set for fine-tuned models
       #
-      #   @param beta [Boolean] Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
+      #   @param beta [Boolean] Whether the model is in preview. New Telnyx-hosted models launch in preview; the
       #
       #   @param description [String, nil] Short, human-readable summary of what the model is best suited for.
       #
-      #   @param is_fine_tunable [Boolean] Whether the model can be used as a base for a fine-tuning job via `POST /v2/ai/f
+      #   @param is_fine_tunable [Boolean] Whether the model can be used as a base for fine-tuning. Fine-tuning jobs are no
       #
       #   @param is_vision_supported [Boolean] Whether the model accepts image inputs in chat completions (multimodal vision su
       #

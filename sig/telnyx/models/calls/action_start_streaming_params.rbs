@@ -9,6 +9,7 @@ module Telnyx
           custom_parameters: ::Array[Telnyx::Calls::ActionStartStreamingParams::CustomParameter],
           dialogflow_config: Telnyx::DialogflowConfig,
           enable_dialogflow: bool,
+          enable_reconnect: bool,
           stream_auth_token: String,
           stream_bidirectional_codec: Telnyx::Models::stream_bidirectional_codec,
           stream_bidirectional_mode: Telnyx::Models::stream_bidirectional_mode,
@@ -49,6 +50,10 @@ module Telnyx
         attr_reader enable_dialogflow: bool?
 
         def enable_dialogflow=: (bool) -> bool
+
+        attr_reader enable_reconnect: bool?
+
+        def enable_reconnect=: (bool) -> bool
 
         attr_reader stream_auth_token: String?
 
@@ -101,6 +106,7 @@ module Telnyx
           ?custom_parameters: ::Array[Telnyx::Calls::ActionStartStreamingParams::CustomParameter],
           ?dialogflow_config: Telnyx::DialogflowConfig,
           ?enable_dialogflow: bool,
+          ?enable_reconnect: bool,
           ?stream_auth_token: String,
           ?stream_bidirectional_codec: Telnyx::Models::stream_bidirectional_codec,
           ?stream_bidirectional_mode: Telnyx::Models::stream_bidirectional_mode,
@@ -119,6 +125,7 @@ module Telnyx
           custom_parameters: ::Array[Telnyx::Calls::ActionStartStreamingParams::CustomParameter],
           dialogflow_config: Telnyx::DialogflowConfig,
           enable_dialogflow: bool,
+          enable_reconnect: bool,
           stream_auth_token: String,
           stream_bidirectional_codec: Telnyx::Models::stream_bidirectional_codec,
           stream_bidirectional_mode: Telnyx::Models::stream_bidirectional_mode,

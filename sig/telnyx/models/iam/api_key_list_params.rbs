@@ -1,0 +1,84 @@
+module Telnyx
+  module Models
+    module Iam
+      type api_key_list_params =
+        {
+          filter_status: ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status],
+          filter_status_ne: Telnyx::Models::Iam::APIKeyListParams::filter_status_ne,
+          filter_user_id: String,
+          page_number: Integer,
+          page_size: Integer
+        }
+        & Telnyx::Internal::Type::request_parameters
+
+      class APIKeyListParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_reader filter_status: ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status]?
+
+        def filter_status=: (
+          ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status]
+        ) -> ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status]
+
+        attr_reader filter_status_ne: Telnyx::Models::Iam::APIKeyListParams::filter_status_ne?
+
+        def filter_status_ne=: (
+          Telnyx::Models::Iam::APIKeyListParams::filter_status_ne
+        ) -> Telnyx::Models::Iam::APIKeyListParams::filter_status_ne
+
+        attr_reader filter_user_id: String?
+
+        def filter_user_id=: (String) -> String
+
+        attr_reader page_number: Integer?
+
+        def page_number=: (Integer) -> Integer
+
+        attr_reader page_size: Integer?
+
+        def page_size=: (Integer) -> Integer
+
+        def initialize: (
+          ?filter_status: ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status],
+          ?filter_status_ne: Telnyx::Models::Iam::APIKeyListParams::filter_status_ne,
+          ?filter_user_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          filter_status: ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status],
+          filter_status_ne: Telnyx::Models::Iam::APIKeyListParams::filter_status_ne,
+          filter_user_id: String,
+          page_number: Integer,
+          page_size: Integer,
+          request_options: Telnyx::RequestOptions
+        }
+
+        type filter_status = :active | :inactive
+
+        module FilterStatus
+          extend Telnyx::Internal::Type::Enum
+
+          ACTIVE: :active
+          INACTIVE: :inactive
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status]
+        end
+
+        type filter_status_ne = :active | :inactive
+
+        module FilterStatusNe
+          extend Telnyx::Internal::Type::Enum
+
+          ACTIVE: :active
+          INACTIVE: :inactive
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::APIKeyListParams::filter_status_ne]
+        end
+      end
+    end
+  end
+end

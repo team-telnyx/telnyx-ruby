@@ -77,11 +77,14 @@ module Telnyx
       | Telnyx::NumberReputationExternalVerificationStatusChangedWebhookEvent
       | Telnyx::NumberReputationNumberFlaggedWebhookEvent
       | Telnyx::NumberReputationNumberRemovedWebhookEvent
+      | Telnyx::RecordingDeletedWebhookEvent
+      | Telnyx::RecordingDeletionFailedWebhookEvent
       | Telnyx::RecordingExportFailedWebhookEvent
       | Telnyx::RecordingExportedWebhookEvent
       | Telnyx::ReplacedLinkClickWebhookEvent
       | Telnyx::SessionStatusChangedWebhookEvent
       | Telnyx::TranscriptCompletedWebhookEvent
+      | Telnyx::TranscriptDeletedWebhookEvent
       | Telnyx::TranscriptionWebhookEvent
       | Telnyx::WhatsappAccountUpdate
       | Telnyx::WhatsappMessageEcho

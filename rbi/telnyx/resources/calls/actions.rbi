@@ -38,7 +38,19 @@ module Telnyx
           messages: nil,
           # When `true`, the injected messages immediately trigger an assistant
           # response/turn instead of waiting for the next natural turn or idle timeout. This
-          # may interrupt a user who is still speaking.
+          # may interrupt a user who is still speaking. How the turn starts depends on the
+          # last message in `messages`: if it is a `user` message, the assistant responds to
+          # that message as if the caller had said it, whether or not `trigger_response` is
+          # set. Any other last role (`system`, `developer`, `assistant`, `tool`) starts a
+          # turn with no new user input, as after a long silence. When `trigger_response` is
+          # not set, a payload that does not end in a `user` message is context only and
+          # does not start a turn. GPT Live models (`openai/gpt-live-*`) do not support a
+          # forced mid-session turn: injected `system`, `developer`, and `assistant` content
+          # is appended to the Live session's instructions and the model brings it into its
+          # next turn on its own; an injected `tool` record is not forwarded to the Live
+          # session, so it stays context only and never reaches the Live model. Any of
+          # `user`, `system`, `developer`, or `assistant` is the supported way to get
+          # content into the Live session.
           trigger_response: nil,
           request_options: {}
         )
@@ -95,6 +107,7 @@ module Telnyx
             custom_headers: T::Array[Telnyx::CustomSipHeader::OrHash],
             deepfake_detection:
               Telnyx::Calls::ActionAnswerParams::DeepfakeDetection::OrHash,
+            enable_reconnect: T::Boolean,
             preferred_codecs:
               Telnyx::Calls::ActionAnswerParams::PreferredCodecs::OrSymbol,
             record: Telnyx::Calls::ActionAnswerParams::Record::OrSymbol,
@@ -104,6 +117,10 @@ module Telnyx
             record_format:
               Telnyx::Calls::ActionAnswerParams::RecordFormat::OrSymbol,
             record_max_length: Integer,
+            record_redaction:
+              T::Array[
+                Telnyx::Calls::ActionAnswerParams::RecordRedaction::OrSymbol
+              ],
             record_timeout_secs: Integer,
             record_track:
               Telnyx::Calls::ActionAnswerParams::RecordTrack::OrSymbol,
@@ -171,6 +188,15 @@ module Telnyx
           # AI-generated. Results are delivered via the `call.deepfake_detection.result`
           # webhook.
           deepfake_detection: nil,
+          # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+          # unexpectedly. A reconnect uses the same `stream_url`, including its query
+          # string, and the same authentication token. Telnyx currently makes up to 4
+          # connection attempts per disconnect, over several seconds. If the connection
+          # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+          # continues. When `false`, a disconnect ends the stream; if streaming had already
+          # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+          # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+          enable_reconnect: nil,
           # The list of comma-separated codecs in a preferred order for the forked media to
           # be received.
           preferred_codecs: nil,
@@ -188,6 +214,13 @@ module Telnyx
           # specified. The minimum value is 0. The maximum value is 43200. The default value
           # is 0 (infinite).
           record_max_length: nil,
+          # Applies to the recording started with `record`. Silences spoken details of the
+          # given kinds in the recording: `pci` (card number, expiry date, security code),
+          # `pii` (personal details such as names, phone numbers, addresses and other
+          # identifying numbers) and `phi` (health details such as medications, doses and
+          # conditions). Redaction works on English speech only. Redacted recordings are
+          # charged at the Deepgram speech-to-text rate.
+          record_redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected when `record` is specified. The timer only starts when the
           # speech is detected. Please note that call transcription is used to detect
@@ -272,6 +305,10 @@ module Telnyx
             record_format:
               Telnyx::Calls::ActionBridgeParams::RecordFormat::OrSymbol,
             record_max_length: Integer,
+            record_redaction:
+              T::Array[
+                Telnyx::Calls::ActionBridgeParams::RecordRedaction::OrSymbol
+              ],
             record_timeout_secs: Integer,
             record_track:
               Telnyx::Calls::ActionBridgeParams::RecordTrack::OrSymbol,
@@ -331,6 +368,13 @@ module Telnyx
           # specified. The minimum value is 0. The maximum value is 43200. The default value
           # is 0 (infinite).
           record_max_length: nil,
+          # Applies to the recording started with `record`. Silences spoken details of the
+          # given kinds in the recording: `pci` (card number, expiry date, security code),
+          # `pii` (personal details such as names, phone numbers, addresses and other
+          # identifying numbers) and `phi` (health details such as medications, doses and
+          # conditions). Redaction works on English speech only. Redacted recordings are
+          # charged at the Deepgram speech-to-text rate.
+          record_redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected when `record` is specified. The timer only starts when the
           # speech is detected. Please note that call transcription is used to detect
@@ -498,8 +542,7 @@ module Telnyx
                 Telnyx::AzureVoiceSettings::OrHash,
                 Telnyx::ResembleVoiceSettings::OrHash,
                 Telnyx::XaiVoiceSettings::OrHash,
-                Telnyx::Calls::SonioxVoiceSettings::OrHash,
-                Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+                Telnyx::Calls::SonioxVoiceSettings::OrHash
               ),
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Calls::ActionGatherUsingAIResponse)
@@ -577,8 +620,8 @@ module Telnyx
           #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-          #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+          #   `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -725,8 +768,7 @@ module Telnyx
                 Telnyx::ResembleVoiceSettings::OrHash,
                 Telnyx::InworldVoiceSettings::OrHash,
                 Telnyx::XaiVoiceSettings::OrHash,
-                Telnyx::Calls::SonioxVoiceSettings::OrHash,
-                Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+                Telnyx::Calls::SonioxVoiceSettings::OrHash
               ),
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Calls::ActionGatherUsingSpeakResponse)
@@ -779,8 +821,8 @@ module Telnyx
           #   `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-          #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+          #   `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -972,6 +1014,7 @@ module Telnyx
         #
         # - `call.payment.progress`
         # - `call.payment.completed`
+        # - `call.speak.failed` (only when a prompt cannot be played)
         #
         # **Test mode card numbers:** `4111111111111111` (Visa), `5555555555554444`
         # (Mastercard), `378282246310005` (American Express), `6011111111111117`
@@ -987,7 +1030,7 @@ module Telnyx
             client_state: String,
             command_id: String,
             connector_name: String,
-            currency: Telnyx::Calls::ActionPayParams::Currency::OrSymbol,
+            currency: String,
             description: String,
             inter_digit_timeout_millis: Integer,
             language: String,
@@ -1007,6 +1050,8 @@ module Telnyx
             valid_card_types:
               T::Array[Telnyx::Calls::ActionPayParams::ValidCardType::OrSymbol],
             voice: String,
+            voice_settings:
+              Telnyx::Calls::ActionPayParams::VoiceSettings::OrHash,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Calls::ActionPayResponse)
         end
@@ -1022,7 +1067,11 @@ module Telnyx
           command_id: nil,
           # Name of the Pay connector used to process the transaction.
           connector_name: nil,
-          # Currency used for the transaction. Pay currently supports USD only.
+          # ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+          # Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+          # without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+          # `XXX`). Pay does not check whether the payment processor supports the currency;
+          # the processor rejects unsupported currencies.
           currency: nil,
           # Optional description forwarded with the payment transaction.
           description: nil,
@@ -1071,9 +1120,16 @@ module Telnyx
           # `payment_token`.
           valid_card_types: nil,
           # Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
-          # `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or
-          # `Telnyx.KokoroTTS.af`.
+          # `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`,
+          # `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs
+          # voices, including cloned and library voices referenced by their ElevenLabs voice
+          # ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in
+          # the Pay session, including custom `prompts`. Community TTS voices are not
+          # supported for Pay prompts.
           voice: nil,
+          # Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+          # ignores every other key. Required for ElevenLabs voices.
+          voice_settings: nil,
           request_options: {}
         )
         end
@@ -1286,8 +1342,7 @@ module Telnyx
                 Telnyx::ResembleVoiceSettings::OrHash,
                 Telnyx::InworldVoiceSettings::OrHash,
                 Telnyx::XaiVoiceSettings::OrHash,
-                Telnyx::Calls::SonioxVoiceSettings::OrHash,
-                Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+                Telnyx::Calls::SonioxVoiceSettings::OrHash
               ),
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Calls::ActionSpeakResponse)
@@ -1340,8 +1395,8 @@ module Telnyx
           #   `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-          #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+          #   `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1486,6 +1541,7 @@ module Telnyx
             conversation_relay_url: String,
             custom_parameters: T::Hash[Symbol, T.anything],
             dtmf_detection: T::Boolean,
+            events: T::Array[String],
             greeting: String,
             interruptible:
               Telnyx::Calls::ConversationRelayInterruptible::OrSymbol,
@@ -1499,7 +1555,10 @@ module Telnyx
             structured_provider: T::Hash[Symbol, T.anything],
             transcription: T::Hash[Symbol, T.anything],
             transcription_engine:
-              Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+              T.any(
+                Telnyx::Calls::ActionStartConversationRelayParams::TranscriptionEngine::OrSymbol,
+                String
+              ),
             transcription_engine_config:
               Telnyx::Calls::ConversationRelayTranscriptionEngineConfig::OrHash,
             tts_provider: String,
@@ -1515,8 +1574,7 @@ module Telnyx
                 Telnyx::ResembleVoiceSettings::OrHash,
                 Telnyx::InworldVoiceSettings::OrHash,
                 Telnyx::XaiVoiceSettings::OrHash,
-                Telnyx::Calls::SonioxVoiceSettings::OrHash,
-                Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+                Telnyx::Calls::SonioxVoiceSettings::OrHash
               ),
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Calls::ActionStartConversationRelayResponse)
@@ -1549,6 +1607,14 @@ module Telnyx
           # Public alias for `conversation_relay_dtmf_detection`. If both are present, this
           # value wins.
           dtmf_detection: nil,
+          # An opt-in array of outbound WebSocket message streams to subscribe to.
+          # Recognized values are `speaker-events` (sends `agentSpeaking` and
+          # `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages
+          # carrying the text just played over text-to-speech). When omitted, none of these
+          # messages are sent. Unrecognized values are accepted and ignored. (The TeXML
+          # `<ConversationRelay events="...">` attribute accepts the equivalent
+          # space-separated string, which is normalized to this array.)
+          events: nil,
           # Text played when the relay session starts.
           greeting: nil,
           # Controls when caller input can interrupt assistant speech. `any` allows speech
@@ -1578,7 +1644,10 @@ module Telnyx
           # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
           # `Telnyx` are supported for backward compatibility. For Conversation Relay, use
           # this field with `transcription_engine_config`; the `transcription` object is not
-          # supported.
+          # supported. Any other name is the unique name of a community-registered STT
+          # engine: its key goes in `transcription_engine_config.api_key_ref` and its model,
+          # if any, in `transcription_engine_config.transcription_model` — see
+          # [Community STT engines](/docs/voice/stt/community-engines).
           transcription_engine: nil,
           # Engine-specific transcription settings for Conversation Relay. This accepts the
           # same provider-specific options used by the Call Transcription Start command,
@@ -1620,8 +1689,8 @@ module Telnyx
           #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`,
-          #   `s1`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
+          #   `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1686,8 +1755,7 @@ module Telnyx
         )
         end
 
-        # Start noise suppression on an active call to reduce background noise. This
-        # feature is currently in beta.
+        # Start noise suppression on an active call to reduce background noise.
         sig do
           params(
             call_control_id: String,
@@ -1823,6 +1891,10 @@ module Telnyx
             play_beep: T::Boolean,
             recording_track:
               Telnyx::Calls::ActionStartRecordingParams::RecordingTrack::OrSymbol,
+            redaction:
+              T::Array[
+                Telnyx::Calls::ActionStartRecordingParams::Redaction::OrSymbol
+              ],
             timeout_secs: Integer,
             transcription: T::Boolean,
             transcription_engine:
@@ -1864,6 +1936,12 @@ module Telnyx
           # If only single track is specified (`inbound`, `outbound`), `channels`
           # configuration is ignored and it will be recorded as mono (single channel).
           recording_track: nil,
+          # Silences spoken details of the given kinds in the recording: `pci` (card number,
+          # expiry date, security code), `pii` (personal details such as names, phone
+          # numbers, addresses and other identifying numbers) and `phi` (health details such
+          # as medications, doses and conditions). Redaction works on English speech only.
+          # Redacted recordings are charged at the Deepgram speech-to-text rate.
+          redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected. The timer only starts when the speech is detected. Please
           # note that call transcription is used to detect silence and the related charge
@@ -1873,7 +1951,8 @@ module Telnyx
           transcription: nil,
           # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
           # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-          # `en` and `en-{Region}` languages.
+          # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
+          # a Deepgram engine.
           transcription_engine: nil,
           # Language code for transcription. Note: Not all languages are supported by all
           # transcription engines (google, telnyx, deepgram). See engine-specific
@@ -1952,6 +2031,12 @@ module Telnyx
         #
         # Please find more details about media streaming messages specification under the
         # [link](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming).
+        #
+        # **Expected Webhooks:**
+        #
+        # - `streaming.started`
+        # - `streaming.stopped`
+        # - `streaming.failed`
         sig do
           params(
             call_control_id: String,
@@ -1963,6 +2048,7 @@ module Telnyx
               ],
             dialogflow_config: Telnyx::DialogflowConfig::OrHash,
             enable_dialogflow: T::Boolean,
+            enable_reconnect: T::Boolean,
             stream_auth_token: String,
             stream_bidirectional_codec:
               Telnyx::StreamBidirectionalCodec::OrSymbol,
@@ -1993,6 +2079,15 @@ module Telnyx
           dialogflow_config: nil,
           # Enables Dialogflow for the current call. The default value is false.
           enable_dialogflow: nil,
+          # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+          # unexpectedly. A reconnect uses the same `stream_url`, including its query
+          # string, and the same authentication token. Telnyx currently makes up to 4
+          # connection attempts per disconnect, over several seconds. If the connection
+          # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+          # continues. When `false`, a disconnect ends the stream; if streaming had already
+          # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+          # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+          enable_reconnect: nil,
           # An authentication token to be sent as part of the WebSocket connection. Maximum
           # length is 4000 characters.
           stream_auth_token: nil,
@@ -2028,11 +2123,20 @@ module Telnyx
             client_state: String,
             command_id: String,
             transcription_engine:
-              Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngine::OrSymbol,
+              T.any(
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngine::OrSymbol,
+                String
+              ),
             transcription_engine_config:
               T.any(
                 Telnyx::Calls::TranscriptionEngineGoogleConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineTelnyxConfig::OrHash,
+                Telnyx::Calls::DeepgramNova2Config::OrHash,
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramNova2SpecialtyConfig::OrHash,
+                Telnyx::Calls::DeepgramNova3Config::OrHash,
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramNova3MedicalConfig::OrHash,
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramFluxConfig::OrHash,
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramFluxMultiConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAzureConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineXaiConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAssemblyaiConfig::OrHash,
@@ -2044,8 +2148,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineBConfig::OrHash,
-                Telnyx::Calls::DeepgramNova2Config::OrHash,
-                Telnyx::Calls::DeepgramNova3Config::OrHash
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineCommunityConfig::OrHash
               ),
             transcription_tracks: String,
             request_options: Telnyx::RequestOptions::OrHash
@@ -2061,8 +2164,15 @@ module Telnyx
           # the same `command_id` for the same `call_control_id`.
           command_id: nil,
           # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
-          # `Telnyx` are supported for backward compatibility.
+          # `Telnyx` are supported for backward compatibility. Any other name is the unique
+          # name of a community-registered STT engine, called with the key in
+          # `transcription_engine_config.api_key_ref` — see
+          # [Community STT engines](/docs/voice/stt/community-engines).
           transcription_engine: nil,
+          # Engine-specific settings. For a built-in engine, the object matching
+          # `transcription_engine`. For a community engine, its settings: the required
+          # `api_key_ref`, and an optional `transcription_model`, `language` and
+          # `interim_results`.
           transcription_engine_config: nil,
           # Indicates which leg of the call will be transcribed. Use `inbound` for the leg
           # that requested the transcription, `outbound` for the other leg, and `both` for
@@ -2174,8 +2284,7 @@ module Telnyx
         )
         end
 
-        # Stop noise suppression previously started on an active call. This feature is
-        # currently in beta.
+        # Stop noise suppression previously started on an active call.
         sig do
           params(
             call_control_id: String,
@@ -2409,6 +2518,10 @@ module Telnyx
             record_format:
               Telnyx::Calls::ActionTransferParams::RecordFormat::OrSymbol,
             record_max_length: Integer,
+            record_redaction:
+              T::Array[
+                Telnyx::Calls::ActionTransferParams::RecordRedaction::OrSymbol
+              ],
             record_timeout_secs: Integer,
             record_track:
               Telnyx::Calls::ActionTransferParams::RecordTrack::OrSymbol,
@@ -2548,6 +2661,13 @@ module Telnyx
           # specified. The minimum value is 0. The maximum value is 43200. The default value
           # is 0 (infinite).
           record_max_length: nil,
+          # Applies to the recording started with `record`. Silences spoken details of the
+          # given kinds in the recording: `pci` (card number, expiry date, security code),
+          # `pii` (personal details such as names, phone numbers, addresses and other
+          # identifying numbers) and `phi` (health details such as medications, doses and
+          # conditions). Redaction works on English speech only. Redacted recordings are
+          # charged at the Deepgram speech-to-text rate.
+          record_redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected when `record` is specified. The timer only starts when the
           # speech is detected. Please note that call transcription is used to detect

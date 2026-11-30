@@ -15,8 +15,10 @@ module Telnyx
       # @see Telnyx::Models::NumberLookupRetrieveResponse#data
       class Data < Telnyx::Internal::Type::BaseModel
         # @!attribute caller_identity
-        #   Identity information for the phone number's owner, including name and postal
-        #   address. Populated when `type=caller-identity` is requested.
+        #   Identity information for the phone number's owner — name and postal address plus
+        #   additional identity, line, and demographic detail. Populated when
+        #   `type=caller-identity` is requested. Person-only fields (name parts,
+        #   demographics) are null for a business.
         #
         #   @return [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity, nil]
         optional :caller_identity, -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity }
@@ -94,7 +96,7 @@ module Telnyx
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::NumberLookupRetrieveResponse::Data} for more details.
         #
-        #   @param caller_identity [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity] Identity information for the phone number's owner, including name and postal add
+        #   @param caller_identity [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity] Identity information for the phone number's owner — name and postal address plus
         #
         #   @param caller_name [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerName]
         #
@@ -126,6 +128,19 @@ module Telnyx
           #   @return [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address, nil]
           optional :address, -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address }
 
+          # @!attribute alternate_names
+          #   Other names associated with the owner, de-duplicated. Null when not available.
+          #
+          #   @return [Array<String>, nil]
+          optional :alternate_names, Telnyx::Internal::Type::ArrayOf[String], nil?: true
+
+          # @!attribute carrier
+          #   The identity data source's view of the carrier. May differ from the LRN-derived
+          #   carrier data. Null when not available.
+          #
+          #   @return [String, nil]
+          optional :carrier, String, nil?: true
+
           # @!attribute confidence_score
           #   How strongly the phone number is linked to the returned name, on a scale of 50
           #   to 90 (higher means more supporting signals). Reflects signal strength, not
@@ -136,6 +151,37 @@ module Telnyx
           #   @return [Float, nil]
           optional :confidence_score, Float, nil?: true
 
+          # @!attribute country_calling_code
+          #   The number's country calling (dial) code. Null when not available.
+          #
+          #   @return [String, nil]
+          optional :country_calling_code, String, nil?: true
+
+          # @!attribute demographics
+          #   Demographic detail for a person owner. Present on a successful lookup; its
+          #   fields are null for a business.
+          #
+          #   @return [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics, nil]
+          optional :demographics,
+                   -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics },
+                   nil?: true
+
+          # @!attribute entity_linked_since
+          #   Approximate date the owner was first associated with this phone number, if
+          #   available. Null when not available.
+          #
+          #   @return [String, nil]
+          optional :entity_linked_since, String, nil?: true
+
+          # @!attribute entity_type
+          #   Whether the number's owner is a `person` or a `business`. Null when not
+          #   available.
+          #
+          #   @return [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType, nil]
+          optional :entity_type,
+                   enum: -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType },
+                   nil?: true
+
           # @!attribute error_code
           #   A lookup-specific error code if the identity could not be resolved; otherwise
           #   null.
@@ -143,27 +189,131 @@ module Telnyx
           #   @return [String, nil]
           optional :error_code, String, nil?: true
 
+          # @!attribute first_name
+          #   Owner's first name. Returned for a person; null for a business.
+          #
+          #   @return [String, nil]
+          optional :first_name, String, nil?: true
+
+          # @!attribute industry
+          #   Industries associated with a business owner. Empty array when none; null on a
+          #   failed lookup.
+          #
+          #   @return [Array<String>, nil]
+          optional :industry, Telnyx::Internal::Type::ArrayOf[String], nil?: true
+
+          # @!attribute is_commercial
+          #   Whether the line is commercial (a business indicator). Null when not available.
+          #
+          #   @return [Boolean, nil]
+          optional :is_commercial, Telnyx::Internal::Type::Boolean, nil?: true
+
+          # @!attribute is_prepaid
+          #   Whether the line is prepaid. Null when not available.
+          #
+          #   @return [Boolean, nil]
+          optional :is_prepaid, Telnyx::Internal::Type::Boolean, nil?: true
+
+          # @!attribute is_valid
+          #   The identity data source's view of whether the number is valid. May differ from
+          #   the top-level `valid_number`, which comes from LRN data. Null when not
+          #   available.
+          #
+          #   @return [Boolean, nil]
+          optional :is_valid, Telnyx::Internal::Type::Boolean, nil?: true
+
+          # @!attribute last_name
+          #   Owner's last name. Returned for a person; null for a business.
+          #
+          #   @return [String, nil]
+          optional :last_name, String, nil?: true
+
+          # @!attribute line_type
+          #   The identity data source's view of the line type, at finer granularity than
+          #   `portability.line_type`. May disagree with `portability.*`, which comes from LRN
+          #   data. Null when not available.
+          #
+          #   @return [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType, nil]
+          optional :line_type,
+                   enum: -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType },
+                   nil?: true
+
+          # @!attribute middle_name
+          #   Owner's middle name. Returned for a person; null for a business.
+          #
+          #   @return [String, nil]
+          optional :middle_name, String, nil?: true
+
           # @!attribute name
           #   The name associated with the phone number.
           #
           #   @return [String, nil]
           optional :name, String, nil?: true
 
-          # @!method initialize(address: nil, confidence_score: nil, error_code: nil, name: nil)
+          # @!attribute phone_number
+          #   The looked-up phone number, echoed back for request/response verification.
+          #
+          #   @return [String, nil]
+          optional :phone_number, String, nil?: true
+
+          # @!attribute warnings
+          #   Warnings about the request, as Telnyx-owned codes. Null or empty when there are
+          #   none.
+          #
+          #   @return [Array<Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning>, nil]
+          optional :warnings,
+                   -> { Telnyx::Internal::Type::ArrayOf[enum: Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning] },
+                   nil?: true
+
+          # @!method initialize(address: nil, alternate_names: nil, carrier: nil, confidence_score: nil, country_calling_code: nil, demographics: nil, entity_linked_since: nil, entity_type: nil, error_code: nil, first_name: nil, industry: nil, is_commercial: nil, is_prepaid: nil, is_valid: nil, last_name: nil, line_type: nil, middle_name: nil, name: nil, phone_number: nil, warnings: nil)
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity} for more
           #   details.
           #
-          #   Identity information for the phone number's owner, including name and postal
-          #   address. Populated when `type=caller-identity` is requested.
+          #   Identity information for the phone number's owner — name and postal address plus
+          #   additional identity, line, and demographic detail. Populated when
+          #   `type=caller-identity` is requested. Person-only fields (name parts,
+          #   demographics) are null for a business.
           #
           #   @param address [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address] Postal address associated with the phone number's owner.
           #
+          #   @param alternate_names [Array<String>, nil] Other names associated with the owner, de-duplicated. Null when not available.
+          #
+          #   @param carrier [String, nil] The identity data source's view of the carrier. May differ from the LRN-derived
+          #
           #   @param confidence_score [Float, nil] How strongly the phone number is linked to the returned name, on a scale of 50 t
+          #
+          #   @param country_calling_code [String, nil] The number's country calling (dial) code. Null when not available.
+          #
+          #   @param demographics [Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics, nil] Demographic detail for a person owner. Present on a successful lookup; its field
+          #
+          #   @param entity_linked_since [String, nil] Approximate date the owner was first associated with this phone number, if avail
+          #
+          #   @param entity_type [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType, nil] Whether the number's owner is a `person` or a `business`. Null when not availabl
           #
           #   @param error_code [String, nil] A lookup-specific error code if the identity could not be resolved; otherwise nu
           #
+          #   @param first_name [String, nil] Owner's first name. Returned for a person; null for a business.
+          #
+          #   @param industry [Array<String>, nil] Industries associated with a business owner. Empty array when none; null on a fa
+          #
+          #   @param is_commercial [Boolean, nil] Whether the line is commercial (a business indicator). Null when not available.
+          #
+          #   @param is_prepaid [Boolean, nil] Whether the line is prepaid. Null when not available.
+          #
+          #   @param is_valid [Boolean, nil] The identity data source's view of whether the number is valid. May differ from
+          #
+          #   @param last_name [String, nil] Owner's last name. Returned for a person; null for a business.
+          #
+          #   @param line_type [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType, nil] The identity data source's view of the line type, at finer granularity than `por
+          #
+          #   @param middle_name [String, nil] Owner's middle name. Returned for a person; null for a business.
+          #
           #   @param name [String, nil] The name associated with the phone number.
+          #
+          #   @param phone_number [String, nil] The looked-up phone number, echoed back for request/response verification.
+          #
+          #   @param warnings [Array<Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning>, nil] Warnings about the request, as Telnyx-owned codes. Null or empty when there are
 
           # @see Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity#address
           class Address < Telnyx::Internal::Type::BaseModel
@@ -178,6 +328,33 @@ module Telnyx
             #
             #   @return [String, nil]
             optional :country_code, String, nil?: true
+
+            # @!attribute delivery_point
+            #   Delivery-point classification of the address, for example `SingleUnit`,
+            #   `MultiUnit`, `POBox`, or `PartialAddress`. Null when not available.
+            #
+            #   @return [String, nil]
+            optional :delivery_point, String, nil?: true
+
+            # @!attribute entity_linked_since
+            #   Approximate date the owner was first associated with this address, if available.
+            #   Null when not available.
+            #
+            #   @return [String, nil]
+            optional :entity_linked_since, String, nil?: true
+
+            # @!attribute is_active
+            #   Whether the address is currently active for the owner. Null when not available.
+            #
+            #   @return [Boolean, nil]
+            optional :is_active, Telnyx::Internal::Type::Boolean, nil?: true
+
+            # @!attribute location_type
+            #   Classification of the address, for example `Address` or `ZipPlus4`. Null when
+            #   not available.
+            #
+            #   @return [String, nil]
+            optional :location_type, String, nil?: true
 
             # @!attribute postal_code
             #   Postal or ZIP code.
@@ -209,12 +386,24 @@ module Telnyx
             #   @return [String, nil]
             optional :zip4, String, nil?: true
 
-            # @!method initialize(city: nil, country_code: nil, postal_code: nil, state_code: nil, street_line_1: nil, street_line_2: nil, zip4: nil)
+            # @!method initialize(city: nil, country_code: nil, delivery_point: nil, entity_linked_since: nil, is_active: nil, location_type: nil, postal_code: nil, state_code: nil, street_line_1: nil, street_line_2: nil, zip4: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address}
+            #   for more details.
+            #
             #   Postal address associated with the phone number's owner.
             #
             #   @param city [String, nil] City.
             #
             #   @param country_code [String, nil] Two-letter ISO 3166-1 country code.
+            #
+            #   @param delivery_point [String, nil] Delivery-point classification of the address, for example `SingleUnit`, `MultiUn
+            #
+            #   @param entity_linked_since [String, nil] Approximate date the owner was first associated with this address, if available.
+            #
+            #   @param is_active [Boolean, nil] Whether the address is currently active for the owner. Null when not available.
+            #
+            #   @param location_type [String, nil] Classification of the address, for example `Address` or `ZipPlus4`. Null when no
             #
             #   @param postal_code [String, nil] Postal or ZIP code.
             #
@@ -225,6 +414,81 @@ module Telnyx
             #   @param street_line_2 [String, nil] Second line of the street address, if any.
             #
             #   @param zip4 [String, nil] ZIP+4 extension, if available.
+          end
+
+          # @see Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity#demographics
+          class Demographics < Telnyx::Internal::Type::BaseModel
+            # @!attribute age_range
+            #   Owner's approximate age range. Null for a business or when not available.
+            #
+            #   @return [String, nil]
+            optional :age_range, String, nil?: true
+
+            # @!attribute gender
+            #   Owner's gender as provided by the identity data source. Null for a business or
+            #   when not available.
+            #
+            #   @return [String, nil]
+            optional :gender, String, nil?: true
+
+            # @!method initialize(age_range: nil, gender: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics}
+            #   for more details.
+            #
+            #   Demographic detail for a person owner. Present on a successful lookup; its
+            #   fields are null for a business.
+            #
+            #   @param age_range [String, nil] Owner's approximate age range. Null for a business or when not available.
+            #
+            #   @param gender [String, nil] Owner's gender as provided by the identity data source. Null for a business or w
+          end
+
+          # Whether the number's owner is a `person` or a `business`. Null when not
+          # available.
+          #
+          # @see Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity#entity_type
+          module EntityType
+            extend Telnyx::Internal::Type::Enum
+
+            PERSON = :person
+            BUSINESS = :business
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+
+          # The identity data source's view of the line type, at finer granularity than
+          # `portability.line_type`. May disagree with `portability.*`, which comes from LRN
+          # data. Null when not available.
+          #
+          # @see Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity#line_type
+          module LineType
+            extend Telnyx::Internal::Type::Enum
+
+            LANDLINE = :landline
+            MOBILE = :mobile
+            FIXED_VOIP = :fixed_voip
+            NON_FIXED_VOIP = :non_fixed_voip
+            PREMIUM = :premium
+            TOLL_FREE = :toll_free
+            VOICEMAIL = :voicemail
+            OTHER = :other
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+
+          module Warning
+            extend Telnyx::Internal::Type::Enum
+
+            INVALID_INPUT = :invalid_input
+            MISSING_INPUT = :missing_input
+            INTERNATIONAL_NOT_AUTHORIZED = :international_not_authorized
+            NOT_AVAILABLE = :not_available
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
           end
         end
 

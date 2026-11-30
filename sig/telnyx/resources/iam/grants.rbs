@@ -1,0 +1,30 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Grants
+        def create: (
+          principal_id: String,
+          principal_type: Telnyx::Models::Iam::GrantCreateParams::principal_type,
+          role_id: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamGrantResponse
+
+        def list: (
+          ?filter_principal_id: String,
+          ?filter_principal_type: Telnyx::Models::Iam::GrantListParams::filter_principal_type,
+          ?filter_role_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::IamGrant]
+
+        def delete: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Iam::IamGrantResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

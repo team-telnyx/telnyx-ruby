@@ -20,7 +20,8 @@ module Telnyx
       optional :auto_join_policy, enum: -> { Telnyx::CalendarConnectionUpdateParams::AutoJoinPolicy }
 
       # @!attribute bot_name
-      #   Bot display name; null clears the override.
+      #   Bot display name; null clears the override. Must contain at least one
+      #   non-whitespace character.
       #
       #   @return [String, nil]
       optional :bot_name, String, nil?: true
@@ -85,7 +86,7 @@ module Telnyx
       #
       #   @param auto_join_policy [Symbol, Telnyx::Models::CalendarConnectionUpdateParams::AutoJoinPolicy] all_meetings joins eligible events; external_organizer_excluded requires the con
       #
-      #   @param bot_name [String, nil] Bot display name; null clears the override.
+      #   @param bot_name [String, nil] Bot display name; null clears the override. Must contain at least one non-whites
       #
       #   @param default_assistant [Telnyx::Models::CalendarConnectionUpdateParams::DefaultAssistant, nil] Default assistant for future calendar-scheduled Google Meet and Teams sessions.
       #

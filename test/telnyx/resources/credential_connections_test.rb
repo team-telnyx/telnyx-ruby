@@ -99,6 +99,7 @@ class Telnyx::Test::Resources::CredentialConnectionsTest < Telnyx::Test::Resourc
         rtcp_settings: Telnyx::ConnectionRtcpSettings | nil,
         sip_uri_calling_preference: Telnyx::CredentialConnection::SipUriCallingPreference | nil,
         tags: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
+        transfer_caller_id: Telnyx::CredentialConnection::TransferCallerID | nil,
         updated_at: String | nil,
         user_name: String | nil,
         webhook_api_version: Telnyx::CredentialConnection::WebhookAPIVersion | nil,

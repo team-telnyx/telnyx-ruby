@@ -1,0 +1,57 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type file_entry =
+          {
+            modified_at: Time,
+            name: String,
+            path: String,
+            size_bytes: Integer,
+            type: Telnyx::Models::AI::Sandboxes::FileEntry::type_
+          }
+
+        class FileEntry < Telnyx::Internal::Type::BaseModel
+          attr_accessor modified_at: Time
+
+          attr_accessor name: String
+
+          attr_accessor path: String
+
+          attr_accessor size_bytes: Integer
+
+          attr_accessor type: Telnyx::Models::AI::Sandboxes::FileEntry::type_
+
+          def initialize: (
+            modified_at: Time,
+            name: String,
+            path: String,
+            size_bytes: Integer,
+            type: Telnyx::Models::AI::Sandboxes::FileEntry::type_
+          ) -> void
+
+          def to_hash: -> {
+            modified_at: Time,
+            name: String,
+            path: String,
+            size_bytes: Integer,
+            type: Telnyx::Models::AI::Sandboxes::FileEntry::type_
+          }
+
+          type type_ = :file | :directory | :symlink | :other
+
+          module Type
+            extend Telnyx::Internal::Type::Enum
+
+            FILE: :file
+            DIRECTORY: :directory
+            SYMLINK: :symlink
+            OTHER: :other
+
+            def self?.values: -> ::Array[Telnyx::Models::AI::Sandboxes::FileEntry::type_]
+          end
+        end
+      end
+    end
+  end
+end

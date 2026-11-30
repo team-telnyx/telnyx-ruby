@@ -1,0 +1,21 @@
+module Telnyx
+  module Resources
+    class Iam
+      class APIKeys
+        class Actions
+          def activate: (
+            String id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::IamAPIKeyResponse
+
+          def deactivate: (
+            String id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::IamAPIKeyResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

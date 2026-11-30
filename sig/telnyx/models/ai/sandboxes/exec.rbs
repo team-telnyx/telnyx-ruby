@@ -1,0 +1,93 @@
+module Telnyx
+  module Models
+    module AI
+      module Sandboxes
+        type exec_ =
+          {
+            id: String,
+            command: ::Array[String],
+            created_at: Time,
+            env: ::Hash[Symbol, String],
+            exit_code: Integer?,
+            finished_at: Time?,
+            reason: Telnyx::Models::AI::Sandboxes::Exec::reason?,
+            sandbox_id: String,
+            status: Telnyx::Models::AI::Sandboxes::exec_status,
+            timeout: Integer?,
+            workdir: String?
+          }
+
+        class Exec < Telnyx::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor command: ::Array[String]
+
+          attr_accessor created_at: Time
+
+          attr_accessor env: ::Hash[Symbol, String]
+
+          attr_accessor exit_code: Integer?
+
+          attr_accessor finished_at: Time?
+
+          attr_accessor reason: Telnyx::Models::AI::Sandboxes::Exec::reason?
+
+          attr_accessor sandbox_id: String
+
+          attr_accessor status: Telnyx::Models::AI::Sandboxes::exec_status
+
+          attr_accessor timeout: Integer?
+
+          attr_accessor workdir: String?
+
+          def initialize: (
+            id: String,
+            command: ::Array[String],
+            created_at: Time,
+            env: ::Hash[Symbol, String],
+            exit_code: Integer?,
+            finished_at: Time?,
+            reason: Telnyx::Models::AI::Sandboxes::Exec::reason?,
+            sandbox_id: String,
+            status: Telnyx::Models::AI::Sandboxes::exec_status,
+            timeout: Integer?,
+            workdir: String?
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            command: ::Array[String],
+            created_at: Time,
+            env: ::Hash[Symbol, String],
+            exit_code: Integer?,
+            finished_at: Time?,
+            reason: Telnyx::Models::AI::Sandboxes::Exec::reason?,
+            sandbox_id: String,
+            status: Telnyx::Models::AI::Sandboxes::exec_status,
+            timeout: Integer?,
+            workdir: String?
+          }
+
+          type reason =
+            :sandbox_terminated
+            | :timeout
+            | :agent_unavailable
+            | :cancelled
+            | :agent_error
+
+          module Reason
+            extend Telnyx::Internal::Type::Enum
+
+            SANDBOX_TERMINATED: :sandbox_terminated
+            TIMEOUT: :timeout
+            AGENT_UNAVAILABLE: :agent_unavailable
+            CANCELLED: :cancelled
+            AGENT_ERROR: :agent_error
+
+            def self?.values: -> ::Array[Telnyx::Models::AI::Sandboxes::Exec::reason]
+          end
+        end
+      end
+    end
+  end
+end

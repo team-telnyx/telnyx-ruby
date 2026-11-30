@@ -38,7 +38,9 @@ multitask(:test) do
   ruby(*%w[-w -e], rb, verbose: false) { fail unless _1 }
 end
 
-xargs = %w[xargs --no-run-if-empty --null --max-procs=0 --max-args=300 --]
+# Host CPU counts are not a container memory budget; bound formatter processes.
+formatter_workers = [Etc.nprocessors, 4].min
+xargs = %W[xargs --no-run-if-empty --null --max-procs=#{formatter_workers} --max-args=300 --]
 # `syntax_tree`'s parallel CLI (`stree`) has a tail race in its worker pool:
 # `process_queue` spawns `min(Etc.nprocessors, queue.size)` threads that each do
 # a non-atomic `until queue.empty?; item = queue.shift` against a blocking
@@ -47,9 +49,8 @@ xargs = %w[xargs --no-run-if-empty --null --max-procs=0 --max-args=300 --]
 # now-empty queue, so the process aborts with "No live threads left. Deadlock?"
 # (intermittently failing `rake format`). Feeding exactly one file per `stree`
 # process makes `queue.size == 1`, so a single worker runs and the race is
-# structurally impossible. `--max-procs` is capped at the CPU count so we keep
-# parallelism across files without spawning one process per file all at once.
-stree_xargs = %W[xargs --no-run-if-empty --null --max-procs=#{Etc.nprocessors} --max-args=1 --]
+# structurally impossible. Bound process fan-out to the same memory-safe pool.
+stree_xargs = %W[xargs --no-run-if-empty --null --max-procs=#{formatter_workers} --max-args=1 --]
 ruby_opt = {"RUBYOPT" => [ENV["RUBYOPT"], "--encoding=UTF-8"].compact.join(" ")}
 
 filtered = ->(ext, dirs) do

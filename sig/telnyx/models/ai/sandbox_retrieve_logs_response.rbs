@@ -1,0 +1,145 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox_retrieve_logs_response =
+        {
+          data: ::Array[Telnyx::Models::AI::SandboxRetrieveLogsResponse::data],
+          meta: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Meta
+        }
+
+      class SandboxRetrieveLogsResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: ::Array[Telnyx::Models::AI::SandboxRetrieveLogsResponse::data]
+
+        attr_accessor meta: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Meta
+
+        def initialize: (
+          data: ::Array[Telnyx::Models::AI::SandboxRetrieveLogsResponse::data],
+          meta: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Meta
+        ) -> void
+
+        def to_hash: -> {
+          data: ::Array[Telnyx::Models::AI::SandboxRetrieveLogsResponse::data],
+          meta: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Meta
+        }
+
+        type data =
+          Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Line
+          | Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Gap
+
+        module Data
+          extend Telnyx::Internal::Type::Union
+
+          type line =
+            {
+              line: String,
+              position: String,
+              stream: Telnyx::Models::AI::log_stream,
+              ts: Time,
+              type: :line
+            }
+
+          class Line < Telnyx::Internal::Type::BaseModel
+            attr_accessor line: String
+
+            attr_accessor position: String
+
+            attr_accessor stream: Telnyx::Models::AI::log_stream
+
+            attr_accessor ts: Time
+
+            attr_accessor type: :line
+
+            def initialize: (
+              line: String,
+              position: String,
+              stream: Telnyx::Models::AI::log_stream,
+              ts: Time,
+              ?type: :line
+            ) -> void
+
+            def to_hash: -> {
+              line: String,
+              position: String,
+              stream: Telnyx::Models::AI::log_stream,
+              ts: Time,
+              type: :line
+            }
+          end
+
+          type gap =
+            {
+              from_ts: Time?,
+              position: String,
+              reason: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Gap::reason,
+              records: Integer?,
+              stream: Telnyx::Models::AI::log_stream?,
+              to_ts: Time?,
+              type: :gap
+            }
+
+          class Gap < Telnyx::Internal::Type::BaseModel
+            attr_accessor from_ts: Time?
+
+            attr_accessor position: String
+
+            attr_accessor reason: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Gap::reason
+
+            attr_accessor records: Integer?
+
+            attr_accessor stream: Telnyx::Models::AI::log_stream?
+
+            attr_accessor to_ts: Time?
+
+            attr_accessor type: :gap
+
+            def initialize: (
+              from_ts: Time?,
+              position: String,
+              reason: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Gap::reason,
+              records: Integer?,
+              stream: Telnyx::Models::AI::log_stream?,
+              to_ts: Time?,
+              ?type: :gap
+            ) -> void
+
+            def to_hash: -> {
+              from_ts: Time?,
+              position: String,
+              reason: Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Gap::reason,
+              records: Integer?,
+              stream: Telnyx::Models::AI::log_stream?,
+              to_ts: Time?,
+              type: :gap
+            }
+
+            type reason = :expired | :log_bucket_unavailable | :size_cap_reached
+
+            module Reason
+              extend Telnyx::Internal::Type::Enum
+
+              EXPIRED: :expired
+              LOG_BUCKET_UNAVAILABLE: :log_bucket_unavailable
+              SIZE_CAP_REACHED: :size_cap_reached
+
+              def self?.values: -> ::Array[Telnyx::Models::AI::SandboxRetrieveLogsResponse::Data::Gap::reason]
+            end
+          end
+
+          def self?.variants: -> ::Array[Telnyx::Models::AI::SandboxRetrieveLogsResponse::data]
+        end
+
+        type meta = { next_page_after: String?, page_size: Integer }
+
+        class Meta < Telnyx::Internal::Type::BaseModel
+          attr_accessor next_page_after: String?
+
+          attr_accessor page_size: Integer
+
+          def initialize: (next_page_after: String?, page_size: Integer) -> void
+
+          def to_hash: -> { next_page_after: String?, page_size: Integer }
+        end
+      end
+    end
+  end
+end

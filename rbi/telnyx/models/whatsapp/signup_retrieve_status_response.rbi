@@ -77,6 +77,14 @@ module Telnyx
           sig { params(errors: T::Array[String]).void }
           attr_writer :errors
 
+          # ID of the hosted signup URL that produced the session. Omitted for sessions not
+          # started from a hosted signup URL.
+          sig { returns(T.nilable(String)) }
+          attr_reader :hosted_signup_id
+
+          sig { params(hosted_signup_id: String).void }
+          attr_writer :hosted_signup_id
+
           sig do
             returns(
               T.nilable(
@@ -164,6 +172,7 @@ module Telnyx
               created_at: Time,
               customer_id: String,
               errors: T::Array[String],
+              hosted_signup_id: String,
               record_type:
                 Telnyx::Models::Whatsapp::SignupRetrieveStatusResponse::Data::RecordType::OrSymbol,
               session_id: String,
@@ -182,6 +191,9 @@ module Telnyx
             customer_id: nil,
             # Errors recorded during provisioning
             errors: nil,
+            # ID of the hosted signup URL that produced the session. Omitted for sessions not
+            # started from a hosted signup URL.
+            hosted_signup_id: nil,
             record_type: nil,
             # Signup session ID
             session_id: nil,
@@ -205,6 +217,7 @@ module Telnyx
                 created_at: Time,
                 customer_id: String,
                 errors: T::Array[String],
+                hosted_signup_id: String,
                 record_type:
                   Telnyx::Models::Whatsapp::SignupRetrieveStatusResponse::Data::RecordType::TaggedSymbol,
                 session_id: String,

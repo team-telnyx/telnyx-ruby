@@ -101,11 +101,20 @@ module Telnyx
         sig { params(tags: T::Array[String]).void }
         attr_writer :tags
 
-        sig { returns(T.nilable(Telnyx::PhoneNumbers::UpdateVoiceSettings)) }
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest
+            )
+          )
+        end
         attr_reader :voice
 
         sig do
-          params(voice: Telnyx::PhoneNumbers::UpdateVoiceSettings::OrHash).void
+          params(
+            voice:
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::OrHash
+          ).void
         end
         attr_writer :voice
 
@@ -120,7 +129,8 @@ module Telnyx
             external_pin: String,
             hd_voice_enabled: T::Boolean,
             tags: T::Array[String],
-            voice: Telnyx::PhoneNumbers::UpdateVoiceSettings::OrHash,
+            voice:
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::OrHash,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
@@ -180,7 +190,8 @@ module Telnyx
               external_pin: String,
               hd_voice_enabled: T::Boolean,
               tags: T::Array[String],
-              voice: Telnyx::PhoneNumbers::UpdateVoiceSettings,
+              voice:
+                Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest,
               request_options: Telnyx::RequestOptions
             }
           )

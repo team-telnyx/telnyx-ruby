@@ -1,0 +1,18 @@
+module Telnyx
+  module Models
+    module Iam
+      module Roles
+        type iam_role_statement_response =
+          { data: Telnyx::Iam::Roles::IamRoleStatement }
+
+        class IamRoleStatementResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::Iam::Roles::IamRoleStatement
+
+          def initialize: (data: Telnyx::Iam::Roles::IamRoleStatement) -> void
+
+          def to_hash: -> { data: Telnyx::Iam::Roles::IamRoleStatement }
+        end
+      end
+    end
+  end
+end

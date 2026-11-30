@@ -1,0 +1,27 @@
+module Telnyx
+  module Models
+    module Iam
+      type setting_patch_all_params =
+        { enabled: bool } & Telnyx::Internal::Type::request_parameters
+
+      class SettingPatchAllParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_reader enabled: bool?
+
+        def enabled=: (bool) -> bool
+
+        def initialize: (
+          ?enabled: bool,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          enabled: bool,
+          request_options: Telnyx::RequestOptions
+        }
+      end
+    end
+  end
+end

@@ -1,0 +1,82 @@
+module Telnyx
+  module Models
+    type recording_deleted_webhook_event =
+      {
+        id: String,
+        data: Telnyx::RecordingDeletedWebhookEvent::Data,
+        event: Telnyx::Models::RecordingDeletedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      }
+
+    class RecordingDeletedWebhookEvent < Telnyx::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor data: Telnyx::RecordingDeletedWebhookEvent::Data
+
+      attr_accessor event: Telnyx::Models::RecordingDeletedWebhookEvent::event
+
+      attr_accessor occurred_at: Time
+
+      attr_accessor version: String
+
+      def initialize: (
+        id: String,
+        data: Telnyx::RecordingDeletedWebhookEvent::Data,
+        event: Telnyx::Models::RecordingDeletedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        data: Telnyx::RecordingDeletedWebhookEvent::Data,
+        event: Telnyx::Models::RecordingDeletedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      }
+
+      type data =
+        {
+          delete_after: Time,
+          deleted_at: Time,
+          reason: :retention,
+          session_id: String
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor delete_after: Time
+
+        attr_accessor deleted_at: Time
+
+        attr_accessor reason: :retention
+
+        attr_accessor session_id: String
+
+        def initialize: (
+          delete_after: Time,
+          deleted_at: Time,
+          session_id: String,
+          ?reason: :retention
+        ) -> void
+
+        def to_hash: -> {
+          delete_after: Time,
+          deleted_at: Time,
+          reason: :retention,
+          session_id: String
+        }
+      end
+
+      type event = :"recording.deleted"
+
+      module Event
+        extend Telnyx::Internal::Type::Enum
+
+        RECORDING_DELETED: :"recording.deleted"
+
+        def self?.values: -> ::Array[Telnyx::Models::RecordingDeletedWebhookEvent::event]
+      end
+    end
+  end
+end

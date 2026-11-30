@@ -24,11 +24,18 @@ module Telnyx
       # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
       # `Telnyx` are supported for backward compatibility. When provided in a
       # Conversation Relay language entry, Telnyx derives `transcription_provider` and
-      # `speech_model` for that language.
+      # `speech_model` for that language. Any other name is the unique name of a
+      # community-registered STT engine: its key goes in
+      # `transcription_engine_config.api_key_ref` and its model, if any, in
+      # `transcription_engine_config.transcription_model` — see
+      # [Community STT engines](/docs/voice/stt/community-engines).
       sig do
         returns(
           T.nilable(
-            Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol
+            T.any(
+              Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol,
+              String
+            )
           )
         )
       end
@@ -37,7 +44,10 @@ module Telnyx
       sig do
         params(
           transcription_engine:
-            Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol
+            T.any(
+              Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol,
+              String
+            )
         ).void
       end
       attr_writer :transcription_engine
@@ -100,8 +110,7 @@ module Telnyx
               Telnyx::ResembleVoiceSettings,
               Telnyx::InworldVoiceSettings,
               Telnyx::XaiVoiceSettings,
-              Telnyx::Calls::SonioxVoiceSettings,
-              Telnyx::Calls::AssemblyAIVoiceSettings
+              Telnyx::Calls::SonioxVoiceSettings
             )
           )
         )
@@ -120,20 +129,21 @@ module Telnyx
               Telnyx::ResembleVoiceSettings::OrHash,
               Telnyx::InworldVoiceSettings::OrHash,
               Telnyx::XaiVoiceSettings::OrHash,
-              Telnyx::Calls::SonioxVoiceSettings::OrHash,
-              Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+              Telnyx::Calls::SonioxVoiceSettings::OrHash
             )
         ).void
       end
       attr_writer :voice_settings
 
-      # Language-specific TTS and transcription settings for Conversation Relay.
       sig do
         params(
           language: String,
           speech_model: String,
           transcription_engine:
-            Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol,
+            T.any(
+              Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol,
+              String
+            ),
           transcription_engine_config:
             Telnyx::Calls::ConversationRelayTranscriptionEngineConfig::OrHash,
           transcription_provider: String,
@@ -149,8 +159,7 @@ module Telnyx
               Telnyx::ResembleVoiceSettings::OrHash,
               Telnyx::InworldVoiceSettings::OrHash,
               Telnyx::XaiVoiceSettings::OrHash,
-              Telnyx::Calls::SonioxVoiceSettings::OrHash,
-              Telnyx::Calls::AssemblyAIVoiceSettings::OrHash
+              Telnyx::Calls::SonioxVoiceSettings::OrHash
             )
         ).returns(T.attached_class)
       end
@@ -164,7 +173,11 @@ module Telnyx
         # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
         # `Telnyx` are supported for backward compatibility. When provided in a
         # Conversation Relay language entry, Telnyx derives `transcription_provider` and
-        # `speech_model` for that language.
+        # `speech_model` for that language. Any other name is the unique name of a
+        # community-registered STT engine: its key goes in
+        # `transcription_engine_config.api_key_ref` and its model, if any, in
+        # `transcription_engine_config.transcription_model` — see
+        # [Community STT engines](/docs/voice/stt/community-engines).
         transcription_engine: nil,
         # Engine-specific transcription settings for Conversation Relay. This accepts the
         # same provider-specific options used by the Call Transcription Start command,
@@ -193,7 +206,10 @@ module Telnyx
             language: String,
             speech_model: String,
             transcription_engine:
-              Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol,
+              T.any(
+                Telnyx::ConversationRelayLanguage::TranscriptionEngine::OrSymbol,
+                String
+              ),
             transcription_engine_config:
               Telnyx::Calls::ConversationRelayTranscriptionEngineConfig,
             transcription_provider: String,
@@ -209,8 +225,7 @@ module Telnyx
                 Telnyx::ResembleVoiceSettings,
                 Telnyx::InworldVoiceSettings,
                 Telnyx::XaiVoiceSettings,
-                Telnyx::Calls::SonioxVoiceSettings,
-                Telnyx::Calls::AssemblyAIVoiceSettings
+                Telnyx::Calls::SonioxVoiceSettings
               )
           }
         )
@@ -221,9 +236,31 @@ module Telnyx
       # Engine to use for speech recognition. Legacy values `A` - `Google`, `B` -
       # `Telnyx` are supported for backward compatibility. When provided in a
       # Conversation Relay language entry, Telnyx derives `transcription_provider` and
-      # `speech_model` for that language.
+      # `speech_model` for that language. Any other name is the unique name of a
+      # community-registered STT engine: its key goes in
+      # `transcription_engine_config.api_key_ref` and its model, if any, in
+      # `transcription_engine_config.transcription_model` — see
+      # [Community STT engines](/docs/voice/stt/community-engines).
       module TranscriptionEngine
-        extend Telnyx::Internal::Type::Enum
+        extend Telnyx::Internal::Type::Union
+
+        Variants =
+          T.type_alias do
+            T.any(
+              Telnyx::ConversationRelayLanguage::TranscriptionEngine::TaggedSymbol,
+              String
+            )
+          end
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::ConversationRelayLanguage::TranscriptionEngine::Variants
+            ]
+          )
+        end
+        def self.variants
+        end
 
         TaggedSymbol =
           T.type_alias do
@@ -284,16 +321,6 @@ module Telnyx
             :B,
             Telnyx::ConversationRelayLanguage::TranscriptionEngine::TaggedSymbol
           )
-
-        sig do
-          override.returns(
-            T::Array[
-              Telnyx::ConversationRelayLanguage::TranscriptionEngine::TaggedSymbol
-            ]
-          )
-        end
-        def self.values
-        end
       end
 
       # The settings associated with the voice selected
@@ -311,8 +338,7 @@ module Telnyx
               Telnyx::ResembleVoiceSettings,
               Telnyx::InworldVoiceSettings,
               Telnyx::XaiVoiceSettings,
-              Telnyx::Calls::SonioxVoiceSettings,
-              Telnyx::Calls::AssemblyAIVoiceSettings
+              Telnyx::Calls::SonioxVoiceSettings
             )
           end
 

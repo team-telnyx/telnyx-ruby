@@ -1,0 +1,73 @@
+module Telnyx
+  module Models
+    type transcript_deleted_webhook_event =
+      {
+        id: String,
+        data: Telnyx::TranscriptDeletedWebhookEvent::Data,
+        event: Telnyx::Models::TranscriptDeletedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      }
+
+    class TranscriptDeletedWebhookEvent < Telnyx::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor data: Telnyx::TranscriptDeletedWebhookEvent::Data
+
+      attr_accessor event: Telnyx::Models::TranscriptDeletedWebhookEvent::event
+
+      attr_accessor occurred_at: Time
+
+      attr_accessor version: String
+
+      def initialize: (
+        id: String,
+        data: Telnyx::TranscriptDeletedWebhookEvent::Data,
+        event: Telnyx::Models::TranscriptDeletedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        data: Telnyx::TranscriptDeletedWebhookEvent::Data,
+        event: Telnyx::Models::TranscriptDeletedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      }
+
+      type data =
+        { deleted_at: Time, segment_count: Integer, session_id: String }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor deleted_at: Time
+
+        attr_accessor segment_count: Integer
+
+        attr_accessor session_id: String
+
+        def initialize: (
+          deleted_at: Time,
+          segment_count: Integer,
+          session_id: String
+        ) -> void
+
+        def to_hash: -> {
+          deleted_at: Time,
+          segment_count: Integer,
+          session_id: String
+        }
+      end
+
+      type event = :"transcript.deleted"
+
+      module Event
+        extend Telnyx::Internal::Type::Enum
+
+        TRANSCRIPT_DELETED: :"transcript.deleted"
+
+        def self?.values: -> ::Array[Telnyx::Models::TranscriptDeletedWebhookEvent::event]
+      end
+    end
+  end
+end

@@ -1,0 +1,115 @@
+module Telnyx
+  module Models
+    type recording_deletion_failed_webhook_event =
+      {
+        id: String,
+        data: Telnyx::RecordingDeletionFailedWebhookEvent::Data,
+        event: Telnyx::Models::RecordingDeletionFailedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      }
+
+    class RecordingDeletionFailedWebhookEvent < Telnyx::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor data: Telnyx::RecordingDeletionFailedWebhookEvent::Data
+
+      attr_accessor event: Telnyx::Models::RecordingDeletionFailedWebhookEvent::event
+
+      attr_accessor occurred_at: Time
+
+      attr_accessor version: String
+
+      def initialize: (
+        id: String,
+        data: Telnyx::RecordingDeletionFailedWebhookEvent::Data,
+        event: Telnyx::Models::RecordingDeletionFailedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        data: Telnyx::RecordingDeletionFailedWebhookEvent::Data,
+        event: Telnyx::Models::RecordingDeletionFailedWebhookEvent::event,
+        occurred_at: Time,
+        version: String
+      }
+
+      type data =
+        {
+          delete_after: Time,
+          failure_reason: Telnyx::Models::RecordingDeletionFailedWebhookEvent::Data::failure_reason,
+          reason: :retention,
+          session_id: String
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor delete_after: Time
+
+        attr_accessor failure_reason: Telnyx::Models::RecordingDeletionFailedWebhookEvent::Data::failure_reason
+
+        attr_accessor reason: :retention
+
+        attr_accessor session_id: String
+
+        def initialize: (
+          delete_after: Time,
+          failure_reason: Telnyx::Models::RecordingDeletionFailedWebhookEvent::Data::failure_reason,
+          session_id: String,
+          ?reason: :retention
+        ) -> void
+
+        def to_hash: -> {
+          delete_after: Time,
+          failure_reason: Telnyx::Models::RecordingDeletionFailedWebhookEvent::Data::failure_reason,
+          reason: :retention,
+          session_id: String
+        }
+
+        type failure_reason =
+          :provider_error_4xx
+          | :provider_error_5xx
+          | :provider_error_network
+          | :provider_deletion_unsupported
+          | :storage_access_denied
+          | :storage_unavailable
+          | :storage_not_configured
+          | :recording_lookup_unavailable
+          | :export_pending
+          | :object_changed
+          | :unexpected_object_key
+          | :service_destination_unsupported
+
+        module FailureReason
+          extend Telnyx::Internal::Type::Enum
+
+          PROVIDER_ERROR_4XX: :provider_error_4xx
+          PROVIDER_ERROR_5XX: :provider_error_5xx
+          PROVIDER_ERROR_NETWORK: :provider_error_network
+          PROVIDER_DELETION_UNSUPPORTED: :provider_deletion_unsupported
+          STORAGE_ACCESS_DENIED: :storage_access_denied
+          STORAGE_UNAVAILABLE: :storage_unavailable
+          STORAGE_NOT_CONFIGURED: :storage_not_configured
+          RECORDING_LOOKUP_UNAVAILABLE: :recording_lookup_unavailable
+          EXPORT_PENDING: :export_pending
+          OBJECT_CHANGED: :object_changed
+          UNEXPECTED_OBJECT_KEY: :unexpected_object_key
+          SERVICE_DESTINATION_UNSUPPORTED: :service_destination_unsupported
+
+          def self?.values: -> ::Array[Telnyx::Models::RecordingDeletionFailedWebhookEvent::Data::failure_reason]
+        end
+      end
+
+      type event = :"recording.deletion_failed"
+
+      module Event
+        extend Telnyx::Internal::Type::Enum
+
+        RECORDING_DELETION_FAILED: :"recording.deletion_failed"
+
+        def self?.values: -> ::Array[Telnyx::Models::RecordingDeletionFailedWebhookEvent::event]
+      end
+    end
+  end
+end

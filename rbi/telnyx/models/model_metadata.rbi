@@ -55,8 +55,8 @@ module Telnyx
       sig { returns(T.nilable(String)) }
       attr_accessor :base_model
 
-      # Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
-      # the label is removed once the model is established.
+      # Whether the model is in preview. New Telnyx-hosted models launch in preview; the
+      # label is removed once the model is established.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :beta
 
@@ -67,8 +67,8 @@ module Telnyx
       sig { returns(T.nilable(String)) }
       attr_accessor :description
 
-      # Whether the model can be used as a base for a fine-tuning job via
-      # `POST /v2/ai/fine_tuning/jobs`.
+      # Whether the model can be used as a base for fine-tuning. Fine-tuning jobs are no
+      # longer served by the Telnyx API.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :is_fine_tunable
 
@@ -218,13 +218,13 @@ module Telnyx
         # Base model the fine-tuned model was trained from. Only set for fine-tuned
         # models.
         base_model: nil,
-        # Whether the model is in beta. New Telnyx-hosted models launch with `beta: true`;
-        # the label is removed once the model is established.
+        # Whether the model is in preview. New Telnyx-hosted models launch in preview; the
+        # label is removed once the model is established.
         beta: nil,
         # Short, human-readable summary of what the model is best suited for.
         description: nil,
-        # Whether the model can be used as a base for a fine-tuning job via
-        # `POST /v2/ai/fine_tuning/jobs`.
+        # Whether the model can be used as a base for fine-tuning. Fine-tuning jobs are no
+        # longer served by the Telnyx API.
         is_fine_tunable: nil,
         # Whether the model accepts image inputs in chat completions (multimodal vision
         # support).

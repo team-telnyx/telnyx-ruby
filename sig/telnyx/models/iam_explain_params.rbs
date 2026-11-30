@@ -1,0 +1,47 @@
+module Telnyx
+  module Models
+    type iam_explain_params =
+      {
+        action: String,
+        principal_id: String,
+        principal_type: Telnyx::Models::IamExplainParams::principal_type
+      }
+      & Telnyx::Internal::Type::request_parameters
+
+    class IamExplainParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      attr_accessor action: String
+
+      attr_accessor principal_id: String
+
+      attr_accessor principal_type: Telnyx::Models::IamExplainParams::principal_type
+
+      def initialize: (
+        action: String,
+        principal_id: String,
+        principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        ?request_options: Telnyx::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        action: String,
+        principal_id: String,
+        principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        request_options: Telnyx::RequestOptions
+      }
+
+      type principal_type = :user | :service_account
+
+      module PrincipalType
+        extend Telnyx::Internal::Type::Enum
+
+        USER: :user
+        SERVICE_ACCOUNT: :service_account
+
+        def self?.values: -> ::Array[Telnyx::Models::IamExplainParams::principal_type]
+      end
+    end
+  end
+end

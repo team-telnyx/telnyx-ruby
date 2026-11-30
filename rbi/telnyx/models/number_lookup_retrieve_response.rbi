@@ -48,8 +48,10 @@ module Telnyx
             )
           end
 
-        # Identity information for the phone number's owner, including name and postal
-        # address. Populated when `type=caller-identity` is requested.
+        # Identity information for the phone number's owner — name and postal address plus
+        # additional identity, line, and demographic detail. Populated when
+        # `type=caller-identity` is requested. Person-only fields (name parts,
+        # demographics) are null for a business.
         sig do
           returns(
             T.nilable(
@@ -223,8 +225,10 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
-          # Identity information for the phone number's owner, including name and postal
-          # address. Populated when `type=caller-identity` is requested.
+          # Identity information for the phone number's owner — name and postal address plus
+          # additional identity, line, and demographic detail. Populated when
+          # `type=caller-identity` is requested. Person-only fields (name parts,
+          # demographics) are null for a business.
           caller_identity: nil,
           caller_name: nil,
           carrier: nil,
@@ -307,6 +311,15 @@ module Telnyx
           end
           attr_writer :address
 
+          # Other names associated with the owner, de-duplicated. Null when not available.
+          sig { returns(T.nilable(T::Array[String])) }
+          attr_accessor :alternate_names
+
+          # The identity data source's view of the carrier. May differ from the LRN-derived
+          # carrier data. Null when not available.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :carrier
+
           # How strongly the phone number is linked to the returned name, on a scale of 50
           # to 90 (higher means more supporting signals). Reflects signal strength, not
           # probability: 70 indicates stronger, more consistent evidence than 60, not a 70%
@@ -315,40 +328,215 @@ module Telnyx
           sig { returns(T.nilable(Float)) }
           attr_accessor :confidence_score
 
+          # The number's country calling (dial) code. Null when not available.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :country_calling_code
+
+          # Demographic detail for a person owner. Present on a successful lookup; its
+          # fields are null for a business.
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics
+              )
+            )
+          end
+          attr_reader :demographics
+
+          sig do
+            params(
+              demographics:
+                T.nilable(
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics::OrHash
+                )
+            ).void
+          end
+          attr_writer :demographics
+
+          # Approximate date the owner was first associated with this phone number, if
+          # available. Null when not available.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :entity_linked_since
+
+          # Whether the number's owner is a `person` or a `business`. Null when not
+          # available.
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType::TaggedSymbol
+              )
+            )
+          end
+          attr_accessor :entity_type
+
           # A lookup-specific error code if the identity could not be resolved; otherwise
           # null.
           sig { returns(T.nilable(String)) }
           attr_accessor :error_code
 
+          # Owner's first name. Returned for a person; null for a business.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :first_name
+
+          # Industries associated with a business owner. Empty array when none; null on a
+          # failed lookup.
+          sig { returns(T.nilable(T::Array[String])) }
+          attr_accessor :industry
+
+          # Whether the line is commercial (a business indicator). Null when not available.
+          sig { returns(T.nilable(T::Boolean)) }
+          attr_accessor :is_commercial
+
+          # Whether the line is prepaid. Null when not available.
+          sig { returns(T.nilable(T::Boolean)) }
+          attr_accessor :is_prepaid
+
+          # The identity data source's view of whether the number is valid. May differ from
+          # the top-level `valid_number`, which comes from LRN data. Null when not
+          # available.
+          sig { returns(T.nilable(T::Boolean)) }
+          attr_accessor :is_valid
+
+          # Owner's last name. Returned for a person; null for a business.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :last_name
+
+          # The identity data source's view of the line type, at finer granularity than
+          # `portability.line_type`. May disagree with `portability.*`, which comes from LRN
+          # data. Null when not available.
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            )
+          end
+          attr_accessor :line_type
+
+          # Owner's middle name. Returned for a person; null for a business.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :middle_name
+
           # The name associated with the phone number.
           sig { returns(T.nilable(String)) }
           attr_accessor :name
 
-          # Identity information for the phone number's owner, including name and postal
-          # address. Populated when `type=caller-identity` is requested.
+          # The looked-up phone number, echoed back for request/response verification.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :phone_number
+
+          # Warnings about the request, as Telnyx-owned codes. Null or empty when there are
+          # none.
+          sig do
+            returns(
+              T.nilable(
+                T::Array[
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+                ]
+              )
+            )
+          end
+          attr_accessor :warnings
+
+          # Identity information for the phone number's owner — name and postal address plus
+          # additional identity, line, and demographic detail. Populated when
+          # `type=caller-identity` is requested. Person-only fields (name parts,
+          # demographics) are null for a business.
           sig do
             params(
               address:
                 Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address::OrHash,
+              alternate_names: T.nilable(T::Array[String]),
+              carrier: T.nilable(String),
               confidence_score: T.nilable(Float),
+              country_calling_code: T.nilable(String),
+              demographics:
+                T.nilable(
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics::OrHash
+                ),
+              entity_linked_since: T.nilable(String),
+              entity_type:
+                T.nilable(
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType::OrSymbol
+                ),
               error_code: T.nilable(String),
-              name: T.nilable(String)
+              first_name: T.nilable(String),
+              industry: T.nilable(T::Array[String]),
+              is_commercial: T.nilable(T::Boolean),
+              is_prepaid: T.nilable(T::Boolean),
+              is_valid: T.nilable(T::Boolean),
+              last_name: T.nilable(String),
+              line_type:
+                T.nilable(
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::OrSymbol
+                ),
+              middle_name: T.nilable(String),
+              name: T.nilable(String),
+              phone_number: T.nilable(String),
+              warnings:
+                T.nilable(
+                  T::Array[
+                    Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::OrSymbol
+                  ]
+                )
             ).returns(T.attached_class)
           end
           def self.new(
             # Postal address associated with the phone number's owner.
             address: nil,
+            # Other names associated with the owner, de-duplicated. Null when not available.
+            alternate_names: nil,
+            # The identity data source's view of the carrier. May differ from the LRN-derived
+            # carrier data. Null when not available.
+            carrier: nil,
             # How strongly the phone number is linked to the returned name, on a scale of 50
             # to 90 (higher means more supporting signals). Reflects signal strength, not
             # probability: 70 indicates stronger, more consistent evidence than 60, not a 70%
             # chance of being correct. As a guide, 70+ is high confidence, 60 moderate, and 50
             # limited. Below 50 no name is returned, so scores under 50 are never present.
             confidence_score: nil,
+            # The number's country calling (dial) code. Null when not available.
+            country_calling_code: nil,
+            # Demographic detail for a person owner. Present on a successful lookup; its
+            # fields are null for a business.
+            demographics: nil,
+            # Approximate date the owner was first associated with this phone number, if
+            # available. Null when not available.
+            entity_linked_since: nil,
+            # Whether the number's owner is a `person` or a `business`. Null when not
+            # available.
+            entity_type: nil,
             # A lookup-specific error code if the identity could not be resolved; otherwise
             # null.
             error_code: nil,
+            # Owner's first name. Returned for a person; null for a business.
+            first_name: nil,
+            # Industries associated with a business owner. Empty array when none; null on a
+            # failed lookup.
+            industry: nil,
+            # Whether the line is commercial (a business indicator). Null when not available.
+            is_commercial: nil,
+            # Whether the line is prepaid. Null when not available.
+            is_prepaid: nil,
+            # The identity data source's view of whether the number is valid. May differ from
+            # the top-level `valid_number`, which comes from LRN data. Null when not
+            # available.
+            is_valid: nil,
+            # Owner's last name. Returned for a person; null for a business.
+            last_name: nil,
+            # The identity data source's view of the line type, at finer granularity than
+            # `portability.line_type`. May disagree with `portability.*`, which comes from LRN
+            # data. Null when not available.
+            line_type: nil,
+            # Owner's middle name. Returned for a person; null for a business.
+            middle_name: nil,
             # The name associated with the phone number.
-            name: nil
+            name: nil,
+            # The looked-up phone number, echoed back for request/response verification.
+            phone_number: nil,
+            # Warnings about the request, as Telnyx-owned codes. Null or empty when there are
+            # none.
+            warnings: nil
           )
           end
 
@@ -357,9 +545,39 @@ module Telnyx
               {
                 address:
                   Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Address,
+                alternate_names: T.nilable(T::Array[String]),
+                carrier: T.nilable(String),
                 confidence_score: T.nilable(Float),
+                country_calling_code: T.nilable(String),
+                demographics:
+                  T.nilable(
+                    Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics
+                  ),
+                entity_linked_since: T.nilable(String),
+                entity_type:
+                  T.nilable(
+                    Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType::TaggedSymbol
+                  ),
                 error_code: T.nilable(String),
-                name: T.nilable(String)
+                first_name: T.nilable(String),
+                industry: T.nilable(T::Array[String]),
+                is_commercial: T.nilable(T::Boolean),
+                is_prepaid: T.nilable(T::Boolean),
+                is_valid: T.nilable(T::Boolean),
+                last_name: T.nilable(String),
+                line_type:
+                  T.nilable(
+                    Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+                  ),
+                middle_name: T.nilable(String),
+                name: T.nilable(String),
+                phone_number: T.nilable(String),
+                warnings:
+                  T.nilable(
+                    T::Array[
+                      Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+                    ]
+                  )
               }
             )
           end
@@ -382,6 +600,25 @@ module Telnyx
             # Two-letter ISO 3166-1 country code.
             sig { returns(T.nilable(String)) }
             attr_accessor :country_code
+
+            # Delivery-point classification of the address, for example `SingleUnit`,
+            # `MultiUnit`, `POBox`, or `PartialAddress`. Null when not available.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :delivery_point
+
+            # Approximate date the owner was first associated with this address, if available.
+            # Null when not available.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :entity_linked_since
+
+            # Whether the address is currently active for the owner. Null when not available.
+            sig { returns(T.nilable(T::Boolean)) }
+            attr_accessor :is_active
+
+            # Classification of the address, for example `Address` or `ZipPlus4`. Null when
+            # not available.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :location_type
 
             # Postal or ZIP code.
             sig { returns(T.nilable(String)) }
@@ -408,6 +645,10 @@ module Telnyx
               params(
                 city: T.nilable(String),
                 country_code: T.nilable(String),
+                delivery_point: T.nilable(String),
+                entity_linked_since: T.nilable(String),
+                is_active: T.nilable(T::Boolean),
+                location_type: T.nilable(String),
                 postal_code: T.nilable(String),
                 state_code: T.nilable(String),
                 street_line_1: T.nilable(String),
@@ -420,6 +661,17 @@ module Telnyx
               city: nil,
               # Two-letter ISO 3166-1 country code.
               country_code: nil,
+              # Delivery-point classification of the address, for example `SingleUnit`,
+              # `MultiUnit`, `POBox`, or `PartialAddress`. Null when not available.
+              delivery_point: nil,
+              # Approximate date the owner was first associated with this address, if available.
+              # Null when not available.
+              entity_linked_since: nil,
+              # Whether the address is currently active for the owner. Null when not available.
+              is_active: nil,
+              # Classification of the address, for example `Address` or `ZipPlus4`. Null when
+              # not available.
+              location_type: nil,
               # Postal or ZIP code.
               postal_code: nil,
               # Two-letter state or province code.
@@ -438,6 +690,10 @@ module Telnyx
                 {
                   city: T.nilable(String),
                   country_code: T.nilable(String),
+                  delivery_point: T.nilable(String),
+                  entity_linked_since: T.nilable(String),
+                  is_active: T.nilable(T::Boolean),
+                  location_type: T.nilable(String),
                   postal_code: T.nilable(String),
                   state_code: T.nilable(String),
                   street_line_1: T.nilable(String),
@@ -447,6 +703,197 @@ module Telnyx
               )
             end
             def to_hash
+            end
+          end
+
+          class Demographics < Telnyx::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Demographics,
+                  Telnyx::Internal::AnyHash
+                )
+              end
+
+            # Owner's approximate age range. Null for a business or when not available.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :age_range
+
+            # Owner's gender as provided by the identity data source. Null for a business or
+            # when not available.
+            sig { returns(T.nilable(String)) }
+            attr_accessor :gender
+
+            # Demographic detail for a person owner. Present on a successful lookup; its
+            # fields are null for a business.
+            sig do
+              params(
+                age_range: T.nilable(String),
+                gender: T.nilable(String)
+              ).returns(T.attached_class)
+            end
+            def self.new(
+              # Owner's approximate age range. Null for a business or when not available.
+              age_range: nil,
+              # Owner's gender as provided by the identity data source. Null for a business or
+              # when not available.
+              gender: nil
+            )
+            end
+
+            sig do
+              override.returns(
+                { age_range: T.nilable(String), gender: T.nilable(String) }
+              )
+            end
+            def to_hash
+            end
+          end
+
+          # Whether the number's owner is a `person` or a `business`. Null when not
+          # available.
+          module EntityType
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            PERSON =
+              T.let(
+                :person,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType::TaggedSymbol
+              )
+            BUSINESS =
+              T.let(
+                :business,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::EntityType::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          # The identity data source's view of the line type, at finer granularity than
+          # `portability.line_type`. May disagree with `portability.*`, which comes from LRN
+          # data. Null when not available.
+          module LineType
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            LANDLINE =
+              T.let(
+                :landline,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            MOBILE =
+              T.let(
+                :mobile,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            FIXED_VOIP =
+              T.let(
+                :fixed_voip,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            NON_FIXED_VOIP =
+              T.let(
+                :non_fixed_voip,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            PREMIUM =
+              T.let(
+                :premium,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            TOLL_FREE =
+              T.let(
+                :toll_free,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            VOICEMAIL =
+              T.let(
+                :voicemail,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+            OTHER =
+              T.let(
+                :other,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::LineType::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          module Warning
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            INVALID_INPUT =
+              T.let(
+                :invalid_input,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+              )
+            MISSING_INPUT =
+              T.let(
+                :missing_input,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+              )
+            INTERNATIONAL_NOT_AUTHORIZED =
+              T.let(
+                :international_not_authorized,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+              )
+            NOT_AVAILABLE =
+              T.let(
+                :not_available,
+                Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::Models::NumberLookupRetrieveResponse::Data::CallerIdentity::Warning::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
             end
           end
         end

@@ -95,6 +95,20 @@ module Telnyx
         end
         attr_writer :deepfake_detection
 
+        # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+        # unexpectedly. A reconnect uses the same `stream_url`, including its query
+        # string, and the same authentication token. Telnyx currently makes up to 4
+        # connection attempts per disconnect, over several seconds. If the connection
+        # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+        # continues. When `false`, a disconnect ends the stream; if streaming had already
+        # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+        # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :enable_reconnect
+
+        sig { params(enable_reconnect: T::Boolean).void }
+        attr_writer :enable_reconnect
+
         # The list of comma-separated codecs in a preferred order for the forked media to
         # be received.
         sig do
@@ -180,6 +194,33 @@ module Telnyx
 
         sig { params(record_max_length: Integer).void }
         attr_writer :record_max_length
+
+        # Applies to the recording started with `record`. Silences spoken details of the
+        # given kinds in the recording: `pci` (card number, expiry date, security code),
+        # `pii` (personal details such as names, phone numbers, addresses and other
+        # identifying numbers) and `phi` (health details such as medications, doses and
+        # conditions). Redaction works on English speech only. Redacted recordings are
+        # charged at the Deepgram speech-to-text rate.
+        sig do
+          returns(
+            T.nilable(
+              T::Array[
+                Telnyx::Calls::ActionAnswerParams::RecordRedaction::OrSymbol
+              ]
+            )
+          )
+        end
+        attr_reader :record_redaction
+
+        sig do
+          params(
+            record_redaction:
+              T::Array[
+                Telnyx::Calls::ActionAnswerParams::RecordRedaction::OrSymbol
+              ]
+          ).void
+        end
+        attr_writer :record_redaction
 
         # The number of seconds that Telnyx will wait for the recording to be stopped if
         # silence is detected when `record` is specified. The timer only starts when the
@@ -431,6 +472,7 @@ module Telnyx
             custom_headers: T::Array[Telnyx::CustomSipHeader::OrHash],
             deepfake_detection:
               Telnyx::Calls::ActionAnswerParams::DeepfakeDetection::OrHash,
+            enable_reconnect: T::Boolean,
             preferred_codecs:
               Telnyx::Calls::ActionAnswerParams::PreferredCodecs::OrSymbol,
             record: Telnyx::Calls::ActionAnswerParams::Record::OrSymbol,
@@ -440,6 +482,10 @@ module Telnyx
             record_format:
               Telnyx::Calls::ActionAnswerParams::RecordFormat::OrSymbol,
             record_max_length: Integer,
+            record_redaction:
+              T::Array[
+                Telnyx::Calls::ActionAnswerParams::RecordRedaction::OrSymbol
+              ],
             record_timeout_secs: Integer,
             record_track:
               Telnyx::Calls::ActionAnswerParams::RecordTrack::OrSymbol,
@@ -506,6 +552,15 @@ module Telnyx
           # AI-generated. Results are delivered via the `call.deepfake_detection.result`
           # webhook.
           deepfake_detection: nil,
+          # Whether Telnyx reconnects to `stream_url` when the WebSocket connection drops
+          # unexpectedly. A reconnect uses the same `stream_url`, including its query
+          # string, and the same authentication token. Telnyx currently makes up to 4
+          # connection attempts per disconnect, over several seconds. If the connection
+          # can't be restored, Telnyx sends a `streaming.failed` webhook and the call
+          # continues. When `false`, a disconnect ends the stream; if streaming had already
+          # started, Telnyx sends `streaming.stopped` instead of `streaming.failed`. See
+          # [Reconnects](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming#reconnects).
+          enable_reconnect: nil,
           # The list of comma-separated codecs in a preferred order for the forked media to
           # be received.
           preferred_codecs: nil,
@@ -523,6 +578,13 @@ module Telnyx
           # specified. The minimum value is 0. The maximum value is 43200. The default value
           # is 0 (infinite).
           record_max_length: nil,
+          # Applies to the recording started with `record`. Silences spoken details of the
+          # given kinds in the recording: `pci` (card number, expiry date, security code),
+          # `pii` (personal details such as names, phone numbers, addresses and other
+          # identifying numbers) and `phi` (health details such as medications, doses and
+          # conditions). Redaction works on English speech only. Redacted recordings are
+          # charged at the Deepgram speech-to-text rate.
+          record_redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected when `record` is specified. The timer only starts when the
           # speech is detected. Please note that call transcription is used to detect
@@ -595,6 +657,7 @@ module Telnyx
               custom_headers: T::Array[Telnyx::CustomSipHeader],
               deepfake_detection:
                 Telnyx::Calls::ActionAnswerParams::DeepfakeDetection,
+              enable_reconnect: T::Boolean,
               preferred_codecs:
                 Telnyx::Calls::ActionAnswerParams::PreferredCodecs::OrSymbol,
               record: Telnyx::Calls::ActionAnswerParams::Record::OrSymbol,
@@ -604,6 +667,10 @@ module Telnyx
               record_format:
                 Telnyx::Calls::ActionAnswerParams::RecordFormat::OrSymbol,
               record_max_length: Integer,
+              record_redaction:
+                T::Array[
+                  Telnyx::Calls::ActionAnswerParams::RecordRedaction::OrSymbol
+                ],
               record_timeout_secs: Integer,
               record_track:
                 Telnyx::Calls::ActionAnswerParams::RecordTrack::OrSymbol,
@@ -812,6 +879,42 @@ module Telnyx
             override.returns(
               T::Array[
                 Telnyx::Calls::ActionAnswerParams::RecordFormat::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        module RecordRedaction
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Telnyx::Calls::ActionAnswerParams::RecordRedaction)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          PCI =
+            T.let(
+              :pci,
+              Telnyx::Calls::ActionAnswerParams::RecordRedaction::TaggedSymbol
+            )
+          PII =
+            T.let(
+              :pii,
+              Telnyx::Calls::ActionAnswerParams::RecordRedaction::TaggedSymbol
+            )
+          PHI =
+            T.let(
+              :phi,
+              Telnyx::Calls::ActionAnswerParams::RecordRedaction::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::Calls::ActionAnswerParams::RecordRedaction::TaggedSymbol
               ]
             )
           end

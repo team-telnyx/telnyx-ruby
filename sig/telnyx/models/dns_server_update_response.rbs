@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    type dns_server_update_response = { data: Telnyx::DNSServer }
+
+    class DNSServerUpdateResponse < Telnyx::Internal::Type::BaseModel
+      attr_reader data: Telnyx::DNSServer?
+
+      def data=: (Telnyx::DNSServer) -> Telnyx::DNSServer
+
+      def initialize: (?data: Telnyx::DNSServer) -> void
+
+      def to_hash: -> { data: Telnyx::DNSServer }
+    end
+  end
+end

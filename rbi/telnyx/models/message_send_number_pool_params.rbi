@@ -19,8 +19,11 @@ module Telnyx
       sig { returns(String) }
       attr_accessor :to
 
-      # Automatically detect if an SMS message is unusually long and exceeds a
-      # recommended limit of message parts.
+      # When `true`, rejects the request with error `40328` if `text` is longer than 765
+      # characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+      # This is a character limit on `text` as submitted, before `encoding` or smart
+      # encoding is applied, not a count of the parts the message is sent in. Not
+      # applied to MMS.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :auto_detect
 
@@ -134,8 +137,11 @@ module Telnyx
         messaging_profile_id:,
         # Receiving address (+E.164 formatted phone number or short code).
         to:,
-        # Automatically detect if an SMS message is unusually long and exceeds a
-        # recommended limit of message parts.
+        # When `true`, rejects the request with error `40328` if `text` is longer than 765
+        # characters and can be encoded as GSM-7, or longer than 670 characters otherwise.
+        # This is a character limit on `text` as submitted, before `encoding` or smart
+        # encoding is applied, not a count of the parts the message is sent in. Not
+        # applied to MMS.
         auto_detect: nil,
         # Encoding to use for the message. `auto` (default) uses smart encoding to
         # automatically select the most efficient encoding. `gsm7` forces GSM-7 encoding

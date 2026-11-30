@@ -1,0 +1,71 @@
+module Telnyx
+  module Models
+    module Iam
+      type grant_list_params =
+        {
+          filter_principal_id: String,
+          filter_principal_type: Telnyx::Models::Iam::GrantListParams::filter_principal_type,
+          filter_role_id: String,
+          page_number: Integer,
+          page_size: Integer
+        }
+        & Telnyx::Internal::Type::request_parameters
+
+      class GrantListParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_reader filter_principal_id: String?
+
+        def filter_principal_id=: (String) -> String
+
+        attr_reader filter_principal_type: Telnyx::Models::Iam::GrantListParams::filter_principal_type?
+
+        def filter_principal_type=: (
+          Telnyx::Models::Iam::GrantListParams::filter_principal_type
+        ) -> Telnyx::Models::Iam::GrantListParams::filter_principal_type
+
+        attr_reader filter_role_id: String?
+
+        def filter_role_id=: (String) -> String
+
+        attr_reader page_number: Integer?
+
+        def page_number=: (Integer) -> Integer
+
+        attr_reader page_size: Integer?
+
+        def page_size=: (Integer) -> Integer
+
+        def initialize: (
+          ?filter_principal_id: String,
+          ?filter_principal_type: Telnyx::Models::Iam::GrantListParams::filter_principal_type,
+          ?filter_role_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          filter_principal_id: String,
+          filter_principal_type: Telnyx::Models::Iam::GrantListParams::filter_principal_type,
+          filter_role_id: String,
+          page_number: Integer,
+          page_size: Integer,
+          request_options: Telnyx::RequestOptions
+        }
+
+        type filter_principal_type = :user | :service_account
+
+        module FilterPrincipalType
+          extend Telnyx::Internal::Type::Enum
+
+          USER: :user
+          SERVICE_ACCOUNT: :service_account
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::GrantListParams::filter_principal_type]
+        end
+      end
+    end
+  end
+end

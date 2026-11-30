@@ -37,10 +37,10 @@ module Telnyx
 
         variant :skip_turn, -> { Telnyx::AI::AssistantTool::SkipTurn }
 
-        # (BETA) Lets the assistant look at recent image frames the client sent into the conversation (for example webcam or screen-share frames). Frames are sent with `conversation.item.create` and `item.buffer: true`; they never trigger a response on their own. The assistant decides when to look and which frames it needs. Requires a model that supports image input.
+        # Lets the assistant look at recent image frames the client sent into the conversation (for example webcam or screen-share frames). Frames are sent with `conversation.item.create` and `item.buffer: true`; they never trigger a response on their own. The assistant decides when to look and which frames it needs. Requires a model that supports image input.
         variant :vision, -> { Telnyx::AI::AssistantTool::Vision }
 
-        # (BETA) The pay tool allows the assistant to collect card payments from the caller via DTMF during the conversation. Recording is automatically paused while the pay tool is active and resumes when the payment flow completes. The connector_name must reference a pay connector configured in the Telnyx API.
+        # The pay tool allows the assistant to collect card payments from the caller via DTMF during the conversation. Recording is automatically paused while the pay tool is active and resumes when the payment flow completes. The connector_name must reference a pay connector configured in the Telnyx API.
         variant :pay, -> { Telnyx::AI::AssistantTool::Pay }
 
         # The update_dynamic_variables tool lets the assistant write values into the conversation's dynamic-variables context during the call. Updated variables are available to later `{{variable}}` interpolation (prompts, speak nodes, message templates) and to flow edge conditions. Declare each variable the assistant is allowed to set under `updatable_variables`.
@@ -516,6 +516,14 @@ module Telnyx
                 #   @return [String, nil]
                 optional :extension, String
 
+                # @!attribute media_encryption
+                #   Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+                #   Applies when `to` is a SIP URI; ignored for phone numbers.
+                #
+                #   @return [Symbol, Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption, nil]
+                optional :media_encryption,
+                         enum: -> { Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption }
+
                 # @!attribute message
                 #   The warm transfer message to deliver to this specific target. When set, it takes
                 #   precedence over the message the assistant composes from
@@ -544,7 +552,16 @@ module Telnyx
                 #   @return [String, nil]
                 optional :sip_auth_username, String
 
-                # @!method initialize(to:, extension: nil, message: nil, name: nil, sip_auth_password: nil, sip_auth_username: nil)
+                # @!attribute sip_transport_protocol
+                #   SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only
+                #   accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a
+                #   SIP URI; ignored for phone numbers.
+                #
+                #   @return [Symbol, Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol, nil]
+                optional :sip_transport_protocol,
+                         enum: -> { Telnyx::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol }
+
+                # @!method initialize(to:, extension: nil, media_encryption: nil, message: nil, name: nil, sip_auth_password: nil, sip_auth_username: nil, sip_transport_protocol: nil)
                 #   Some parameter documentations has been truncated, see
                 #   {Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList}
                 #   for more details.
@@ -553,6 +570,8 @@ module Telnyx
                 #
                 #   @param extension [String] DTMF digits to send automatically after the transfer destination answers. Useful
                 #
+                #   @param media_encryption [Symbol, Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::MediaEncryption] Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+                #
                 #   @param message [String] The warm transfer message to deliver to this specific target. When set, it takes
                 #
                 #   @param name [String] The name of the target.
@@ -560,6 +579,39 @@ module Telnyx
                 #   @param sip_auth_password [String] SIP Authentication password used for SIP challenges. Applies when `to` is a SIP
                 #
                 #   @param sip_auth_username [String] SIP Authentication username used for SIP challenges. Applies when `to` is a SIP
+                #
+                #   @param sip_transport_protocol [Symbol, Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList::SipTransportProtocol] SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only
+
+                # Media encryption for the transfer leg: `SRTP` (SDES-SRTP) or `DTLS` (DTLS-SRTP).
+                # Applies when `to` is a SIP URI; ignored for phone numbers.
+                #
+                # @see Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList#media_encryption
+                module MediaEncryption
+                  extend Telnyx::Internal::Type::Enum
+
+                  DISABLED = :disabled
+                  SRTP = :SRTP
+                  DTLS = :DTLS
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
+
+                # SIP signaling transport for the transfer leg. Use `TLS` for endpoints that only
+                # accept TLS (typically on port 5061), such as Cisco Webex. Applies when `to` is a
+                # SIP URI; ignored for phone numbers.
+                #
+                # @see Telnyx::Models::AI::AssistantTool::Transfer::Transfer::Targets::TargetsList#sip_transport_protocol
+                module SipTransportProtocol
+                  extend Telnyx::Internal::Type::Enum
+
+                  UDP = :UDP
+                  TCP = :TCP
+                  TLS = :TLS
+
+                  # @!method self.values
+                  #   @return [Array<Symbol>]
+                end
               end
 
               # @!method self.variants
@@ -1538,7 +1590,7 @@ module Telnyx
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::AI::AssistantTool::Vision} for more details.
           #
-          #   (BETA) Lets the assistant look at recent image frames the client sent into the
+          #   Lets the assistant look at recent image frames the client sent into the
           #   conversation (for example webcam or screen-share frames). Frames are sent with
           #   `conversation.item.create` and `item.buffer: true`; they never trigger a
           #   response on their own. The assistant decides when to look and which frames it
@@ -1580,10 +1632,10 @@ module Telnyx
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::AI::AssistantTool::Pay} for more details.
           #
-          #   (BETA) The pay tool allows the assistant to collect card payments from the
-          #   caller via DTMF during the conversation. Recording is automatically paused while
-          #   the pay tool is active and resumes when the payment flow completes. The
-          #   connector_name must reference a pay connector configured in the Telnyx API.
+          #   The pay tool allows the assistant to collect card payments from the caller via
+          #   DTMF during the conversation. Recording is automatically paused while the pay
+          #   tool is active and resumes when the payment flow completes. The connector_name
+          #   must reference a pay connector configured in the Telnyx API.
           #
           #   @param pay [Telnyx::Models::AI::PayToolParams]
           #

@@ -28,14 +28,16 @@ module Telnyx
             call_forwarding: Telnyx::PhoneNumbers::CallForwarding::OrHash,
             call_recording: Telnyx::PhoneNumbers::CallRecording::OrHash,
             caller_id_name_enabled: T::Boolean,
+            caller_id_name_lookup_tier:
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::CallerIDNameLookupTier::OrSymbol,
             cnam_listing: Telnyx::PhoneNumbers::CnamListing::OrHash,
             inbound_call_screening:
-              Telnyx::PhoneNumbers::UpdateVoiceSettings::InboundCallScreening::OrSymbol,
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::InboundCallScreening::OrSymbol,
             media_features: Telnyx::PhoneNumbers::MediaFeatures::OrHash,
             tech_prefix_enabled: T::Boolean,
             translated_number: String,
             usage_payment_method:
-              Telnyx::PhoneNumbers::UpdateVoiceSettings::UsagePaymentMethod::OrSymbol,
+              Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::UsagePaymentMethod::OrSymbol,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::PhoneNumbers::VoiceUpdateResponse)
         end
@@ -46,8 +48,13 @@ module Telnyx
           call_forwarding: nil,
           # The call recording settings for a phone number.
           call_recording: nil,
-          # Controls whether the caller ID name is enabled for this phone number.
+          # Enables inbound caller name lookup for calls to this phone number. Turning
+          # lookup off retains the saved lookup tier.
           caller_id_name_enabled: nil,
+          # The inbound caller name lookup tier. The initial tier is `standard`. This
+          # setting applies when `caller_id_name_enabled` is true. Omit this field to keep
+          # the saved tier.
+          caller_id_name_lookup_tier: nil,
           # The CNAM listing settings for a phone number.
           cnam_listing: nil,
           # The inbound_call_screening setting is a phone number configuration option
@@ -81,7 +88,7 @@ module Telnyx
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(
             Telnyx::Internal::DefaultFlatPagination[
-              Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings
+              Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
             ]
           )
         end

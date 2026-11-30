@@ -1,0 +1,62 @@
+module Telnyx
+  module Models
+    type iam_simulate_params =
+      {
+        principal_id: String,
+        principal_type: Telnyx::Models::IamSimulateParams::principal_type,
+        requests: ::Array[Telnyx::IamSimulateParams::Request],
+        with_role_ids: ::Array[String]
+      }
+      & Telnyx::Internal::Type::request_parameters
+
+    class IamSimulateParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      attr_accessor principal_id: String
+
+      attr_accessor principal_type: Telnyx::Models::IamSimulateParams::principal_type
+
+      attr_accessor requests: ::Array[Telnyx::IamSimulateParams::Request]
+
+      attr_accessor with_role_ids: ::Array[String]
+
+      def initialize: (
+        principal_id: String,
+        principal_type: Telnyx::Models::IamSimulateParams::principal_type,
+        requests: ::Array[Telnyx::IamSimulateParams::Request],
+        with_role_ids: ::Array[String],
+        ?request_options: Telnyx::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        principal_id: String,
+        principal_type: Telnyx::Models::IamSimulateParams::principal_type,
+        requests: ::Array[Telnyx::IamSimulateParams::Request],
+        with_role_ids: ::Array[String],
+        request_options: Telnyx::RequestOptions
+      }
+
+      type principal_type = :user | :service_account
+
+      module PrincipalType
+        extend Telnyx::Internal::Type::Enum
+
+        USER: :user
+        SERVICE_ACCOUNT: :service_account
+
+        def self?.values: -> ::Array[Telnyx::Models::IamSimulateParams::principal_type]
+      end
+
+      type request = { action: String }
+
+      class Request < Telnyx::Internal::Type::BaseModel
+        attr_accessor action: String
+
+        def initialize: (action: String) -> void
+
+        def to_hash: -> { action: String }
+      end
+    end
+  end
+end

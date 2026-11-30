@@ -44,17 +44,15 @@ module Telnyx
         sig { params(connector_name: String).void }
         attr_writer :connector_name
 
-        # Currency used for the transaction. Pay currently supports USD only.
-        sig do
-          returns(T.nilable(Telnyx::Calls::ActionPayParams::Currency::OrSymbol))
-        end
+        # ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+        # Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+        # without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+        # `XXX`). Pay does not check whether the payment processor supports the currency;
+        # the processor rejects unsupported currencies.
+        sig { returns(T.nilable(String)) }
         attr_reader :currency
 
-        sig do
-          params(
-            currency: Telnyx::Calls::ActionPayParams::Currency::OrSymbol
-          ).void
-        end
+        sig { params(currency: String).void }
         attr_writer :currency
 
         # Optional description forwarded with the payment transaction.
@@ -218,13 +216,32 @@ module Telnyx
         attr_writer :valid_card_types
 
         # Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
-        # `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or
-        # `Telnyx.KokoroTTS.af`.
+        # `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`,
+        # `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs
+        # voices, including cloned and library voices referenced by their ElevenLabs voice
+        # ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in
+        # the Pay session, including custom `prompts`. Community TTS voices are not
+        # supported for Pay prompts.
         sig { returns(T.nilable(String)) }
         attr_reader :voice
 
         sig { params(voice: String).void }
         attr_writer :voice
+
+        # Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+        # ignores every other key. Required for ElevenLabs voices.
+        sig do
+          returns(T.nilable(Telnyx::Calls::ActionPayParams::VoiceSettings))
+        end
+        attr_reader :voice_settings
+
+        sig do
+          params(
+            voice_settings:
+              Telnyx::Calls::ActionPayParams::VoiceSettings::OrHash
+          ).void
+        end
+        attr_writer :voice_settings
 
         sig do
           params(
@@ -233,7 +250,7 @@ module Telnyx
             client_state: String,
             command_id: String,
             connector_name: String,
-            currency: Telnyx::Calls::ActionPayParams::Currency::OrSymbol,
+            currency: String,
             description: String,
             inter_digit_timeout_millis: Integer,
             language: String,
@@ -253,6 +270,8 @@ module Telnyx
             valid_card_types:
               T::Array[Telnyx::Calls::ActionPayParams::ValidCardType::OrSymbol],
             voice: String,
+            voice_settings:
+              Telnyx::Calls::ActionPayParams::VoiceSettings::OrHash,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
@@ -267,7 +286,11 @@ module Telnyx
           command_id: nil,
           # Name of the Pay connector used to process the transaction.
           connector_name: nil,
-          # Currency used for the transaction. Pay currently supports USD only.
+          # ISO 4217 alphabetic currency code for the transaction, in upper or lower case.
+          # Pay accepts every code in ISO 4217 List One, including fund codes, except codes
+          # without a minor unit (precious metals, SDR, bond-market units, `XTS`, and
+          # `XXX`). Pay does not check whether the payment processor supports the currency;
+          # the processor rejects unsupported currencies.
           currency: nil,
           # Optional description forwarded with the payment transaction.
           description: nil,
@@ -316,9 +339,16 @@ module Telnyx
           # `payment_token`.
           valid_card_types: nil,
           # Voice used for payment prompts. Accepts `male`, `female`, or a provider voice in
-          # `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna` or
-          # `Telnyx.KokoroTTS.af`.
+          # `<Provider>.<Model>.<VoiceId>` format, for example `AWS.Polly.Joanna`,
+          # `Telnyx.KokoroTTS.af`, or `ElevenLabs.eleven_flash_v2_5.<voice_id>`. ElevenLabs
+          # voices, including cloned and library voices referenced by their ElevenLabs voice
+          # ID, require `voice_settings.api_key_ref`. The voice is used for every prompt in
+          # the Pay session, including custom `prompts`. Community TTS voices are not
+          # supported for Pay prompts.
           voice: nil,
+          # Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+          # ignores every other key. Required for ElevenLabs voices.
+          voice_settings: nil,
           request_options: {}
         )
         end
@@ -331,7 +361,7 @@ module Telnyx
               client_state: String,
               command_id: String,
               connector_name: String,
-              currency: Telnyx::Calls::ActionPayParams::Currency::OrSymbol,
+              currency: String,
               description: String,
               inter_digit_timeout_millis: Integer,
               language: String,
@@ -353,35 +383,12 @@ module Telnyx
                   Telnyx::Calls::ActionPayParams::ValidCardType::OrSymbol
                 ],
               voice: String,
+              voice_settings: Telnyx::Calls::ActionPayParams::VoiceSettings,
               request_options: Telnyx::RequestOptions
             }
           )
         end
         def to_hash
-        end
-
-        # Currency used for the transaction. Pay currently supports USD only.
-        module Currency
-          extend Telnyx::Internal::Type::Enum
-
-          TaggedSymbol =
-            T.type_alias do
-              T.all(Symbol, Telnyx::Calls::ActionPayParams::Currency)
-            end
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          USD_UPPERCASE =
-            T.let(:USD, Telnyx::Calls::ActionPayParams::Currency::TaggedSymbol)
-          USD_LOWERCASE =
-            T.let(:usd, Telnyx::Calls::ActionPayParams::Currency::TaggedSymbol)
-
-          sig do
-            override.returns(
-              T::Array[Telnyx::Calls::ActionPayParams::Currency::TaggedSymbol]
-            )
-          end
-          def self.values
-          end
         end
 
         # Payment method to collect.
@@ -648,6 +655,44 @@ module Telnyx
             )
           end
           def self.values
+          end
+        end
+
+        class VoiceSettings < Telnyx::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::Calls::ActionPayParams::VoiceSettings,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # The `identifier` of an
+          # [integration secret](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
+          # that holds the ElevenLabs API key. The key must belong to a workspace on the
+          # global ElevenLabs API; keys from ElevenLabs data-residency workspaces are not
+          # supported for Pay prompts.
+          sig { returns(T.nilable(String)) }
+          attr_reader :api_key_ref
+
+          sig { params(api_key_ref: String).void }
+          attr_writer :api_key_ref
+
+          # Provider credentials for the prompt `voice`. Pay uses only `api_key_ref` and
+          # ignores every other key. Required for ElevenLabs voices.
+          sig { params(api_key_ref: String).returns(T.attached_class) }
+          def self.new(
+            # The `identifier` of an
+            # [integration secret](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
+            # that holds the ElevenLabs API key. The key must belong to a workspace on the
+            # global ElevenLabs API; keys from ElevenLabs data-residency workspaces are not
+            # supported for Pay prompts.
+            api_key_ref: nil
+          )
+          end
+
+          sig { override.returns({ api_key_ref: String }) }
+          def to_hash
           end
         end
       end

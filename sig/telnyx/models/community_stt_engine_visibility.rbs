@@ -1,0 +1,14 @@
+module Telnyx
+  module Models
+    type community_stt_engine_visibility = :private | :public
+
+    module CommunitySttEngineVisibility
+      extend Telnyx::Internal::Type::Enum
+
+      PRIVATE: :private
+      PUBLIC: :public
+
+      def self?.values: -> ::Array[Telnyx::Models::community_stt_engine_visibility]
+    end
+  end
+end

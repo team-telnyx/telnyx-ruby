@@ -260,6 +260,26 @@ module Telnyx
       sig { params(third_party_control_enabled: T::Boolean).void }
       attr_writer :third_party_control_enabled
 
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Defaults to from-transferee and
+      # returns the saved value. Only from-transferee and from-transferor are accepted;
+      # null and other values are rejected. This API provisions the preference; dialplan
+      # behavior is implemented separately.
+      sig do
+        returns(
+          T.nilable(Telnyx::FqdnConnection::TransferCallerID::TaggedSymbol)
+        )
+      end
+      attr_reader :transfer_caller_id
+
+      sig do
+        params(
+          transfer_caller_id: Telnyx::FqdnConnection::TransferCallerID::OrSymbol
+        ).void
+      end
+      attr_writer :transfer_caller_id
+
       # One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
       # FQDN authentication.
       sig { returns(T.nilable(Telnyx::TransportProtocol::TaggedSymbol)) }
@@ -366,6 +386,8 @@ module Telnyx
           send_normalized_timestamps: T::Boolean,
           tags: T::Array[String],
           third_party_control_enabled: T::Boolean,
+          transfer_caller_id:
+            Telnyx::FqdnConnection::TransferCallerID::OrSymbol,
           transport_protocol: Telnyx::TransportProtocol::OrSymbol,
           txt_name: String,
           txt_ttl: Integer,
@@ -470,6 +492,13 @@ module Telnyx
         tags: nil,
         # Indicates whether third-party control is enabled.
         third_party_control_enabled: nil,
+        # Selects the caller ID presented to the destination of a SIP REFER transfer:
+        # from-transferee uses the number of the party being transferred, from-transferor
+        # the number of the party initiating the transfer. Defaults to from-transferee and
+        # returns the saved value. Only from-transferee and from-transferor are accepted;
+        # null and other values are rejected. This API provisions the preference; dialplan
+        # behavior is implemented separately.
+        transfer_caller_id: nil,
         # One of UDP, TLS, or TCP. Applies only to connections with IP authentication or
         # FQDN authentication.
         transport_protocol: nil,
@@ -532,6 +561,8 @@ module Telnyx
             send_normalized_timestamps: T::Boolean,
             tags: T::Array[String],
             third_party_control_enabled: T::Boolean,
+            transfer_caller_id:
+              Telnyx::FqdnConnection::TransferCallerID::TaggedSymbol,
             transport_protocol: Telnyx::TransportProtocol::TaggedSymbol,
             txt_name: String,
             txt_ttl: Integer,
@@ -546,6 +577,41 @@ module Telnyx
         )
       end
       def to_hash
+      end
+
+      # Selects the caller ID presented to the destination of a SIP REFER transfer:
+      # from-transferee uses the number of the party being transferred, from-transferor
+      # the number of the party initiating the transfer. Defaults to from-transferee and
+      # returns the saved value. Only from-transferee and from-transferor are accepted;
+      # null and other values are rejected. This API provisions the preference; dialplan
+      # behavior is implemented separately.
+      module TransferCallerID
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::FqdnConnection::TransferCallerID)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        FROM_TRANSFEREE =
+          T.let(
+            :"from-transferee",
+            Telnyx::FqdnConnection::TransferCallerID::TaggedSymbol
+          )
+        FROM_TRANSFEROR =
+          T.let(
+            :"from-transferor",
+            Telnyx::FqdnConnection::TransferCallerID::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[Telnyx::FqdnConnection::TransferCallerID::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
       end
     end
   end

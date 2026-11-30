@@ -30,7 +30,7 @@ module Telnyx
           ?external_pin: String,
           ?hd_voice_enabled: bool,
           ?tags: ::Array[String],
-          ?voice: Telnyx::PhoneNumbers::UpdateVoiceSettings,
+          ?voice: Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Models::PhoneNumbers::JobUpdateBatchResponse
 

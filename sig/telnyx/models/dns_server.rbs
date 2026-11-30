@@ -1,0 +1,128 @@
+module Telnyx
+  module Models
+    type dns_server =
+      {
+        id: String,
+        address: String,
+        created_at: Time,
+        forward_zones: ::Array[Telnyx::DNSForwardZone],
+        forwarders: ::Array[String],
+        name: String,
+        network_id: String,
+        record_type: Telnyx::Models::DNSServer::record_type,
+        region_code: String,
+        status: Telnyx::Models::DNSServer::status,
+        updated_at: Time,
+        zones: ::Array[String]
+      }
+
+    class DNSServer < Telnyx::Internal::Type::BaseModel
+      attr_reader forward_zones: ::Array[Telnyx::DNSForwardZone]?
+
+      def forward_zones=: (
+        ::Array[Telnyx::DNSForwardZone]
+      ) -> ::Array[Telnyx::DNSForwardZone]
+
+      attr_reader forwarders: ::Array[String]?
+
+      def forwarders=: (::Array[String]) -> ::Array[String]
+
+      attr_reader name: String?
+
+      def name=: (String) -> String
+
+      attr_reader network_id: String?
+
+      def network_id=: (String) -> String
+
+      attr_reader region_code: String?
+
+      def region_code=: (String) -> String
+
+      attr_reader zones: ::Array[String]?
+
+      def zones=: (::Array[String]) -> ::Array[String]
+
+      attr_reader id: String?
+
+      def id=: (String) -> String
+
+      attr_reader address: String?
+
+      def address=: (String) -> String
+
+      attr_reader created_at: Time?
+
+      def created_at=: (Time) -> Time
+
+      attr_reader record_type: Telnyx::Models::DNSServer::record_type?
+
+      def record_type=: (
+        Telnyx::Models::DNSServer::record_type
+      ) -> Telnyx::Models::DNSServer::record_type
+
+      attr_reader status: Telnyx::Models::DNSServer::status?
+
+      def status=: (
+        Telnyx::Models::DNSServer::status
+      ) -> Telnyx::Models::DNSServer::status
+
+      attr_reader updated_at: Time?
+
+      def updated_at=: (Time) -> Time
+
+      def initialize: (
+        ?id: String,
+        ?address: String,
+        ?created_at: Time,
+        ?forward_zones: ::Array[Telnyx::DNSForwardZone],
+        ?forwarders: ::Array[String],
+        ?name: String,
+        ?network_id: String,
+        ?record_type: Telnyx::Models::DNSServer::record_type,
+        ?region_code: String,
+        ?status: Telnyx::Models::DNSServer::status,
+        ?updated_at: Time,
+        ?zones: ::Array[String]
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        address: String,
+        created_at: Time,
+        forward_zones: ::Array[Telnyx::DNSForwardZone],
+        forwarders: ::Array[String],
+        name: String,
+        network_id: String,
+        record_type: Telnyx::Models::DNSServer::record_type,
+        region_code: String,
+        status: Telnyx::Models::DNSServer::status,
+        updated_at: Time,
+        zones: ::Array[String]
+      }
+
+      type record_type = :dns_server
+
+      module RecordType
+        extend Telnyx::Internal::Type::Enum
+
+        DNS_SERVER: :dns_server
+
+        def self?.values: -> ::Array[Telnyx::Models::DNSServer::record_type]
+      end
+
+      type status = :provisioning | :provisioned | :failed | :deleting
+
+      module Status
+        extend Telnyx::Internal::Type::Enum
+
+        PROVISIONING: :provisioning
+        PROVISIONED: :provisioned
+        FAILED: :failed
+        DELETING: :deleting
+
+        def self?.values: -> ::Array[Telnyx::Models::DNSServer::status]
+      end
+    end
+  end
+end

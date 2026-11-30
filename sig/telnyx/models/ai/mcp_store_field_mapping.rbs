@@ -1,0 +1,24 @@
+module Telnyx
+  module Models
+    module AI
+      type mcp_store_field_mapping =
+        { name: String, tool_name: String, value_path: String }
+
+      class McpStoreFieldMapping < Telnyx::Internal::Type::BaseModel
+        attr_accessor name: String
+
+        attr_accessor tool_name: String
+
+        attr_accessor value_path: String
+
+        def initialize: (
+          name: String,
+          tool_name: String,
+          value_path: String
+        ) -> void
+
+        def to_hash: -> { name: String, tool_name: String, value_path: String }
+      end
+    end
+  end
+end

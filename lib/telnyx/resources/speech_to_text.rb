@@ -23,9 +23,17 @@ module Telnyx
       # for the surface you need, and which language codes each accepts. `auto` in a
       # `languages` array indicates the provider performs language detection.
       #
+      # The list also includes the
+      # [community STT engines](/docs/voice/stt/community-engines) your organization can
+      # use: your own engines, including drafts, and every engine another organization
+      # has published. They are marked `community: true`, with one entry per model:
+      # `provider` is the engine's name and `model` is `<engine>/<model>`. Community
+      # engines are offered on `streaming`, `in_call` and `ai_assistant`, not
+      # `file_based`.
+      #
       # @overload list_providers(provider: nil, service_type: nil, request_options: {})
       #
-      # @param provider [Symbol, Telnyx::Models::SpeechToTextListProvidersParams::Provider] Filter to entries for a specific STT provider. The enum mirrors the providers ad
+      # @param provider [Symbol, String, Telnyx::Models::SpeechToTextListProvidersParams::Provider] Filter to entries for a specific STT provider: a built-in provider, or the name
       #
       # @param service_type [Symbol, Telnyx::Models::SttServiceType] Filter to entries that support the given service type. For backward compatibilit
       #

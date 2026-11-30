@@ -1,0 +1,64 @@
+module Telnyx
+  module Models
+    class IamRole = Iam::IamRole
+
+    module Iam
+      type iam_role =
+        {
+          id: String,
+          created_at: Time,
+          description: String?,
+          name: String,
+          organization_id: String,
+          record_type: Telnyx::Models::Iam::IamRole::record_type,
+          updated_at: Time
+        }
+
+      class IamRole < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor description: String?
+
+        attr_accessor name: String
+
+        attr_accessor organization_id: String
+
+        attr_accessor record_type: Telnyx::Models::Iam::IamRole::record_type
+
+        attr_accessor updated_at: Time
+
+        def initialize: (
+          id: String,
+          created_at: Time,
+          description: String?,
+          name: String,
+          organization_id: String,
+          record_type: Telnyx::Models::Iam::IamRole::record_type,
+          updated_at: Time
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          created_at: Time,
+          description: String?,
+          name: String,
+          organization_id: String,
+          record_type: Telnyx::Models::Iam::IamRole::record_type,
+          updated_at: Time
+        }
+
+        type record_type = :iam_role
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          IAM_ROLE: :iam_role
+
+          def self?.values: -> ::Array[Telnyx::Models::Iam::IamRole::record_type]
+        end
+      end
+    end
+  end
+end

@@ -38,6 +38,25 @@ module Telnyx
       end
       attr_writer :recording_export
 
+      # Automatic deletion state. Present only for sessions created with
+      # recording_retention.
+      sig do
+        returns(
+          T.nilable(
+            Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
+          )
+        )
+      end
+      attr_reader :retention
+
+      sig do
+        params(
+          retention:
+            Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::OrHash
+        ).void
+      end
+      attr_writer :retention
+
       sig do
         params(
           data:
@@ -45,7 +64,9 @@ module Telnyx
               Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Data::OrHash
             ],
           recording_export:
-            T.nilable(Telnyx::MeetingSessionRecordingExport::OrHash)
+            T.nilable(Telnyx::MeetingSessionRecordingExport::OrHash),
+          retention:
+            Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::OrHash
         ).returns(T.attached_class)
       end
       def self.new(
@@ -57,7 +78,10 @@ module Telnyx
         # Customer Storage recording reference. Pending is not downloadable; exported
         # means upload was verified; failed is terminal. Download with ordinary Storage
         # authorization. No presigned URL is returned.
-        recording_export: nil
+        recording_export: nil,
+        # Automatic deletion state. Present only for sessions created with
+        # recording_retention.
+        retention: nil
       )
       end
 
@@ -68,7 +92,9 @@ module Telnyx
               T::Array[
                 Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Data
               ],
-            recording_export: T.nilable(Telnyx::MeetingSessionRecordingExport)
+            recording_export: T.nilable(Telnyx::MeetingSessionRecordingExport),
+            retention:
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention
           }
         )
       end
@@ -109,6 +135,131 @@ module Telnyx
           )
         end
         def to_hash
+        end
+      end
+
+      class Retention < Telnyx::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention,
+              Telnyx::Internal::AnyHash
+            )
+          end
+
+        # When the recording becomes due for deletion. Null for an hours policy until the
+        # session has ended.
+        sig { returns(T.nilable(Time)) }
+        attr_accessor :delete_after
+
+        # When the recording was deleted, or null.
+        sig { returns(T.nilable(Time)) }
+        attr_accessor :deleted_at
+
+        # scheduled: deletion is pending. deleted: the recording was deleted, or was
+        # already gone. skipped: the session produced no recording. failed: deletion was
+        # abandoned after retries; see failure_reason.
+        sig do
+          returns(
+            Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol
+          )
+        end
+        attr_accessor :status
+
+        # Why deletion was abandoned. Present when status is failed. Uses the same values
+        # as the recording.deletion_failed event.
+        sig { returns(T.nilable(String)) }
+        attr_reader :failure_reason
+
+        sig { params(failure_reason: String).void }
+        attr_writer :failure_reason
+
+        # Automatic deletion state. Present only for sessions created with
+        # recording_retention.
+        sig do
+          params(
+            delete_after: T.nilable(Time),
+            deleted_at: T.nilable(Time),
+            status:
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::OrSymbol,
+            failure_reason: String
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # When the recording becomes due for deletion. Null for an hours policy until the
+          # session has ended.
+          delete_after:,
+          # When the recording was deleted, or null.
+          deleted_at:,
+          # scheduled: deletion is pending. deleted: the recording was deleted, or was
+          # already gone. skipped: the session produced no recording. failed: deletion was
+          # abandoned after retries; see failure_reason.
+          status:,
+          # Why deletion was abandoned. Present when status is failed. Uses the same values
+          # as the recording.deletion_failed event.
+          failure_reason: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              delete_after: T.nilable(Time),
+              deleted_at: T.nilable(Time),
+              status:
+                Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol,
+              failure_reason: String
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # scheduled: deletion is pending. deleted: the recording was deleted, or was
+        # already gone. skipped: the session produced no recording. failed: deletion was
+        # abandoned after retries; see failure_reason.
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          SCHEDULED =
+            T.let(
+              :scheduled,
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol
+            )
+          DELETED =
+            T.let(
+              :deleted,
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol
+            )
+          SKIPPED =
+            T.let(
+              :skipped,
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol
+            )
+          FAILED =
+            T.let(
+              :failed,
+              Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::Models::MeetingSessionRetrieveRecordingsResponse::Retention::Status::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
     end

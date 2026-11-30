@@ -1,0 +1,21 @@
+module Telnyx
+  module Models
+    module AI
+      type sandbox_state =
+        :queued | :preparing | :scheduled | :starting | :running | :terminated
+
+      module SandboxState
+        extend Telnyx::Internal::Type::Enum
+
+        QUEUED: :queued
+        PREPARING: :preparing
+        SCHEDULED: :scheduled
+        STARTING: :starting
+        RUNNING: :running
+        TERMINATED: :terminated
+
+        def self?.values: -> ::Array[Telnyx::Models::AI::sandbox_state]
+      end
+    end
+  end
+end

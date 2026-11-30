@@ -30,9 +30,6 @@ module Telnyx
       # @return [Telnyx::Resources::AI::Embeddings]
       attr_reader :embeddings
 
-      # @return [Telnyx::Resources::AI::FineTuning]
-      attr_reader :fine_tuning
-
       # @return [Telnyx::Resources::AI::Integrations]
       attr_reader :integrations
 
@@ -67,6 +64,9 @@ module Telnyx
 
       # @return [Telnyx::Resources::AI::Tests]
       attr_reader :tests
+
+      # @return [Telnyx::Resources::AI::Sandboxes]
+      attr_reader :sandboxes
 
       # Some parameter documentations has been truncated, see
       # {Telnyx::Models::AIRetrieveConversationHistoriesParams} for more details.
@@ -178,6 +178,62 @@ module Telnyx
         )
       end
 
+      # Tells you whether Sandboxes is enabled for your organization. During the
+      # invite-only preview, only enabled organizations can use the other Sandboxes
+      # endpoints; for any other organization they answer
+      # `403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.
+      #
+      # `whitelisted: true` doesn't override the other checks: account verification,
+      # quotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.
+      #
+      # @overload retrieve_sandbox_access(request_options: {})
+      #
+      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Telnyx::Models::AIRetrieveSandboxAccessResponse]
+      #
+      # @see Telnyx::Models::AIRetrieveSandboxAccessParams
+      def retrieve_sandbox_access(params = {})
+        @client.request(
+          method: :get,
+          path: "ai/sandbox-access",
+          model: Telnyx::Models::AIRetrieveSandboxAccessResponse,
+          options: params[:request_options]
+        )
+      end
+
+      # Lists the GPU types you can rent: each with its GPU count per node, the CPU,
+      # memory and disk a sandbox of that type gets per GPU, and prices.
+      #
+      # A sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently
+      # each type lists exactly one, its node's GPU count, so a sandbox rents the whole
+      # node; read the count from this list rather than hard-coding it. A sandbox's CPU,
+      # memory and disk are the type's per-GPU defaults × its GPU count. Requesting a
+      # type or count that isn't listed fails with `resources_not_allowed`.
+      #
+      # @overload retrieve_sandbox_gpu_types(page_number: nil, page_size: nil, request_options: {})
+      #
+      # @param page_number [Integer] Page number (1-based).
+      #
+      # @param page_size [Integer] Number of items per page (max 100).
+      #
+      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Telnyx::Models::AIRetrieveSandboxGPUTypesResponse]
+      #
+      # @see Telnyx::Models::AIRetrieveSandboxGPUTypesParams
+      def retrieve_sandbox_gpu_types(params = {})
+        parsed, options = Telnyx::AIRetrieveSandboxGPUTypesParams.dump_request(params)
+        query = Telnyx::Internal::Util.encode_query_params(parsed)
+        @client.request(
+          method: :get,
+          path: "ai/sandbox-gpu-types",
+          query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
+          model: Telnyx::Models::AIRetrieveSandboxGPUTypesResponse,
+          options: options
+        )
+      end
+
       # Some parameter documentations has been truncated, see
       # {Telnyx::Models::AISummarizeParams} for more details.
       #
@@ -233,7 +289,6 @@ module Telnyx
         @collections = Telnyx::Resources::AI::Collections.new(client: client)
         @conversations = Telnyx::Resources::AI::Conversations.new(client: client)
         @embeddings = Telnyx::Resources::AI::Embeddings.new(client: client)
-        @fine_tuning = Telnyx::Resources::AI::FineTuning.new(client: client)
         @integrations = Telnyx::Resources::AI::Integrations.new(client: client)
         @mcp_servers = Telnyx::Resources::AI::McpServers.new(client: client)
         @missions = Telnyx::Resources::AI::Missions.new(client: client)
@@ -245,6 +300,7 @@ module Telnyx
         @memory = Telnyx::Resources::AI::Memory.new(client: client)
         @avatars = Telnyx::Resources::AI::Avatars.new(client: client)
         @tests = Telnyx::Resources::AI::Tests.new(client: client)
+        @sandboxes = Telnyx::Resources::AI::Sandboxes.new(client: client)
       end
     end
   end

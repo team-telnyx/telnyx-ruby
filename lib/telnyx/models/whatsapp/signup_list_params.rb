@@ -26,6 +26,12 @@ module Telnyx
         #   @return [String, nil]
         optional :filter_customer_id, String
 
+        # @!attribute filter_hosted_signup_id
+        #   Filter by the hosted signup ID that produced the session
+        #
+        #   @return [String, nil]
+        optional :filter_hosted_signup_id, String
+
         # @!attribute filter_waba_id
         #   Filter by Meta WABA ID
         #
@@ -42,12 +48,14 @@ module Telnyx
         #   @return [Integer, nil]
         optional :page_size, Integer
 
-        # @!method initialize(filter_created_at_gte: nil, filter_created_at_lte: nil, filter_customer_id: nil, filter_waba_id: nil, page_number: nil, page_size: nil, request_options: {})
+        # @!method initialize(filter_created_at_gte: nil, filter_created_at_lte: nil, filter_customer_id: nil, filter_hosted_signup_id: nil, filter_waba_id: nil, page_number: nil, page_size: nil, request_options: {})
         #   @param filter_created_at_gte [Time] Return sessions created at or after this time (RFC 3339)
         #
         #   @param filter_created_at_lte [Time] Return sessions created at or before this time (RFC 3339)
         #
         #   @param filter_customer_id [String] Filter by the tech provider customer reference
+        #
+        #   @param filter_hosted_signup_id [String] Filter by the hosted signup ID that produced the session
         #
         #   @param filter_waba_id [String] Filter by Meta WABA ID
         #

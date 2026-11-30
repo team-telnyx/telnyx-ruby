@@ -72,7 +72,8 @@ module Telnyx
         # all_meetings joins eligible events; external_organizer_excluded requires the
         # connected user to be the organizer; per_meeting requires an explicit opt-in.
         auto_join_policy: nil,
-        # Bot display name; null clears the override.
+        # Bot display name; null clears the override. Must contain at least one
+        # non-whitespace character.
         bot_name: nil,
         # Default assistant for future calendar-scheduled Google Meet and Teams sessions.
         # The saved configuration must fit within 8 KiB. Use id, audio_gate,

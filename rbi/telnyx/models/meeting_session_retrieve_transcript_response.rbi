@@ -92,6 +92,12 @@ module Telnyx
         sig { returns(String) }
         attr_accessor :text
 
+        # ID of the participant who spoke. Matches `participants[].id` on the meeting
+        # details operation. Null when the speaker is unknown, for the bot's own speech,
+        # and for segments stored before this field was introduced.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :participant_id
+
         sig do
           params(
             confidence: T.nilable(Float),
@@ -99,7 +105,8 @@ module Telnyx
             relative_ts: T.nilable(Float),
             seq: Integer,
             speaker_label: T.nilable(String),
-            text: String
+            text: String,
+            participant_id: T.nilable(String)
           ).returns(T.attached_class)
         end
         def self.new(
@@ -113,7 +120,11 @@ module Telnyx
           # attribution, not verified identity. Segments from concurrent speakers can
           # finalize in a different order from the conversation.
           speaker_label:,
-          text:
+          text:,
+          # ID of the participant who spoke. Matches `participants[].id` on the meeting
+          # details operation. Null when the speaker is unknown, for the bot's own speech,
+          # and for segments stored before this field was introduced.
+          participant_id: nil
         )
         end
 
@@ -125,7 +136,8 @@ module Telnyx
               relative_ts: T.nilable(Float),
               seq: Integer,
               speaker_label: T.nilable(String),
-              text: String
+              text: String,
+              participant_id: T.nilable(String)
             }
           )
         end

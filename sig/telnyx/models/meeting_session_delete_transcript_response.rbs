@@ -1,0 +1,50 @@
+module Telnyx
+  module Models
+    type meeting_session_delete_transcript_response =
+      { data: Telnyx::Models::MeetingSessionDeleteTranscriptResponse::Data }
+
+    class MeetingSessionDeleteTranscriptResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: Telnyx::Models::MeetingSessionDeleteTranscriptResponse::Data
+
+      def initialize: (
+        data: Telnyx::Models::MeetingSessionDeleteTranscriptResponse::Data
+      ) -> void
+
+      def to_hash: -> {
+        data: Telnyx::Models::MeetingSessionDeleteTranscriptResponse::Data
+      }
+
+      type data =
+        {
+          deleted: true,
+          meeting_session_id: String,
+          segments_deleted: Integer,
+          transcript_deleted_at: Time
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor deleted: true
+
+        attr_accessor meeting_session_id: String
+
+        attr_accessor segments_deleted: Integer
+
+        attr_accessor transcript_deleted_at: Time
+
+        def initialize: (
+          meeting_session_id: String,
+          segments_deleted: Integer,
+          transcript_deleted_at: Time,
+          ?deleted: true
+        ) -> void
+
+        def to_hash: -> {
+          deleted: true,
+          meeting_session_id: String,
+          segments_deleted: Integer,
+          transcript_deleted_at: Time
+        }
+      end
+    end
+  end
+end
