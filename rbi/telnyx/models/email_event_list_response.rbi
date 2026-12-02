@@ -162,7 +162,7 @@ module Telnyx
             bcc:
               T.any(
                 Telnyx::EmailWebhookRecipient::OrHash,
-                Telnyx::Models::EmailEventListResponse::Payload::Bcc::OrSymbol
+                Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted::OrSymbol
               )
           ).void
         end
@@ -244,7 +244,7 @@ module Telnyx
             bcc:
               T.any(
                 Telnyx::EmailWebhookRecipient::OrHash,
-                Telnyx::Models::EmailEventListResponse::Payload::Bcc::OrSymbol
+                Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted::OrSymbol
               ),
             cc: T.any(Telnyx::EmailWebhookRecipient::OrHash, String),
             from: Telnyx::Models::EmailEventListResponse::Payload::From::OrHash,
@@ -465,9 +465,38 @@ module Telnyx
             T.type_alias do
               T.any(
                 Telnyx::EmailWebhookRecipient,
-                Telnyx::Models::EmailEventListResponse::Payload::Bcc::TaggedSymbol
+                Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted::TaggedSymbol
               )
             end
+
+          module Redacted
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            REDACTED =
+              T.let(
+                :redacted,
+                Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
 
           sig do
             override.returns(
@@ -478,21 +507,6 @@ module Telnyx
           end
           def self.variants
           end
-
-          TaggedSymbol =
-            T.type_alias do
-              T.all(
-                Symbol,
-                Telnyx::Models::EmailEventListResponse::Payload::Bcc
-              )
-            end
-          OrSymbol = T.type_alias { T.any(Symbol, String) }
-
-          REDACTED =
-            T.let(
-              :redacted,
-              Telnyx::Models::EmailEventListResponse::Payload::Bcc::TaggedSymbol
-            )
         end
 
         # Legacy message-scoped address, or an empty string when absent.

@@ -161,7 +161,7 @@ module Telnyx
       #   recipients are identified by agent_id and agent_name. WhatsApp webhooks use one
       #   E.164 phone number.
       #
-      #   @return [Array<Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0>, String, nil]
+      #   @return [Array<Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList>, String, nil]
       optional :to, union: -> { Telnyx::MessagingInboundMessagePayload::To }
 
       # @!attribute type
@@ -243,7 +243,7 @@ module Telnyx
       #
       #   @param text [String] Message body (i.e., content) as a non-empty string.
       #
-      #   @param to [Array<Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0>, String] Receiving address. SMS, MMS and RCS webhooks use an array of recipients. RCS rec
+      #   @param to [Array<Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList>, String] Receiving address. SMS, MMS and RCS webhooks use an array of recipients. RCS rec
       #
       #   @param type [Symbol, Telnyx::Models::MessagingInboundMessagePayload::Type] The messaging channel used for the message.
       #
@@ -830,12 +830,12 @@ module Telnyx
       module To
         extend Telnyx::Internal::Type::Union
 
-        variant -> { Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0Array }
+        variant -> { Telnyx::Models::MessagingInboundMessagePayload::To::RecipientListArray }
 
         # WhatsApp receiving address in E.164 format.
         variant String
 
-        class UnionMember0 < Telnyx::Internal::Type::BaseModel
+        class RecipientList < Telnyx::Internal::Type::BaseModel
           # @!attribute agent_id
           #   RCS agent identifier.
           #
@@ -857,8 +857,8 @@ module Telnyx
           # @!attribute line_type
           #   The line-type of the receiver.
           #
-          #   @return [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0::LineType, nil]
-          optional :line_type, enum: -> { Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType }
+          #   @return [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList::LineType, nil]
+          optional :line_type, enum: -> { Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType }
 
           # @!attribute phone_number
           #   Receiving address (+E.164 formatted phone number or short code).
@@ -868,8 +868,8 @@ module Telnyx
 
           # @!attribute status
           #
-          #   @return [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0::Status, nil]
-          optional :status, enum: -> { Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status }
+          #   @return [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList::Status, nil]
+          optional :status, enum: -> { Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status }
 
           # @!method initialize(agent_id: nil, agent_name: nil, carrier: nil, line_type: nil, phone_number: nil, status: nil)
           #   @param agent_id [String] RCS agent identifier.
@@ -878,15 +878,15 @@ module Telnyx
           #
           #   @param carrier [String] The carrier of the receiver.
           #
-          #   @param line_type [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0::LineType] The line-type of the receiver.
+          #   @param line_type [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList::LineType] The line-type of the receiver.
           #
           #   @param phone_number [String] Receiving address (+E.164 formatted phone number or short code).
           #
-          #   @param status [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0::Status]
+          #   @param status [Symbol, Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList::Status]
 
           # The line-type of the receiver.
           #
-          # @see Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0#line_type
+          # @see Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList#line_type
           module LineType
             extend Telnyx::Internal::Type::Enum
 
@@ -901,7 +901,7 @@ module Telnyx
             #   @return [Array<Symbol>]
           end
 
-          # @see Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0#status
+          # @see Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList#status
           module Status
             extend Telnyx::Internal::Type::Enum
 
@@ -920,11 +920,11 @@ module Telnyx
         end
 
         # @!method self.variants
-        #   @return [Array(Array<Telnyx::Models::MessagingInboundMessagePayload::To::UnionMember0>, String)]
+        #   @return [Array(Array<Telnyx::Models::MessagingInboundMessagePayload::To::RecipientList>, String)]
 
         # @type [Telnyx::Internal::Type::Converter]
-        UnionMember0Array =
-          Telnyx::Internal::Type::ArrayOf[-> { Telnyx::MessagingInboundMessagePayload::To::UnionMember0 }]
+        RecipientListArray =
+          Telnyx::Internal::Type::ArrayOf[-> { Telnyx::MessagingInboundMessagePayload::To::RecipientList }]
       end
 
       # The messaging channel used for the message.

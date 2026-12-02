@@ -37,7 +37,7 @@ module Telnyx
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(
             Telnyx::Internal::DefaultFlatPagination[
-              Telnyx::Whatsapp::WhatsappPhoneResponse
+              Telnyx::Models::Whatsapp::PhoneNumberListResponse
             ]
           )
         end

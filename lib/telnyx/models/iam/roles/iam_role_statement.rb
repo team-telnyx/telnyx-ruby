@@ -18,6 +18,13 @@ module Telnyx
           #   @return [Array<String>]
           required :actions, Telnyx::Internal::Type::ArrayOf[String]
 
+          # @!attribute conditions
+          #   The statement's conditions. `ip` is `null` when the statement has no IP
+          #   condition.
+          #
+          #   @return [Telnyx::Models::Iam::Roles::IamRoleStatementConditions]
+          required :conditions, -> { Telnyx::Iam::Roles::IamRoleStatementConditions }
+
           # @!attribute created_at
           #   When the statement was created.
           #
@@ -48,10 +55,15 @@ module Telnyx
           #   @return [Time]
           required :updated_at, Time
 
-          # @!method initialize(id:, actions:, created_at:, effect:, record_type:, role_id:, updated_at:)
+          # @!method initialize(id:, actions:, conditions:, created_at:, effect:, record_type:, role_id:, updated_at:)
+          #   Some parameter documentations has been truncated, see
+          #   {Telnyx::Models::Iam::Roles::IamRoleStatement} for more details.
+          #
           #   @param id [String] The statement's ID.
           #
           #   @param actions [Array<String>] Action IDs, wildcards such as `number_order.*`, or `*`.
+          #
+          #   @param conditions [Telnyx::Models::Iam::Roles::IamRoleStatementConditions] The statement's conditions. `ip` is `null` when the statement has no IP conditio
           #
           #   @param created_at [Time] When the statement was created.
           #

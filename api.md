@@ -970,10 +970,10 @@ Methods:
 
 Methods:
 
-- <code title="post /customer_service_records">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">create</a>(\*\*params)</code>
-- <code title="get /customer_service_records/{customer_service_record_id}">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">retrieve</a>(\*\*params)</code>
-- <code title="get /customer_service_records">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">list</a>(\*\*params)</code>
-- <code title="post /customer_service_records/phone_number_coverages">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">verify_phone_number_coverage</a>(\*\*params)</code>
+- <code title="post /porting/customer_service_records">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">create</a>(\*\*params)</code>
+- <code title="get /porting/customer_service_records/{customer_service_record_id}">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /porting/customer_service_records">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">list</a>(\*\*params)</code>
+- <code title="post /porting/customer_service_records/phone_number_coverages">client.customer_service_records.<a href="./lib/telnyx/resources/customer_service_records.rb">verify_phone_number_coverage</a>(\*\*params)</code>
 
 # DetailRecords
 
@@ -3803,6 +3803,21 @@ Methods:
 
 - <code title="get /iam/settings">client.iam.settings.<a href="./lib/telnyx/resources/iam/settings.rb">list</a>()</code>
 - <code title="patch /iam/settings">client.iam.settings.<a href="./lib/telnyx/resources/iam/settings.rb">patch_all</a>(\*\*params)</code>
+
+## Guardrail
+
+Methods:
+
+- <code title="delete /iam/guardrail">client.iam.guardrail.<a href="./lib/telnyx/resources/iam/guardrail.rb">delete_all</a>()</code>
+
+### Statements
+
+Methods:
+
+- <code title="post /iam/guardrail/statements">client.iam.guardrail.statements.<a href="./lib/telnyx/resources/iam/guardrail/statements.rb">create</a>(\*\*params)</code>
+- <code title="put /iam/guardrail/statements/{statement_id}">client.iam.guardrail.statements.<a href="./lib/telnyx/resources/iam/guardrail/statements.rb">update</a>(\*\*params)</code>
+- <code title="get /iam/guardrail/statements">client.iam.guardrail.statements.<a href="./lib/telnyx/resources/iam/guardrail/statements.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/guardrail/statements/{statement_id}">client.iam.guardrail.statements.<a href="./lib/telnyx/resources/iam/guardrail/statements.rb">delete</a>(\*\*params)</code>
 
 # SttIntegrations
 

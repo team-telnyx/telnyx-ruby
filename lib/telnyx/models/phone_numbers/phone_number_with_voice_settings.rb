@@ -37,8 +37,8 @@ module Telnyx
         # @!attribute emergency
         #   The emergency services settings for a phone number.
         #
-        #   @return [Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency, nil]
-        optional :emergency, -> { Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency }
+        #   @return [Telnyx::Models::PhoneNumbers::EmergencySettings, nil]
+        optional :emergency, -> { Telnyx::PhoneNumbers::EmergencySettings }
 
         # @!attribute inbound_call_screening
         #   The inbound_call_screening setting is a phone number configuration option
@@ -113,7 +113,7 @@ module Telnyx
         #
         #   @param customer_reference [String] A customer reference string for customer look ups.
         #
-        #   @param emergency [Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency] The emergency services settings for a phone number.
+        #   @param emergency [Telnyx::Models::PhoneNumbers::EmergencySettings] The emergency services settings for a phone number.
         #
         #   @param inbound_call_screening [Symbol, Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::InboundCallScreening] The inbound_call_screening setting is a phone number configuration option variab
         #
@@ -128,58 +128,6 @@ module Telnyx
         #   @param translated_number [String] This field allows you to rewrite the destination number of an inbound call befor
         #
         #   @param usage_payment_method [Symbol, Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::UsagePaymentMethod] Controls whether a number is billed per minute or uses your concurrent channels.
-
-        # @see Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings#emergency
-        class Emergency < Telnyx::Internal::Type::BaseModel
-          # @!attribute emergency_address_id
-          #   Identifies the address to be used with emergency services.
-          #
-          #   @return [String, nil]
-          optional :emergency_address_id, String
-
-          # @!attribute emergency_enabled
-          #   Allows you to enable or disable emergency services on the phone number. In order
-          #   to enable emergency services, you must also set an emergency_address_id.
-          #
-          #   @return [Boolean, nil]
-          optional :emergency_enabled, Telnyx::Internal::Type::Boolean
-
-          # @!attribute emergency_status
-          #   Represents the state of the number regarding emergency activation.
-          #
-          #   @return [Symbol, Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus, nil]
-          optional :emergency_status,
-                   enum: -> { Telnyx::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus }
-
-          # @!method initialize(emergency_address_id: nil, emergency_enabled: nil, emergency_status: nil)
-          #   Some parameter documentations has been truncated, see
-          #   {Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency} for more
-          #   details.
-          #
-          #   The emergency services settings for a phone number.
-          #
-          #   @param emergency_address_id [String] Identifies the address to be used with emergency services.
-          #
-          #   @param emergency_enabled [Boolean] Allows you to enable or disable emergency services on the phone number. In order
-          #
-          #   @param emergency_status [Symbol, Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency::EmergencyStatus] Represents the state of the number regarding emergency activation.
-
-          # Represents the state of the number regarding emergency activation.
-          #
-          # @see Telnyx::Models::PhoneNumbers::PhoneNumberWithVoiceSettings::Emergency#emergency_status
-          module EmergencyStatus
-            extend Telnyx::Internal::Type::Enum
-
-            DISABLED = :disabled
-            ACTIVE = :active
-            PROVISIONING = :provisioning
-            DEPROVISIONING = :deprovisioning
-            PROVISIONING_FAILED = :"provisioning-failed"
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
-        end
 
         # The inbound_call_screening setting is a phone number configuration option
         # variable that allows users to configure their settings to block or flag

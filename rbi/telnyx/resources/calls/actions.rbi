@@ -2132,11 +2132,11 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineGoogleConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineTelnyxConfig::OrHash,
                 Telnyx::Calls::DeepgramNova2Config::OrHash,
-                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramNova2SpecialtyConfig::OrHash,
+                Telnyx::Calls::DeepgramNova2SpecialtyConfig::OrHash,
                 Telnyx::Calls::DeepgramNova3Config::OrHash,
-                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramNova3MedicalConfig::OrHash,
-                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramFluxConfig::OrHash,
-                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::DeepgramFluxMultiConfig::OrHash,
+                Telnyx::Calls::DeepgramNova3MedicalConfig::OrHash,
+                Telnyx::Calls::DeepgramFluxConfig::OrHash,
+                Telnyx::Calls::DeepgramFluxMultiConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAzureConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineXaiConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAssemblyaiConfig::OrHash,
@@ -2148,7 +2148,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineBConfig::OrHash,
-                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineCommunityConfig::OrHash
+                Telnyx::Calls::TranscriptionEngineCommunityConfig::OrHash
               ),
             transcription_tracks: String,
             request_options: Telnyx::RequestOptions::OrHash

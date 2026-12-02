@@ -4,7 +4,8 @@ module Telnyx
       {
         action: String,
         principal_id: String,
-        principal_type: Telnyx::Models::IamExplainParams::principal_type
+        principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        ip: String?
       }
       & Telnyx::Internal::Type::request_parameters
 
@@ -18,10 +19,13 @@ module Telnyx
 
       attr_accessor principal_type: Telnyx::Models::IamExplainParams::principal_type
 
+      attr_accessor ip: String?
+
       def initialize: (
         action: String,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        ?ip: String?,
         ?request_options: Telnyx::request_opts
       ) -> void
 
@@ -29,6 +33,7 @@ module Telnyx
         action: String,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        ip: String?,
         request_options: Telnyx::RequestOptions
       }
 

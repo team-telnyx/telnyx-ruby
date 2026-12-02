@@ -46,6 +46,8 @@ module Telnyx
       def update(
         # The ID of the mobile phone number
         id,
+        # The call forwarding settings for this mobile phone number. Call forwarding is
+        # the same feature as on SIP trunking phone numbers.
         call_forwarding: nil,
         call_recording: nil,
         caller_id_name_enabled: nil,

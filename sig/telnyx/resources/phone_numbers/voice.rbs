@@ -13,7 +13,7 @@ module Telnyx
           ?call_recording: Telnyx::PhoneNumbers::CallRecording,
           ?caller_id_name_enabled: bool,
           ?caller_id_name_lookup_tier: Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::caller_id_name_lookup_tier,
-          ?cnam_listing: Telnyx::PhoneNumbers::CnamListing,
+          ?cnam_listing: Telnyx::PhoneNumbers::NumbersCnamListing,
           ?inbound_call_screening: Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::inbound_call_screening,
           ?media_features: Telnyx::PhoneNumbers::MediaFeatures,
           ?tech_prefix_enabled: bool,

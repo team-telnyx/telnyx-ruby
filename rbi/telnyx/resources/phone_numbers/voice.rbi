@@ -30,7 +30,7 @@ module Telnyx
             caller_id_name_enabled: T::Boolean,
             caller_id_name_lookup_tier:
               Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::CallerIDNameLookupTier::OrSymbol,
-            cnam_listing: Telnyx::PhoneNumbers::CnamListing::OrHash,
+            cnam_listing: Telnyx::PhoneNumbers::NumbersCnamListing::OrHash,
             inbound_call_screening:
               Telnyx::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::InboundCallScreening::OrSymbol,
             media_features: Telnyx::PhoneNumbers::MediaFeatures::OrHash,
@@ -55,7 +55,9 @@ module Telnyx
           # setting applies when `caller_id_name_enabled` is true. Omit this field to keep
           # the saved tier.
           caller_id_name_lookup_tier: nil,
-          # The CNAM listing settings for a phone number.
+          # The CNAM listing settings for a phone number. See the
+          # [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam)
+          # for setup steps and coverage details.
           cnam_listing: nil,
           # The inbound_call_screening setting is a phone number configuration option
           # variable that allows users to configure their settings to block or flag

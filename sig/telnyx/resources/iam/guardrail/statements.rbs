@@ -1,0 +1,35 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Guardrail
+        class Statements
+          def create: (
+            actions: ::Array[String],
+            ?effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementResponse
+
+          def update: (
+            String statement_id,
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementResponse
+
+          def list: (
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Iam::Guardrail::IamGuardrailStatement]
+
+          def delete: (
+            String statement_id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

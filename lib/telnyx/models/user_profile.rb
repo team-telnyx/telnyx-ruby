@@ -110,7 +110,15 @@ module Telnyx
       #   @return [String, nil]
       optional :zip, String, nil?: true
 
-      # @!method initialize(id: nil, address_1: nil, address_2: nil, business_name: nil, city: nil, country: nil, data_locality: nil, data_locality_migration_status: nil, data_locality_updated_at: nil, first_name: nil, last_name: nil, phone_number: nil, record_type: nil, state: nil, updated_at: nil, user_id: nil, zip: nil)
+      response_only do
+        # @!attribute npac_user
+        #   Whether the user is an NPAC user.
+        #
+        #   @return [Boolean, nil]
+        optional :npac_user, Telnyx::Internal::Type::Boolean
+      end
+
+      # @!method initialize(id: nil, address_1: nil, address_2: nil, business_name: nil, city: nil, country: nil, data_locality: nil, data_locality_migration_status: nil, data_locality_updated_at: nil, first_name: nil, last_name: nil, npac_user: nil, phone_number: nil, record_type: nil, state: nil, updated_at: nil, user_id: nil, zip: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::UserProfileAPI} for more details.
       #
@@ -137,6 +145,8 @@ module Telnyx
       #   @param first_name [String, nil] The user's first name.
       #
       #   @param last_name [String, nil] The user's last name.
+      #
+      #   @param npac_user [Boolean] Whether the user is an NPAC user.
       #
       #   @param phone_number [String, nil] Contact phone number associated with the profile.
       #

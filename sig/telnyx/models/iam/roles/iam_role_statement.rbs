@@ -6,6 +6,7 @@ module Telnyx
           {
             id: String,
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             created_at: Time,
             effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect,
             record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type,
@@ -17,6 +18,8 @@ module Telnyx
           attr_accessor id: String
 
           attr_accessor actions: ::Array[String]
+
+          attr_accessor conditions: Telnyx::Iam::Roles::IamRoleStatementConditions
 
           attr_accessor created_at: Time
 
@@ -31,6 +34,7 @@ module Telnyx
           def initialize: (
             id: String,
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             created_at: Time,
             effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect,
             record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type,
@@ -41,6 +45,7 @@ module Telnyx
           def to_hash: -> {
             id: String,
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             created_at: Time,
             effect: Telnyx::Models::Iam::Roles::IamRoleStatement::effect,
             record_type: Telnyx::Models::Iam::Roles::IamRoleStatement::record_type,

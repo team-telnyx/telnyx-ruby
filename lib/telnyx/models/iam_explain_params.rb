@@ -25,12 +25,24 @@ module Telnyx
       #   @return [Symbol, Telnyx::Models::IamExplainParams::PrincipalType]
       required :principal_type, enum: -> { Telnyx::IamExplainParams::PrincipalType }
 
-      # @!method initialize(action:, principal_id:, principal_type:, request_options: {})
+      # @!attribute ip
+      #   The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+      #   it, a matching statement with an IP condition counts as a deny.
+      #
+      #   @return [String, nil]
+      optional :ip, String, nil?: true
+
+      # @!method initialize(action:, principal_id:, principal_type:, ip: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {Telnyx::Models::IamExplainParams} for more details.
+      #
       #   @param action [String] An exact action ID from the catalog. A wildcard is refused.
       #
       #   @param principal_id [String] The ID of the user or service account to decide for.
       #
       #   @param principal_type [Symbol, Telnyx::Models::IamExplainParams::PrincipalType] Whether the principal is a user or a service account.
+      #
+      #   @param ip [String, nil] The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it
       #
       #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 

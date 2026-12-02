@@ -25,6 +25,19 @@ module Telnyx
           sig { returns(T::Array[String]) }
           attr_accessor :actions
 
+          # Optional conditions. Without them, the statement applies to every request.
+          sig do
+            returns(T.nilable(Telnyx::Iam::Roles::IamRoleStatementConditions))
+          end
+          attr_reader :conditions
+
+          sig do
+            params(
+              conditions: Telnyx::Iam::Roles::IamRoleStatementConditions::OrHash
+            ).void
+          end
+          attr_writer :conditions
+
           # Whether the statement allows or denies its actions.
           sig do
             returns(
@@ -47,6 +60,8 @@ module Telnyx
             params(
               role_id: String,
               actions: T::Array[String],
+              conditions:
+                Telnyx::Iam::Roles::IamRoleStatementConditions::OrHash,
               effect:
                 Telnyx::Iam::Roles::StatementCreateParams::Effect::OrSymbol,
               request_options: Telnyx::RequestOptions::OrHash
@@ -58,6 +73,8 @@ module Telnyx
             # which covers every action ID that starts with `number_order.`, or `*`, which
             # covers every action. Every entry must match the catalog. Duplicates are removed.
             actions:,
+            # Optional conditions. Without them, the statement applies to every request.
+            conditions: nil,
             # Whether the statement allows or denies its actions.
             effect: nil,
             request_options: {}
@@ -69,6 +86,7 @@ module Telnyx
               {
                 role_id: String,
                 actions: T::Array[String],
+                conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
                 effect:
                   Telnyx::Iam::Roles::StatementCreateParams::Effect::OrSymbol,
                 request_options: Telnyx::RequestOptions

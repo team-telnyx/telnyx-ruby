@@ -1,0 +1,13 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Guardrail
+        attr_reader statements: Telnyx::Resources::Iam::Guardrail::Statements
+
+        def delete_all: (?request_options: Telnyx::request_opts) -> nil
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

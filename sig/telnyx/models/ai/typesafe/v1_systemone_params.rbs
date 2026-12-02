@@ -79,7 +79,7 @@ module Telnyx
 
                 def self?.variants: -> ::Array[Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Choice::instructions]
 
-                UnionMember1Map: Telnyx::Internal::Type::Converter
+                ContentObjectMap: Telnyx::Internal::Type::Converter
 
                 UnionMember2Array: Telnyx::Internal::Type::Converter
               end
@@ -122,7 +122,7 @@ module Telnyx
 
                 def self?.variants: -> ::Array[Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Noul::instructions]
 
-                UnionMember1Map: Telnyx::Internal::Type::Converter
+                ContentObjectMap: Telnyx::Internal::Type::Converter
 
                 UnionMember2Array: Telnyx::Internal::Type::Converter
               end
@@ -177,7 +177,7 @@ module Telnyx
 
                 def self?.variants: -> ::Array[Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Score::instructions]
 
-                UnionMember1Map: Telnyx::Internal::Type::Converter
+                ContentObjectMap: Telnyx::Internal::Type::Converter
 
                 UnionMember2Array: Telnyx::Internal::Type::Converter
               end
@@ -193,7 +193,7 @@ module Telnyx
 
             def self?.variants: -> ::Array[Telnyx::Models::AI::Typesafe::V1SystemoneParams::state]
 
-            UnionMember1Map: Telnyx::Internal::Type::Converter
+            ContentObjectMap: Telnyx::Internal::Type::Converter
 
             UnionMember2Array: Telnyx::Internal::Type::Converter
           end

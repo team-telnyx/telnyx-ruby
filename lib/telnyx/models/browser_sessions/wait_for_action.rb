@@ -6,7 +6,7 @@ module Telnyx
       class WaitForAction < Telnyx::Internal::Type::BaseModel
         # @!attribute condition
         #
-        #   @return [Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember0, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember1, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember2, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember3]
+        #   @return [Telnyx::Models::BrowserSessions::WaitForAction::Condition::URLPattern, Telnyx::Models::BrowserSessions::WaitForAction::Condition::Ref, Telnyx::Models::BrowserSessions::WaitForAction::Condition::Text, Telnyx::Models::BrowserSessions::WaitForAction::Condition::DomStable]
         required :condition, union: -> { Telnyx::BrowserSessions::WaitForAction::Condition }
 
         # @!attribute type
@@ -32,7 +32,7 @@ module Telnyx
         # @!method initialize(condition:, idempotency_key: nil, include_observation: nil, timeout_ms: nil, type: :wait_for)
         #   Wait for a condition before continuing.
         #
-        #   @param condition [Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember0, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember1, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember2, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember3]
+        #   @param condition [Telnyx::Models::BrowserSessions::WaitForAction::Condition::URLPattern, Telnyx::Models::BrowserSessions::WaitForAction::Condition::Ref, Telnyx::Models::BrowserSessions::WaitForAction::Condition::Text, Telnyx::Models::BrowserSessions::WaitForAction::Condition::DomStable]
         #   @param idempotency_key [String]
         #   @param include_observation [Boolean]
         #   @param timeout_ms [Integer]
@@ -42,15 +42,15 @@ module Telnyx
         module Condition
           extend Telnyx::Internal::Type::Union
 
-          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0 }
+          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern }
 
-          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1 }
+          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::Ref }
 
-          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2 }
+          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::Text }
 
-          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3 }
+          variant -> { Telnyx::BrowserSessions::WaitForAction::Condition::DomStable }
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
+          class URLPattern < Telnyx::Internal::Type::BaseModel
             # @!attribute kind
             #
             #   @return [Symbol, :url_pattern]
@@ -66,7 +66,7 @@ module Telnyx
             #   @param kind [Symbol, :url_pattern]
           end
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class Ref < Telnyx::Internal::Type::BaseModel
             # @!attribute kind
             #
             #   @return [Symbol, :ref]
@@ -88,7 +88,7 @@ module Telnyx
             #   @param kind [Symbol, :ref]
           end
 
-          class UnionMember2 < Telnyx::Internal::Type::BaseModel
+          class Text < Telnyx::Internal::Type::BaseModel
             # @!attribute kind
             #
             #   @return [Symbol, :text]
@@ -104,7 +104,7 @@ module Telnyx
             #   @param kind [Symbol, :text]
           end
 
-          class UnionMember3 < Telnyx::Internal::Type::BaseModel
+          class DomStable < Telnyx::Internal::Type::BaseModel
             # @!attribute kind
             #
             #   @return [Symbol, :dom_stable]
@@ -115,7 +115,7 @@ module Telnyx
           end
 
           # @!method self.variants
-          #   @return [Array(Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember0, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember1, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember2, Telnyx::Models::BrowserSessions::WaitForAction::Condition::UnionMember3)]
+          #   @return [Array(Telnyx::Models::BrowserSessions::WaitForAction::Condition::URLPattern, Telnyx::Models::BrowserSessions::WaitForAction::Condition::Ref, Telnyx::Models::BrowserSessions::WaitForAction::Condition::Text, Telnyx::Models::BrowserSessions::WaitForAction::Condition::DomStable)]
         end
       end
     end

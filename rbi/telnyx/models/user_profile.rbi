@@ -103,6 +103,13 @@ module Telnyx
       sig { returns(T.nilable(String)) }
       attr_accessor :zip
 
+      # Whether the user is an NPAC user.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :npac_user
+
+      sig { params(npac_user: T::Boolean).void }
+      attr_writer :npac_user
+
       # The authenticated user's profile.
       sig do
         params(
@@ -121,6 +128,7 @@ module Telnyx
           data_locality_updated_at: T.nilable(Time),
           first_name: T.nilable(String),
           last_name: T.nilable(String),
+          npac_user: T::Boolean,
           phone_number: T.nilable(String),
           record_type: Telnyx::UserProfileAPI::RecordType::OrSymbol,
           state: T.nilable(String),
@@ -155,6 +163,8 @@ module Telnyx
         first_name: nil,
         # The user's last name.
         last_name: nil,
+        # Whether the user is an NPAC user.
+        npac_user: nil,
         # Contact phone number associated with the profile.
         phone_number: nil,
         # Identifies the type of resource.
@@ -188,6 +198,7 @@ module Telnyx
             data_locality_updated_at: T.nilable(Time),
             first_name: T.nilable(String),
             last_name: T.nilable(String),
+            npac_user: T::Boolean,
             phone_number: T.nilable(String),
             record_type: Telnyx::UserProfileAPI::RecordType::TaggedSymbol,
             state: T.nilable(String),

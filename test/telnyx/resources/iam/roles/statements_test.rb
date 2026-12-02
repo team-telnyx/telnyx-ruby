@@ -65,6 +65,7 @@ class Telnyx::Test::Resources::Iam::Roles::StatementsTest < Telnyx::Test::Resour
       row => {
         id: String,
         actions: ^(Telnyx::Internal::Type::ArrayOf[String]),
+        conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
         created_at: Time,
         effect: Telnyx::Iam::Roles::IamRoleStatement::Effect,
         record_type: Telnyx::Iam::Roles::IamRoleStatement::RecordType,

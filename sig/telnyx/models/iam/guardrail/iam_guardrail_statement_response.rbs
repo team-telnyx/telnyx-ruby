@@ -1,0 +1,22 @@
+module Telnyx
+  module Models
+    module Iam
+      module Guardrail
+        type iam_guardrail_statement_response =
+          { data: Telnyx::Iam::Guardrail::IamGuardrailStatement }
+
+        class IamGuardrailStatementResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::Iam::Guardrail::IamGuardrailStatement
+
+          def initialize: (
+            data: Telnyx::Iam::Guardrail::IamGuardrailStatement
+          ) -> void
+
+          def to_hash: -> {
+            data: Telnyx::Iam::Guardrail::IamGuardrailStatement
+          }
+        end
+      end
+    end
+  end
+end

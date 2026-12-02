@@ -90,7 +90,8 @@ module Telnyx
         attr_accessor :decision
 
         # Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-        # `credential_scope_denied`, or `credential_scope_not_allowed`.
+        # `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
+        # or `guardrail_not_allowed`.
         sig { returns(String) }
         attr_accessor :decision_reason
 
@@ -172,7 +173,8 @@ module Telnyx
           # Whether the request was allowed or refused.
           decision:,
           # Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-          # `credential_scope_denied`, or `credential_scope_not_allowed`.
+          # `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
+          # or `guardrail_not_allowed`.
           decision_reason:,
           # The granted roles with a deny statement for the action.
           denied_role_ids:,

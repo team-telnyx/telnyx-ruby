@@ -21,6 +21,18 @@ module Telnyx
           sig { returns(T::Array[String]) }
           attr_accessor :actions
 
+          # The statement's conditions. `ip` is `null` when the statement has no IP
+          # condition.
+          sig { returns(Telnyx::Iam::Roles::IamRoleStatementConditions) }
+          attr_reader :conditions
+
+          sig do
+            params(
+              conditions: Telnyx::Iam::Roles::IamRoleStatementConditions::OrHash
+            ).void
+          end
+          attr_writer :conditions
+
           # When the statement was created.
           sig { returns(Time) }
           attr_accessor :created_at
@@ -51,6 +63,8 @@ module Telnyx
             params(
               id: String,
               actions: T::Array[String],
+              conditions:
+                Telnyx::Iam::Roles::IamRoleStatementConditions::OrHash,
               created_at: Time,
               effect: Telnyx::Iam::Roles::IamRoleStatement::Effect::OrSymbol,
               record_type:
@@ -64,6 +78,9 @@ module Telnyx
             id:,
             # Action IDs, wildcards such as `number_order.*`, or `*`.
             actions:,
+            # The statement's conditions. `ip` is `null` when the statement has no IP
+            # condition.
+            conditions:,
             # When the statement was created.
             created_at:,
             # Whether the statement allows or denies its actions.
@@ -82,6 +99,7 @@ module Telnyx
               {
                 id: String,
                 actions: T::Array[String],
+                conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
                 created_at: Time,
                 effect:
                   Telnyx::Iam::Roles::IamRoleStatement::Effect::TaggedSymbol,

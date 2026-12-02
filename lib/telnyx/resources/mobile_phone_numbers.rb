@@ -27,13 +27,16 @@ module Telnyx
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Telnyx::Models::MobilePhoneNumberUpdateParams} for more details.
+      #
       # Update the settings of a specific mobile phone number.
       #
       # @overload update(id, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, connection_id: nil, customer_reference: nil, inbound: nil, inbound_call_screening: nil, noise_suppression: nil, outbound: nil, tags: nil, request_options: {})
       #
       # @param id [String] The ID of the mobile phone number
       #
-      # @param call_forwarding [Telnyx::Models::MobilePhoneNumberUpdateParams::CallForwarding]
+      # @param call_forwarding [Telnyx::Models::MobilePhoneNumberUpdateParams::CallForwarding] The call forwarding settings for this mobile phone number. Call forwarding is th
       #
       # @param call_recording [Telnyx::Models::MobilePhoneNumberUpdateParams::CallRecording]
       #

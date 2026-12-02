@@ -48,14 +48,16 @@ module Telnyx
         def self?.values: -> ::Array[Telnyx::Models::IamSimulateParams::principal_type]
       end
 
-      type request = { action: String }
+      type request = { action: String, ip: String? }
 
       class Request < Telnyx::Internal::Type::BaseModel
         attr_accessor action: String
 
-        def initialize: (action: String) -> void
+        attr_accessor ip: String?
 
-        def to_hash: -> { action: String }
+        def initialize: (action: String, ?ip: String?) -> void
+
+        def to_hash: -> { action: String, ip: String? }
       end
     end
   end

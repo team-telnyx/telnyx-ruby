@@ -1,0 +1,91 @@
+module Telnyx
+  module Models
+    module Calls
+      type deepgram_flux_multi_config =
+        {
+          transcription_engine: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_model,
+          interim_results: bool,
+          keyterms: ::Array[String],
+          language: Telnyx::Models::Calls::DeepgramFluxMultiConfig::language
+        }
+
+      class DeepgramFluxMultiConfig < Telnyx::Internal::Type::BaseModel
+        attr_accessor transcription_engine: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_engine
+
+        attr_accessor transcription_model: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_model
+
+        attr_reader interim_results: bool?
+
+        def interim_results=: (bool) -> bool
+
+        attr_reader keyterms: ::Array[String]?
+
+        def keyterms=: (::Array[String]) -> ::Array[String]
+
+        attr_reader language: Telnyx::Models::Calls::DeepgramFluxMultiConfig::language?
+
+        def language=: (
+          Telnyx::Models::Calls::DeepgramFluxMultiConfig::language
+        ) -> Telnyx::Models::Calls::DeepgramFluxMultiConfig::language
+
+        def initialize: (
+          transcription_engine: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_model,
+          ?interim_results: bool,
+          ?keyterms: ::Array[String],
+          ?language: Telnyx::Models::Calls::DeepgramFluxMultiConfig::language
+        ) -> void
+
+        def to_hash: -> {
+          transcription_engine: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_model,
+          interim_results: bool,
+          keyterms: ::Array[String],
+          language: Telnyx::Models::Calls::DeepgramFluxMultiConfig::language
+        }
+
+        type transcription_engine = :Deepgram
+
+        module TranscriptionEngine
+          extend Telnyx::Internal::Type::Enum
+
+          DEEPGRAM: :Deepgram
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_engine]
+        end
+
+        type transcription_model = :"deepgram/flux-multi"
+
+        module TranscriptionModel
+          extend Telnyx::Internal::Type::Enum
+
+          DEEPGRAM_FLUX_MULTI: :"deepgram/flux-multi"
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::DeepgramFluxMultiConfig::transcription_model]
+        end
+
+        type language =
+          :en | :es | :fr | :de | :hi | :ru | :pt | :ja | :it | :nl | :auto
+
+        module Language
+          extend Telnyx::Internal::Type::Enum
+
+          EN: :en
+          ES: :es
+          FR: :fr
+          DE: :de
+          HI: :hi
+          RU: :ru
+          PT: :pt
+          JA: :ja
+          IT: :it
+          NL: :nl
+          AUTO: :auto
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::DeepgramFluxMultiConfig::language]
+        end
+      end
+    end
+  end
+end
