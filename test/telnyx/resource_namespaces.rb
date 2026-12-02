@@ -232,8 +232,14 @@ module Telnyx
       module Funcs
       end
 
+      module Guardrail
+      end
+
       module Iam
         module APIKeys
+        end
+
+        module Guardrail
         end
 
         module Roles

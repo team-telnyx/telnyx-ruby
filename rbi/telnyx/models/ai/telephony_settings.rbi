@@ -668,6 +668,32 @@ module Telnyx
           end
           attr_writer :file_format
 
+          # Silences spoken details of the given kinds in the call recording: `pci` (card
+          # number, expiry date, security code), `pii` (personal details such as names,
+          # phone numbers, addresses and other identifying numbers) and `phi` (health
+          # details such as medications, doses and conditions). An empty list (the default)
+          # records without redaction. Redaction works on English speech only.
+          sig do
+            returns(
+              T.nilable(
+                T::Array[
+                  Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::OrSymbol
+                ]
+              )
+            )
+          end
+          attr_reader :redaction
+
+          sig do
+            params(
+              redaction:
+                T::Array[
+                  Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::OrSymbol
+                ]
+            ).void
+          end
+          attr_writer :redaction
+
           # When enabled, the call recording will stop when the conversation ends (for
           # example, when the assistant hangs up or the call is transferred). When disabled,
           # recording continues until the call itself ends.
@@ -685,6 +711,10 @@ module Telnyx
               enabled: T::Boolean,
               file_format:
                 Telnyx::AI::TelephonySettings::RecordingSettings::Format::OrSymbol,
+              redaction:
+                T::Array[
+                  Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::OrSymbol
+                ],
               stop_on_conversation_end: T::Boolean
             ).returns(T.attached_class)
           end
@@ -696,6 +726,12 @@ module Telnyx
             enabled: nil,
             # The format of the recording file.
             file_format: nil,
+            # Silences spoken details of the given kinds in the call recording: `pci` (card
+            # number, expiry date, security code), `pii` (personal details such as names,
+            # phone numbers, addresses and other identifying numbers) and `phi` (health
+            # details such as medications, doses and conditions). An empty list (the default)
+            # records without redaction. Redaction works on English speech only.
+            redaction: nil,
             # When enabled, the call recording will stop when the conversation ends (for
             # example, when the assistant hangs up or the call is transferred). When disabled,
             # recording continues until the call itself ends.
@@ -711,6 +747,10 @@ module Telnyx
                 enabled: T::Boolean,
                 file_format:
                   Telnyx::AI::TelephonySettings::RecordingSettings::Format::OrSymbol,
+                redaction:
+                  T::Array[
+                    Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::OrSymbol
+                  ],
                 stop_on_conversation_end: T::Boolean
               }
             )
@@ -781,6 +821,45 @@ module Telnyx
               override.returns(
                 T::Array[
                   Telnyx::AI::TelephonySettings::RecordingSettings::Format::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          module Redaction
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::AI::TelephonySettings::RecordingSettings::Redaction
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            PCI =
+              T.let(
+                :pci,
+                Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::TaggedSymbol
+              )
+            PII =
+              T.let(
+                :pii,
+                Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::TaggedSymbol
+              )
+            PHI =
+              T.let(
+                :phi,
+                Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::AI::TelephonySettings::RecordingSettings::Redaction::TaggedSymbol
                 ]
               )
             end

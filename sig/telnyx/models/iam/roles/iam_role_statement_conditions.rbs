@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    module Iam
+      module Roles
+        type iam_role_statement_conditions = { ip: ::Array[String]? }
+
+        class IamRoleStatementConditions < Telnyx::Internal::Type::BaseModel
+          attr_accessor ip: ::Array[String]?
+
+          def initialize: (?ip: ::Array[String]?) -> void
+
+          def to_hash: -> { ip: ::Array[String]? }
+        end
+      end
+    end
+  end
+end

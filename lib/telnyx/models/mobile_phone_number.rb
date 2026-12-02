@@ -5,6 +5,8 @@ module Telnyx
     # @see Telnyx::Resources::MobilePhoneNumbers#list
     class MobilePhoneNumber < Telnyx::Internal::Type::BaseModel
       # @!attribute call_forwarding
+      #   The call forwarding settings for this mobile phone number. Call forwarding is
+      #   the same feature as on SIP trunking phone numbers.
       #
       #   @return [Telnyx::Models::MobilePhoneNumber::CallForwarding, nil]
       optional :call_forwarding, -> { Telnyx::MobilePhoneNumber::CallForwarding }
@@ -138,9 +140,12 @@ module Telnyx
       end
 
       # @!method initialize(id: nil, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, connection_id: nil, connection_name: nil, connection_type: nil, country_iso_alpha2: nil, created_at: nil, customer_reference: nil, inbound: nil, inbound_call_screening: nil, mobile_voice_enabled: nil, noise_suppression: nil, outbound: nil, phone_number: nil, record_type: nil, sim_card_id: nil, status: nil, tags: nil, updated_at: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Telnyx::Models::MobilePhoneNumber} for more details.
+      #
       #   @param id [String] Identifies the resource.
       #
-      #   @param call_forwarding [Telnyx::Models::MobilePhoneNumber::CallForwarding]
+      #   @param call_forwarding [Telnyx::Models::MobilePhoneNumber::CallForwarding] The call forwarding settings for this mobile phone number. Call forwarding is th
       #
       #   @param call_recording [Telnyx::Models::MobilePhoneNumber::CallRecording]
       #
@@ -185,11 +190,14 @@ module Telnyx
       # @see Telnyx::Models::MobilePhoneNumber#call_forwarding
       class CallForwarding < Telnyx::Internal::Type::BaseModel
         # @!attribute call_forwarding_enabled
+        #   Indicates whether call forwarding is enabled for this number. Call forwarding
+        #   takes effect when forwards_to and forwarding_type are set.
         #
         #   @return [Boolean, nil]
         optional :call_forwarding_enabled, Telnyx::Internal::Type::Boolean
 
         # @!attribute forwarding_type
+        #   Call forwarding type. 'forwards_to' must be set for this to have an effect.
         #
         #   @return [Symbol, Telnyx::Models::MobilePhoneNumber::CallForwarding::ForwardingType, nil]
         optional :forwarding_type,
@@ -197,15 +205,28 @@ module Telnyx
                  nil?: true
 
         # @!attribute forwards_to
+        #   The phone number to which inbound calls to this number are forwarded. Inbound
+        #   calls will not be forwarded if this field is left blank. If set, must be a
+        #   +E.164-formatted phone number.
         #
         #   @return [String, nil]
         optional :forwards_to, String, nil?: true
 
         # @!method initialize(call_forwarding_enabled: nil, forwarding_type: nil, forwards_to: nil)
-        #   @param call_forwarding_enabled [Boolean]
-        #   @param forwarding_type [Symbol, Telnyx::Models::MobilePhoneNumber::CallForwarding::ForwardingType, nil]
-        #   @param forwards_to [String, nil]
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::MobilePhoneNumber::CallForwarding} for more details.
+        #
+        #   The call forwarding settings for this mobile phone number. Call forwarding is
+        #   the same feature as on SIP trunking phone numbers.
+        #
+        #   @param call_forwarding_enabled [Boolean] Indicates whether call forwarding is enabled for this number. Call forwarding ta
+        #
+        #   @param forwarding_type [Symbol, Telnyx::Models::MobilePhoneNumber::CallForwarding::ForwardingType, nil] Call forwarding type. 'forwards_to' must be set for this to have an effect.
+        #
+        #   @param forwards_to [String, nil] The phone number to which inbound calls to this number are forwarded. Inbound ca
 
+        # Call forwarding type. 'forwards_to' must be set for this to have an effect.
+        #
         # @see Telnyx::Models::MobilePhoneNumber::CallForwarding#forwarding_type
         module ForwardingType
           extend Telnyx::Internal::Type::Enum

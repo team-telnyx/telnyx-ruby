@@ -149,6 +149,29 @@ module Telnyx
       end
       attr_writer :service_tiers
 
+      # Reasoning-effort values this reasoning model accepts on Chat Completions and
+      # Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`;
+      # any other value is rejected with a `400` error naming the value and the
+      # supported set. This field is omitted for models that do not reason.
+      sig do
+        returns(
+          T.nilable(
+            T::Array[
+              Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+            ]
+          )
+        )
+      end
+      attr_reader :supported_reasoning_efforts
+
+      sig do
+        params(
+          supported_reasoning_efforts:
+            T::Array[Telnyx::ModelMetadata::SupportedReasoningEffort::OrSymbol]
+        ).void
+      end
+      attr_writer :supported_reasoning_efforts
+
       # Primary task the model is intended for, e.g. `text-generation`,
       # `audio-text-to-text`, `feature-extraction` (embeddings).
       sig { returns(T.nilable(String)) }
@@ -185,6 +208,8 @@ module Telnyx
           recommended_for_assistants: T::Boolean,
           regions: T::Array[String],
           service_tiers: T::Array[Telnyx::ModelMetadata::ServiceTier::OrSymbol],
+          supported_reasoning_efforts:
+            T::Array[Telnyx::ModelMetadata::SupportedReasoningEffort::OrSymbol],
           task: String
         ).returns(T.attached_class)
       end
@@ -258,6 +283,11 @@ module Telnyx
         # `service_tier` in Chat Completions or Responses requests. This field is omitted
         # for externally hosted models.
         service_tiers: nil,
+        # Reasoning-effort values this reasoning model accepts on Chat Completions and
+        # Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`;
+        # any other value is rejected with a `400` error naming the value and the
+        # supported set. This field is omitted for models that do not reason.
+        supported_reasoning_efforts: nil,
         # Primary task the model is intended for, e.g. `text-generation`,
         # `audio-text-to-text`, `feature-extraction` (embeddings).
         task: nil
@@ -289,6 +319,10 @@ module Telnyx
             regions: T::Array[String],
             service_tiers:
               T::Array[Telnyx::ModelMetadata::ServiceTier::TaggedSymbol],
+            supported_reasoning_efforts:
+              T::Array[
+                Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+              ],
             task: String
           }
         )
@@ -333,6 +367,62 @@ module Telnyx
         sig do
           override.returns(
             T::Array[Telnyx::ModelMetadata::ServiceTier::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
+      end
+
+      module SupportedReasoningEffort
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::ModelMetadata::SupportedReasoningEffort)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        NONE =
+          T.let(
+            :none,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+        MINIMAL =
+          T.let(
+            :minimal,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+        LOW =
+          T.let(
+            :low,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+        MEDIUM =
+          T.let(
+            :medium,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+        HIGH =
+          T.let(
+            :high,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+        XHIGH =
+          T.let(
+            :xhigh,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+        MAX =
+          T.let(
+            :max,
+            Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::ModelMetadata::SupportedReasoningEffort::TaggedSymbol
+            ]
           )
         end
         def self.values

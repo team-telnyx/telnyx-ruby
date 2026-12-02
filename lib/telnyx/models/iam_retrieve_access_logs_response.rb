@@ -59,7 +59,8 @@ module Telnyx
 
         # @!attribute decision_reason
         #   Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-        #   `credential_scope_denied`, or `credential_scope_not_allowed`.
+        #   `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
+        #   or `guardrail_not_allowed`.
         #
         #   @return [String]
         required :decision_reason, String
@@ -76,11 +77,11 @@ module Telnyx
         #   @return [String, nil]
         required :ip_ingress, String, nil?: true
 
-        # @!attribute method_
+        # @!attribute http_method
         #   The HTTP method of the request.
         #
         #   @return [String]
-        required :method_, String, api_name: :method
+        required :http_method, String, api_name: :method
 
         # @!attribute path
         #   The path of the request.
@@ -119,7 +120,7 @@ module Telnyx
         #   @return [String]
         required :user_id, String
 
-        # @!method initialize(id:, action:, allowed_role_ids:, cred_id:, cred_type:, decision:, decision_reason:, denied_role_ids:, ip_ingress:, method_:, path:, record_type:, request_id:, service_account_id:, timestamp:, user_id:)
+        # @!method initialize(id:, action:, allowed_role_ids:, cred_id:, cred_type:, decision:, decision_reason:, denied_role_ids:, ip_ingress:, http_method:, path:, record_type:, request_id:, service_account_id:, timestamp:, user_id:)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::IamRetrieveAccessLogsResponse::Data} for more details.
         #
@@ -141,7 +142,7 @@ module Telnyx
         #
         #   @param ip_ingress [String, nil] The client address Telnyx saw.
         #
-        #   @param method_ [String] The HTTP method of the request.
+        #   @param http_method [String] The HTTP method of the request.
         #
         #   @param path [String] The path of the request.
         #

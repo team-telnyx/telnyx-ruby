@@ -33,7 +33,13 @@ module Telnyx
           #   @return [Symbol, Telnyx::Models::Iam::Roles::StatementUpdateParams::Effect]
           required :effect, enum: -> { Telnyx::Iam::Roles::StatementUpdateParams::Effect }
 
-          # @!method initialize(role_id:, statement_id:, actions:, effect:, request_options: {})
+          # @!attribute conditions
+          #   Optional conditions. Leaving them out clears the statement's conditions.
+          #
+          #   @return [Telnyx::Models::Iam::Roles::IamRoleStatementConditions, nil]
+          optional :conditions, -> { Telnyx::Iam::Roles::IamRoleStatementConditions }
+
+          # @!method initialize(role_id:, statement_id:, actions:, effect:, conditions: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::Iam::Roles::StatementUpdateParams} for more details.
           #
@@ -44,6 +50,8 @@ module Telnyx
           #   @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
           #
           #   @param effect [Symbol, Telnyx::Models::Iam::Roles::StatementUpdateParams::Effect] Whether the statement allows or denies its actions.
+          #
+          #   @param conditions [Telnyx::Models::Iam::Roles::IamRoleStatementConditions] Optional conditions. Leaving them out clears the statement's conditions.
           #
           #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 

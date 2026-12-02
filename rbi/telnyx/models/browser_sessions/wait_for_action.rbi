@@ -15,10 +15,10 @@ module Telnyx
         sig do
           returns(
             T.any(
-              Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0,
-              Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1,
-              Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2,
-              Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3
+              Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern,
+              Telnyx::BrowserSessions::WaitForAction::Condition::Ref,
+              Telnyx::BrowserSessions::WaitForAction::Condition::Text,
+              Telnyx::BrowserSessions::WaitForAction::Condition::DomStable
             )
           )
         end
@@ -50,10 +50,10 @@ module Telnyx
           params(
             condition:
               T.any(
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0::OrHash,
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1::OrHash,
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2::OrHash,
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3::OrHash
+                Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern::OrHash,
+                Telnyx::BrowserSessions::WaitForAction::Condition::Ref::OrHash,
+                Telnyx::BrowserSessions::WaitForAction::Condition::Text::OrHash,
+                Telnyx::BrowserSessions::WaitForAction::Condition::DomStable::OrHash
               ),
             idempotency_key: String,
             include_observation: T::Boolean,
@@ -75,10 +75,10 @@ module Telnyx
             {
               condition:
                 T.any(
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0,
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1,
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2,
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3
+                  Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::Ref,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::Text,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::DomStable
                 ),
               type: Symbol,
               idempotency_key: String,
@@ -96,18 +96,18 @@ module Telnyx
           Variants =
             T.type_alias do
               T.any(
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0,
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1,
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2,
-                Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3
+                Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern,
+                Telnyx::BrowserSessions::WaitForAction::Condition::Ref,
+                Telnyx::BrowserSessions::WaitForAction::Condition::Text,
+                Telnyx::BrowserSessions::WaitForAction::Condition::DomStable
               )
             end
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
+          class URLPattern < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -129,11 +129,11 @@ module Telnyx
             end
           end
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class Ref < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::Ref,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -164,11 +164,11 @@ module Telnyx
             end
           end
 
-          class UnionMember2 < Telnyx::Internal::Type::BaseModel
+          class Text < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::Text,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -188,11 +188,11 @@ module Telnyx
             end
           end
 
-          class UnionMember3 < Telnyx::Internal::Type::BaseModel
+          class DomStable < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3,
+                  Telnyx::BrowserSessions::WaitForAction::Condition::DomStable,
                   Telnyx::Internal::AnyHash
                 )
               end

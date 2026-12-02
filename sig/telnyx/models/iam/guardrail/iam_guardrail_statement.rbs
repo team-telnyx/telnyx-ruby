@@ -1,0 +1,75 @@
+module Telnyx
+  module Models
+    module Iam
+      module Guardrail
+        type iam_guardrail_statement =
+          {
+            id: String,
+            actions: ::Array[String],
+            created_at: Time,
+            effect: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::effect,
+            organization_id: String,
+            record_type: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::record_type,
+            updated_at: Time
+          }
+
+        class IamGuardrailStatement < Telnyx::Internal::Type::BaseModel
+          attr_accessor id: String
+
+          attr_accessor actions: ::Array[String]
+
+          attr_accessor created_at: Time
+
+          attr_accessor effect: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::effect
+
+          attr_accessor organization_id: String
+
+          attr_accessor record_type: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::record_type
+
+          attr_accessor updated_at: Time
+
+          def initialize: (
+            id: String,
+            actions: ::Array[String],
+            created_at: Time,
+            effect: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::effect,
+            organization_id: String,
+            record_type: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::record_type,
+            updated_at: Time
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            actions: ::Array[String],
+            created_at: Time,
+            effect: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::effect,
+            organization_id: String,
+            record_type: Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::record_type,
+            updated_at: Time
+          }
+
+          type effect = :allow | :deny
+
+          module Effect
+            extend Telnyx::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::effect]
+          end
+
+          type record_type = :iam_guardrail_statement
+
+          module RecordType
+            extend Telnyx::Internal::Type::Enum
+
+            IAM_GUARDRAIL_STATEMENT: :iam_guardrail_statement
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatement::record_type]
+          end
+        end
+      end
+    end
+  end
+end

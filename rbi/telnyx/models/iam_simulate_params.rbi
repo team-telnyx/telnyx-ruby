@@ -102,14 +102,26 @@ module Telnyx
         sig { returns(String) }
         attr_accessor :action
 
-        sig { params(action: String).returns(T.attached_class) }
+        # The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+        # it, a matching statement with an IP condition counts as a deny.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :ip
+
+        sig do
+          params(action: String, ip: T.nilable(String)).returns(
+            T.attached_class
+          )
+        end
         def self.new(
           # An exact action ID from the catalog. A wildcard is refused.
-          action:
+          action:,
+          # The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+          # it, a matching statement with an IP condition counts as a deny.
+          ip: nil
         )
         end
 
-        sig { override.returns({ action: String }) }
+        sig { override.returns({ action: String, ip: T.nilable(String) }) }
         def to_hash
         end
       end

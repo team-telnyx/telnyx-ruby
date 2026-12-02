@@ -219,6 +219,7 @@ module Telnyx
             channels: Telnyx::Models::AI::TelephonySettings::RecordingSettings::channels,
             enabled: bool,
             file_format: Telnyx::Models::AI::TelephonySettings::RecordingSettings::format_,
+            redaction: ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction],
             stop_on_conversation_end: bool
           }
 
@@ -239,6 +240,12 @@ module Telnyx
             Telnyx::Models::AI::TelephonySettings::RecordingSettings::format_
           ) -> Telnyx::Models::AI::TelephonySettings::RecordingSettings::format_
 
+          attr_reader redaction: ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction]?
+
+          def redaction=: (
+            ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction]
+          ) -> ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction]
+
           attr_reader stop_on_conversation_end: bool?
 
           def stop_on_conversation_end=: (bool) -> bool
@@ -247,6 +254,7 @@ module Telnyx
             ?channels: Telnyx::Models::AI::TelephonySettings::RecordingSettings::channels,
             ?enabled: bool,
             ?file_format: Telnyx::Models::AI::TelephonySettings::RecordingSettings::format_,
+            ?redaction: ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction],
             ?stop_on_conversation_end: bool
           ) -> void
 
@@ -254,6 +262,7 @@ module Telnyx
             channels: Telnyx::Models::AI::TelephonySettings::RecordingSettings::channels,
             enabled: bool,
             file_format: Telnyx::Models::AI::TelephonySettings::RecordingSettings::format_,
+            redaction: ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction],
             stop_on_conversation_end: bool
           }
 
@@ -277,6 +286,18 @@ module Telnyx
             MP3: :mp3
 
             def self?.values: -> ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::format_]
+          end
+
+          type redaction = :pci | :pii | :phi
+
+          module Redaction
+            extend Telnyx::Internal::Type::Enum
+
+            PCI: :pci
+            PII: :pii
+            PHI: :phi
+
+            def self?.values: -> ::Array[Telnyx::Models::AI::TelephonySettings::RecordingSettings::redaction]
           end
         end
 

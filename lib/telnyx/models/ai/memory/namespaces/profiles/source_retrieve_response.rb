@@ -87,31 +87,22 @@ module Telnyx
 
                   variant -> { Telnyx::Models::AI::Memory::Namespaces::Profiles::SourceRetrieveResponse::Data::Content::SourceContentObjectMap }
 
-                  variant union: -> { Telnyx::Models::AI::Memory::Namespaces::Profiles::SourceRetrieveResponse::Data::Content::UnionMember1 }
+                  variant -> { Telnyx::Models::AI::Memory::Namespaces::Profiles::SourceRetrieveResponse::Data::Content::SourceContentListArray }
 
-                  module UnionMember1
-                    extend Telnyx::Internal::Type::Union
+                  variant String
 
-                    variant -> { Telnyx::Models::AI::Memory::Namespaces::Profiles::SourceRetrieveResponse::Data::Content::UnionMember1::SourceContentValueArray }
+                  variant Float
 
-                    variant String
-
-                    variant Float
-
-                    variant Telnyx::Internal::Type::Boolean
-
-                    # @!method self.variants
-                    #   @return [Array(Array<Object>, String, Float, Boolean)]
-
-                    # @type [Telnyx::Internal::Type::Converter]
-                    SourceContentValueArray = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
-                  end
+                  variant Telnyx::Internal::Type::Boolean
 
                   # @!method self.variants
                   #   @return [Array(Hash{Symbol=>Object}, Array<Object>, String, Float, Boolean)]
 
                   # @type [Telnyx::Internal::Type::Converter]
                   SourceContentObjectMap = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+
+                  # @type [Telnyx::Internal::Type::Converter]
+                  SourceContentListArray = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
                 end
               end
             end

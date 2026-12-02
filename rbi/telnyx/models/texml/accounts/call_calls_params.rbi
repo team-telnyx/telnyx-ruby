@@ -1839,27 +1839,27 @@ module Telnyx
                   end
                 OrInteger = T.type_alias { Integer }
 
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_8000 =
+                RATE_8000 =
                   T.let(
                     8000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_16000 =
+                RATE_16000 =
                   T.let(
                     16_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_22050 =
+                RATE_22050 =
                   T.let(
                     22_050,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_24000 =
+                RATE_24000 =
                   T.let(
                     24_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_48000 =
+                RATE_48000 =
                   T.let(
                     48_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithURL::StreamBidirectionalSamplingRate::TaggedInteger
@@ -3860,27 +3860,27 @@ module Telnyx
                   end
                 OrInteger = T.type_alias { Integer }
 
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_8000 =
+                RATE_8000 =
                   T.let(
                     8000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_16000 =
+                RATE_16000 =
                   T.let(
                     16_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_22050 =
+                RATE_22050 =
                   T.let(
                     22_050,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_24000 =
+                RATE_24000 =
                   T.let(
                     24_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_48000 =
+                RATE_48000 =
                   T.let(
                     48_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::WithTeXml::StreamBidirectionalSamplingRate::TaggedInteger
@@ -5877,27 +5877,27 @@ module Telnyx
                   end
                 OrInteger = T.type_alias { Integer }
 
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_8000 =
+                RATE_8000 =
                   T.let(
                     8000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_16000 =
+                RATE_16000 =
                   T.let(
                     16_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_22050 =
+                RATE_22050 =
                   T.let(
                     22_050,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_24000 =
+                RATE_24000 =
                   T.let(
                     24_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::StreamBidirectionalSamplingRate::TaggedInteger
                   )
-                STREAM_BIDIRECTIONAL_SAMPLING_RATE_48000 =
+                RATE_48000 =
                   T.let(
                     48_000,
                     Telnyx::Texml::Accounts::CallCallsParams::Body::ApplicationDefault::StreamBidirectionalSamplingRate::TaggedInteger

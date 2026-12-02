@@ -1,0 +1,50 @@
+module Telnyx
+  module Models
+    module Iam
+      module Guardrail
+        type statement_create_params =
+          {
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect
+          }
+          & Telnyx::Internal::Type::request_parameters
+
+        class StatementCreateParams < Telnyx::Internal::Type::BaseModel
+          extend Telnyx::Internal::Type::RequestParameters::Converter
+          include Telnyx::Internal::Type::RequestParameters
+
+          attr_accessor actions: ::Array[String]
+
+          attr_reader effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect?
+
+          def effect=: (
+            Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect
+          ) -> Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect
+
+          def initialize: (
+            actions: ::Array[String],
+            ?effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect,
+            ?request_options: Telnyx::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            actions: ::Array[String],
+            effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect,
+            request_options: Telnyx::RequestOptions
+          }
+
+          type effect = :allow | :deny
+
+          module Effect
+            extend Telnyx::Internal::Type::Enum
+
+            ALLOW: :allow
+            DENY: :deny
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect]
+          end
+        end
+      end
+    end
+  end
+end

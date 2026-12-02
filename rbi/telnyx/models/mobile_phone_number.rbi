@@ -8,6 +8,8 @@ module Telnyx
           T.any(Telnyx::MobilePhoneNumber, Telnyx::Internal::AnyHash)
         end
 
+      # The call forwarding settings for this mobile phone number. Call forwarding is
+      # the same feature as on SIP trunking phone numbers.
       sig { returns(T.nilable(Telnyx::MobilePhoneNumber::CallForwarding)) }
       attr_reader :call_forwarding
 
@@ -202,6 +204,8 @@ module Telnyx
       def self.new(
         # Identifies the resource.
         id: nil,
+        # The call forwarding settings for this mobile phone number. Call forwarding is
+        # the same feature as on SIP trunking phone numbers.
         call_forwarding: nil,
         call_recording: nil,
         # Indicates if caller ID name is enabled.
@@ -286,12 +290,15 @@ module Telnyx
             )
           end
 
+        # Indicates whether call forwarding is enabled for this number. Call forwarding
+        # takes effect when forwards_to and forwarding_type are set.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :call_forwarding_enabled
 
         sig { params(call_forwarding_enabled: T::Boolean).void }
         attr_writer :call_forwarding_enabled
 
+        # Call forwarding type. 'forwards_to' must be set for this to have an effect.
         sig do
           returns(
             T.nilable(
@@ -301,9 +308,14 @@ module Telnyx
         end
         attr_accessor :forwarding_type
 
+        # The phone number to which inbound calls to this number are forwarded. Inbound
+        # calls will not be forwarded if this field is left blank. If set, must be a
+        # +E.164-formatted phone number.
         sig { returns(T.nilable(String)) }
         attr_accessor :forwards_to
 
+        # The call forwarding settings for this mobile phone number. Call forwarding is
+        # the same feature as on SIP trunking phone numbers.
         sig do
           params(
             call_forwarding_enabled: T::Boolean,
@@ -315,8 +327,14 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
+          # Indicates whether call forwarding is enabled for this number. Call forwarding
+          # takes effect when forwards_to and forwarding_type are set.
           call_forwarding_enabled: nil,
+          # Call forwarding type. 'forwards_to' must be set for this to have an effect.
           forwarding_type: nil,
+          # The phone number to which inbound calls to this number are forwarded. Inbound
+          # calls will not be forwarded if this field is left blank. If set, must be a
+          # +E.164-formatted phone number.
           forwards_to: nil
         )
         end
@@ -336,6 +354,7 @@ module Telnyx
         def to_hash
         end
 
+        # Call forwarding type. 'forwards_to' must be set for this to have an effect.
         module ForwardingType
           extend Telnyx::Internal::Type::Enum
 

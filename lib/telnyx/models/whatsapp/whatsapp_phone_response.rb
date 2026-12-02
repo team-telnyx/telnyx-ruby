@@ -3,7 +3,6 @@
 module Telnyx
   module Models
     module Whatsapp
-      # @see Telnyx::Resources::Whatsapp::PhoneNumbers#list
       class WhatsappPhoneResponse < Telnyx::Internal::Type::BaseModel
         # @!attribute calling_enabled
         #

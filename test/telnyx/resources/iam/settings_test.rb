@@ -14,7 +14,7 @@ class Telnyx::Test::Resources::Iam::SettingsTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::Iam::IamSettingsResponse::Data
+        data: Telnyx::Iam::IamSettings
       }
     end
   end
@@ -30,7 +30,7 @@ class Telnyx::Test::Resources::Iam::SettingsTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::Iam::IamSettingsResponse::Data
+        data: Telnyx::Iam::IamSettings
       }
     end
   end

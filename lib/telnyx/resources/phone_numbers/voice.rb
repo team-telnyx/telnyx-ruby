@@ -44,7 +44,7 @@ module Telnyx
         #
         # @param caller_id_name_lookup_tier [Symbol, Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::CallerIDNameLookupTier] The inbound caller name lookup tier. The initial tier is `standard`. This settin
         #
-        # @param cnam_listing [Telnyx::Models::PhoneNumbers::CnamListing] The CNAM listing settings for a phone number.
+        # @param cnam_listing [Telnyx::Models::PhoneNumbers::NumbersCnamListing] The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](h
         #
         # @param inbound_call_screening [Symbol, Telnyx::Models::PhoneNumbers::NumbersUpdatePhoneNumberVoiceSettingsRequest::InboundCallScreening] The inbound_call_screening setting is a phone number configuration option variab
         #

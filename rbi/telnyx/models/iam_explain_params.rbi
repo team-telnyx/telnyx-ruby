@@ -23,11 +23,17 @@ module Telnyx
       sig { returns(Telnyx::IamExplainParams::PrincipalType::OrSymbol) }
       attr_accessor :principal_type
 
+      # The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+      # it, a matching statement with an IP condition counts as a deny.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :ip
+
       sig do
         params(
           action: String,
           principal_id: String,
           principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
+          ip: T.nilable(String),
           request_options: Telnyx::RequestOptions::OrHash
         ).returns(T.attached_class)
       end
@@ -38,6 +44,9 @@ module Telnyx
         principal_id:,
         # Whether the principal is a user or a service account.
         principal_type:,
+        # The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+        # it, a matching statement with an IP condition counts as a deny.
+        ip: nil,
         request_options: {}
       )
       end
@@ -48,6 +57,7 @@ module Telnyx
             action: String,
             principal_id: String,
             principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
+            ip: T.nilable(String),
             request_options: Telnyx::RequestOptions
           }
         )

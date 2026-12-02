@@ -13,14 +13,25 @@ module Telnyx
           end
 
         # The voice to be used by the voice assistant. Check the full list of
-        # [available voices](https://developers.telnyx.com/docs/tts-stt/tts-available-voices)
+        # [available voices](https://developers.telnyx.com/docs/voice/tts/available-voices)
         # via our voices API. To use ElevenLabs, you must reference your ElevenLabs API
         # key as an integration secret under the `api_key_ref` field. See
         # [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
         # for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g.
         # Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>`
         # (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages.
-        # The voice portion of the identifier supports
+        # For ElevenLabs voices, use `ElevenLabs.<model_id>.<voice_id>` (e.g.
+        # `ElevenLabs.eleven_flash_v2_5.cgSgspJ2msm6clMCkdW9`), with the `ElevenLabs`
+        # prefix written exactly as shown. The voice must exist in the ElevenLabs account
+        # behind `api_key_ref`, and `<model_id>` must be a model that voice supports: list
+        # the exact identifiers with the
+        # [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices)
+        # by passing `provider=elevenlabs` and your ElevenLabs API key. Voices that list
+        # no models, such as instant clones and designed voices, also accept
+        # `ElevenLabs.<voice_id>`, which uses ElevenLabs' default model. With `eleven_v3`
+        # and `eleven_v4` models only `temperature` is applied; `similarity_boost`,
+        # `style`, `use_speaker_boost` and `voice_speed` have no effect. The voice portion
+        # of the identifier supports
         # [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables)
         # using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is
         # resolved at call time from your dynamic variables webhook, allowing you to
@@ -45,9 +56,9 @@ module Telnyx
           returns(
             T.nilable(
               T.any(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName
               )
             )
           )
@@ -58,9 +69,9 @@ module Telnyx
           params(
             background_audio:
               T.any(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::OrHash,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::OrHash,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::OrHash
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::OrHash,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::OrHash,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::OrHash
               )
           ).void
         end
@@ -101,14 +112,6 @@ module Telnyx
         sig { params(similarity_boost: Float).void }
         attr_writer :similarity_boost
 
-        # Adjusts speech velocity. 1.0 is default speed; values less than 1.0 slow speech;
-        # values greater than 1.0 accelerate it. Only applicable when using ElevenLabs.
-        sig { returns(T.nilable(Float)) }
-        attr_reader :speed
-
-        sig { params(speed: Float).void }
-        attr_writer :speed
-
         # Determines the style exaggeration of the voice. Amplifies speaker style but
         # consumes additional resources when set above 0. Only applicable when using
         # ElevenLabs.
@@ -120,7 +123,9 @@ module Telnyx
 
         # Determines how stable the voice is and the randomness between each generation.
         # Lower values create a broader emotional range; higher values produce more
-        # consistent, monotonous output. Only applicable when using ElevenLabs.
+        # consistent, monotonous output. Only applicable when using ElevenLabs, where it
+        # sets the voice's stability. When unset, the stability saved on the voice in your
+        # ElevenLabs account applies.
         sig { returns(T.nilable(Float)) }
         attr_reader :temperature
 
@@ -135,8 +140,8 @@ module Telnyx
           returns(
             T.nilable(
               T.any(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL
               )
             )
           )
@@ -154,7 +159,9 @@ module Telnyx
         # The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger
         # numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx
         # `Ultra` voices; values outside this range are rejected by the synthesis engine.
-        # Soniox voices support a speed range of 0.7 to 1.3.
+        # Soniox voices support a speed range of 0.7 to 1.3. For ElevenLabs voices this
+        # sets the ElevenLabs speed, limited to 0.7 to 1.2: values outside that range are
+        # clamped to the nearest bound.
         sig { returns(T.nilable(Float)) }
         attr_reader :voice_speed
 
@@ -167,9 +174,9 @@ module Telnyx
             api_key_ref: String,
             background_audio:
               T.any(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::OrHash,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::OrHash,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::OrHash
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::OrHash,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::OrHash,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::OrHash
               ),
             expressive_mode: T::Boolean,
             language: T.nilable(String),
@@ -178,14 +185,13 @@ module Telnyx
                 Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol
               ),
             similarity_boost: Float,
-            speed: Float,
             style: Float,
             temperature: Float,
             tool_call_audio:
               T.nilable(
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::OrHash,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::OrHash
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::OrHash,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::OrHash
                 )
               ),
             use_speaker_boost: T::Boolean,
@@ -194,14 +200,25 @@ module Telnyx
         end
         def self.new(
           # The voice to be used by the voice assistant. Check the full list of
-          # [available voices](https://developers.telnyx.com/docs/tts-stt/tts-available-voices)
+          # [available voices](https://developers.telnyx.com/docs/voice/tts/available-voices)
           # via our voices API. To use ElevenLabs, you must reference your ElevenLabs API
           # key as an integration secret under the `api_key_ref` field. See
           # [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret)
           # for details. For Telnyx voices, use `Telnyx.<model_id>.<voice_id>` (e.g.
           # Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.<voice_id>`
           # (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages.
-          # The voice portion of the identifier supports
+          # For ElevenLabs voices, use `ElevenLabs.<model_id>.<voice_id>` (e.g.
+          # `ElevenLabs.eleven_flash_v2_5.cgSgspJ2msm6clMCkdW9`), with the `ElevenLabs`
+          # prefix written exactly as shown. The voice must exist in the ElevenLabs account
+          # behind `api_key_ref`, and `<model_id>` must be a model that voice supports: list
+          # the exact identifiers with the
+          # [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices)
+          # by passing `provider=elevenlabs` and your ElevenLabs API key. Voices that list
+          # no models, such as instant clones and designed voices, also accept
+          # `ElevenLabs.<voice_id>`, which uses ElevenLabs' default model. With `eleven_v3`
+          # and `eleven_v4` models only `temperature` is applied; `similarity_boost`,
+          # `style`, `use_speaker_boost` and `voice_speed` have no effect. The voice portion
+          # of the identifier supports
           # [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables)
           # using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is
           # resolved at call time from your dynamic variables webhook, allowing you to
@@ -231,16 +248,15 @@ module Telnyx
           # Determines how closely the AI should adhere to the original voice when
           # attempting to replicate it. Only applicable when using ElevenLabs.
           similarity_boost: nil,
-          # Adjusts speech velocity. 1.0 is default speed; values less than 1.0 slow speech;
-          # values greater than 1.0 accelerate it. Only applicable when using ElevenLabs.
-          speed: nil,
           # Determines the style exaggeration of the voice. Amplifies speaker style but
           # consumes additional resources when set above 0. Only applicable when using
           # ElevenLabs.
           style: nil,
           # Determines how stable the voice is and the randomness between each generation.
           # Lower values create a broader emotional range; higher values produce more
-          # consistent, monotonous output. Only applicable when using ElevenLabs.
+          # consistent, monotonous output. Only applicable when using ElevenLabs, where it
+          # sets the voice's stability. When unset, the stability saved on the voice in your
+          # ElevenLabs account applies.
           temperature: nil,
           # Optional sound played to the caller while the assistant runs a tool (for example
           # a webhook or MCP tool). It replaces the background audio until the tool
@@ -253,7 +269,9 @@ module Telnyx
           # The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger
           # numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx
           # `Ultra` voices; values outside this range are rejected by the synthesis engine.
-          # Soniox voices support a speed range of 0.7 to 1.3.
+          # Soniox voices support a speed range of 0.7 to 1.3. For ElevenLabs voices this
+          # sets the ElevenLabs speed, limited to 0.7 to 1.2: values outside that range are
+          # clamped to the nearest bound.
           voice_speed: nil
         )
         end
@@ -265,9 +283,9 @@ module Telnyx
               api_key_ref: String,
               background_audio:
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName
                 ),
               expressive_mode: T::Boolean,
               language: T.nilable(String),
@@ -276,14 +294,13 @@ module Telnyx
                   Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol
                 ),
               similarity_boost: Float,
-              speed: Float,
               style: Float,
               temperature: Float,
               tool_call_audio:
                 T.nilable(
                   T.any(
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL
                   )
                 ),
               use_speaker_boost: T::Boolean,
@@ -303,17 +320,17 @@ module Telnyx
           Variants =
             T.type_alias do
               T.any(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName
               )
             end
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
+          class PredefinedMedia < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -321,7 +338,7 @@ module Telnyx
             # Select from predefined media options.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Type::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Type::OrSymbol
               )
             end
             attr_accessor :type
@@ -329,7 +346,7 @@ module Telnyx
             # The predefined media to use. `silence` disables background audio.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value::OrSymbol
               )
             end
             attr_accessor :value
@@ -345,9 +362,9 @@ module Telnyx
             sig do
               params(
                 type:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Type::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Type::OrSymbol,
                 value:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value::OrSymbol,
                 volume: Float
               ).returns(T.attached_class)
             end
@@ -366,9 +383,9 @@ module Telnyx
               override.returns(
                 {
                   type:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Type::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Type::OrSymbol,
                   value:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value::OrSymbol,
                   volume: Float
                 }
               )
@@ -384,7 +401,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Type
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Type
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -392,13 +409,13 @@ module Telnyx
               PREDEFINED_MEDIA =
                 T.let(
                   :predefined_media,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Type::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Type::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Type::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Type::TaggedSymbol
                   ]
                 )
               end
@@ -414,7 +431,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -422,18 +439,18 @@ module Telnyx
               SILENCE =
                 T.let(
                   :silence,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value::TaggedSymbol
                 )
               OFFICE =
                 T.let(
                   :office,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::Value::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::Value::TaggedSymbol
                   ]
                 )
               end
@@ -442,11 +459,11 @@ module Telnyx
             end
           end
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class MediaURL < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -454,7 +471,7 @@ module Telnyx
             # Provide a direct URL to an MP3 file. The audio will loop during the call.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::Type::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::Type::OrSymbol
               )
             end
             attr_accessor :type
@@ -466,7 +483,7 @@ module Telnyx
             sig do
               params(
                 type:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::Type::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::Type::OrSymbol,
                 value: String
               ).returns(T.attached_class)
             end
@@ -482,7 +499,7 @@ module Telnyx
               override.returns(
                 {
                   type:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::Type::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::Type::OrSymbol,
                   value: String
                 }
               )
@@ -498,7 +515,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::Type
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::Type
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -506,13 +523,13 @@ module Telnyx
               MEDIA_URL =
                 T.let(
                   :media_url,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::Type::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::Type::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::Type::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::Type::TaggedSymbol
                   ]
                 )
               end
@@ -521,11 +538,11 @@ module Telnyx
             end
           end
 
-          class UnionMember2 < Telnyx::Internal::Type::BaseModel
+          class MediaName < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -533,7 +550,7 @@ module Telnyx
             # Reference a previously uploaded media by its name from Telnyx Media Storage.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::Type::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::Type::OrSymbol
               )
             end
             attr_accessor :type
@@ -547,7 +564,7 @@ module Telnyx
             sig do
               params(
                 type:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::Type::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::Type::OrSymbol,
                 value: String
               ).returns(T.attached_class)
             end
@@ -565,7 +582,7 @@ module Telnyx
               override.returns(
                 {
                   type:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::Type::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::Type::OrSymbol,
                   value: String
                 }
               )
@@ -581,7 +598,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::Type
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::Type
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -589,13 +606,13 @@ module Telnyx
               MEDIA_NAME =
                 T.let(
                   :media_name,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::Type::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::Type::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::Type::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::Type::TaggedSymbol
                   ]
                 )
               end
@@ -857,16 +874,16 @@ module Telnyx
           Variants =
             T.type_alias do
               T.any(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0,
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL
               )
             end
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
+          class PredefinedMedia < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -874,7 +891,7 @@ module Telnyx
             # Select from predefined media options.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Type::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Type::OrSymbol
               )
             end
             attr_accessor :type
@@ -882,7 +899,7 @@ module Telnyx
             # The predefined media to use. `typing` plays a keyboard typing sound.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Value::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Value::OrSymbol
               )
             end
             attr_accessor :value
@@ -898,9 +915,9 @@ module Telnyx
             sig do
               params(
                 type:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Type::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Type::OrSymbol,
                 value:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Value::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Value::OrSymbol,
                 volume: Float
               ).returns(T.attached_class)
             end
@@ -919,9 +936,9 @@ module Telnyx
               override.returns(
                 {
                   type:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Type::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Type::OrSymbol,
                   value:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Value::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Value::OrSymbol,
                   volume: Float
                 }
               )
@@ -937,7 +954,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Type
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Type
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -945,13 +962,13 @@ module Telnyx
               PREDEFINED_MEDIA =
                 T.let(
                   :predefined_media,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Type::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Type::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Type::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Type::TaggedSymbol
                   ]
                 )
               end
@@ -967,7 +984,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Value
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Value
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -975,13 +992,13 @@ module Telnyx
               TYPING =
                 T.let(
                   :typing,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Value::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Value::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::Value::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::Value::TaggedSymbol
                   ]
                 )
               end
@@ -990,11 +1007,11 @@ module Telnyx
             end
           end
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class MediaURL < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL,
                   Telnyx::Internal::AnyHash
                 )
               end
@@ -1002,7 +1019,7 @@ module Telnyx
             # Provide a direct URL to an MP3 file. The audio loops while the tool runs.
             sig do
               returns(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::Type::OrSymbol
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::Type::OrSymbol
               )
             end
             attr_accessor :type
@@ -1014,7 +1031,7 @@ module Telnyx
             sig do
               params(
                 type:
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::Type::OrSymbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::Type::OrSymbol,
                 value: String
               ).returns(T.attached_class)
             end
@@ -1030,7 +1047,7 @@ module Telnyx
               override.returns(
                 {
                   type:
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::Type::OrSymbol,
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::Type::OrSymbol,
                   value: String
                 }
               )
@@ -1046,7 +1063,7 @@ module Telnyx
                 T.type_alias do
                   T.all(
                     Symbol,
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::Type
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::Type
                   )
                 end
               OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -1054,13 +1071,13 @@ module Telnyx
               MEDIA_URL =
                 T.let(
                   :media_url,
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::Type::TaggedSymbol
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::Type::TaggedSymbol
                 )
 
               sig do
                 override.returns(
                   T::Array[
-                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::Type::TaggedSymbol
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::Type::TaggedSymbol
                   ]
                 )
               end

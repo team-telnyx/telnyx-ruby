@@ -180,14 +180,24 @@ module Telnyx
           def self?.values: -> ::Array[Telnyx::Models::EmailEventListResponse::Payload::status]
         end
 
-        type bcc = Telnyx::EmailWebhookRecipient | :redacted
+        type bcc =
+          Telnyx::EmailWebhookRecipient
+          | Telnyx::Models::EmailEventListResponse::Payload::Bcc::redacted
 
         module Bcc
           extend Telnyx::Internal::Type::Union
 
-          def self?.variants: -> ::Array[Telnyx::Models::EmailEventListResponse::Payload::bcc]
+          type redacted = :redacted
 
-          REDACTED: :redacted
+          module Redacted
+            extend Telnyx::Internal::Type::Enum
+
+            REDACTED: :redacted
+
+            def self?.values: -> ::Array[Telnyx::Models::EmailEventListResponse::Payload::Bcc::redacted]
+          end
+
+          def self?.variants: -> ::Array[Telnyx::Models::EmailEventListResponse::Payload::bcc]
         end
 
         type cc = Telnyx::EmailWebhookRecipient | String

@@ -22,19 +22,27 @@ module Telnyx
           #   @return [Array<String>]
           required :actions, Telnyx::Internal::Type::ArrayOf[String]
 
+          # @!attribute conditions
+          #   Optional conditions. Without them, the statement applies to every request.
+          #
+          #   @return [Telnyx::Models::Iam::Roles::IamRoleStatementConditions, nil]
+          optional :conditions, -> { Telnyx::Iam::Roles::IamRoleStatementConditions }
+
           # @!attribute effect
           #   Whether the statement allows or denies its actions.
           #
           #   @return [Symbol, Telnyx::Models::Iam::Roles::StatementCreateParams::Effect, nil]
           optional :effect, enum: -> { Telnyx::Iam::Roles::StatementCreateParams::Effect }
 
-          # @!method initialize(role_id:, actions:, effect: nil, request_options: {})
+          # @!method initialize(role_id:, actions:, conditions: nil, effect: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::Iam::Roles::StatementCreateParams} for more details.
           #
           #   @param role_id [String]
           #
           #   @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
+          #
+          #   @param conditions [Telnyx::Models::Iam::Roles::IamRoleStatementConditions] Optional conditions. Without them, the statement applies to every request.
           #
           #   @param effect [Symbol, Telnyx::Models::Iam::Roles::StatementCreateParams::Effect] Whether the statement allows or denies its actions.
           #

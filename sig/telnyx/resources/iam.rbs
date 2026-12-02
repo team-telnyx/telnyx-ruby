@@ -13,10 +13,13 @@ module Telnyx
 
       attr_reader settings: Telnyx::Resources::Iam::Settings
 
+      attr_reader guardrail: Telnyx::Resources::Iam::Guardrail
+
       def explain: (
         action: String,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
+        ?ip: String?,
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Models::IamExplainResponse
 

@@ -33,10 +33,12 @@ module Telnyx
                  enum: -> { Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::CallerIDNameLookupTier }
 
         # @!attribute cnam_listing
-        #   The CNAM listing settings for a phone number.
+        #   The CNAM listing settings for a phone number. See the
+        #   [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam)
+        #   for setup steps and coverage details.
         #
-        #   @return [Telnyx::Models::PhoneNumbers::CnamListing, nil]
-        optional :cnam_listing, -> { Telnyx::PhoneNumbers::CnamListing }
+        #   @return [Telnyx::Models::PhoneNumbers::NumbersCnamListing, nil]
+        optional :cnam_listing, -> { Telnyx::PhoneNumbers::NumbersCnamListing }
 
         # @!attribute connection_id
         #   Identifies the connection associated with this phone number.
@@ -53,8 +55,8 @@ module Telnyx
         # @!attribute emergency
         #   The emergency services settings for a phone number.
         #
-        #   @return [Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency, nil]
-        optional :emergency, -> { Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency }
+        #   @return [Telnyx::Models::PhoneNumbers::EmergencySettings, nil]
+        optional :emergency, -> { Telnyx::PhoneNumbers::EmergencySettings }
 
         # @!attribute inbound_call_screening
         #   The inbound_call_screening setting is a phone number configuration option
@@ -128,13 +130,13 @@ module Telnyx
         #
         #   @param caller_id_name_lookup_tier [Symbol, Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::CallerIDNameLookupTier] The inbound caller name lookup tier. The initial tier is `standard`. This settin
         #
-        #   @param cnam_listing [Telnyx::Models::PhoneNumbers::CnamListing] The CNAM listing settings for a phone number.
+        #   @param cnam_listing [Telnyx::Models::PhoneNumbers::NumbersCnamListing] The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](h
         #
         #   @param connection_id [String] Identifies the connection associated with this phone number.
         #
         #   @param customer_reference [String] A customer reference string for customer look ups.
         #
-        #   @param emergency [Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency] The emergency services settings for a phone number.
+        #   @param emergency [Telnyx::Models::PhoneNumbers::EmergencySettings] The emergency services settings for a phone number.
         #
         #   @param inbound_call_screening [Symbol, Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::InboundCallScreening] The inbound_call_screening setting is a phone number configuration option variab
         #
@@ -163,58 +165,6 @@ module Telnyx
 
           # @!method self.values
           #   @return [Array<Symbol>]
-        end
-
-        # @see Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings#emergency
-        class Emergency < Telnyx::Internal::Type::BaseModel
-          # @!attribute emergency_address_id
-          #   Identifies the address to be used with emergency services.
-          #
-          #   @return [String, nil]
-          optional :emergency_address_id, String
-
-          # @!attribute emergency_enabled
-          #   Allows you to enable or disable emergency services on the phone number. In order
-          #   to enable emergency services, you must also set an emergency_address_id.
-          #
-          #   @return [Boolean, nil]
-          optional :emergency_enabled, Telnyx::Internal::Type::Boolean
-
-          # @!attribute emergency_status
-          #   Represents the state of the number regarding emergency activation.
-          #
-          #   @return [Symbol, Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency::EmergencyStatus, nil]
-          optional :emergency_status,
-                   enum: -> { Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency::EmergencyStatus }
-
-          # @!method initialize(emergency_address_id: nil, emergency_enabled: nil, emergency_status: nil)
-          #   Some parameter documentations has been truncated, see
-          #   {Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency}
-          #   for more details.
-          #
-          #   The emergency services settings for a phone number.
-          #
-          #   @param emergency_address_id [String] Identifies the address to be used with emergency services.
-          #
-          #   @param emergency_enabled [Boolean] Allows you to enable or disable emergency services on the phone number. In order
-          #
-          #   @param emergency_status [Symbol, Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency::EmergencyStatus] Represents the state of the number regarding emergency activation.
-
-          # Represents the state of the number regarding emergency activation.
-          #
-          # @see Telnyx::Models::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency#emergency_status
-          module EmergencyStatus
-            extend Telnyx::Internal::Type::Enum
-
-            DISABLED = :disabled
-            ACTIVE = :active
-            PROVISIONING = :provisioning
-            DEPROVISIONING = :deprovisioning
-            PROVISIONING_FAILED = :"provisioning-failed"
-
-            # @!method self.values
-            #   @return [Array<Symbol>]
-          end
         end
 
         # The inbound_call_screening setting is a phone number configuration option

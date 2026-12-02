@@ -23,6 +23,7 @@ module Telnyx
         recommended_for_assistants: bool,
         regions: ::Array[String],
         service_tiers: ::Array[Telnyx::Models::ModelMetadata::service_tier],
+        supported_reasoning_efforts: ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort],
         task: String
       }
 
@@ -87,6 +88,12 @@ module Telnyx
         ::Array[Telnyx::Models::ModelMetadata::service_tier]
       ) -> ::Array[Telnyx::Models::ModelMetadata::service_tier]
 
+      attr_reader supported_reasoning_efforts: ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort]?
+
+      def supported_reasoning_efforts=: (
+        ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort]
+      ) -> ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort]
+
       attr_reader task: String?
 
       def task=: (String) -> String
@@ -113,6 +120,7 @@ module Telnyx
         ?recommended_for_assistants: bool,
         ?regions: ::Array[String],
         ?service_tiers: ::Array[Telnyx::Models::ModelMetadata::service_tier],
+        ?supported_reasoning_efforts: ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort],
         ?task: String
       ) -> void
 
@@ -138,6 +146,7 @@ module Telnyx
         recommended_for_assistants: bool,
         regions: ::Array[String],
         service_tiers: ::Array[Telnyx::Models::ModelMetadata::service_tier],
+        supported_reasoning_efforts: ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort],
         task: String
       }
 
@@ -164,6 +173,23 @@ module Telnyx
         FLEX: :flex
 
         def self?.values: -> ::Array[Telnyx::Models::ModelMetadata::service_tier]
+      end
+
+      type supported_reasoning_effort =
+        :none | :minimal | :low | :medium | :high | :xhigh | :max
+
+      module SupportedReasoningEffort
+        extend Telnyx::Internal::Type::Enum
+
+        NONE: :none
+        MINIMAL: :minimal
+        LOW: :low
+        MEDIUM: :medium
+        HIGH: :high
+        XHIGH: :xhigh
+        MAX: :max
+
+        def self?.values: -> ::Array[Telnyx::Models::ModelMetadata::supported_reasoning_effort]
       end
     end
   end

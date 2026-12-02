@@ -76,7 +76,7 @@ module Telnyx
 
           # The HTTP method of the operation, or `null` when the route accepts every method.
           sig { returns(T.nilable(String)) }
-          attr_accessor :method_
+          attr_accessor :http_method
 
           # The path of the operation, with its parameters in braces. A route that matches a
           # path prefix or a pattern shows the prefix or the pattern.
@@ -84,20 +84,22 @@ module Telnyx
           attr_accessor :path
 
           sig do
-            params(method_: T.nilable(String), path: String).returns(
+            params(http_method: T.nilable(String), path: String).returns(
               T.attached_class
             )
           end
           def self.new(
             # The HTTP method of the operation, or `null` when the route accepts every method.
-            method_:,
+            http_method:,
             # The path of the operation, with its parameters in braces. A route that matches a
             # path prefix or a pattern shows the prefix or the pattern.
             path:
           )
           end
 
-          sig { override.returns({ method_: T.nilable(String), path: String }) }
+          sig do
+            override.returns({ http_method: T.nilable(String), path: String })
+          end
           def to_hash
           end
         end

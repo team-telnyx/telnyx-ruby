@@ -64,8 +64,20 @@ module Telnyx
         #   @return [String]
         required :action, String
 
-        # @!method initialize(action:)
+        # @!attribute ip
+        #   The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
+        #   it, a matching statement with an IP condition counts as a deny.
+        #
+        #   @return [String, nil]
+        optional :ip, String, nil?: true
+
+        # @!method initialize(action:, ip: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::IamSimulateParams::Request} for more details.
+        #
         #   @param action [String] An exact action ID from the catalog. A wildcard is refused.
+        #
+        #   @param ip [String, nil] The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it
       end
     end
   end

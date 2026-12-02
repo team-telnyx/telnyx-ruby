@@ -121,7 +121,7 @@ module Telnyx
             T.nilable(
               T.any(
                 String,
-                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1
+                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators
               )
             )
           )
@@ -133,7 +133,7 @@ module Telnyx
             friendly_name:
               T.any(
                 String,
-                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1::OrHash
+                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators::OrHash
               )
           ).void
         end
@@ -171,7 +171,7 @@ module Telnyx
             friendly_name:
               T.any(
                 String,
-                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1::OrHash
+                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators::OrHash
               ),
             outbound_voice_profile_id:
               T.any(
@@ -196,7 +196,7 @@ module Telnyx
               friendly_name:
                 T.any(
                   String,
-                  Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1
+                  Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators
                 ),
               outbound_voice_profile_id:
                 T.any(
@@ -218,15 +218,15 @@ module Telnyx
             T.type_alias do
               T.any(
                 String,
-                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1
+                Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators
               )
             end
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class Operators < Telnyx::Internal::Type::BaseModel
             OrHash =
               T.type_alias do
                 T.any(
-                  Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1,
+                  Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators,
                   Telnyx::Internal::AnyHash
                 )
               end

@@ -21,7 +21,6 @@ module Telnyx
         low_balance_threshold_amount: Float?,
         notify_on_invoice_available: bool,
         notify_on_invoice_payment: bool,
-        npac_user: bool,
         onboarding_build_method: ::Array[String],
         onboarding_industries: ::Array[String],
         onboarding_monthly_budget: ::Array[String],
@@ -107,10 +106,6 @@ module Telnyx
       attr_reader notify_on_invoice_payment: bool?
 
       def notify_on_invoice_payment=: (bool) -> bool
-
-      attr_reader npac_user: bool?
-
-      def npac_user=: (bool) -> bool
 
       attr_reader onboarding_build_method: ::Array[String]?
 
@@ -198,7 +193,6 @@ module Telnyx
         ?low_balance_threshold_amount: Float?,
         ?notify_on_invoice_available: bool,
         ?notify_on_invoice_payment: bool,
-        ?npac_user: bool,
         ?onboarding_build_method: ::Array[String],
         ?onboarding_industries: ::Array[String],
         ?onboarding_monthly_budget: ::Array[String],
@@ -239,7 +233,6 @@ module Telnyx
         low_balance_threshold_amount: Float?,
         notify_on_invoice_available: bool,
         notify_on_invoice_payment: bool,
-        npac_user: bool,
         onboarding_build_method: ::Array[String],
         onboarding_industries: ::Array[String],
         onboarding_monthly_budget: ::Array[String],

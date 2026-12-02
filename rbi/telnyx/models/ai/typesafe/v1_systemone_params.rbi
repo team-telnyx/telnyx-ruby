@@ -203,7 +203,7 @@ module Telnyx
                 def self.variants
                 end
 
-                UnionMember1Map =
+                ContentObjectMap =
                   T.let(
                     Telnyx::Internal::Type::HashOf[
                       Telnyx::Internal::Type::Unknown
@@ -319,7 +319,7 @@ module Telnyx
                 def self.variants
                 end
 
-                UnionMember1Map =
+                ContentObjectMap =
                   T.let(
                     Telnyx::Internal::Type::HashOf[
                       Telnyx::Internal::Type::Unknown
@@ -462,7 +462,7 @@ module Telnyx
                 def self.variants
                 end
 
-                UnionMember1Map =
+                ContentObjectMap =
                   T.let(
                     Telnyx::Internal::Type::HashOf[
                       Telnyx::Internal::Type::Unknown
@@ -510,7 +510,7 @@ module Telnyx
             def self.variants
             end
 
-            UnionMember1Map =
+            ContentObjectMap =
               T.let(
                 Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown],
                 Telnyx::Internal::Type::Converter

@@ -23,7 +23,7 @@ module Telnyx
         parsed, options = Telnyx::CustomerServiceRecordCreateParams.dump_request(params)
         @client.request(
           method: :post,
-          path: "customer_service_records",
+          path: "porting/customer_service_records",
           body: parsed,
           model: Telnyx::Models::CustomerServiceRecordCreateResponse,
           options: options
@@ -45,7 +45,7 @@ module Telnyx
       def retrieve(customer_service_record_id, params = {})
         @client.request(
           method: :get,
-          path: ["customer_service_records/%1$s", customer_service_record_id],
+          path: ["porting/customer_service_records/%1$s", customer_service_record_id],
           model: Telnyx::Models::CustomerServiceRecordRetrieveResponse,
           options: params[:request_options]
         )
@@ -77,7 +77,7 @@ module Telnyx
         query = Telnyx::Internal::Util.encode_query_params(parsed)
         @client.request(
           method: :get,
-          path: "customer_service_records",
+          path: "porting/customer_service_records",
           query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
           page: Telnyx::Internal::DefaultFlatPagination,
           model: Telnyx::CustomerServiceRecord,
@@ -100,7 +100,7 @@ module Telnyx
         parsed, options = Telnyx::CustomerServiceRecordVerifyPhoneNumberCoverageParams.dump_request(params)
         @client.request(
           method: :post,
-          path: "customer_service_records/phone_number_coverages",
+          path: "porting/customer_service_records/phone_number_coverages",
           body: parsed,
           model: Telnyx::Models::CustomerServiceRecordVerifyPhoneNumberCoverageResponse,
           options: options

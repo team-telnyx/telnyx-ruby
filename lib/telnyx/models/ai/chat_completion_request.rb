@@ -125,8 +125,11 @@ module Telnyx
         #   Controls the reasoning effort for models that support it. When set, the model
         #   spends more or less compute on internal reasoning before generating its
         #   response. Supported values: none, minimal, low, medium, high, xhigh, max. Not
-        #   all models support all values; unsupported values are rejected with a 400 error.
-        #   When omitted, reasoning models use their default effort level.
+        #   all models support all values; each model's accepted set is returned as
+        #   `supported_reasoning_efforts` in the model list. An unsupported value is
+        #   rejected with a 400 error naming the value and the supported set. When omitted,
+        #   reasoning models use their default effort level. On the Responses API the same
+        #   control is `reasoning.effort`.
         #
         #   @return [Symbol, Telnyx::Models::AI::ChatCompletionRequest::ReasoningEffort, nil]
         optional :reasoning_effort, enum: -> { Telnyx::AI::ChatCompletionRequest::ReasoningEffort }
@@ -383,8 +386,11 @@ module Telnyx
         # Controls the reasoning effort for models that support it. When set, the model
         # spends more or less compute on internal reasoning before generating its
         # response. Supported values: none, minimal, low, medium, high, xhigh, max. Not
-        # all models support all values; unsupported values are rejected with a 400 error.
-        # When omitted, reasoning models use their default effort level.
+        # all models support all values; each model's accepted set is returned as
+        # `supported_reasoning_efforts` in the model list. An unsupported value is
+        # rejected with a 400 error naming the value and the supported set. When omitted,
+        # reasoning models use their default effort level. On the Responses API the same
+        # control is `reasoning.effort`.
         #
         # @see Telnyx::Models::AI::ChatCompletionRequest#reasoning_effort
         module ReasoningEffort

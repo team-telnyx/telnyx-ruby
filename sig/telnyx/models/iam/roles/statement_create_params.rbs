@@ -6,6 +6,7 @@ module Telnyx
           {
             role_id: String,
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect
           }
           & Telnyx::Internal::Type::request_parameters
@@ -18,6 +19,12 @@ module Telnyx
 
           attr_accessor actions: ::Array[String]
 
+          attr_reader conditions: Telnyx::Iam::Roles::IamRoleStatementConditions?
+
+          def conditions=: (
+            Telnyx::Iam::Roles::IamRoleStatementConditions
+          ) -> Telnyx::Iam::Roles::IamRoleStatementConditions
+
           attr_reader effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect?
 
           def effect=: (
@@ -27,6 +34,7 @@ module Telnyx
           def initialize: (
             role_id: String,
             actions: ::Array[String],
+            ?conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             ?effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect,
             ?request_options: Telnyx::request_opts
           ) -> void
@@ -34,6 +42,7 @@ module Telnyx
           def to_hash: -> {
             role_id: String,
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect,
             request_options: Telnyx::RequestOptions
           }

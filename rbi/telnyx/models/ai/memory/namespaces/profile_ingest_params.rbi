@@ -92,36 +92,12 @@ module Telnyx
                 T.type_alias do
                   T.any(
                     T::Hash[Symbol, T.anything],
-                    Telnyx::AI::Memory::Namespaces::ProfileIngestParams::Body::UnionMember1::Variants
+                    T::Array[T.anything],
+                    String,
+                    Float,
+                    T::Boolean
                   )
                 end
-
-              module UnionMember1
-                extend Telnyx::Internal::Type::Union
-
-                Variants =
-                  T.type_alias do
-                    T.any(T::Array[T.anything], String, Float, T::Boolean)
-                  end
-
-                sig do
-                  override.returns(
-                    T::Array[
-                      Telnyx::AI::Memory::Namespaces::ProfileIngestParams::Body::UnionMember1::Variants
-                    ]
-                  )
-                end
-                def self.variants
-                end
-
-                IngestPayloadValueArray =
-                  T.let(
-                    Telnyx::Internal::Type::ArrayOf[
-                      Telnyx::Internal::Type::Unknown
-                    ],
-                    Telnyx::Internal::Type::Converter
-                  )
-              end
 
               sig do
                 override.returns(
@@ -136,6 +112,14 @@ module Telnyx
               IngestPayloadObjectMap =
                 T.let(
                   Telnyx::Internal::Type::HashOf[
+                    Telnyx::Internal::Type::Unknown
+                  ],
+                  Telnyx::Internal::Type::Converter
+                )
+
+              IngestPayloadListArray =
+                T.let(
+                  Telnyx::Internal::Type::ArrayOf[
                     Telnyx::Internal::Type::Unknown
                   ],
                   Telnyx::Internal::Type::Converter

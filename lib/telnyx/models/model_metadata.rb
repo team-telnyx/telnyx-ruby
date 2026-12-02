@@ -156,6 +156,16 @@ module Telnyx
       #   @return [Array<Symbol, Telnyx::Models::ModelMetadata::ServiceTier>, nil]
       optional :service_tiers, -> { Telnyx::Internal::Type::ArrayOf[enum: Telnyx::ModelMetadata::ServiceTier] }
 
+      # @!attribute supported_reasoning_efforts
+      #   Reasoning-effort values this reasoning model accepts on Chat Completions and
+      #   Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`;
+      #   any other value is rejected with a `400` error naming the value and the
+      #   supported set. This field is omitted for models that do not reason.
+      #
+      #   @return [Array<Symbol, Telnyx::Models::ModelMetadata::SupportedReasoningEffort>, nil]
+      optional :supported_reasoning_efforts,
+               -> { Telnyx::Internal::Type::ArrayOf[enum: Telnyx::ModelMetadata::SupportedReasoningEffort] }
+
       # @!attribute task
       #   Primary task the model is intended for, e.g. `text-generation`,
       #   `audio-text-to-text`, `feature-extraction` (embeddings).
@@ -163,7 +173,7 @@ module Telnyx
       #   @return [String, nil]
       optional :task, String
 
-      # @!method initialize(id:, context_length:, created:, languages:, license:, organization:, owned_by:, parameters:, tier:, base_model: nil, beta: nil, description: nil, is_fine_tunable: nil, is_vision_supported: nil, max_completion_tokens: nil, object: nil, parameters_str: nil, pricing: nil, recommended_for_assistants: nil, regions: nil, service_tiers: nil, task: nil)
+      # @!method initialize(id:, context_length:, created:, languages:, license:, organization:, owned_by:, parameters:, tier:, base_model: nil, beta: nil, description: nil, is_fine_tunable: nil, is_vision_supported: nil, max_completion_tokens: nil, object: nil, parameters_str: nil, pricing: nil, recommended_for_assistants: nil, regions: nil, service_tiers: nil, supported_reasoning_efforts: nil, task: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::ModelMetadata} for more details.
       #
@@ -215,6 +225,8 @@ module Telnyx
       #
       #   @param service_tiers [Array<Symbol, Telnyx::Models::ModelMetadata::ServiceTier>] Service tiers supported by this Telnyx-hosted model. Use one of these values as
       #
+      #   @param supported_reasoning_efforts [Array<Symbol, Telnyx::Models::ModelMetadata::SupportedReasoningEffort>] Reasoning-effort values this reasoning model accepts on Chat Completions and Res
+      #
       #   @param task [String] Primary task the model is intended for, e.g. `text-generation`, `audio-text-to-t
 
       # Billing tier the model belongs to. Used together with `pricing` to determine
@@ -239,6 +251,21 @@ module Telnyx
         DEFAULT = :default
         PRIORITY = :priority
         FLEX = :flex
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      module SupportedReasoningEffort
+        extend Telnyx::Internal::Type::Enum
+
+        NONE = :none
+        MINIMAL = :minimal
+        LOW = :low
+        MEDIUM = :medium
+        HIGH = :high
+        XHIGH = :xhigh
+        MAX = :max
 
         # @!method self.values
         #   @return [Array<Symbol>]
