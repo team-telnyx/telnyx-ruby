@@ -47,11 +47,11 @@ module Telnyx
         #   @param record_type [Symbol, Telnyx::Models::Iam::IamAction::RecordType] Identifies the type of the resource.
 
         class Endpoint < Telnyx::Internal::Type::BaseModel
-          # @!attribute method_
+          # @!attribute http_method
           #   The HTTP method of the operation, or `null` when the route accepts every method.
           #
           #   @return [String, nil]
-          required :method_, String, api_name: :method, nil?: true
+          required :http_method, String, api_name: :method, nil?: true
 
           # @!attribute path
           #   The path of the operation, with its parameters in braces. A route that matches a
@@ -60,11 +60,11 @@ module Telnyx
           #   @return [String]
           required :path, String
 
-          # @!method initialize(method_:, path:)
+          # @!method initialize(http_method:, path:)
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::Iam::IamAction::Endpoint} for more details.
           #
-          #   @param method_ [String, nil] The HTTP method of the operation, or `null` when the route accepts every method.
+          #   @param http_method [String, nil] The HTTP method of the operation, or `null` when the route accepts every method.
           #
           #   @param path [String] The path of the operation, with its parameters in braces. A route that matches a
         end

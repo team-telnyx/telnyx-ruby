@@ -19,24 +19,24 @@ module Telnyx
           #   @return [Integer]
           required :tcp_port, Integer
 
-          # @!attribute exec_
+          # @!attribute exec_command
           #   Not set for a TCP port probe.
           #
           #   @return [nil]
-          optional :exec_, NilClass, api_name: :exec
+          optional :exec_command, NilClass, api_name: :exec
 
-          # @!method initialize(tcp_port:, exec_: nil)
+          # @!method initialize(tcp_port:, exec_command: nil)
           #   @param tcp_port [Integer] Ready once this port accepts connections inside the sandbox.
           #
-          #   @param exec_ [nil] Not set for a TCP port probe.
+          #   @param exec_command [nil] Not set for a TCP port probe.
         end
 
         class ExecProbe < Telnyx::Internal::Type::BaseModel
-          # @!attribute exec_
+          # @!attribute exec_command
           #   Ready once this command (argv) exits with 0.
           #
           #   @return [Array<String>]
-          required :exec_, Telnyx::Internal::Type::ArrayOf[String], api_name: :exec
+          required :exec_command, Telnyx::Internal::Type::ArrayOf[String], api_name: :exec
 
           # @!attribute tcp_port
           #   Not set for an exec probe.
@@ -44,8 +44,8 @@ module Telnyx
           #   @return [nil]
           optional :tcp_port, NilClass
 
-          # @!method initialize(exec_:, tcp_port: nil)
-          #   @param exec_ [Array<String>] Ready once this command (argv) exits with 0.
+          # @!method initialize(exec_command:, tcp_port: nil)
+          #   @param exec_command [Array<String>] Ready once this command (argv) exits with 0.
           #
           #   @param tcp_port [nil] Not set for an exec probe.
         end

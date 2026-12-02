@@ -70,13 +70,14 @@ module Telnyx
         # and the LLM still sees full content in its context window. Call recordings
         # (including any recording layout configured under telephony settings) and the
         # payloads of messages/webhooks delivered during the call are never redacted by
-        # this setting. The set of detected PII types (names, street addresses, phone
-        # numbers, email addresses, government identifiers like SSN and driver's license
-        # numbers, credit card and bank account numbers, IP addresses, dates of birth, and
-        # other identifiers unique to a person) is fixed by Telnyx and cannot be
-        # configured or extended per assistant. Assistants with `redact` cannot be used
-        # for SMS/WhatsApp messaging (that combination is rejected with a 400 error);
-        # voice and web chat are unaffected.
+        # this setting. To redact call recordings, use
+        # `telephony_settings.recording_settings.redaction`. The set of detected PII types
+        # (names, street addresses, phone numbers, email addresses, government identifiers
+        # like SSN and driver's license numbers, credit card and bank account numbers, IP
+        # addresses, dates of birth, and other identifiers unique to a person) is fixed by
+        # Telnyx and cannot be configured or extended per assistant. Assistants with
+        # `redact` cannot be used for SMS/WhatsApp messaging (that combination is rejected
+        # with a 400 error); voice and web chat are unaffected.
         sig do
           returns(
             T.nilable(Telnyx::AI::PrivacySettings::PiiRedaction::OrSymbol)
@@ -150,13 +151,14 @@ module Telnyx
           # and the LLM still sees full content in its context window. Call recordings
           # (including any recording layout configured under telephony settings) and the
           # payloads of messages/webhooks delivered during the call are never redacted by
-          # this setting. The set of detected PII types (names, street addresses, phone
-          # numbers, email addresses, government identifiers like SSN and driver's license
-          # numbers, credit card and bank account numbers, IP addresses, dates of birth, and
-          # other identifiers unique to a person) is fixed by Telnyx and cannot be
-          # configured or extended per assistant. Assistants with `redact` cannot be used
-          # for SMS/WhatsApp messaging (that combination is rejected with a 400 error);
-          # voice and web chat are unaffected.
+          # this setting. To redact call recordings, use
+          # `telephony_settings.recording_settings.redaction`. The set of detected PII types
+          # (names, street addresses, phone numbers, email addresses, government identifiers
+          # like SSN and driver's license numbers, credit card and bank account numbers, IP
+          # addresses, dates of birth, and other identifiers unique to a person) is fixed by
+          # Telnyx and cannot be configured or extended per assistant. Assistants with
+          # `redact` cannot be used for SMS/WhatsApp messaging (that combination is rejected
+          # with a 400 error); voice and web chat are unaffected.
           pii_redaction: nil
         )
         end
@@ -190,13 +192,14 @@ module Telnyx
         # and the LLM still sees full content in its context window. Call recordings
         # (including any recording layout configured under telephony settings) and the
         # payloads of messages/webhooks delivered during the call are never redacted by
-        # this setting. The set of detected PII types (names, street addresses, phone
-        # numbers, email addresses, government identifiers like SSN and driver's license
-        # numbers, credit card and bank account numbers, IP addresses, dates of birth, and
-        # other identifiers unique to a person) is fixed by Telnyx and cannot be
-        # configured or extended per assistant. Assistants with `redact` cannot be used
-        # for SMS/WhatsApp messaging (that combination is rejected with a 400 error);
-        # voice and web chat are unaffected.
+        # this setting. To redact call recordings, use
+        # `telephony_settings.recording_settings.redaction`. The set of detected PII types
+        # (names, street addresses, phone numbers, email addresses, government identifiers
+        # like SSN and driver's license numbers, credit card and bank account numbers, IP
+        # addresses, dates of birth, and other identifiers unique to a person) is fixed by
+        # Telnyx and cannot be configured or extended per assistant. Assistants with
+        # `redact` cannot be used for SMS/WhatsApp messaging (that combination is rejected
+        # with a 400 error); voice and web chat are unaffected.
         module PiiRedaction
           extend Telnyx::Internal::Type::Enum
 

@@ -32,7 +32,7 @@ module Telnyx
           decision_reason: String,
           denied_role_ids: ::Array[String],
           ip_ingress: String?,
-          method_: String,
+          http_method: String,
           path: String,
           record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type,
           request_id: String?,
@@ -60,7 +60,7 @@ module Telnyx
 
         attr_accessor ip_ingress: String?
 
-        attr_accessor method_: String
+        attr_accessor http_method: String
 
         attr_accessor path: String
 
@@ -84,7 +84,7 @@ module Telnyx
           decision_reason: String,
           denied_role_ids: ::Array[String],
           ip_ingress: String?,
-          method_: String,
+          http_method: String,
           path: String,
           record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type,
           request_id: String?,
@@ -103,7 +103,7 @@ module Telnyx
           decision_reason: String,
           denied_role_ids: ::Array[String],
           ip_ingress: String?,
-          method_: String,
+          http_method: String,
           path: String,
           record_type: Telnyx::Models::IamRetrieveAccessLogsResponse::Data::record_type,
           request_id: String?,

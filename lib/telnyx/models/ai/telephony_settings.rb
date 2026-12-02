@@ -319,6 +319,17 @@ module Telnyx
                    enum: -> { Telnyx::AI::TelephonySettings::RecordingSettings::Format },
                    api_name: :format
 
+          # @!attribute redaction
+          #   Silences spoken details of the given kinds in the call recording: `pci` (card
+          #   number, expiry date, security code), `pii` (personal details such as names,
+          #   phone numbers, addresses and other identifying numbers) and `phi` (health
+          #   details such as medications, doses and conditions). An empty list (the default)
+          #   records without redaction. Redaction works on English speech only.
+          #
+          #   @return [Array<Symbol, Telnyx::Models::AI::TelephonySettings::RecordingSettings::Redaction>, nil]
+          optional :redaction,
+                   -> { Telnyx::Internal::Type::ArrayOf[enum: Telnyx::AI::TelephonySettings::RecordingSettings::Redaction] }
+
           # @!attribute stop_on_conversation_end
           #   When enabled, the call recording will stop when the conversation ends (for
           #   example, when the assistant hangs up or the call is transferred). When disabled,
@@ -327,7 +338,7 @@ module Telnyx
           #   @return [Boolean, nil]
           optional :stop_on_conversation_end, Telnyx::Internal::Type::Boolean
 
-          # @!method initialize(channels: nil, enabled: nil, file_format: nil, stop_on_conversation_end: nil)
+          # @!method initialize(channels: nil, enabled: nil, file_format: nil, redaction: nil, stop_on_conversation_end: nil)
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::AI::TelephonySettings::RecordingSettings} for more details.
           #
@@ -338,6 +349,8 @@ module Telnyx
           #   @param enabled [Boolean] Whether call recording is enabled. When set to false, calls will not be recorded
           #
           #   @param file_format [Symbol, Telnyx::Models::AI::TelephonySettings::RecordingSettings::Format] The format of the recording file.
+          #
+          #   @param redaction [Array<Symbol, Telnyx::Models::AI::TelephonySettings::RecordingSettings::Redaction>] Silences spoken details of the given kinds in the call recording: `pci` (card nu
           #
           #   @param stop_on_conversation_end [Boolean] When enabled, the call recording will stop when the conversation ends (for examp
 
@@ -362,6 +375,17 @@ module Telnyx
 
             WAV = :wav
             MP3 = :mp3
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+
+          module Redaction
+            extend Telnyx::Internal::Type::Enum
+
+            PCI = :pci
+            PII = :pii
+            PHI = :phi
 
             # @!method self.values
             #   @return [Array<Symbol>]
