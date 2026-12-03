@@ -1,0 +1,93 @@
+module Telnyx
+  module Models
+    module Calls
+      type deepgram_nova2_specialty_config =
+        {
+          transcription_engine: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_model,
+          hints: ::Array[String],
+          interim_results: bool,
+          keywords_boosting: ::Hash[Symbol, Float],
+          language: Telnyx::Models::Calls::deepgram_english_transcription_language,
+          smart_format: bool,
+          utterance_end_ms: Integer
+        }
+
+      class DeepgramNova2SpecialtyConfig < Telnyx::Internal::Type::BaseModel
+        attr_accessor transcription_engine: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_engine
+
+        attr_accessor transcription_model: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_model
+
+        attr_reader hints: ::Array[String]?
+
+        def hints=: (::Array[String]) -> ::Array[String]
+
+        attr_reader interim_results: bool?
+
+        def interim_results=: (bool) -> bool
+
+        attr_reader keywords_boosting: ::Hash[Symbol, Float]?
+
+        def keywords_boosting=: (::Hash[Symbol, Float]) -> ::Hash[Symbol, Float]
+
+        attr_reader language: Telnyx::Models::Calls::deepgram_english_transcription_language?
+
+        def language=: (
+          Telnyx::Models::Calls::deepgram_english_transcription_language
+        ) -> Telnyx::Models::Calls::deepgram_english_transcription_language
+
+        attr_reader smart_format: bool?
+
+        def smart_format=: (bool) -> bool
+
+        attr_reader utterance_end_ms: Integer?
+
+        def utterance_end_ms=: (Integer) -> Integer
+
+        def initialize: (
+          transcription_engine: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_model,
+          ?hints: ::Array[String],
+          ?interim_results: bool,
+          ?keywords_boosting: ::Hash[Symbol, Float],
+          ?language: Telnyx::Models::Calls::deepgram_english_transcription_language,
+          ?smart_format: bool,
+          ?utterance_end_ms: Integer
+        ) -> void
+
+        def to_hash: -> {
+          transcription_engine: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_model,
+          hints: ::Array[String],
+          interim_results: bool,
+          keywords_boosting: ::Hash[Symbol, Float],
+          language: Telnyx::Models::Calls::deepgram_english_transcription_language,
+          smart_format: bool,
+          utterance_end_ms: Integer
+        }
+
+        type transcription_engine = :Deepgram
+
+        module TranscriptionEngine
+          extend Telnyx::Internal::Type::Enum
+
+          DEEPGRAM: :Deepgram
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_engine]
+        end
+
+        type transcription_model =
+          :"deepgram/nova-2-medical" | :"deepgram/nova-2-phonecall"
+
+        module TranscriptionModel
+          extend Telnyx::Internal::Type::Enum
+
+          DEEPGRAM_NOVA_2_MEDICAL: :"deepgram/nova-2-medical"
+          DEEPGRAM_NOVA_2_PHONECALL: :"deepgram/nova-2-phonecall"
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig::transcription_model]
+        end
+      end
+    end
+  end
+end

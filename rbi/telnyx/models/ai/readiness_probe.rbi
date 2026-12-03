@@ -31,20 +31,24 @@ module Telnyx
 
           # Not set for a TCP port probe.
           sig { returns(NilClass) }
-          attr_accessor :exec_
+          attr_accessor :exec_command
 
           sig do
-            params(tcp_port: Integer, exec_: NilClass).returns(T.attached_class)
+            params(tcp_port: Integer, exec_command: NilClass).returns(
+              T.attached_class
+            )
           end
           def self.new(
             # Ready once this port accepts connections inside the sandbox.
             tcp_port:,
             # Not set for a TCP port probe.
-            exec_: nil
+            exec_command: nil
           )
           end
 
-          sig { override.returns({ tcp_port: Integer, exec_: NilClass }) }
+          sig do
+            override.returns({ tcp_port: Integer, exec_command: NilClass })
+          end
           def to_hash
           end
         end
@@ -60,27 +64,29 @@ module Telnyx
 
           # Ready once this command (argv) exits with 0.
           sig { returns(T::Array[String]) }
-          attr_accessor :exec_
+          attr_accessor :exec_command
 
           # Not set for an exec probe.
           sig { returns(NilClass) }
           attr_accessor :tcp_port
 
           sig do
-            params(exec_: T::Array[String], tcp_port: NilClass).returns(
+            params(exec_command: T::Array[String], tcp_port: NilClass).returns(
               T.attached_class
             )
           end
           def self.new(
             # Ready once this command (argv) exits with 0.
-            exec_:,
+            exec_command:,
             # Not set for an exec probe.
             tcp_port: nil
           )
           end
 
           sig do
-            override.returns({ exec_: T::Array[String], tcp_port: NilClass })
+            override.returns(
+              { exec_command: T::Array[String], tcp_port: NilClass }
+            )
           end
           def to_hash
           end

@@ -28,27 +28,38 @@ module Telnyx
       # @return [Telnyx::Resources::Iam::Settings]
       attr_reader :settings
 
+      # Statements on the whole organization that every request must pass while IAM is
+      # enabled, the owner's included.
+      # @return [Telnyx::Resources::Iam::Guardrail]
+      attr_reader :guardrail
+
+      # Some parameter documentations has been truncated, see
+      # {Telnyx::Models::IamExplainParams} for more details.
+      #
       # Returns what IAM decides for one action and one user or service account of the
       # organization, from the principal's current grants, with the roles behind the
       # decision. Nothing is changed.
       #
       # The action is an exact action ID, and a wildcard or an unknown action answers
       # `422`. Explain decides for the principal, not for a credential, so it does not
-      # apply an API key's scope. For a user other than the owner and one of the seven
-      # actions a signed-in user always keeps, it answers `allow` whether or not IAM is
-      # enabled. Explain does not check that the principal exists, so an unknown ID is
-      # decided like a principal without grants.
+      # apply an API key's scope. While the organization has enabled IAM, explain
+      # applies the organization's guardrail, to the owner too. For a user other than
+      # the owner and one of the seven actions a signed-in user always keeps, it answers
+      # `allow` whether or not IAM is enabled. Explain does not check that the principal
+      # exists, so an unknown ID is decided like a principal without grants.
       #
       # Only the organization owner can call this endpoint. Its action is `iam.explain`.
       # Other users and service account tokens get `403`.
       #
-      # @overload explain(action:, principal_id:, principal_type:, request_options: {})
+      # @overload explain(action:, principal_id:, principal_type:, ip: nil, request_options: {})
       #
       # @param action [String] An exact action ID from the catalog. A wildcard is refused.
       #
       # @param principal_id [String] The ID of the user or service account to decide for.
       #
       # @param principal_type [Symbol, Telnyx::Models::IamExplainParams::PrincipalType] Whether the principal is a user or a service account.
+      #
+      # @param ip [String, nil] The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it
       #
       # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
       #
@@ -154,9 +165,10 @@ module Telnyx
       # A simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an
       # exact action ID. A role of another organization, a wildcard, or an unknown
       # action answers `422`. Simulate decides from the given roles only, so it applies
-      # neither an API key's scope nor the actions a signed-in user always keeps. The
-      # organization owner holds no roles, so the given roles do not change the owner's
-      # decisions.
+      # neither an API key's scope nor the actions a signed-in user always keeps. It
+      # applies the organization's guardrail whether or not IAM is enabled, to the owner
+      # too. The organization owner holds no roles, so the given roles do not change the
+      # owner's decisions.
       #
       # Only the organization owner can call this endpoint. Its action is
       # `iam.simulate`. Other users and service account tokens get `403`.
@@ -198,6 +210,7 @@ module Telnyx
         @roles = Telnyx::Resources::Iam::Roles.new(client: client)
         @service_accounts = Telnyx::Resources::Iam::ServiceAccounts.new(client: client)
         @settings = Telnyx::Resources::Iam::Settings.new(client: client)
+        @guardrail = Telnyx::Resources::Iam::Guardrail.new(client: client)
       end
     end
   end

@@ -90,7 +90,8 @@ module Telnyx
         attr_accessor :decision
 
         # Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-        # `credential_scope_denied`, or `credential_scope_not_allowed`.
+        # `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
+        # or `guardrail_not_allowed`.
         sig { returns(String) }
         attr_accessor :decision_reason
 
@@ -104,7 +105,7 @@ module Telnyx
 
         # The HTTP method of the request.
         sig { returns(String) }
-        attr_accessor :method_
+        attr_accessor :http_method
 
         # The path of the request.
         sig { returns(String) }
@@ -147,7 +148,7 @@ module Telnyx
             decision_reason: String,
             denied_role_ids: T::Array[String],
             ip_ingress: T.nilable(String),
-            method_: String,
+            http_method: String,
             path: String,
             record_type:
               Telnyx::Models::IamRetrieveAccessLogsResponse::Data::RecordType::OrSymbol,
@@ -172,14 +173,15 @@ module Telnyx
           # Whether the request was allowed or refused.
           decision:,
           # Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-          # `credential_scope_denied`, or `credential_scope_not_allowed`.
+          # `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
+          # or `guardrail_not_allowed`.
           decision_reason:,
           # The granted roles with a deny statement for the action.
           denied_role_ids:,
           # The client address Telnyx saw.
           ip_ingress:,
           # The HTTP method of the request.
-          method_:,
+          http_method:,
           # The path of the request.
           path:,
           # Identifies the type of the resource.
@@ -209,7 +211,7 @@ module Telnyx
               decision_reason: String,
               denied_role_ids: T::Array[String],
               ip_ingress: T.nilable(String),
-              method_: String,
+              http_method: String,
               path: String,
               record_type:
                 Telnyx::Models::IamRetrieveAccessLogsResponse::Data::RecordType::TaggedSymbol,

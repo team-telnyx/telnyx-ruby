@@ -102,7 +102,7 @@ module Telnyx
 
         # @!attribute bcc
         #
-        #   @return [Telnyx::Models::EmailWebhookRecipient, Symbol, Telnyx::Models::EmailEventListResponse::Payload::Bcc, nil]
+        #   @return [Telnyx::Models::EmailWebhookRecipient, Symbol, Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted, nil]
         optional :bcc, union: -> { Telnyx::Models::EmailEventListResponse::Payload::Bcc }
 
         # @!attribute cc
@@ -154,7 +154,7 @@ module Telnyx
         #
         #   @param status [Symbol, Telnyx::Models::EmailEventListResponse::Payload::Status] Stored event outcome slug, not the authoritative recipient status. Account polli
         #
-        #   @param bcc [Telnyx::Models::EmailWebhookRecipient, Symbol, Telnyx::Models::EmailEventListResponse::Payload::Bcc]
+        #   @param bcc [Telnyx::Models::EmailWebhookRecipient, Symbol, Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted]
         #
         #   @param cc [Telnyx::Models::EmailWebhookRecipient, String] Legacy message-scoped address, or an empty string when absent.
         #
@@ -214,20 +214,19 @@ module Telnyx
 
           variant -> { Telnyx::EmailWebhookRecipient }
 
-          variant const: -> { Telnyx::Models::EmailEventListResponse::Payload::Bcc::REDACTED }
+          variant enum: -> { Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted }
 
-          # @!method self.variants
-          #   @return [Array(Telnyx::Models::EmailWebhookRecipient, Symbol)]
+          module Redacted
+            extend Telnyx::Internal::Type::Enum
 
-          define_sorbet_constant!(:Variants) do
-            T.type_alias { T.any(Telnyx::EmailWebhookRecipient, Telnyx::Models::EmailEventListResponse::Payload::Bcc::TaggedSymbol) }
+            REDACTED = :redacted
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
           end
 
-          # @!group
-
-          REDACTED = :redacted
-
-          # @!endgroup
+          # @!method self.variants
+          #   @return [Array(Telnyx::Models::EmailWebhookRecipient, Symbol, Telnyx::Models::EmailEventListResponse::Payload::Bcc::Redacted)]
         end
 
         # Legacy message-scoped address, or an empty string when absent.

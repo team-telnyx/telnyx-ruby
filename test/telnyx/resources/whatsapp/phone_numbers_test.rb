@@ -16,25 +16,28 @@ class Telnyx::Test::Resources::Whatsapp::PhoneNumbersTest < Telnyx::Test::Resour
     return if row.nil?
 
     assert_pattern do
-      row => Telnyx::Whatsapp::WhatsappPhoneResponse
+      row => Telnyx::Models::Whatsapp::PhoneNumberListResponse
     end
 
     assert_pattern do
       row => {
         calling_enabled: Telnyx::Internal::Type::Boolean | nil,
-        coexistence_state: Telnyx::Whatsapp::WhatsappPhoneResponse::CoexistenceState | nil,
+        coexistence_state: Telnyx::Models::Whatsapp::PhoneNumberListResponse::CoexistenceState | nil,
         created_at: Time | nil,
         display_name: String | nil,
         enabled: Telnyx::Internal::Type::Boolean | nil,
         is_on_biz_app: Telnyx::Internal::Type::Boolean | nil,
+        messaging_limit_tier: String | nil,
+        name_status: String | nil,
         phone_number: String | nil,
         phone_number_id: String | nil,
         quality_rating: String | nil,
         record_type: String | nil,
         status: String | nil,
         sync_deadline: Time | nil,
-        sync_progress: Telnyx::Whatsapp::WhatsappPhoneResponse::SyncProgress | nil,
+        sync_progress: Telnyx::Models::Whatsapp::PhoneNumberListResponse::SyncProgress | nil,
         user_id: String | nil,
+        verified_name: String | nil,
         waba_id: String | nil
       }
     end

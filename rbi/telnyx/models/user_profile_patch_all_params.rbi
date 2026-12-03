@@ -145,13 +145,6 @@ module Telnyx
       sig { params(notify_on_invoice_payment: T::Boolean).void }
       attr_writer :notify_on_invoice_payment
 
-      # Whether the user is an NPAC user.
-      sig { returns(T.nilable(T::Boolean)) }
-      attr_reader :npac_user
-
-      sig { params(npac_user: T::Boolean).void }
-      attr_writer :npac_user
-
       # Build methods reported during onboarding.
       sig { returns(T.nilable(T::Array[String])) }
       attr_reader :onboarding_build_method
@@ -298,7 +291,6 @@ module Telnyx
           low_balance_threshold_amount: T.nilable(Float),
           notify_on_invoice_available: T::Boolean,
           notify_on_invoice_payment: T::Boolean,
-          npac_user: T::Boolean,
           onboarding_build_method: T::Array[String],
           onboarding_industries: T::Array[String],
           onboarding_monthly_budget: T::Array[String],
@@ -365,8 +357,6 @@ module Telnyx
         notify_on_invoice_available: nil,
         # Whether to notify the user when an invoice is paid.
         notify_on_invoice_payment: nil,
-        # Whether the user is an NPAC user.
-        npac_user: nil,
         # Build methods reported during onboarding.
         onboarding_build_method: nil,
         # Industries reported during onboarding.
@@ -432,7 +422,6 @@ module Telnyx
             low_balance_threshold_amount: T.nilable(Float),
             notify_on_invoice_available: T::Boolean,
             notify_on_invoice_payment: T::Boolean,
-            npac_user: T::Boolean,
             onboarding_build_method: T::Array[String],
             onboarding_industries: T::Array[String],
             onboarding_monthly_budget: T::Array[String],

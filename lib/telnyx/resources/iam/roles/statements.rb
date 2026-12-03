@@ -13,17 +13,21 @@ module Telnyx
           # `deny`, and a list of actions: exact action IDs, wildcards such as
           # `number_order.*`, or `*`. Every entry must match the catalog, and there is no
           # upper limit on the number of entries. A role can hold both an allow and a deny,
-          # such as an allow of `number.*` and a deny of `number.delete`. A change applies
-          # to new requests within five seconds.
+          # such as an allow of `number.*` and a deny of `number.delete`. A statement can
+          # also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and
+          # then applies only to requests from those addresses. A change applies to new
+          # requests within five seconds.
           #
           # Only the organization owner can call this endpoint. Its action is
           # `iam_roles.update`. Other users and service account tokens get `403`.
           #
-          # @overload create(role_id, actions:, effect: nil, request_options: {})
+          # @overload create(role_id, actions:, conditions: nil, effect: nil, request_options: {})
           #
           # @param role_id [String] The role's ID.
           #
           # @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number_order.*`,
+          #
+          # @param conditions [Telnyx::Models::Iam::Roles::IamRoleStatementConditions] Optional conditions. Without them, the statement applies to every request.
           #
           # @param effect [Symbol, Telnyx::Models::Iam::Roles::StatementCreateParams::Effect] Whether the statement allows or denies its actions.
           #
@@ -46,13 +50,14 @@ module Telnyx
           # Some parameter documentations has been truncated, see
           # {Telnyx::Models::Iam::Roles::StatementUpdateParams} for more details.
           #
-          # Replaces a statement's effect and actions. Both are required. A change applies
-          # to new requests within five seconds.
+          # Replaces a statement's effect, actions, and conditions. `effect` and `actions`
+          # are required, and leaving out `conditions` clears them. A change applies to new
+          # requests within five seconds.
           #
           # Only the organization owner can call this endpoint. Its action is
           # `iam_roles.update`. Other users and service account tokens get `403`.
           #
-          # @overload update(statement_id, role_id:, actions:, effect:, request_options: {})
+          # @overload update(statement_id, role_id:, actions:, effect:, conditions: nil, request_options: {})
           #
           # @param statement_id [String] Path param: The statement's ID.
           #
@@ -61,6 +66,8 @@ module Telnyx
           # @param actions [Array<String>] Body param: Exact action IDs from `GET /v2/iam/actions`, wildcards such as `numb
           #
           # @param effect [Symbol, Telnyx::Models::Iam::Roles::StatementUpdateParams::Effect] Body param: Whether the statement allows or denies its actions.
+          #
+          # @param conditions [Telnyx::Models::Iam::Roles::IamRoleStatementConditions] Body param: Optional conditions. Leaving them out clears the statement's conditi
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #

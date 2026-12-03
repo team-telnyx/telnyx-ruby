@@ -41,25 +41,16 @@ module Telnyx
             }
 
             type body =
-              ::Hash[Symbol, top]
-              | Telnyx::Models::AI::Memory::Namespaces::ProfileIngestParams::Body::union_member1
+              ::Hash[Symbol, top] | ::Array[top] | String | Float | bool
 
             module Body
               extend Telnyx::Internal::Type::Union
 
-              type union_member1 = ::Array[top] | String | Float | bool
-
-              module UnionMember1
-                extend Telnyx::Internal::Type::Union
-
-                def self?.variants: -> ::Array[Telnyx::Models::AI::Memory::Namespaces::ProfileIngestParams::Body::union_member1]
-
-                IngestPayloadValueArray: Telnyx::Internal::Type::Converter
-              end
-
               def self?.variants: -> ::Array[Telnyx::Models::AI::Memory::Namespaces::ProfileIngestParams::body]
 
               IngestPayloadObjectMap: Telnyx::Internal::Type::Converter
+
+              IngestPayloadListArray: Telnyx::Internal::Type::Converter
             end
           end
         end

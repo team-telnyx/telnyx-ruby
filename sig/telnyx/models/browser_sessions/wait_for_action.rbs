@@ -44,17 +44,17 @@ module Telnyx
         }
 
         type condition =
-          Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember0
-          | Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember1
-          | Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember2
-          | Telnyx::BrowserSessions::WaitForAction::Condition::UnionMember3
+          Telnyx::BrowserSessions::WaitForAction::Condition::URLPattern
+          | Telnyx::BrowserSessions::WaitForAction::Condition::Ref
+          | Telnyx::BrowserSessions::WaitForAction::Condition::Text
+          | Telnyx::BrowserSessions::WaitForAction::Condition::DomStable
 
         module Condition
           extend Telnyx::Internal::Type::Union
 
-          type union_member0 = { kind: :url_pattern, pattern: String }
+          type url_pattern = { kind: :url_pattern, pattern: String }
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
+          class URLPattern < Telnyx::Internal::Type::BaseModel
             attr_accessor kind: :url_pattern
 
             attr_accessor pattern: String
@@ -64,10 +64,9 @@ module Telnyx
             def to_hash: -> { kind: :url_pattern, pattern: String }
           end
 
-          type union_member1 =
-            { kind: :ref, observation_id: String, ref: String }
+          type ref = { kind: :ref, observation_id: String, ref: String }
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class Ref < Telnyx::Internal::Type::BaseModel
             attr_accessor kind: :ref
 
             attr_accessor observation_id: String
@@ -83,9 +82,9 @@ module Telnyx
             def to_hash: -> { kind: :ref, observation_id: String, ref: String }
           end
 
-          type union_member2 = { kind: :text, text: String }
+          type text = { kind: :text, text: String }
 
-          class UnionMember2 < Telnyx::Internal::Type::BaseModel
+          class Text < Telnyx::Internal::Type::BaseModel
             attr_accessor kind: :text
 
             attr_accessor text: String
@@ -95,9 +94,9 @@ module Telnyx
             def to_hash: -> { kind: :text, text: String }
           end
 
-          type union_member3 = { kind: :dom_stable }
+          type dom_stable = { kind: :dom_stable }
 
-          class UnionMember3 < Telnyx::Internal::Type::BaseModel
+          class DomStable < Telnyx::Internal::Type::BaseModel
             attr_accessor kind: :dom_stable
 
             def initialize: (?kind: :dom_stable) -> void

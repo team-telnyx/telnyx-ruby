@@ -1,0 +1,59 @@
+module Telnyx
+  module Models
+    module PhoneNumbers
+      type emergency_settings =
+        {
+          emergency_address_id: String,
+          emergency_enabled: bool,
+          emergency_status: Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status
+        }
+
+      class EmergencySettings < Telnyx::Internal::Type::BaseModel
+        attr_reader emergency_address_id: String?
+
+        def emergency_address_id=: (String) -> String
+
+        attr_reader emergency_enabled: bool?
+
+        def emergency_enabled=: (bool) -> bool
+
+        attr_reader emergency_status: Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status?
+
+        def emergency_status=: (
+          Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status
+        ) -> Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status
+
+        def initialize: (
+          ?emergency_address_id: String,
+          ?emergency_enabled: bool,
+          ?emergency_status: Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status
+        ) -> void
+
+        def to_hash: -> {
+          emergency_address_id: String,
+          emergency_enabled: bool,
+          emergency_status: Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status
+        }
+
+        type emergency_status =
+          :disabled
+          | :active
+          | :provisioning
+          | :deprovisioning
+          | :"provisioning-failed"
+
+        module EmergencyStatus
+          extend Telnyx::Internal::Type::Enum
+
+          DISABLED: :disabled
+          ACTIVE: :active
+          PROVISIONING: :provisioning
+          DEPROVISIONING: :deprovisioning
+          PROVISIONING_FAILED: :"provisioning-failed"
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumbers::EmergencySettings::emergency_status]
+        end
+      end
+    end
+  end
+end

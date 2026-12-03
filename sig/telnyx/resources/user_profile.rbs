@@ -25,7 +25,6 @@ module Telnyx
         ?low_balance_threshold_amount: Float?,
         ?notify_on_invoice_available: bool,
         ?notify_on_invoice_payment: bool,
-        ?npac_user: bool,
         ?onboarding_build_method: ::Array[String],
         ?onboarding_industries: ::Array[String],
         ?onboarding_monthly_budget: ::Array[String],

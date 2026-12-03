@@ -62,7 +62,7 @@ module Telnyx
         #   If present, applications with <code>friendly_name</code> exactly matching the
         #   given value will be returned. Matching is case-sensitive.
         #
-        #   @return [String, Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1, nil]
+        #   @return [String, Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::Operators, nil]
         optional :friendly_name, union: -> { Telnyx::TexmlApplicationListParams::Filter::FriendlyName }
 
         # @!attribute outbound_voice_profile_id
@@ -80,7 +80,7 @@ module Telnyx
         #   Consolidated filter parameter (deepObject style). Originally:
         #   filter[outbound_voice_profile_id], filter[friendly_name]
         #
-        #   @param friendly_name [String, Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1] If present, applications with <code>friendly_name</code> exactly matching the gi
+        #   @param friendly_name [String, Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::Operators] If present, applications with <code>friendly_name</code> exactly matching the gi
         #
         #   @param outbound_voice_profile_id [String, Telnyx::Models::TexmlApplicationListParams::Filter::OutboundVoiceProfileID::Eq] If present, only applications associated with the given outbound voice profile w
 
@@ -94,9 +94,9 @@ module Telnyx
           # If present, applications with <code>friendly_name</code> exactly matching the given value will be returned. Matching is case-sensitive.
           variant String
 
-          variant -> { Telnyx::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1 }
+          variant -> { Telnyx::TexmlApplicationListParams::Filter::FriendlyName::Operators }
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
+          class Operators < Telnyx::Internal::Type::BaseModel
             # @!attribute contains
             #   If present, applications with <code>friendly_name</code> containing the given
             #   value will be returned. Matching is not case-sensitive.
@@ -112,7 +112,7 @@ module Telnyx
 
             # @!method initialize(contains: nil, eq: nil)
             #   Some parameter documentations has been truncated, see
-            #   {Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1}
+            #   {Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::Operators}
             #   for more details.
             #
             #   @param contains [String] If present, applications with <code>friendly_name</code> containing the given va
@@ -121,7 +121,7 @@ module Telnyx
           end
 
           # @!method self.variants
-          #   @return [Array(String, Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::UnionMember1)]
+          #   @return [Array(String, Telnyx::Models::TexmlApplicationListParams::Filter::FriendlyName::Operators)]
         end
 
         # If present, only applications associated with the given outbound voice profile

@@ -10,7 +10,6 @@ module Telnyx
           language: String?,
           language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?,
           similarity_boost: Float,
-          speed: Float,
           style: Float,
           temperature: Float,
           tool_call_audio: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::tool_call_audio?,
@@ -43,10 +42,6 @@ module Telnyx
 
         def similarity_boost=: (Float) -> Float
 
-        attr_reader speed: Float?
-
-        def speed=: (Float) -> Float
-
         attr_reader style: Float?
 
         def style=: (Float) -> Float
@@ -73,7 +68,6 @@ module Telnyx
           ?language: String?,
           ?language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?,
           ?similarity_boost: Float,
-          ?speed: Float,
           ?style: Float,
           ?temperature: Float,
           ?tool_call_audio: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::tool_call_audio?,
@@ -89,7 +83,6 @@ module Telnyx
           language: String?,
           language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?,
           similarity_boost: Float,
-          speed: Float,
           style: Float,
           temperature: Float,
           tool_call_audio: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::tool_call_audio?,
@@ -98,38 +91,38 @@ module Telnyx
         }
 
         type background_audio =
-          Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0
-          | Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1
-          | Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2
+          Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia
+          | Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL
+          | Telnyx::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName
 
         module BackgroundAudio
           extend Telnyx::Internal::Type::Union
 
-          type union_member0 =
+          type predefined_media =
             {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::type_,
-              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::value,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::type_,
+              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::value,
               volume: Float
             }
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
-            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::type_
+          class PredefinedMedia < Telnyx::Internal::Type::BaseModel
+            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::type_
 
-            attr_accessor value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::value
+            attr_accessor value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::value
 
             attr_reader volume: Float?
 
             def volume=: (Float) -> Float
 
             def initialize: (
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::type_,
-              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::value,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::type_,
+              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::value,
               ?volume: Float
             ) -> void
 
             def to_hash: -> {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::type_,
-              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::value,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::type_,
+              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::value,
               volume: Float
             }
 
@@ -140,7 +133,7 @@ module Telnyx
 
               PREDEFINED_MEDIA: :predefined_media
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::type_]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::type_]
             end
 
             type value = :silence | :office
@@ -151,28 +144,28 @@ module Telnyx
               SILENCE: :silence
               OFFICE: :office
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember0::value]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::PredefinedMedia::value]
             end
           end
 
-          type union_member1 =
+          type media_url =
             {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::type_,
               value: String
             }
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
-            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::type_
+          class MediaURL < Telnyx::Internal::Type::BaseModel
+            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::type_
 
             attr_accessor value: String
 
             def initialize: (
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::type_,
               value: String
             ) -> void
 
             def to_hash: -> {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::type_,
               value: String
             }
 
@@ -183,28 +176,28 @@ module Telnyx
 
               MEDIA_URL: :media_url
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember1::type_]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaURL::type_]
             end
           end
 
-          type union_member2 =
+          type media_name =
             {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::type_,
               value: String
             }
 
-          class UnionMember2 < Telnyx::Internal::Type::BaseModel
-            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::type_
+          class MediaName < Telnyx::Internal::Type::BaseModel
+            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::type_
 
             attr_accessor value: String
 
             def initialize: (
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::type_,
               value: String
             ) -> void
 
             def to_hash: -> {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::type_,
               value: String
             }
 
@@ -215,7 +208,7 @@ module Telnyx
 
               MEDIA_NAME: :media_name
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::UnionMember2::type_]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::BackgroundAudio::MediaName::type_]
             end
           end
 
@@ -314,37 +307,37 @@ module Telnyx
         end
 
         type tool_call_audio =
-          Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0
-          | Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1
+          Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia
+          | Telnyx::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL
 
         module ToolCallAudio
           extend Telnyx::Internal::Type::Union
 
-          type union_member0 =
+          type predefined_media =
             {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::type_,
-              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::value,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::type_,
+              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::value,
               volume: Float
             }
 
-          class UnionMember0 < Telnyx::Internal::Type::BaseModel
-            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::type_
+          class PredefinedMedia < Telnyx::Internal::Type::BaseModel
+            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::type_
 
-            attr_accessor value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::value
+            attr_accessor value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::value
 
             attr_reader volume: Float?
 
             def volume=: (Float) -> Float
 
             def initialize: (
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::type_,
-              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::value,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::type_,
+              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::value,
               ?volume: Float
             ) -> void
 
             def to_hash: -> {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::type_,
-              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::value,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::type_,
+              value: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::value,
               volume: Float
             }
 
@@ -355,7 +348,7 @@ module Telnyx
 
               PREDEFINED_MEDIA: :predefined_media
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::type_]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::type_]
             end
 
             type value = :typing
@@ -365,28 +358,28 @@ module Telnyx
 
               TYPING: :typing
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember0::value]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::PredefinedMedia::value]
             end
           end
 
-          type union_member1 =
+          type media_url =
             {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::type_,
               value: String
             }
 
-          class UnionMember1 < Telnyx::Internal::Type::BaseModel
-            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::type_
+          class MediaURL < Telnyx::Internal::Type::BaseModel
+            attr_accessor type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::type_
 
             attr_accessor value: String
 
             def initialize: (
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::type_,
               value: String
             ) -> void
 
             def to_hash: -> {
-              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::type_,
+              type: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::type_,
               value: String
             }
 
@@ -397,7 +390,7 @@ module Telnyx
 
               MEDIA_URL: :media_url
 
-              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::UnionMember1::type_]
+              def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::ToolCallAudio::MediaURL::type_]
             end
           end
 

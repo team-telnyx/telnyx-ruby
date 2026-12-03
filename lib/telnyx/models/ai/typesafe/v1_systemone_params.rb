@@ -100,7 +100,7 @@ module Telnyx
 
                 variant String
 
-                variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Choice::Instructions::UnionMember1Map }
+                variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Choice::Instructions::ContentObjectMap }
 
                 variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Choice::Instructions::UnionMember2Array }
 
@@ -108,7 +108,7 @@ module Telnyx
                 #   @return [Array(String, Hash{Symbol=>Object}, Array<Object>)]
 
                 # @type [Telnyx::Internal::Type::Converter]
-                UnionMember1Map = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+                ContentObjectMap = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
 
                 # @type [Telnyx::Internal::Type::Converter]
                 UnionMember2Array = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
@@ -157,7 +157,7 @@ module Telnyx
 
                 variant String
 
-                variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Noul::Instructions::UnionMember1Map }
+                variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Noul::Instructions::ContentObjectMap }
 
                 variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Noul::Instructions::UnionMember2Array }
 
@@ -165,7 +165,7 @@ module Telnyx
                 #   @return [Array(String, Hash{Symbol=>Object}, Array<Object>)]
 
                 # @type [Telnyx::Internal::Type::Converter]
-                UnionMember1Map = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+                ContentObjectMap = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
 
                 # @type [Telnyx::Internal::Type::Converter]
                 UnionMember2Array = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
@@ -237,7 +237,7 @@ module Telnyx
 
                 variant String
 
-                variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Score::Instructions::UnionMember1Map }
+                variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Score::Instructions::ContentObjectMap }
 
                 variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::Question::Score::Instructions::UnionMember2Array }
 
@@ -245,7 +245,7 @@ module Telnyx
                 #   @return [Array(String, Hash{Symbol=>Object}, Array<Object>)]
 
                 # @type [Telnyx::Internal::Type::Converter]
-                UnionMember1Map = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+                ContentObjectMap = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
 
                 # @type [Telnyx::Internal::Type::Converter]
                 UnionMember2Array = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
@@ -262,7 +262,7 @@ module Telnyx
 
             variant String
 
-            variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::State::UnionMember1Map }
+            variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::State::ContentObjectMap }
 
             variant -> { Telnyx::Models::AI::Typesafe::V1SystemoneParams::State::UnionMember2Array }
 
@@ -270,7 +270,7 @@ module Telnyx
             #   @return [Array(String, Hash{Symbol=>Object}, Array<Object>)]
 
             # @type [Telnyx::Internal::Type::Converter]
-            UnionMember1Map = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+            ContentObjectMap = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
 
             # @type [Telnyx::Internal::Type::Converter]
             UnionMember2Array = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]

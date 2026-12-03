@@ -1,0 +1,110 @@
+# frozen_string_literal: true
+
+module Telnyx
+  module Models
+    module Calls
+      class DeepgramNova3MedicalConfig < Telnyx::Internal::Type::BaseModel
+        # @!attribute transcription_engine
+        #
+        #   @return [Symbol, Telnyx::Models::Calls::DeepgramNova3MedicalConfig::TranscriptionEngine]
+        required :transcription_engine,
+                 enum: -> { Telnyx::Calls::DeepgramNova3MedicalConfig::TranscriptionEngine }
+
+        # @!attribute transcription_model
+        #
+        #   @return [Symbol, Telnyx::Models::Calls::DeepgramNova3MedicalConfig::TranscriptionModel]
+        required :transcription_model, enum: -> { Telnyx::Calls::DeepgramNova3MedicalConfig::TranscriptionModel }
+
+        # @!attribute interim_results
+        #   Whether to send also interim results. If set to false, only final results will
+        #   be sent.
+        #
+        #   @return [Boolean, nil]
+        optional :interim_results, Telnyx::Internal::Type::Boolean
+
+        # @!attribute keyterms
+        #   Keyterm prompting. Up to 100 domain-specific terms or brand names to bias
+        #   recognition toward. Supported on Nova-3 and Flux models (`deepgram/nova-3`,
+        #   `deepgram/nova-3-medical`, `deepgram/flux`, `deepgram/flux-multi`); use `hints`
+        #   on Nova-2.
+        #
+        #   @return [Array<String>, nil]
+        optional :keyterms, Telnyx::Internal::Type::ArrayOf[String]
+
+        # @!attribute keywords_boosting
+        #   Keywords and their respective intensifiers (boosting values) to improve
+        #   transcription accuracy for specific words or phrases. The intensifier should be
+        #   a numeric value. Example: `{"snuffleupagus": 5, "systrom": 2, "krieger": 1}`.
+        #
+        #   @return [Hash{Symbol=>Float}, nil]
+        optional :keywords_boosting, Telnyx::Internal::Type::HashOf[Float]
+
+        # @!attribute language
+        #   Language to transcribe. Deepgram's medical and phonecall models support English
+        #   only.
+        #
+        #   @return [Symbol, Telnyx::Models::Calls::DeepgramEnglishTranscriptionLanguage, nil]
+        optional :language, enum: -> { Telnyx::Calls::DeepgramEnglishTranscriptionLanguage }
+
+        # @!attribute smart_format
+        #   Enable Deepgram's smart formatting (capitalization, punctuation, and digit
+        #   normalization). Note: Telnyx defaults this to `true`, overriding Deepgram's
+        #   underlying default of `false` — omit the field to get a smart-formatted
+        #   transcript, or set it to `false` to receive the raw lowercase transcript without
+        #   punctuation.
+        #
+        #   @return [Boolean, nil]
+        optional :smart_format, Telnyx::Internal::Type::Boolean
+
+        # @!attribute utterance_end_ms
+        #   Number of milliseconds of silence to consider an utterance ended. Ranges from 0
+        #   to 5000 ms.
+        #
+        #   @return [Integer, nil]
+        optional :utterance_end_ms, Integer
+
+        # @!method initialize(transcription_engine:, transcription_model:, interim_results: nil, keyterms: nil, keywords_boosting: nil, language: nil, smart_format: nil, utterance_end_ms: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::Calls::DeepgramNova3MedicalConfig} for more details.
+        #
+        #   Deepgram Nova-3 medical model, tuned for medical vocabulary. English only.
+        #
+        #   @param transcription_engine [Symbol, Telnyx::Models::Calls::DeepgramNova3MedicalConfig::TranscriptionEngine]
+        #
+        #   @param transcription_model [Symbol, Telnyx::Models::Calls::DeepgramNova3MedicalConfig::TranscriptionModel]
+        #
+        #   @param interim_results [Boolean] Whether to send also interim results. If set to false, only final results will b
+        #
+        #   @param keyterms [Array<String>] Keyterm prompting. Up to 100 domain-specific terms or brand names to bias recogn
+        #
+        #   @param keywords_boosting [Hash{Symbol=>Float}] Keywords and their respective intensifiers (boosting values) to improve transcri
+        #
+        #   @param language [Symbol, Telnyx::Models::Calls::DeepgramEnglishTranscriptionLanguage] Language to transcribe. Deepgram's medical and phonecall models support English
+        #
+        #   @param smart_format [Boolean] Enable Deepgram's smart formatting (capitalization, punctuation, and digit norma
+        #
+        #   @param utterance_end_ms [Integer] Number of milliseconds of silence to consider an utterance ended. Ranges from 0
+
+        # @see Telnyx::Models::Calls::DeepgramNova3MedicalConfig#transcription_engine
+        module TranscriptionEngine
+          extend Telnyx::Internal::Type::Enum
+
+          DEEPGRAM = :Deepgram
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # @see Telnyx::Models::Calls::DeepgramNova3MedicalConfig#transcription_model
+        module TranscriptionModel
+          extend Telnyx::Internal::Type::Enum
+
+          DEEPGRAM_NOVA_3_MEDICAL = :"deepgram/nova-3-medical"
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+      end
+    end
+  end
+end

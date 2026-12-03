@@ -60,31 +60,22 @@ module Telnyx
 
               variant -> { Telnyx::Models::AI::Memory::Namespaces::ProfileIngestParams::Body::IngestPayloadObjectMap }
 
-              variant union: -> { Telnyx::AI::Memory::Namespaces::ProfileIngestParams::Body::UnionMember1 }
+              variant -> { Telnyx::Models::AI::Memory::Namespaces::ProfileIngestParams::Body::IngestPayloadListArray }
 
-              module UnionMember1
-                extend Telnyx::Internal::Type::Union
+              variant String
 
-                variant -> { Telnyx::Models::AI::Memory::Namespaces::ProfileIngestParams::Body::UnionMember1::IngestPayloadValueArray }
+              variant Float
 
-                variant String
-
-                variant Float
-
-                variant Telnyx::Internal::Type::Boolean
-
-                # @!method self.variants
-                #   @return [Array(Array<Object>, String, Float, Boolean)]
-
-                # @type [Telnyx::Internal::Type::Converter]
-                IngestPayloadValueArray = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
-              end
+              variant Telnyx::Internal::Type::Boolean
 
               # @!method self.variants
               #   @return [Array(Hash{Symbol=>Object}, Array<Object>, String, Float, Boolean)]
 
               # @type [Telnyx::Internal::Type::Converter]
               IngestPayloadObjectMap = Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+
+              # @type [Telnyx::Internal::Type::Converter]
+              IngestPayloadListArray = Telnyx::Internal::Type::ArrayOf[Telnyx::Internal::Type::Unknown]
             end
           end
         end

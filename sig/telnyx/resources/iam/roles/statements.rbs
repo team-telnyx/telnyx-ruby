@@ -6,6 +6,7 @@ module Telnyx
           def create: (
             String role_id,
             actions: ::Array[String],
+            ?conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             ?effect: Telnyx::Models::Iam::Roles::StatementCreateParams::effect,
             ?request_options: Telnyx::request_opts
           ) -> Telnyx::Iam::Roles::IamRoleStatementResponse
@@ -15,6 +16,7 @@ module Telnyx
             role_id: String,
             actions: ::Array[String],
             effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect,
+            ?conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             ?request_options: Telnyx::request_opts
           ) -> Telnyx::Iam::Roles::IamRoleStatementResponse
 

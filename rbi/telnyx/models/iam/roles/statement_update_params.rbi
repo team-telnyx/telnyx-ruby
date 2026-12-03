@@ -34,6 +34,19 @@ module Telnyx
           end
           attr_accessor :effect
 
+          # Optional conditions. Leaving them out clears the statement's conditions.
+          sig do
+            returns(T.nilable(Telnyx::Iam::Roles::IamRoleStatementConditions))
+          end
+          attr_reader :conditions
+
+          sig do
+            params(
+              conditions: Telnyx::Iam::Roles::IamRoleStatementConditions::OrHash
+            ).void
+          end
+          attr_writer :conditions
+
           sig do
             params(
               role_id: String,
@@ -41,6 +54,8 @@ module Telnyx
               actions: T::Array[String],
               effect:
                 Telnyx::Iam::Roles::StatementUpdateParams::Effect::OrSymbol,
+              conditions:
+                Telnyx::Iam::Roles::IamRoleStatementConditions::OrHash,
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(T.attached_class)
           end
@@ -53,6 +68,8 @@ module Telnyx
             actions:,
             # Whether the statement allows or denies its actions.
             effect:,
+            # Optional conditions. Leaving them out clears the statement's conditions.
+            conditions: nil,
             request_options: {}
           )
           end
@@ -65,6 +82,7 @@ module Telnyx
                 actions: T::Array[String],
                 effect:
                   Telnyx::Iam::Roles::StatementUpdateParams::Effect::OrSymbol,
+                conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
                 request_options: Telnyx::RequestOptions
               }
             )

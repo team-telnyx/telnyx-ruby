@@ -7,7 +7,8 @@ module Telnyx
             role_id: String,
             statement_id: String,
             actions: ::Array[String],
-            effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect
+            effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect,
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions
           }
           & Telnyx::Internal::Type::request_parameters
 
@@ -23,11 +24,18 @@ module Telnyx
 
           attr_accessor effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect
 
+          attr_reader conditions: Telnyx::Iam::Roles::IamRoleStatementConditions?
+
+          def conditions=: (
+            Telnyx::Iam::Roles::IamRoleStatementConditions
+          ) -> Telnyx::Iam::Roles::IamRoleStatementConditions
+
           def initialize: (
             role_id: String,
             statement_id: String,
             actions: ::Array[String],
             effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect,
+            ?conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             ?request_options: Telnyx::request_opts
           ) -> void
 
@@ -36,6 +44,7 @@ module Telnyx
             statement_id: String,
             actions: ::Array[String],
             effect: Telnyx::Models::Iam::Roles::StatementUpdateParams::effect,
+            conditions: Telnyx::Iam::Roles::IamRoleStatementConditions,
             request_options: Telnyx::RequestOptions
           }
 

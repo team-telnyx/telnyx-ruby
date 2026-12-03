@@ -8,28 +8,31 @@ module Telnyx
       module ReadinessProbe
         extend Telnyx::Internal::Type::Union
 
-        type tcp_port_probe = { tcp_port: Integer, exec_: nil }
+        type tcp_port_probe = { tcp_port: Integer, exec_command: nil }
 
         class TcpPortProbe < Telnyx::Internal::Type::BaseModel
           attr_accessor tcp_port: Integer
 
-          attr_accessor exec_: nil
+          attr_accessor exec_command: nil
 
-          def initialize: (tcp_port: Integer, ?exec_: nil) -> void
+          def initialize: (tcp_port: Integer, ?exec_command: nil) -> void
 
-          def to_hash: -> { tcp_port: Integer, exec_: nil }
+          def to_hash: -> { tcp_port: Integer, exec_command: nil }
         end
 
-        type exec_probe = { exec_: ::Array[String], tcp_port: nil }
+        type exec_probe = { exec_command: ::Array[String], tcp_port: nil }
 
         class ExecProbe < Telnyx::Internal::Type::BaseModel
-          attr_accessor exec_: ::Array[String]
+          attr_accessor exec_command: ::Array[String]
 
           attr_accessor tcp_port: nil
 
-          def initialize: (exec_: ::Array[String], ?tcp_port: nil) -> void
+          def initialize: (
+            exec_command: ::Array[String],
+            ?tcp_port: nil
+          ) -> void
 
-          def to_hash: -> { exec_: ::Array[String], tcp_port: nil }
+          def to_hash: -> { exec_command: ::Array[String], tcp_port: nil }
         end
 
         def self?.variants: -> ::Array[Telnyx::Models::AI::readiness_probe]

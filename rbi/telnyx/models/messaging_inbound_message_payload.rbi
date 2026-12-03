@@ -1766,17 +1766,17 @@ module Telnyx
           T.type_alias do
             T.any(
               T::Array[
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList
               ],
               String
             )
           end
 
-        class UnionMember0 < Telnyx::Internal::Type::BaseModel
+        class RecipientList < Telnyx::Internal::Type::BaseModel
           OrHash =
             T.type_alias do
               T.any(
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0,
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList,
                 Telnyx::Internal::AnyHash
               )
             end
@@ -1806,7 +1806,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
             )
           end
@@ -1815,7 +1815,7 @@ module Telnyx
           sig do
             params(
               line_type:
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::OrSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::OrSymbol
             ).void
           end
           attr_writer :line_type
@@ -1830,7 +1830,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             )
           end
@@ -1839,7 +1839,7 @@ module Telnyx
           sig do
             params(
               status:
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::OrSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::OrSymbol
             ).void
           end
           attr_writer :status
@@ -1850,10 +1850,10 @@ module Telnyx
               agent_name: String,
               carrier: String,
               line_type:
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::OrSymbol,
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::OrSymbol,
               phone_number: String,
               status:
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::OrSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::OrSymbol
             ).returns(T.attached_class)
           end
           def self.new(
@@ -1878,10 +1878,10 @@ module Telnyx
                 agent_name: String,
                 carrier: String,
                 line_type:
-                  Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol,
+                  Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol,
                 phone_number: String,
                 status:
-                  Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                  Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               }
             )
           end
@@ -1896,7 +1896,7 @@ module Telnyx
               T.type_alias do
                 T.all(
                   Symbol,
-                  Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType
+                  Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -1904,38 +1904,38 @@ module Telnyx
             WIRELINE =
               T.let(
                 :Wireline,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
             WIRELESS =
               T.let(
                 :Wireless,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
             VO_WI_FI =
               T.let(
                 :VoWiFi,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
             VO_IP =
               T.let(
                 :VoIP,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
             PRE_PAID_WIRELESS =
               T.let(
                 :"Pre-Paid Wireless",
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
             EMPTY =
               T.let(
                 :"",
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  Telnyx::MessagingInboundMessagePayload::To::UnionMember0::LineType::TaggedSymbol
+                  Telnyx::MessagingInboundMessagePayload::To::RecipientList::LineType::TaggedSymbol
                 ]
               )
             end
@@ -1950,7 +1950,7 @@ module Telnyx
               T.type_alias do
                 T.all(
                   Symbol,
-                  Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status
+                  Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status
                 )
               end
             OrSymbol = T.type_alias { T.any(Symbol, String) }
@@ -1958,48 +1958,48 @@ module Telnyx
             QUEUED =
               T.let(
                 :queued,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             SENDING =
               T.let(
                 :sending,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             SENT =
               T.let(
                 :sent,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             DELIVERED =
               T.let(
                 :delivered,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             SENDING_FAILED =
               T.let(
                 :sending_failed,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             DELIVERY_FAILED =
               T.let(
                 :delivery_failed,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             DELIVERY_UNCONFIRMED =
               T.let(
                 :delivery_unconfirmed,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
             WEBHOOK_DELIVERED =
               T.let(
                 :webhook_delivered,
-                Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
               )
 
             sig do
               override.returns(
                 T::Array[
-                  Telnyx::MessagingInboundMessagePayload::To::UnionMember0::Status::TaggedSymbol
+                  Telnyx::MessagingInboundMessagePayload::To::RecipientList::Status::TaggedSymbol
                 ]
               )
             end
@@ -2016,10 +2016,10 @@ module Telnyx
         def self.variants
         end
 
-        UnionMember0Array =
+        RecipientListArray =
           T.let(
             Telnyx::Internal::Type::ArrayOf[
-              Telnyx::MessagingInboundMessagePayload::To::UnionMember0
+              Telnyx::MessagingInboundMessagePayload::To::RecipientList
             ],
             Telnyx::Internal::Type::Converter
           )

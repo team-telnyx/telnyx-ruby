@@ -33,7 +33,7 @@ module Telnyx
       #
       # This API may change if user account settings require changes
       #
-      # @overload patch_all(address_1: nil, address_2: nil, business_name: nil, city: nil, company_size: nil, country: nil, data_locality: nil, default_managed_account_allow_custom_pricing: nil, default_managed_account_inherit_emergency_terms_of_service: nil, default_managed_account_rollup_billing: nil, default_notify_manager_account: nil, default_numbers_external_pin: nil, first_name: nil, got_free_number_at_signup: nil, last_name: nil, low_balance_notification_frequency: nil, low_balance_threshold_amount: nil, notify_on_invoice_available: nil, notify_on_invoice_payment: nil, npac_user: nil, onboarding_build_method: nil, onboarding_industries: nil, onboarding_monthly_budget: nil, onboarding_product_interest: nil, onboarding_project_types: nil, onboarding_reasons_for_consideration: nil, onboarding_referrer: nil, onboarding_use_cases_other: nil, phone_number: nil, port_out_pin_validation: nil, primary_use_case: nil, role: nil, state: nil, ui_theme: nil, use_cases: nil, user_subscription_opt_in: nil, zip: nil, request_options: {})
+      # @overload patch_all(address_1: nil, address_2: nil, business_name: nil, city: nil, company_size: nil, country: nil, data_locality: nil, default_managed_account_allow_custom_pricing: nil, default_managed_account_inherit_emergency_terms_of_service: nil, default_managed_account_rollup_billing: nil, default_notify_manager_account: nil, default_numbers_external_pin: nil, first_name: nil, got_free_number_at_signup: nil, last_name: nil, low_balance_notification_frequency: nil, low_balance_threshold_amount: nil, notify_on_invoice_available: nil, notify_on_invoice_payment: nil, onboarding_build_method: nil, onboarding_industries: nil, onboarding_monthly_budget: nil, onboarding_product_interest: nil, onboarding_project_types: nil, onboarding_reasons_for_consideration: nil, onboarding_referrer: nil, onboarding_use_cases_other: nil, phone_number: nil, port_out_pin_validation: nil, primary_use_case: nil, role: nil, state: nil, ui_theme: nil, use_cases: nil, user_subscription_opt_in: nil, zip: nil, request_options: {})
       #
       # @param address_1 [String, nil] First line of the profile address.
       #
@@ -72,8 +72,6 @@ module Telnyx
       # @param notify_on_invoice_available [Boolean] Whether to notify the user when an invoice is available.
       #
       # @param notify_on_invoice_payment [Boolean] Whether to notify the user when an invoice is paid.
-      #
-      # @param npac_user [Boolean] Whether the user is an NPAC user.
       #
       # @param onboarding_build_method [Array<String>] Build methods reported during onboarding.
       #
