@@ -270,26 +270,4 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
       response => nil
     end
   end
-
-  def test_retrieve_status_history_required_params
-    skip("Mock server tests are disabled")
-
-    response =
-      @telnyx.messaging_tollfree.verification.requests.retrieve_status_history(
-        "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        page_number: 1,
-        page_size: 1
-      )
-
-    assert_pattern do
-      response => Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse
-    end
-
-    assert_pattern do
-      response => {
-        records: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse::Record]),
-        total_records: Integer
-      }
-    end
-  end
 end

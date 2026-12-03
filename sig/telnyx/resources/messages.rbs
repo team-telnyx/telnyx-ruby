@@ -18,22 +18,6 @@ module Telnyx
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Models::MessageRetrieveGroupMessagesResponse
 
-      def schedule: (
-        to: String,
-        ?auto_detect: bool,
-        ?from: String,
-        ?media_urls: ::Array[String],
-        ?messaging_profile_id: String,
-        ?send_at: Time,
-        ?subject: String,
-        ?text: String,
-        ?type: Telnyx::Models::MessageScheduleParams::type_,
-        ?use_profile_webhooks: bool,
-        ?webhook_failover_url: String,
-        ?webhook_url: String,
-        ?request_options: Telnyx::request_opts
-      ) -> Telnyx::Models::MessageScheduleResponse
-
       def send_: (
         to: String,
         ?auto_detect: bool,

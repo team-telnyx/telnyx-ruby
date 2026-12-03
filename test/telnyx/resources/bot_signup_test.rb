@@ -26,21 +26,4 @@ class Telnyx::Test::Resources::BotSignupTest < Telnyx::Test::ResourceTest
       }
     end
   end
-
-  def test_resend_magic_link_required_params
-    skip("Mock server tests are disabled")
-
-    response = @telnyx.bot_signup.resend_magic_link(email: "agent-owner@example.com")
-
-    assert_pattern do
-      response => Telnyx::SuccessResponse
-    end
-
-    assert_pattern do
-      response => {
-        message: String,
-        success: Telnyx::Internal::Type::Boolean
-      }
-    end
-  end
 end

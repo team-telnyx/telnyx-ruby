@@ -96,11 +96,6 @@ module Telnyx
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Messaging10dlc::BrandSMSOtpStatus
 
-        def resend_2fa_email: (
-          String brand_id,
-          ?request_options: Telnyx::request_opts
-        ) -> nil
-
         def retrieve_sms_otp_status: (
           String brand_id,
           ?request_options: Telnyx::request_opts

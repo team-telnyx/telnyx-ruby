@@ -322,22 +322,6 @@ module Telnyx
         )
         end
 
-        # Requests a new two-factor authentication email for the specified 10DLC brand.
-        # Complete verification through the link delivered to the brand contact before
-        # continuing registration.
-        sig do
-          params(
-            brand_id: String,
-            request_options: Telnyx::RequestOptions::OrHash
-          ).void
-        end
-        def resend_2fa_email(
-          # Unique identifier of the brand.
-          brand_id,
-          request_options: {}
-        )
-        end
-
         # Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand
         # verification using the Brand ID.
         #

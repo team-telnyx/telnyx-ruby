@@ -318,28 +318,6 @@ module Telnyx
           )
         end
 
-        # Requests a new two-factor authentication email for the specified 10DLC brand.
-        # Complete verification through the link delivered to the brand contact before
-        # continuing registration.
-        #
-        # @overload resend_2fa_email(brand_id, request_options: {})
-        #
-        # @param brand_id [String] Unique identifier of the brand.
-        #
-        # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-        #
-        # @return [nil]
-        #
-        # @see Telnyx::Models::Messaging10dlc::BrandResend2faEmailParams
-        def resend_2fa_email(brand_id, params = {})
-          @client.request(
-            method: :post,
-            path: ["10dlc/brand/%1$s/2faEmail", brand_id],
-            model: NilClass,
-            options: params[:request_options]
-          )
-        end
-
         # Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand
         # verification using the Brand ID.
         #

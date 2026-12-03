@@ -187,8 +187,6 @@ module Telnyx
 
   BotSignupCreateParams = Telnyx::Models::BotSignupCreateParams
 
-  BotSignupResendMagicLinkParams = Telnyx::Models::BotSignupResendMagicLinkParams
-
   BpoAuthorizationInput = Telnyx::Models::BpoAuthorizationInput
 
   BrandedCallingPaginationMeta = Telnyx::Models::BrandedCallingPaginationMeta
@@ -794,8 +792,6 @@ module Telnyx
 
   EmailDomainRetrieveParams = Telnyx::Models::EmailDomainRetrieveParams
 
-  EmailDomainRotateDkimParams = Telnyx::Models::EmailDomainRotateDkimParams
-
   EmailDomains = Telnyx::Models::EmailDomains
 
   EmailDomainStatus = Telnyx::Models::EmailDomainStatus
@@ -1016,8 +1012,6 @@ module Telnyx
 
   GlobalIPAssignmentDeleteParams = Telnyx::Models::GlobalIPAssignmentDeleteParams
 
-  GlobalIPAssignmentHealthRetrieveParams = Telnyx::Models::GlobalIPAssignmentHealthRetrieveParams
-
   GlobalIPAssignmentListParams = Telnyx::Models::GlobalIPAssignmentListParams
 
   GlobalIPAssignmentRetrieveParams = Telnyx::Models::GlobalIPAssignmentRetrieveParams
@@ -1049,8 +1043,6 @@ module Telnyx
   GlobalIPProtocolListParams = Telnyx::Models::GlobalIPProtocolListParams
 
   GlobalIPRetrieveParams = Telnyx::Models::GlobalIPRetrieveParams
-
-  GlobalIPUsageRetrieveParams = Telnyx::Models::GlobalIPUsageRetrieveParams
 
   GroupListMeta = Telnyx::Models::GroupListMeta
 
@@ -1243,8 +1235,6 @@ module Telnyx
   MessageRetrieveParams = Telnyx::Models::MessageRetrieveParams
 
   Messages = Telnyx::Models::Messages
-
-  MessageScheduleParams = Telnyx::Models::MessageScheduleParams
 
   MessageSendGroupMmsParams = Telnyx::Models::MessageSendGroupMmsParams
 
@@ -1447,8 +1437,6 @@ module Telnyx
   NotificationChannelListParams = Telnyx::Models::NotificationChannelListParams
 
   NotificationChannelRetrieveParams = Telnyx::Models::NotificationChannelRetrieveParams
-
-  NotificationChannelUpdateParams = Telnyx::Models::NotificationChannelUpdateParams
 
   NotificationEventConditionListParams = Telnyx::Models::NotificationEventConditionListParams
 
@@ -1862,10 +1850,6 @@ module Telnyx
 
   ReplacedLinkClickWebhookEvent = Telnyx::Models::ReplacedLinkClickWebhookEvent
 
-  ReportListMdrsParams = Telnyx::Models::ReportListMdrsParams
-
-  ReportListWdrsParams = Telnyx::Models::ReportListWdrsParams
-
   Reports = Telnyx::Models::Reports
 
   Reputation = Telnyx::Models::Reputation
@@ -2041,8 +2025,6 @@ module Telnyx
   SiprecConnectorResponse = Telnyx::Models::SiprecConnectorResponse
 
   SiprecConnectorRetrieveParams = Telnyx::Models::SiprecConnectorRetrieveParams
-
-  SiprecConnectorUpdateParams = Telnyx::Models::SiprecConnectorUpdateParams
 
   SipRegistrationStatusListParams = Telnyx::Models::SipRegistrationStatusListParams
 

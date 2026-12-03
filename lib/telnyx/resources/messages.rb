@@ -72,58 +72,6 @@ module Telnyx
       end
 
       # Some parameter documentations has been truncated, see
-      # {Telnyx::Models::MessageScheduleParams} for more details.
-      #
-      # Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or
-      # Number Pool.
-      #
-      # This endpoint allows you to schedule a message with any messaging resource.
-      # Current messaging resources include: long-code, short-code, number-pool, and
-      # alphanumeric-sender-id.
-      #
-      # @overload schedule(to:, auto_detect: nil, from: nil, media_urls: nil, messaging_profile_id: nil, send_at: nil, subject: nil, text: nil, type: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
-      #
-      # @param to [String] Receiving address (+E.164 formatted phone number or short code).
-      #
-      # @param auto_detect [Boolean] When `true`, rejects the request with error `40328` if `text` is longer than 765
-      #
-      # @param from [String] Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
-      #
-      # @param media_urls [Array<String>] A list of media URLs. The total media size must be less than 1 MB.
-      #
-      # @param messaging_profile_id [String] Unique identifier for a messaging profile.
-      #
-      # @param send_at [Time] ISO 8601 formatted date indicating when to send the message - accurate up till a
-      #
-      # @param subject [String] Subject of multimedia message
-      #
-      # @param text [String] Message body (i.e., content) as a non-empty string.
-      #
-      # @param type [Symbol, Telnyx::Models::MessageScheduleParams::Type] The protocol for sending the message, either SMS or MMS.
-      #
-      # @param use_profile_webhooks [Boolean] If the profile this number is associated with has webhooks, use them for deliver
-      #
-      # @param webhook_failover_url [String] The failover URL where webhooks related to this message will be sent if sending
-      #
-      # @param webhook_url [String] The URL where webhooks related to this message will be sent.
-      #
-      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-      #
-      # @return [Telnyx::Models::MessageScheduleResponse]
-      #
-      # @see Telnyx::Models::MessageScheduleParams
-      def schedule(params)
-        parsed, options = Telnyx::MessageScheduleParams.dump_request(params)
-        @client.request(
-          method: :post,
-          path: "messages/schedule",
-          body: parsed,
-          model: Telnyx::Models::MessageScheduleResponse,
-          options: options
-        )
-      end
-
-      # Some parameter documentations has been truncated, see
       # {Telnyx::Models::MessageSendParams} for more details.
       #
       # Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number

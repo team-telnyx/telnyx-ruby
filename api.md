@@ -574,7 +574,6 @@ Methods:
 - <code title="get /ai/memory/namespaces/{namespace}/profiles">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">list</a>(\*\*params)</code>
 - <code title="delete /ai/memory/namespaces/{namespace}/profiles/{profile_id}">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">delete</a>(\*\*params)</code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/ingest">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">ingest</a>(\*\*params)</code>
-- <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/summary/preview">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">preview</a>(\*\*params)</code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/recall">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">recall</a>(\*\*params)</code>
 - <code title="post /ai/memory/namespaces/{namespace}/profiles/{profile_id}/remember">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">remember</a>(\*\*params)</code>
 - <code title="get /ai/memory/namespaces/{namespace}/profiles/{profile_id}/summary">client.ai.memory.namespaces.profiles.<a href="./lib/telnyx/resources/ai/memory/namespaces/profiles.rb">retrieve_summary</a>(\*\*params)</code>
@@ -1138,12 +1137,6 @@ Methods:
 
 - <code title="get /global_ip_allowed_ports">client.global_ip_allowed_ports.<a href="./lib/telnyx/resources/global_ip_allowed_ports.rb">list</a>()</code>
 
-# GlobalIPAssignmentHealth
-
-Methods:
-
-- <code title="get /global_ip_assignment_health">client.global_ip_assignment_health.<a href="./lib/telnyx/resources/global_ip_assignment_health.rb">retrieve</a>(\*\*params)</code>
-
 # GlobalIPAssignments
 
 Methods:
@@ -1186,12 +1179,6 @@ Methods:
 Methods:
 
 - <code title="get /global_ip_protocols">client.global_ip_protocols.<a href="./lib/telnyx/resources/global_ip_protocols.rb">list</a>()</code>
-
-# GlobalIPUsage
-
-Methods:
-
-- <code title="get /global_ip_usage">client.global_ip_usage.<a href="./lib/telnyx/resources/global_ip_usage.rb">retrieve</a>(\*\*params)</code>
 
 # GlobalIPs
 
@@ -1300,7 +1287,6 @@ Methods:
 - <code title="get /messages/{id}">client.messages.<a href="./lib/telnyx/resources/messages.rb">retrieve</a>(\*\*params)</code>
 - <code title="delete /messages/{id}">client.messages.<a href="./lib/telnyx/resources/messages.rb">cancel_scheduled</a>(\*\*params)</code>
 - <code title="get /messages/group/{message_id}">client.messages.<a href="./lib/telnyx/resources/messages.rb">retrieve_group_messages</a>(\*\*params)</code>
-- <code title="post /messages/schedule">client.messages.<a href="./lib/telnyx/resources/messages.rb">schedule</a>(\*\*params)</code>
 - <code title="post /messages">client.messages.<a href="./lib/telnyx/resources/messages.rb">send\_</a>(\*\*params)</code>
 - <code title="post /messages/group_mms">client.messages.<a href="./lib/telnyx/resources/messages.rb">send_group_mms</a>(\*\*params)</code>
 - <code title="post /messages/long_code">client.messages.<a href="./lib/telnyx/resources/messages.rb">send_long_code</a>(\*\*params)</code>
@@ -1417,7 +1403,6 @@ Methods:
 - <code title="patch /messaging_tollfree/verification/requests/{id}">client.messaging_tollfree.verification.requests.<a href="./lib/telnyx/resources/messaging_tollfree/verification/requests.rb">update</a>(\*\*params)</code>
 - <code title="get /messaging_tollfree/verification/requests">client.messaging_tollfree.verification.requests.<a href="./lib/telnyx/resources/messaging_tollfree/verification/requests.rb">list</a>(\*\*params)</code>
 - <code title="delete /messaging_tollfree/verification/requests/{id}">client.messaging_tollfree.verification.requests.<a href="./lib/telnyx/resources/messaging_tollfree/verification/requests.rb">delete</a>(\*\*params)</code>
-- <code title="get /messaging_tollfree/verification/requests/{id}/status_history">client.messaging_tollfree.verification.requests.<a href="./lib/telnyx/resources/messaging_tollfree/verification/requests.rb">retrieve_status_history</a>(\*\*params)</code>
 
 # MessagingURLDomains
 
@@ -1471,7 +1456,6 @@ Methods:
 
 - <code title="post /notification_channels">client.notification_channels.<a href="./lib/telnyx/resources/notification_channels.rb">create</a>(\*\*params)</code>
 - <code title="get /notification_channels/{id}">client.notification_channels.<a href="./lib/telnyx/resources/notification_channels.rb">retrieve</a>(\*\*params)</code>
-- <code title="patch /notification_channels/{id}">client.notification_channels.<a href="./lib/telnyx/resources/notification_channels.rb">update</a>(\*\*params)</code>
 - <code title="get /notification_channels">client.notification_channels.<a href="./lib/telnyx/resources/notification_channels.rb">list</a>(\*\*params)</code>
 - <code title="delete /notification_channels/{id}">client.notification_channels.<a href="./lib/telnyx/resources/notification_channels.rb">delete</a>(\*\*params)</code>
 
@@ -1956,11 +1940,6 @@ Methods:
 
 # Reports
 
-Methods:
-
-- <code title="get /reports/mdrs">client.reports.<a href="./lib/telnyx/resources/reports.rb">list_mdrs</a>(\*\*params)</code>
-- <code title="get /reports/wdrs">client.reports.<a href="./lib/telnyx/resources/reports.rb">list_wdrs</a>(\*\*params)</code>
-
 ## CdrUsageReports
 
 Methods:
@@ -2165,7 +2144,6 @@ Methods:
 
 - <code title="post /siprec_connectors">client.siprec_connectors.<a href="./lib/telnyx/resources/siprec_connectors.rb">create</a>(\*\*params)</code>
 - <code title="get /siprec_connectors/{connector_name}">client.siprec_connectors.<a href="./lib/telnyx/resources/siprec_connectors.rb">retrieve</a>(\*\*params)</code>
-- <code title="put /siprec_connectors/{connector_name}">client.siprec_connectors.<a href="./lib/telnyx/resources/siprec_connectors.rb">update</a>(\*\*params)</code>
 - <code title="delete /siprec_connectors/{connector_name}">client.siprec_connectors.<a href="./lib/telnyx/resources/siprec_connectors.rb">delete</a>(\*\*params)</code>
 
 # Storage
@@ -2627,7 +2605,6 @@ Methods:
 - <code title="delete /10dlc/brand/{brandId}">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">delete</a>(\*\*params)</code>
 - <code title="get /10dlc/brand/feedback/{brandId}">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">get_feedback</a>(\*\*params)</code>
 - <code title="get /10dlc/brand/smsOtp/{referenceId}">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">get_sms_otp_by_reference</a>(\*\*params)</code>
-- <code title="post /10dlc/brand/{brandId}/2faEmail">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">resend_2fa_email</a>(\*\*params)</code>
 - <code title="get /10dlc/brand/{brandId}/smsOtp">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">retrieve_sms_otp_status</a>(\*\*params)</code>
 - <code title="put /10dlc/brand/{brandId}/revet">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">revet</a>(\*\*params)</code>
 - <code title="post /10dlc/brand/{brandId}/smsOtp">client.messaging_10dlc.brand.<a href="./lib/telnyx/resources/messaging_10dlc/brand.rb">trigger_sms_otp</a>(\*\*params)</code>
@@ -3146,7 +3123,6 @@ Methods:
 - <code title="delete /email_domains/{id}">client.email_domains.<a href="./lib/telnyx/resources/email_domains.rb">delete</a>(\*\*params)</code>
 - <code title="get /email_domains/{domain_id}/dns_records">client.email_domains.<a href="./lib/telnyx/resources/email_domains.rb">retrieve_dns_records</a>(\*\*params)</code>
 - <code title="get /email_domains/{id}/health">client.email_domains.<a href="./lib/telnyx/resources/email_domains.rb">retrieve_health</a>(\*\*params)</code>
-- <code title="post /email_domains/{domain_id}/rotate_dkim">client.email_domains.<a href="./lib/telnyx/resources/email_domains.rb">rotate_dkim</a>(\*\*params)</code>
 - <code title="post /email_domains/{domain_id}/verify">client.email_domains.<a href="./lib/telnyx/resources/email_domains.rb">verify</a>(\*\*params)</code>
 
 ## Webhooks
@@ -3415,7 +3391,6 @@ Methods:
 Methods:
 
 - <code title="post /bot_signup">client.bot_signup.<a href="./lib/telnyx/resources/bot_signup.rb">create</a>(\*\*params)</code>
-- <code title="post /bot_signup/resend_magic_link">client.bot_signup.<a href="./lib/telnyx/resources/bot_signup.rb">resend_magic_link</a>(\*\*params)</code>
 
 # MachinePayments
 

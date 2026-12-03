@@ -219,16 +219,6 @@ class Telnyx::Test::Resources::Messaging10dlc::BrandTest < Telnyx::Test::Resourc
     end
   end
 
-  def test_resend_2fa_email
-    skip("Mock server tests are disabled")
-
-    response = @telnyx.messaging_10dlc.brand.resend_2fa_email("brandId")
-
-    assert_pattern do
-      response => nil
-    end
-  end
-
   def test_retrieve_sms_otp_status
     skip("Mock server tests are disabled")
 

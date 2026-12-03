@@ -106,8 +106,6 @@ module Telnyx
 
     attr_reader global_ip_allowed_ports: Telnyx::Resources::GlobalIPAllowedPorts
 
-    attr_reader global_ip_assignment_health: Telnyx::Resources::GlobalIPAssignmentHealth
-
     attr_reader global_ip_assignments: Telnyx::Resources::GlobalIPAssignments
 
     attr_reader global_ip_assignments_usage: Telnyx::Resources::GlobalIPAssignmentsUsage
@@ -119,8 +117,6 @@ module Telnyx
     attr_reader global_ip_latency: Telnyx::Resources::GlobalIPLatency
 
     attr_reader global_ip_protocols: Telnyx::Resources::GlobalIPProtocols
-
-    attr_reader global_ip_usage: Telnyx::Resources::GlobalIPUsage
 
     attr_reader global_ips: Telnyx::Resources::GlobalIPs
 

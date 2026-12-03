@@ -275,37 +275,6 @@ module Telnyx
             )
           end
 
-          # Get the history of status changes for a verification request.
-          #
-          # Returns a paginated list of historical status changes including the reason for
-          # each change and when it occurred.
-          #
-          # @overload retrieve_status_history(id, page_number:, page_size:, request_options: {})
-          #
-          # @param id [String] Unique identifier of the resource.
-          #
-          # @param page_number [Integer] Page number to retrieve (1-based).
-          #
-          # @param page_size [Integer] Number of items to return per page.
-          #
-          # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-          #
-          # @return [Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse]
-          #
-          # @see Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryParams
-          def retrieve_status_history(id, params)
-            parsed, options =
-              Telnyx::MessagingTollfree::Verification::RequestRetrieveStatusHistoryParams.dump_request(params)
-            query = Telnyx::Internal::Util.encode_query_params(parsed)
-            @client.request(
-              method: :get,
-              path: ["messaging_tollfree/verification/requests/%1$s/status_history", id],
-              query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
-              model: Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse,
-              options: options
-            )
-          end
-
           # @api private
           #
           # @param client [Telnyx::Client]

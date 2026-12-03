@@ -96,13 +96,6 @@ module Telnyx
 
           def delete: (String id, ?request_options: Telnyx::request_opts) -> nil
 
-          def retrieve_status_history: (
-            String id,
-            page_number: Integer,
-            page_size: Integer,
-            ?request_options: Telnyx::request_opts
-          ) -> Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse
-
           def initialize: (client: Telnyx::Client) -> void
         end
       end
