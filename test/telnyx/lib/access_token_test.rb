@@ -50,6 +50,66 @@ class Telnyx::Lib::AccessTokenTest < Minitest::Test
     assert_equal("#{CREDENTIAL_ID}-#{NOW.to_i}", claims["jti"])
   end
 
+  # Fixed inputs and the tokens they must produce, byte for byte (telnyx-node
+  # pins the same vectors, so both SDKs mint identical tokens).
+  GOLDEN_ARGS = {
+    credential_id: "0f0e5b0d-3b6e-4b0e-9d7c-6b1b0d3c4a5e",
+    user_id: "7d1e4f2a-9c3b-4e8d-a1f6-2b5c8d9e0f13",
+    identity: "gencredQ1w2e3r4",
+    expires_at: "2024-01-01T00:00:00Z",
+    ttl: 600
+  }.freeze
+  GOLDEN_MATERIAL = {
+    kid: "v1",
+    tel_token: Base64.strict_encode64((1..32).to_a.pack("C*")),
+    signing_secret: Base64.urlsafe_encode64("secret-secret-secret-secret-12345", padding: false)
+  }.freeze
+  GOLDEN_HEADER = '{"alg":"HS256","typ":"JWT","cty":"telnyx-webrtc;v=1","kid":"v1"}'
+  GOLDEN_WITH_TEL_TOKEN = [
+    '{"sub":"0f0e5b0d-3b6e-4b0e-9d7c-6b1b0d3c4a5e","user_id":"7d1e4f2a-9c3b-4e8d-a1f6-2b5c8d9e0f13",' \
+    '"identity":"gencredQ1w2e3r4","cred_exp":"2024-01-01T00:00:00Z",' \
+    '"tel_token":"AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA=","iat":1700000000,"nbf":1700000000,' \
+    '"exp":1700000600,"jti":"0f0e5b0d-3b6e-4b0e-9d7c-6b1b0d3c4a5e-1700000000"}',
+    "p-7ioXfS3XQdKpXnwV1Q2LzysB0WRhQ8BplZacuUaUk"
+  ].freeze
+  GOLDEN_WITHOUT_TEL_TOKEN = [
+    '{"sub":"0f0e5b0d-3b6e-4b0e-9d7c-6b1b0d3c4a5e","user_id":"7d1e4f2a-9c3b-4e8d-a1f6-2b5c8d9e0f13",' \
+    '"identity":"gencredQ1w2e3r4","cred_exp":"2024-01-01T00:00:00Z","iat":1700000000,"nbf":1700000000,' \
+    '"exp":1700000600,"jti":"0f0e5b0d-3b6e-4b0e-9d7c-6b1b0d3c4a5e-1700000000"}',
+    "6dzojU6fXC3EGFA4PBYjEgcC1WvQBCU_aK0ZA4UM-EE"
+  ].freeze
+
+  def golden_token((claims, signature))
+    [GOLDEN_HEADER, claims].map { Base64.urlsafe_encode64(_1, padding: false) }.push(signature).join(".")
+  end
+
+  def golden_mint(material)
+    Telnyx::Lib::AccessToken.new(**GOLDEN_ARGS, token_material: material).to_jwt(now: Time.at(1_700_000_000))
+  end
+
+  def test_golden_token_with_tel_token
+    assert_equal(golden_token(GOLDEN_WITH_TEL_TOKEN), golden_mint(GOLDEN_MATERIAL))
+  end
+
+  def test_golden_token_without_tel_token_omits_only_that_claim
+    expected = golden_token(GOLDEN_WITHOUT_TEL_TOKEN)
+
+    assert_equal(expected, golden_mint(GOLDEN_MATERIAL.except(:tel_token)))
+    assert_equal(expected, golden_mint(GOLDEN_MATERIAL.merge(tel_token: nil)))
+    assert_equal(expected, golden_mint(GOLDEN_MATERIAL.except(:tel_token).transform_keys(&:to_s)))
+    assert_equal(expected, golden_mint(Telnyx::Models::TokenMaterial.new(**GOLDEN_MATERIAL.except(:tel_token))))
+  end
+
+  def test_material_without_tel_token_keeps_every_other_claim_and_the_header
+    with = token.to_jwt(now: NOW)
+    without = token(token_material: MATERIAL.except(:tel_token)).to_jwt(now: NOW)
+
+    assert_equal(with.split(".").first, without.split(".").first)
+    claims = decode(without)
+    refute(claims.key?("tel_token"))
+    assert_equal(decode(with).except("tel_token"), claims)
+  end
+
   def test_defaults_to_one_hour_and_caps_the_ttl_at_24_hours
     assert_equal(NOW.to_i + 3600, decode(token.to_jwt(now: NOW))["exp"])
     assert_equal(NOW.to_i + 600, decode(token(ttl: 600).to_jwt(now: NOW))["exp"])
@@ -77,6 +137,7 @@ class Telnyx::Lib::AccessTokenTest < Minitest::Test
     assert_raises(ArgumentError) { token(token_material: nil) }
     assert_raises(ArgumentError) { token(token_material: MATERIAL.except(:signing_secret)) }
     assert_raises(ArgumentError) { token(token_material: MATERIAL.merge(tel_token: "")) }
+    assert_raises(ArgumentError) { token(token_material: MATERIAL.except(:kid)) }
     assert_raises(ArgumentError) { token(identity: nil) }
     assert_raises(ArgumentError) { token(user_id: "") }
   end
