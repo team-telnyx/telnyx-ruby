@@ -1,0 +1,12 @@
+module Telnyx
+  module Resources
+    class AudioWatermarkDetections
+      def create: (
+        file: Telnyx::Internal::file_input,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::AudioWatermarkDetectionCreateResponse
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

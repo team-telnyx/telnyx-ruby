@@ -1,0 +1,131 @@
+module Telnyx
+  module Models
+    type audio_watermark_detection_create_response =
+      { data: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data }
+
+    class AudioWatermarkDetectionCreateResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data
+
+      def initialize: (
+        data: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data
+      ) -> void
+
+      def to_hash: -> {
+        data: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data
+      }
+
+      type data =
+        {
+          id: String,
+          audio: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Audio,
+          channels: ::Array[Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Channel],
+          confidence: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::confidence,
+          created_at: Time,
+          record_type: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::record_type,
+          watermark_detected: bool
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor audio: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Audio
+
+        attr_accessor channels: ::Array[Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Channel]
+
+        attr_accessor confidence: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::confidence
+
+        attr_accessor created_at: Time
+
+        attr_accessor record_type: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::record_type
+
+        attr_accessor watermark_detected: bool
+
+        def initialize: (
+          id: String,
+          audio: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Audio,
+          channels: ::Array[Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Channel],
+          confidence: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::confidence,
+          created_at: Time,
+          record_type: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::record_type,
+          watermark_detected: bool
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          audio: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Audio,
+          channels: ::Array[Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::Channel],
+          confidence: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::confidence,
+          created_at: Time,
+          record_type: Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::record_type,
+          watermark_detected: bool
+        }
+
+        type audio =
+          {
+            channels: Integer,
+            duration_millis: Integer,
+            format_: String,
+            sample_rate: Integer
+          }
+
+        class Audio < Telnyx::Internal::Type::BaseModel
+          attr_accessor channels: Integer
+
+          attr_accessor duration_millis: Integer
+
+          attr_accessor format_: String
+
+          attr_accessor sample_rate: Integer
+
+          def initialize: (
+            channels: Integer,
+            duration_millis: Integer,
+            format_: String,
+            sample_rate: Integer
+          ) -> void
+
+          def to_hash: -> {
+            channels: Integer,
+            duration_millis: Integer,
+            format_: String,
+            sample_rate: Integer
+          }
+        end
+
+        type channel = { channel: Integer, watermark_detected: bool }
+
+        class Channel < Telnyx::Internal::Type::BaseModel
+          attr_accessor channel: Integer
+
+          attr_accessor watermark_detected: bool
+
+          def initialize: (channel: Integer, watermark_detected: bool) -> void
+
+          def to_hash: -> { channel: Integer, watermark_detected: bool }
+        end
+
+        type confidence = :high | :medium | :low
+
+        module Confidence
+          extend Telnyx::Internal::Type::Enum
+
+          HIGH: :high
+          MEDIUM: :medium
+          LOW: :low
+
+          def self?.values: -> ::Array[Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::confidence]
+        end
+
+        type record_type = :audio_watermark_detection
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          AUDIO_WATERMARK_DETECTION: :audio_watermark_detection
+
+          def self?.values: -> ::Array[Telnyx::Models::AudioWatermarkDetectionCreateResponse::Data::record_type]
+        end
+      end
+    end
+  end
+end

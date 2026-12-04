@@ -868,6 +868,10 @@ module Telnyx
     # @return [Telnyx::Resources::SttIntegrations]
     attr_reader :stt_integrations
 
+    # Detect the Telnyx text-to-speech watermark in audio.
+    # @return [Telnyx::Resources::AudioWatermarkDetections]
+    attr_reader :audio_watermark_detections
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -1181,6 +1185,7 @@ module Telnyx
       @dns_servers = Telnyx::Resources::DNSServers.new(client: self)
       @iam = Telnyx::Resources::Iam.new(client: self)
       @stt_integrations = Telnyx::Resources::SttIntegrations.new(client: self)
+      @audio_watermark_detections = Telnyx::Resources::AudioWatermarkDetections.new(client: self)
     end
   end
 end

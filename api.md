@@ -3815,3 +3815,9 @@ Methods:
 - <code title="post /stt_integrations/{id}/enable">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">enable</a>(\*\*params)</code>
 - <code title="put /stt_integrations/{id}">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">replace</a>(\*\*params)</code>
 - <code title="get /stt_integrations/discoverable">client.stt_integrations.<a href="./lib/telnyx/resources/stt_integrations.rb">retrieve_discoverable</a>(\*\*params)</code>
+
+# AudioWatermarkDetections
+
+Methods:
+
+- <code title="post /audio_watermark_detections">client.audio_watermark_detections.<a href="./lib/telnyx/resources/audio_watermark_detections.rb">create</a>(\*\*params)</code>

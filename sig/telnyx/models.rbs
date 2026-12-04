@@ -95,6 +95,8 @@ module Telnyx
 
   class Attempt = Telnyx::Models::Attempt
 
+  class AudioWatermarkDetectionCreateParams = Telnyx::Models::AudioWatermarkDetectionCreateParams
+
   class AuditEventListParams = Telnyx::Models::AuditEventListParams
 
   class AuthenticationProvider = Telnyx::Models::AuthenticationProvider

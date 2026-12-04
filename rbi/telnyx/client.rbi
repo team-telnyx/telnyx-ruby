@@ -863,6 +863,10 @@ module Telnyx
     sig { returns(Telnyx::Resources::SttIntegrations) }
     attr_reader :stt_integrations
 
+    # Detect the Telnyx text-to-speech watermark in audio.
+    sig { returns(Telnyx::Resources::AudioWatermarkDetections) }
+    attr_reader :audio_watermark_detections
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers
