@@ -14,10 +14,11 @@ module Telnyx
 
         # The fallback model. It must be a streaming model other than
         # `transcription.model` and the other fallbacks: `deepgram/flux`,
-        # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/universal-3-6-pro` (or its
-        # legacy aliases `assemblyai/universal-3-5-pro` and
-        # `assemblyai/universal-streaming`), `xai/grok-stt`, `soniox/stt-rt-v4`,
-        # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, or `reson8/turns`.
+        # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` (or
+        # its legacy aliases `assemblyai/universal-3-6-pro`,
+        # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
+        # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
+        # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
         sig { returns(Telnyx::AI::TranscriptionFallbackModel::Model::OrSymbol) }
         attr_accessor :model
 
@@ -54,10 +55,11 @@ module Telnyx
         def self.new(
           # The fallback model. It must be a streaming model other than
           # `transcription.model` and the other fallbacks: `deepgram/flux`,
-          # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/universal-3-6-pro` (or its
-          # legacy aliases `assemblyai/universal-3-5-pro` and
-          # `assemblyai/universal-streaming`), `xai/grok-stt`, `soniox/stt-rt-v4`,
-          # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, or `reson8/turns`.
+          # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` (or
+          # its legacy aliases `assemblyai/universal-3-6-pro`,
+          # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
+          # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
+          # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
           model:,
           # The language the fallback transcribes. Omit it or set it to `null` to use the
           # language of `transcription.model`. The request is rejected when the fallback
@@ -86,10 +88,11 @@ module Telnyx
 
         # The fallback model. It must be a streaming model other than
         # `transcription.model` and the other fallbacks: `deepgram/flux`,
-        # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/universal-3-6-pro` (or its
-        # legacy aliases `assemblyai/universal-3-5-pro` and
-        # `assemblyai/universal-streaming`), `xai/grok-stt`, `soniox/stt-rt-v4`,
-        # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, or `reson8/turns`.
+        # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` (or
+        # its legacy aliases `assemblyai/universal-3-6-pro`,
+        # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
+        # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
+        # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
         module Model
           extend Telnyx::Internal::Type::Enum
 
@@ -112,6 +115,11 @@ module Telnyx
           DEEPGRAM_NOVA_2 =
             T.let(
               :"deepgram/nova-2",
+              Telnyx::AI::TranscriptionFallbackModel::Model::TaggedSymbol
+            )
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT =
+            T.let(
+              :"assemblyai/stt-3-7-realtime-agent",
               Telnyx::AI::TranscriptionFallbackModel::Model::TaggedSymbol
             )
           ASSEMBLYAI_UNIVERSAL_3_6_PRO =
@@ -157,6 +165,11 @@ module Telnyx
           RESON8_TURNS =
             T.let(
               :"reson8/turns",
+              Telnyx::AI::TranscriptionFallbackModel::Model::TaggedSymbol
+            )
+          FISH_TRANSCRIBE_STREAM_2 =
+            T.let(
+              :"fish/transcribe-stream-2",
               Telnyx::AI::TranscriptionFallbackModel::Model::TaggedSymbol
             )
 

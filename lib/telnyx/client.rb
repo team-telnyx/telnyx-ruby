@@ -204,10 +204,6 @@ module Telnyx
     attr_reader :global_ip_allowed_ports
 
     # Global IPs
-    # @return [Telnyx::Resources::GlobalIPAssignmentHealth]
-    attr_reader :global_ip_assignment_health
-
-    # Global IPs
     # @return [Telnyx::Resources::GlobalIPAssignments]
     attr_reader :global_ip_assignments
 
@@ -230,10 +226,6 @@ module Telnyx
     # Global IPs
     # @return [Telnyx::Resources::GlobalIPProtocols]
     attr_reader :global_ip_protocols
-
-    # Global IPs
-    # @return [Telnyx::Resources::GlobalIPUsage]
-    attr_reader :global_ip_usage
 
     # Global IPs
     # @return [Telnyx::Resources::GlobalIPs]
@@ -876,6 +868,10 @@ module Telnyx
     # @return [Telnyx::Resources::SttIntegrations]
     attr_reader :stt_integrations
 
+    # Detect the Telnyx text-to-speech watermark in audio.
+    # @return [Telnyx::Resources::AudioWatermarkDetections]
+    attr_reader :audio_watermark_detections
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -1029,14 +1025,12 @@ module Telnyx
       @fqdn_connections = Telnyx::Resources::FqdnConnections.new(client: self)
       @fqdns = Telnyx::Resources::Fqdns.new(client: self)
       @global_ip_allowed_ports = Telnyx::Resources::GlobalIPAllowedPorts.new(client: self)
-      @global_ip_assignment_health = Telnyx::Resources::GlobalIPAssignmentHealth.new(client: self)
       @global_ip_assignments = Telnyx::Resources::GlobalIPAssignments.new(client: self)
       @global_ip_assignments_usage = Telnyx::Resources::GlobalIPAssignmentsUsage.new(client: self)
       @global_ip_health_check_types = Telnyx::Resources::GlobalIPHealthCheckTypes.new(client: self)
       @global_ip_health_checks = Telnyx::Resources::GlobalIPHealthChecks.new(client: self)
       @global_ip_latency = Telnyx::Resources::GlobalIPLatency.new(client: self)
       @global_ip_protocols = Telnyx::Resources::GlobalIPProtocols.new(client: self)
-      @global_ip_usage = Telnyx::Resources::GlobalIPUsage.new(client: self)
       @global_ips = Telnyx::Resources::GlobalIPs.new(client: self)
       @inbound_channels = Telnyx::Resources::InboundChannels.new(client: self)
       @integration_secrets = Telnyx::Resources::IntegrationSecrets.new(client: self)
@@ -1191,6 +1185,7 @@ module Telnyx
       @dns_servers = Telnyx::Resources::DNSServers.new(client: self)
       @iam = Telnyx::Resources::Iam.new(client: self)
       @stt_integrations = Telnyx::Resources::SttIntegrations.new(client: self)
+      @audio_watermark_detections = Telnyx::Resources::AudioWatermarkDetections.new(client: self)
     end
   end
 end

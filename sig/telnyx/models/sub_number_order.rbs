@@ -9,6 +9,7 @@ module Telnyx
         is_block_sub_number_order: bool,
         order_request_id: String,
         phone_number_type: Telnyx::Models::SubNumberOrder::phone_number_type,
+        phone_numbers: ::Array[Telnyx::SubNumberOrderPhoneNumber],
         phone_numbers_count: Integer,
         record_type: String,
         regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirement],
@@ -59,6 +60,12 @@ module Telnyx
 
       def order_request_id=: (String) -> String
 
+      attr_reader phone_numbers: ::Array[Telnyx::SubNumberOrderPhoneNumber]?
+
+      def phone_numbers=: (
+        ::Array[Telnyx::SubNumberOrderPhoneNumber]
+      ) -> ::Array[Telnyx::SubNumberOrderPhoneNumber]
+
       attr_reader phone_numbers_count: Integer?
 
       def phone_numbers_count=: (Integer) -> Integer
@@ -89,6 +96,7 @@ module Telnyx
         ?is_block_sub_number_order: bool,
         ?order_request_id: String,
         ?phone_number_type: Telnyx::Models::SubNumberOrder::phone_number_type,
+        ?phone_numbers: ::Array[Telnyx::SubNumberOrderPhoneNumber],
         ?phone_numbers_count: Integer,
         ?record_type: String,
         ?regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirement],
@@ -106,6 +114,7 @@ module Telnyx
         is_block_sub_number_order: bool,
         order_request_id: String,
         phone_number_type: Telnyx::Models::SubNumberOrder::phone_number_type,
+        phone_numbers: ::Array[Telnyx::SubNumberOrderPhoneNumber],
         phone_numbers_count: Integer,
         record_type: String,
         regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirement],

@@ -8,9 +8,11 @@ module Telnyx
         encoding: Telnyx::Models::MessageSendNumberPoolParams::encoding,
         media_urls: ::Array[String],
         subject: String,
+        tags: ::Array[String],
         text: String,
         type: Telnyx::Models::MessageSendNumberPoolParams::type_,
         use_profile_webhooks: bool,
+        validity_period_secs: Float,
         webhook_failover_url: String,
         webhook_url: String,
         idempotency_key: String
@@ -43,6 +45,10 @@ module Telnyx
 
       def subject=: (String) -> String
 
+      attr_reader tags: ::Array[String]?
+
+      def tags=: (::Array[String]) -> ::Array[String]
+
       attr_reader text: String?
 
       def text=: (String) -> String
@@ -56,6 +62,10 @@ module Telnyx
       attr_reader use_profile_webhooks: bool?
 
       def use_profile_webhooks=: (bool) -> bool
+
+      attr_reader validity_period_secs: Float?
+
+      def validity_period_secs=: (Float) -> Float
 
       attr_reader webhook_failover_url: String?
 
@@ -76,9 +86,11 @@ module Telnyx
         ?encoding: Telnyx::Models::MessageSendNumberPoolParams::encoding,
         ?media_urls: ::Array[String],
         ?subject: String,
+        ?tags: ::Array[String],
         ?text: String,
         ?type: Telnyx::Models::MessageSendNumberPoolParams::type_,
         ?use_profile_webhooks: bool,
+        ?validity_period_secs: Float,
         ?webhook_failover_url: String,
         ?webhook_url: String,
         ?idempotency_key: String,
@@ -92,9 +104,11 @@ module Telnyx
         encoding: Telnyx::Models::MessageSendNumberPoolParams::encoding,
         media_urls: ::Array[String],
         subject: String,
+        tags: ::Array[String],
         text: String,
         type: Telnyx::Models::MessageSendNumberPoolParams::type_,
         use_profile_webhooks: bool,
+        validity_period_secs: Float,
         webhook_failover_url: String,
         webhook_url: String,
         idempotency_key: String,

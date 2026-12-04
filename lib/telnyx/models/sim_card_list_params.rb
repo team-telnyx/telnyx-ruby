@@ -62,6 +62,13 @@ module Telnyx
       #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 
       class Filter < Telnyx::Internal::Type::BaseModel
+        # @!attribute enterprise
+        #   When true, returns only SIM cards on the enterprise organization EID whitelist.
+        #   When false or omitted, applies no enterprise filtering.
+        #
+        #   @return [Symbol, Telnyx::Models::SimCardListParams::Filter::Enterprise, nil]
+        optional :enterprise, enum: -> { Telnyx::SimCardListParams::Filter::Enterprise }
+
         # @!attribute iccid
         #   A search string to partially match for the SIM card's ICCID.
         #
@@ -94,12 +101,14 @@ module Telnyx
         #   @return [Array<String>, nil]
         optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
-        # @!method initialize(iccid: nil, msisdn: nil, status: nil, tags: nil)
+        # @!method initialize(enterprise: nil, iccid: nil, msisdn: nil, status: nil, tags: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::SimCardListParams::Filter} for more details.
         #
         #   Consolidated filter parameter for SIM cards (deepObject style). Originally:
         #   filter[iccid], filter[msisdn], filter[status], filter[tags]
+        #
+        #   @param enterprise [Symbol, Telnyx::Models::SimCardListParams::Filter::Enterprise] When true, returns only SIM cards on the enterprise organization EID whitelist.
         #
         #   @param iccid [String] A search string to partially match for the SIM card's ICCID.
         #
@@ -108,6 +117,20 @@ module Telnyx
         #   @param status [Array<Symbol, Telnyx::Models::SimCardListParams::Filter::Status>] Filter by a SIM card's status.
         #
         #   @param tags [Array<String>] A list of SIM card tags to filter on.<br/><br/>
+
+        # When true, returns only SIM cards on the enterprise organization EID whitelist.
+        # When false or omitted, applies no enterprise filtering.
+        #
+        # @see Telnyx::Models::SimCardListParams::Filter#enterprise
+        module Enterprise
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE = :true
+          FALSE = :false
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
 
         module Status
           extend Telnyx::Internal::Type::Enum

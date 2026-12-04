@@ -15,7 +15,7 @@ module Telnyx
       #
       # @param metrics [Array<String>] Query param: Specified product usage values
       #
-      # @param product [String] Query param: Telnyx product
+      # @param product [String] Query param: Product to report on, for example `sip-trunking` or `messaging`. Th
       #
       # @param date_range [String] Query param: A more user-friendly way to specify the timespan you want to filter
       #
@@ -83,7 +83,7 @@ module Telnyx
       #
       # @overload get_options(product: nil, authorization_bearer: nil, request_options: {})
       #
-      # @param product [String] Query param: Options (dimensions and metrics) for a given product. If none speci
+      # @param product [String] Query param: Product to return options (dimensions and metrics) for, for example
       #
       # @param authorization_bearer [String] Header param: Authenticates the request with your Telnyx API V2 KEY
       #
@@ -102,6 +102,46 @@ module Telnyx
           query: query,
           headers: parsed.except(*query_params),
           model: Telnyx::Models::UsageReportGetOptionsResponse,
+          options: options
+        )
+      end
+
+      # Some parameter documentations has been truncated, see
+      # {Telnyx::Models::UsageReportRetrieveSummaryParams} for more details.
+      #
+      # List the products the account has usage on in the time range, with the record
+      # count and the total cost in each currency. Products with no usage are omitted.
+      # Use it to find which products to request from the usage reports endpoint.
+      #
+      # Provide either `date_range` or both `start_date` and `end_date`. The time range
+      # can span at most 31 days. Usage is counted by the hour, so the range is widened
+      # to whole UTC hours, and `meta` returns the range that was counted.
+      #
+      # @overload retrieve_summary(date_range: nil, end_date: nil, start_date: nil, authorization_bearer: nil, request_options: {})
+      #
+      # @param date_range [String] Query param: A date literal that sets the time range, used instead of `start_dat
+      #
+      # @param end_date [String] Query param: The end of the time range (exclusive). Usage is counted by the hour
+      #
+      # @param start_date [String] Query param: The start of the time range. Usage is counted by the hour, so the s
+      #
+      # @param authorization_bearer [String] Header param: Authenticates the request with your Telnyx API V2 KEY
+      #
+      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Telnyx::Models::UsageReportRetrieveSummaryResponse]
+      #
+      # @see Telnyx::Models::UsageReportRetrieveSummaryParams
+      def retrieve_summary(params = {})
+        query_params = [:date_range, :end_date, :start_date]
+        parsed, options = Telnyx::UsageReportRetrieveSummaryParams.dump_request(params)
+        query = Telnyx::Internal::Util.encode_query_params(parsed.slice(*query_params))
+        @client.request(
+          method: :get,
+          path: "usage_reports/summary",
+          query: query,
+          headers: parsed.except(*query_params),
+          model: Telnyx::Models::UsageReportRetrieveSummaryResponse,
           options: options
         )
       end

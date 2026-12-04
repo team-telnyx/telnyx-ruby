@@ -11,21 +11,19 @@ module Telnyx
           )
         end
 
-      sig { returns(T.nilable(Telnyx::UserAddressesUserAddress)) }
+      sig { returns(T.nilable(Telnyx::UserAddress)) }
       attr_reader :data
 
-      sig { params(data: Telnyx::UserAddressesUserAddress::OrHash).void }
+      sig { params(data: Telnyx::UserAddress::OrHash).void }
       attr_writer :data
 
       sig do
-        params(data: Telnyx::UserAddressesUserAddress::OrHash).returns(
-          T.attached_class
-        )
+        params(data: Telnyx::UserAddress::OrHash).returns(T.attached_class)
       end
       def self.new(data: nil)
       end
 
-      sig { override.returns({ data: Telnyx::UserAddressesUserAddress }) }
+      sig { override.returns({ data: Telnyx::UserAddress }) }
       def to_hash
       end
     end

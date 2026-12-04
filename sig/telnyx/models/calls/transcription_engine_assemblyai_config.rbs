@@ -48,13 +48,15 @@ module Telnyx
         end
 
         type transcription_model =
-          :"assemblyai/universal-3-6-pro"
+          :"assemblyai/stt-3-7-realtime-agent"
+          | :"assemblyai/universal-3-6-pro"
           | :"assemblyai/universal-3-5-pro"
           | :"assemblyai/universal-streaming"
 
         module TranscriptionModel
           extend Telnyx::Internal::Type::Enum
 
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT: :"assemblyai/stt-3-7-realtime-agent"
           ASSEMBLYAI_UNIVERSAL_3_6_PRO: :"assemblyai/universal-3-6-pro"
           ASSEMBLYAI_UNIVERSAL_3_5_PRO: :"assemblyai/universal-3-5-pro"
           ASSEMBLYAI_UNIVERSAL_STREAMING: :"assemblyai/universal-streaming"

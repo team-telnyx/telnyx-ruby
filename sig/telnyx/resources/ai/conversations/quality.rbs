@@ -1,0 +1,26 @@
+module Telnyx
+  module Resources
+    class AI
+      class Conversations
+        class Quality
+          def list: (
+            ?assistant_id: String,
+            ?assistant_version_id: String,
+            ?ended_at_gte: Time,
+            ?ended_at_lte: Time,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::AI::Conversations::ConversationQuality]
+
+          def get: (
+            String conversation_id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AI::Conversations::QualityGetResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

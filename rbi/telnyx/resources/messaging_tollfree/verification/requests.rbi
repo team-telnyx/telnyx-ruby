@@ -42,7 +42,7 @@ module Telnyx
               doing_business_as: T.nilable(String),
               entity_type:
                 T.nilable(
-                  Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType::OrSymbol
+                  Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType::OrSymbol
                 ),
               help_message_response: T.nilable(String),
               isv_reseller: T.nilable(String),
@@ -53,7 +53,7 @@ module Telnyx
               webhook_url: String,
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(
-              Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress
+              Telnyx::MessagingTollfree::Verification::VerificationRequestEgress
             )
           end
           def create(
@@ -145,7 +145,7 @@ module Telnyx
               id: String,
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(
-              Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveResponse
+              Telnyx::MessagingTollfree::Verification::VerificationRequestStatus
             )
           end
           def retrieve(
@@ -193,7 +193,7 @@ module Telnyx
               doing_business_as: T.nilable(String),
               entity_type:
                 T.nilable(
-                  Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType::OrSymbol
+                  Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType::OrSymbol
                 ),
               help_message_response: T.nilable(String),
               isv_reseller: T.nilable(String),
@@ -204,7 +204,7 @@ module Telnyx
               webhook_url: String,
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(
-              Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress
+              Telnyx::MessagingTollfree::Verification::VerificationRequestEgress
             )
           end
           def update(
@@ -347,31 +347,6 @@ module Telnyx
           def delete(
             # Unique identifier of the resource.
             id,
-            request_options: {}
-          )
-          end
-
-          # Get the history of status changes for a verification request.
-          #
-          # Returns a paginated list of historical status changes including the reason for
-          # each change and when it occurred.
-          sig do
-            params(
-              id: String,
-              page_number: Integer,
-              page_size: Integer,
-              request_options: Telnyx::RequestOptions::OrHash
-            ).returns(
-              Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse
-            )
-          end
-          def retrieve_status_history(
-            # Unique identifier of the resource.
-            id,
-            # Page number to retrieve (1-based).
-            page_number:,
-            # Number of items to return per page.
-            page_size:,
             request_options: {}
           )
           end

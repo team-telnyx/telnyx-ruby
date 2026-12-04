@@ -32,10 +32,10 @@ module Telnyx
       end
       attr_writer :emails
 
-      sig { returns(T.nilable(String)) }
+      sig { returns(T.nilable(Telnyx::WhatsappContact::Name)) }
       attr_reader :name
 
-      sig { params(name: String).void }
+      sig { params(name: Telnyx::WhatsappContact::Name::OrHash).void }
       attr_writer :name
 
       sig { returns(T.nilable(Telnyx::WhatsappContact::Org)) }
@@ -63,7 +63,7 @@ module Telnyx
           addresses: T::Array[Telnyx::WhatsappContact::Address::OrHash],
           birthday: String,
           emails: T::Array[Telnyx::WhatsappContact::Email::OrHash],
-          name: String,
+          name: Telnyx::WhatsappContact::Name::OrHash,
           org: Telnyx::WhatsappContact::Org::OrHash,
           phones: T::Array[Telnyx::WhatsappContact::Phone::OrHash],
           urls: T::Array[Telnyx::WhatsappContact::URL::OrHash]
@@ -86,7 +86,7 @@ module Telnyx
             addresses: T::Array[Telnyx::WhatsappContact::Address],
             birthday: String,
             emails: T::Array[Telnyx::WhatsappContact::Email],
-            name: String,
+            name: Telnyx::WhatsappContact::Name,
             org: Telnyx::WhatsappContact::Org,
             phones: T::Array[Telnyx::WhatsappContact::Phone],
             urls: T::Array[Telnyx::WhatsappContact::URL]
@@ -206,6 +206,83 @@ module Telnyx
         end
 
         sig { override.returns({ email: String, type: String }) }
+        def to_hash
+        end
+      end
+
+      class Name < Telnyx::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(Telnyx::WhatsappContact::Name, Telnyx::Internal::AnyHash)
+          end
+
+        # contact's full name as displayed in the message
+        sig { returns(String) }
+        attr_accessor :formatted_name
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :first_name
+
+        sig { params(first_name: String).void }
+        attr_writer :first_name
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :last_name
+
+        sig { params(last_name: String).void }
+        attr_writer :last_name
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :middle_name
+
+        sig { params(middle_name: String).void }
+        attr_writer :middle_name
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :prefix
+
+        sig { params(prefix: String).void }
+        attr_writer :prefix
+
+        sig { returns(T.nilable(String)) }
+        attr_reader :suffix
+
+        sig { params(suffix: String).void }
+        attr_writer :suffix
+
+        sig do
+          params(
+            formatted_name: String,
+            first_name: String,
+            last_name: String,
+            middle_name: String,
+            prefix: String,
+            suffix: String
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # contact's full name as displayed in the message
+          formatted_name:,
+          first_name: nil,
+          last_name: nil,
+          middle_name: nil,
+          prefix: nil,
+          suffix: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              formatted_name: String,
+              first_name: String,
+              last_name: String,
+              middle_name: String,
+              prefix: String,
+              suffix: String
+            }
+          )
+        end
         def to_hash
         end
       end

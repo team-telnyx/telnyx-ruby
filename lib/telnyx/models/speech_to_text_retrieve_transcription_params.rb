@@ -8,7 +8,9 @@ module Telnyx
       include Telnyx::Internal::Type::RequestParameters
 
       # @!attribute input_format
-      #   The format of input audio stream.
+      #   The format of input audio stream. Supported formats vary by engine and model;
+      #   `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See
+      #   [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
       #
       #   @return [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::InputFormat]
       required :input_format, enum: -> { Telnyx::SpeechToTextRetrieveTranscriptionParams::InputFormat }
@@ -90,7 +92,7 @@ module Telnyx
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::SpeechToTextRetrieveTranscriptionParams} for more details.
       #
-      #   @param input_format [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::InputFormat] The format of input audio stream.
+      #   @param input_format [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::InputFormat] The format of input audio stream. Supported formats vary by engine and model; `m
       #
       #   @param transcription_engine [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::TranscriptionEngine] The transcription engine to use for processing the audio stream.
       #
@@ -112,7 +114,9 @@ module Telnyx
       #
       #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 
-      # The format of input audio stream.
+      # The format of input audio stream. Supported formats vary by engine and model;
+      # `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See
+      # [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
       module InputFormat
         extend Telnyx::Internal::Type::Enum
 
@@ -120,6 +124,8 @@ module Telnyx
         WAV = :wav
         LINEAR16 = :linear16
         LINEAR32 = :linear32
+        MULAW = :mulaw
+        ALAW = :alaw
 
         # @!method self.values
         #   @return [Array<Symbol>]
@@ -140,6 +146,7 @@ module Telnyx
         HUMAIN = :Humain
         RESON8 = :Reson8
         COHERE = :Cohere
+        FISH_AUDIO = :FishAudio
 
         # @!method self.values
         #   @return [Array<Symbol>]
@@ -171,6 +178,7 @@ module Telnyx
         OMI_HEALTH_OMI_MED_STT_V1 = :"omi-health/omi-med-stt-v1"
         HUMAIN_REALTIME = :"humain/realtime"
         RESON8_TURNS = :"reson8/turns"
+        FISH_TRANSCRIBE_STREAM_2 = :"fish/transcribe-stream-2"
         COHERE_AR_STT = :"cohere/ar-stt"
 
         # @!method self.values

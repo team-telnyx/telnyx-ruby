@@ -177,7 +177,8 @@ module Telnyx
             sig { returns(T.nilable(Integer)) }
             attr_accessor :disk_bytes
 
-            # Per-GPU usage. Not reported yet: always `null`.
+            # One entry per GPU, ordered by `index`; `null` when not reported for this period
+            # (for example, sandboxes started before GPU metrics, or images without glibc).
             sig do
               returns(
                 T.nilable(
@@ -208,7 +209,9 @@ module Telnyx
             sig { returns(T.nilable(Integer)) }
             attr_accessor :net_tx_bytes
 
-            # When the sample was taken.
+            # When the latest sample was taken. Each value in `latest` is from within a minute
+            # of it, except `disk_bytes`, which is refreshed every one to two minutes and
+            # shown for up to four, and `gpus`; both may be newer than `ts`.
             sig { returns(Time) }
             attr_accessor :ts
 
@@ -239,7 +242,8 @@ module Telnyx
               # one to two minutes; for display only. It doesn't include the root filesystem.
               # `null` when not measured.
               disk_bytes:,
-              # Per-GPU usage. Not reported yet: always `null`.
+              # One entry per GPU, ordered by `index`; `null` when not reported for this period
+              # (for example, sandboxes started before GPU metrics, or images without glibc).
               gpus:,
               # Guest-reported, display only. Memory used inside the sandbox: its processes,
               # page cache in active use, and what it keeps in memory, such as files in
@@ -254,7 +258,9 @@ module Telnyx
               # (usually about 15 s earlier; for the first, since the sandbox started). `null`
               # when not reported.
               net_tx_bytes:,
-              # When the sample was taken.
+              # When the latest sample was taken. Each value in `latest` is from within a minute
+              # of it, except `disk_bytes`, which is refreshed every one to two minutes and
+              # shown for up to four, and `gpus`; both may be newer than `ts`.
               ts:
             )
             end
@@ -289,17 +295,19 @@ module Telnyx
                   )
                 end
 
-              # GPU index inside the sandbox.
+              # The GPU's number as `nvidia-smi` shows it inside the sandbox.
               sig { returns(Integer) }
               attr_accessor :index
 
-              # Guest-reported, display only. GPU memory used, bytes. `null` when not reported
-              # for this period.
+              # Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+              # driver's own allocations included), bytes, measured in MiB. `null` when not
+              # reported.
               sig { returns(T.nilable(Integer)) }
               attr_accessor :mem_bytes
 
-              # Guest-reported, display only. Utilization, percent. `null` when not reported for
-              # this period.
+              # Guest-reported, display only. Share of time a kernel was running on the GPU,
+              # percent, averaged over the GPU driver's recent samples before the reading; not
+              # how many of the GPU's cores were busy. `null` when not reported.
               sig { returns(T.nilable(Float)) }
               attr_accessor :util
 
@@ -312,13 +320,15 @@ module Telnyx
                 ).returns(T.attached_class)
               end
               def self.new(
-                # GPU index inside the sandbox.
+                # The GPU's number as `nvidia-smi` shows it inside the sandbox.
                 index:,
-                # Guest-reported, display only. GPU memory used, bytes. `null` when not reported
-                # for this period.
+                # Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+                # driver's own allocations included), bytes, measured in MiB. `null` when not
+                # reported.
                 mem_bytes:,
-                # Guest-reported, display only. Utilization, percent. `null` when not reported for
-                # this period.
+                # Guest-reported, display only. Share of time a kernel was running on the GPU,
+                # percent, averaged over the GPU driver's recent samples before the reading; not
+                # how many of the GPU's cores were busy. `null` when not reported.
                 util:
               )
               end
@@ -364,7 +374,8 @@ module Telnyx
             sig { returns(T.nilable(Integer)) }
             attr_accessor :disk_bytes
 
-            # Per-GPU usage. Not reported yet: always `null`.
+            # One entry per GPU, ordered by `index`; `null` when not reported for this period
+            # (for example, sandboxes started before GPU metrics, or images without glibc).
             sig do
               returns(
                 T.nilable(
@@ -439,7 +450,8 @@ module Telnyx
               # Bytes used on `/data` at the minute's last measurement. `null` when not measured
               # in that minute.
               disk_bytes:,
-              # Per-GPU usage. Not reported yet: always `null`.
+              # One entry per GPU, ordered by `index`; `null` when not reported for this period
+              # (for example, sandboxes started before GPU metrics, or images without glibc).
               gpus:,
               # Guest-reported, display only. Memory used inside the sandbox: its processes,
               # page cache in active use, and what it keeps in memory, such as files in
@@ -497,22 +509,33 @@ module Telnyx
                   )
                 end
 
-              # GPU index inside the sandbox.
+              # The GPU's number as `nvidia-smi` shows it inside the sandbox.
               sig { returns(Integer) }
               attr_accessor :index
 
-              # Guest-reported, display only. GPU memory used, bytes. `null` when not reported
-              # for this period.
+              # Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+              # driver's own allocations included), measured in MiB. Average of the minute's
+              # readings, bytes. `null` when not reported for this period.
               sig { returns(T.nilable(Integer)) }
               attr_accessor :mem_bytes
 
-              # Guest-reported, display only. Average utilization, percent. `null` when not
-              # reported for this period.
+              # Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+              # driver's own allocations included), measured in MiB. Highest of the minute's
+              # readings, bytes. `null` when not reported for this period.
+              sig { returns(T.nilable(Integer)) }
+              attr_accessor :mem_bytes_max
+
+              # Guest-reported, display only. Share of time a kernel was running on the GPU,
+              # percent, averaged over the GPU driver's recent samples before each reading; not
+              # how many of the GPU's cores were busy. Average of the minute's readings (about
+              # every 15 s), percent. `null` when not reported for this period.
               sig { returns(T.nilable(Float)) }
               attr_accessor :util_avg
 
-              # Guest-reported, display only. Peak utilization, percent. `null` when not
-              # reported for this period.
+              # Guest-reported, display only. Share of time a kernel was running on the GPU,
+              # percent, averaged over the GPU driver's recent samples before each reading; not
+              # how many of the GPU's cores were busy. The minute's busiest reading, percent.
+              # `null` when not reported for this period.
               sig { returns(T.nilable(Float)) }
               attr_accessor :util_max
 
@@ -521,21 +544,31 @@ module Telnyx
                 params(
                   index: Integer,
                   mem_bytes: T.nilable(Integer),
+                  mem_bytes_max: T.nilable(Integer),
                   util_avg: T.nilable(Float),
                   util_max: T.nilable(Float)
                 ).returns(T.attached_class)
               end
               def self.new(
-                # GPU index inside the sandbox.
+                # The GPU's number as `nvidia-smi` shows it inside the sandbox.
                 index:,
-                # Guest-reported, display only. GPU memory used, bytes. `null` when not reported
-                # for this period.
+                # Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+                # driver's own allocations included), measured in MiB. Average of the minute's
+                # readings, bytes. `null` when not reported for this period.
                 mem_bytes:,
-                # Guest-reported, display only. Average utilization, percent. `null` when not
-                # reported for this period.
+                # Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+                # driver's own allocations included), measured in MiB. Highest of the minute's
+                # readings, bytes. `null` when not reported for this period.
+                mem_bytes_max:,
+                # Guest-reported, display only. Share of time a kernel was running on the GPU,
+                # percent, averaged over the GPU driver's recent samples before each reading; not
+                # how many of the GPU's cores were busy. Average of the minute's readings (about
+                # every 15 s), percent. `null` when not reported for this period.
                 util_avg:,
-                # Guest-reported, display only. Peak utilization, percent. `null` when not
-                # reported for this period.
+                # Guest-reported, display only. Share of time a kernel was running on the GPU,
+                # percent, averaged over the GPU driver's recent samples before each reading; not
+                # how many of the GPU's cores were busy. The minute's busiest reading, percent.
+                # `null` when not reported for this period.
                 util_max:
               )
               end
@@ -545,6 +578,7 @@ module Telnyx
                   {
                     index: Integer,
                     mem_bytes: T.nilable(Integer),
+                    mem_bytes_max: T.nilable(Integer),
                     util_avg: T.nilable(Float),
                     util_max: T.nilable(Float)
                   }

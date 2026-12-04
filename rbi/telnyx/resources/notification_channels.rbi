@@ -39,29 +39,6 @@ module Telnyx
       )
       end
 
-      # Updates the specified notification channel and returns the updated channel.
-      sig do
-        params(
-          notification_channel_id: String,
-          channel_destination: String,
-          channel_type_id: Telnyx::NotificationChannel::ChannelTypeID::OrSymbol,
-          notification_profile_id: String,
-          request_options: Telnyx::RequestOptions::OrHash
-        ).returns(Telnyx::Models::NotificationChannelUpdateResponse)
-      end
-      def update(
-        # The id of the resource.
-        notification_channel_id,
-        # The destination associated with the channel type.
-        channel_destination: nil,
-        # A Channel Type ID
-        channel_type_id: nil,
-        # A UUID reference to the associated Notification Profile.
-        notification_profile_id: nil,
-        request_options: {}
-      )
-      end
-
       # Returns a paginated list of your notification channels, the destinations that
       # receive notifications.
       sig do

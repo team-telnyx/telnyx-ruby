@@ -88,7 +88,8 @@ module Telnyx
             required :disk_bytes, Integer, nil?: true
 
             # @!attribute gpus
-            #   Per-GPU usage. Not reported yet: always `null`.
+            #   One entry per GPU, ordered by `index`; `null` when not reported for this period
+            #   (for example, sandboxes started before GPU metrics, or images without glibc).
             #
             #   @return [Array<Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU>, nil]
             required :gpus,
@@ -121,7 +122,9 @@ module Telnyx
             required :net_tx_bytes, Integer, nil?: true
 
             # @!attribute ts
-            #   When the sample was taken.
+            #   When the latest sample was taken. Each value in `latest` is from within a minute
+            #   of it, except `disk_bytes`, which is refreshed every one to two minutes and
+            #   shown for up to four, and `gpus`; both may be newer than `ts`.
             #
             #   @return [Time]
             required :ts, Time
@@ -137,7 +140,7 @@ module Telnyx
             #
             #   @param disk_bytes [Integer, nil] Bytes used on `/data`, the sandbox's disk, measured outside the sandbox every on
             #
-            #   @param gpus [Array<Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU>, nil] Per-GPU usage. Not reported yet: always `null`.
+            #   @param gpus [Array<Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Latest::GPU>, nil] One entry per GPU, ordered by `index`; `null` when not reported for this period
             #
             #   @param mem_bytes [Integer, nil] Guest-reported, display only. Memory used inside the sandbox: its processes, pag
             #
@@ -145,25 +148,27 @@ module Telnyx
             #
             #   @param net_tx_bytes [Integer, nil] Host-measured (trusted). Bytes sent from the sandbox since the previous sample (
             #
-            #   @param ts [Time] When the sample was taken.
+            #   @param ts [Time] When the latest sample was taken. Each value in `latest` is from within a minute
 
             class GPU < Telnyx::Internal::Type::BaseModel
               # @!attribute index
-              #   GPU index inside the sandbox.
+              #   The GPU's number as `nvidia-smi` shows it inside the sandbox.
               #
               #   @return [Integer]
               required :index, Integer
 
               # @!attribute mem_bytes
-              #   Guest-reported, display only. GPU memory used, bytes. `null` when not reported
-              #   for this period.
+              #   Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+              #   driver's own allocations included), bytes, measured in MiB. `null` when not
+              #   reported.
               #
               #   @return [Integer, nil]
               required :mem_bytes, Integer, nil?: true
 
               # @!attribute util
-              #   Guest-reported, display only. Utilization, percent. `null` when not reported for
-              #   this period.
+              #   Guest-reported, display only. Share of time a kernel was running on the GPU,
+              #   percent, averaged over the GPU driver's recent samples before the reading; not
+              #   how many of the GPU's cores were busy. `null` when not reported.
               #
               #   @return [Float, nil]
               required :util, Float, nil?: true
@@ -175,11 +180,11 @@ module Telnyx
               #
               #   One GPU in the latest sample.
               #
-              #   @param index [Integer] GPU index inside the sandbox.
+              #   @param index [Integer] The GPU's number as `nvidia-smi` shows it inside the sandbox.
               #
-              #   @param mem_bytes [Integer, nil] Guest-reported, display only. GPU memory used, bytes. `null` when not reported f
+              #   @param mem_bytes [Integer, nil] Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
               #
-              #   @param util [Float, nil] Guest-reported, display only. Utilization, percent. `null` when not reported for
+              #   @param util [Float, nil] Guest-reported, display only. Share of time a kernel was running on the GPU, per
             end
           end
 
@@ -209,7 +214,8 @@ module Telnyx
             required :disk_bytes, Integer, nil?: true
 
             # @!attribute gpus
-            #   Per-GPU usage. Not reported yet: always `null`.
+            #   One entry per GPU, ordered by `index`; `null` when not reported for this period
+            #   (for example, sandboxes started before GPU metrics, or images without glibc).
             #
             #   @return [Array<Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU>, nil]
             required :gpus,
@@ -270,7 +276,7 @@ module Telnyx
             #
             #   @param disk_bytes [Integer, nil] Bytes used on `/data` at the minute's last measurement. `null` when not measured
             #
-            #   @param gpus [Array<Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU>, nil] Per-GPU usage. Not reported yet: always `null`.
+            #   @param gpus [Array<Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU>, nil] One entry per GPU, ordered by `index`; `null` when not reported for this period
             #
             #   @param mem_bytes_avg [Integer, nil] Guest-reported, display only. Memory used inside the sandbox: its processes, pag
             #
@@ -284,46 +290,61 @@ module Telnyx
 
             class GPU < Telnyx::Internal::Type::BaseModel
               # @!attribute index
-              #   GPU index inside the sandbox.
+              #   The GPU's number as `nvidia-smi` shows it inside the sandbox.
               #
               #   @return [Integer]
               required :index, Integer
 
               # @!attribute mem_bytes
-              #   Guest-reported, display only. GPU memory used, bytes. `null` when not reported
-              #   for this period.
+              #   Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+              #   driver's own allocations included), measured in MiB. Average of the minute's
+              #   readings, bytes. `null` when not reported for this period.
               #
               #   @return [Integer, nil]
               required :mem_bytes, Integer, nil?: true
 
+              # @!attribute mem_bytes_max
+              #   Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
+              #   driver's own allocations included), measured in MiB. Highest of the minute's
+              #   readings, bytes. `null` when not reported for this period.
+              #
+              #   @return [Integer, nil]
+              required :mem_bytes_max, Integer, nil?: true
+
               # @!attribute util_avg
-              #   Guest-reported, display only. Average utilization, percent. `null` when not
-              #   reported for this period.
+              #   Guest-reported, display only. Share of time a kernel was running on the GPU,
+              #   percent, averaged over the GPU driver's recent samples before each reading; not
+              #   how many of the GPU's cores were busy. Average of the minute's readings (about
+              #   every 15 s), percent. `null` when not reported for this period.
               #
               #   @return [Float, nil]
               required :util_avg, Float, nil?: true
 
               # @!attribute util_max
-              #   Guest-reported, display only. Peak utilization, percent. `null` when not
-              #   reported for this period.
+              #   Guest-reported, display only. Share of time a kernel was running on the GPU,
+              #   percent, averaged over the GPU driver's recent samples before each reading; not
+              #   how many of the GPU's cores were busy. The minute's busiest reading, percent.
+              #   `null` when not reported for this period.
               #
               #   @return [Float, nil]
               required :util_max, Float, nil?: true
 
-              # @!method initialize(index:, mem_bytes:, util_avg:, util_max:)
+              # @!method initialize(index:, mem_bytes:, mem_bytes_max:, util_avg:, util_max:)
               #   Some parameter documentations has been truncated, see
               #   {Telnyx::Models::AI::SandboxRetrieveMetricsResponse::Data::Series::GPU} for more
               #   details.
               #
               #   One GPU in a per-minute sample.
               #
-              #   @param index [Integer] GPU index inside the sandbox.
+              #   @param index [Integer] The GPU's number as `nvidia-smi` shows it inside the sandbox.
               #
-              #   @param mem_bytes [Integer, nil] Guest-reported, display only. GPU memory used, bytes. `null` when not reported f
+              #   @param mem_bytes [Integer, nil] Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
               #
-              #   @param util_avg [Float, nil] Guest-reported, display only. Average utilization, percent. `null` when not repo
+              #   @param mem_bytes_max [Integer, nil] Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the
               #
-              #   @param util_max [Float, nil] Guest-reported, display only. Peak utilization, percent. `null` when not reporte
+              #   @param util_avg [Float, nil] Guest-reported, display only. Share of time a kernel was running on the GPU, per
+              #
+              #   @param util_max [Float, nil] Guest-reported, display only. Share of time a kernel was running on the GPU, per
             end
           end
         end

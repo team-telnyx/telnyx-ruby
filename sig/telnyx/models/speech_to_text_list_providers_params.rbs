@@ -44,6 +44,7 @@ module Telnyx
         | :parakeet
         | :humain
         | :reson8
+        | :fish
         | :cohere
         | :azure
         | :openai
@@ -64,6 +65,7 @@ module Telnyx
         PARAKEET: :parakeet
         HUMAIN: :humain
         RESON8: :reson8
+        FISH: :fish
         COHERE: :cohere
         AZURE: :azure
         OPENAI: :openai

@@ -14,6 +14,7 @@ module Telnyx
         phone_number: String,
         record_type: Telnyx::Models::PhoneNumberWithMessagingSettings::record_type,
         tags: ::Array[String],
+        test_mode: bool,
         traffic_type: String,
         type: Telnyx::Models::PhoneNumberWithMessagingSettings::type_,
         updated_at: Time
@@ -37,6 +38,10 @@ module Telnyx
       attr_reader tags: ::Array[String]?
 
       def tags=: (::Array[String]) -> ::Array[String]
+
+      attr_reader test_mode: bool?
+
+      def test_mode=: (bool) -> bool
 
       attr_reader id: String?
 
@@ -97,6 +102,7 @@ module Telnyx
         ?phone_number: String,
         ?record_type: Telnyx::Models::PhoneNumberWithMessagingSettings::record_type,
         ?tags: ::Array[String],
+        ?test_mode: bool,
         ?traffic_type: String,
         ?type: Telnyx::Models::PhoneNumberWithMessagingSettings::type_,
         ?updated_at: Time
@@ -115,6 +121,7 @@ module Telnyx
         phone_number: String,
         record_type: Telnyx::Models::PhoneNumberWithMessagingSettings::record_type,
         tags: ::Array[String],
+        test_mode: bool,
         traffic_type: String,
         type: Telnyx::Models::PhoneNumberWithMessagingSettings::type_,
         updated_at: Time

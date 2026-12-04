@@ -6,11 +6,11 @@ module Telnyx
     class UserAddressRetrieveResponse < Telnyx::Internal::Type::BaseModel
       # @!attribute data
       #
-      #   @return [Telnyx::Models::UserAddressesUserAddress, nil]
-      optional :data, -> { Telnyx::UserAddressesUserAddress }
+      #   @return [Telnyx::Models::UserAddress, nil]
+      optional :data, -> { Telnyx::UserAddress }
 
       # @!method initialize(data: nil)
-      #   @param data [Telnyx::Models::UserAddressesUserAddress]
+      #   @param data [Telnyx::Models::UserAddress]
     end
   end
 end

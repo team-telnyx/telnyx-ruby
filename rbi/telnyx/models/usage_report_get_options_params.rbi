@@ -11,8 +11,9 @@ module Telnyx
           T.any(Telnyx::UsageReportGetOptionsParams, Telnyx::Internal::AnyHash)
         end
 
-      # Options (dimensions and metrics) for a given product. If none specified, all
-      # products will be returned.
+      # Product to return options (dimensions and metrics) for, for example
+      # `sip-trunking` or `messaging`. Omit it to return every product, which is the
+      # full list of valid `product` values.
       sig { returns(T.nilable(String)) }
       attr_reader :product
 
@@ -34,8 +35,9 @@ module Telnyx
         ).returns(T.attached_class)
       end
       def self.new(
-        # Options (dimensions and metrics) for a given product. If none specified, all
-        # products will be returned.
+        # Product to return options (dimensions and metrics) for, for example
+        # `sip-trunking` or `messaging`. Omit it to return every product, which is the
+        # full list of valid `product` values.
         product: nil,
         # Authenticates the request with your Telnyx API V2 KEY
         authorization_bearer: nil,

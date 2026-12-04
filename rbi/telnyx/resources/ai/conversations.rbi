@@ -23,6 +23,10 @@ module Telnyx
         end
         attr_reader :conversation_insights
 
+        # Manage historical AI assistant conversations
+        sig { returns(Telnyx::Resources::AI::Conversations::Quality) }
+        attr_reader :quality
+
         # Creates a new AI conversation, the container for messages exchanged with an
         # assistant, and returns the created conversation.
         sig do

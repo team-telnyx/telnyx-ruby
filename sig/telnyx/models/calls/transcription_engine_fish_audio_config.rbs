@@ -1,0 +1,69 @@
+module Telnyx
+  module Models
+    module Calls
+      type transcription_engine_fish_audio_config =
+        {
+          keyterms: ::Array[String],
+          language: String,
+          transcription_engine: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model
+        }
+
+      class TranscriptionEngineFishAudioConfig < Telnyx::Internal::Type::BaseModel
+        attr_reader keyterms: ::Array[String]?
+
+        def keyterms=: (::Array[String]) -> ::Array[String]
+
+        attr_reader language: String?
+
+        def language=: (String) -> String
+
+        attr_reader transcription_engine: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine?
+
+        def transcription_engine=: (
+          Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine
+        ) -> Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine
+
+        attr_reader transcription_model: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model?
+
+        def transcription_model=: (
+          Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model
+        ) -> Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model
+
+        def initialize: (
+          ?keyterms: ::Array[String],
+          ?language: String,
+          ?transcription_engine: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine,
+          ?transcription_model: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model
+        ) -> void
+
+        def to_hash: -> {
+          keyterms: ::Array[String],
+          language: String,
+          transcription_engine: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine,
+          transcription_model: Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model
+        }
+
+        type transcription_engine = :FishAudio
+
+        module TranscriptionEngine
+          extend Telnyx::Internal::Type::Enum
+
+          FISH_AUDIO: :FishAudio
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_engine]
+        end
+
+        type transcription_model = :"fish/transcribe-stream-2"
+
+        module TranscriptionModel
+          extend Telnyx::Internal::Type::Enum
+
+          FISH_TRANSCRIBE_STREAM_2: :"fish/transcribe-stream-2"
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig::transcription_model]
+        end
+      end
+    end
+  end
+end

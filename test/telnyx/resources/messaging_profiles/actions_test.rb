@@ -14,7 +14,7 @@ class Telnyx::Test::Resources::MessagingProfiles::ActionsTest < Telnyx::Test::Re
 
     assert_pattern do
       response => {
-        data: Telnyx::MessagingMessagingProfile | nil
+        data: Telnyx::MessagingProfile | nil
       }
     end
   end

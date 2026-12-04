@@ -1,0 +1,85 @@
+module Telnyx
+  module Models
+    type sub_number_order_phone_number =
+      {
+        id: String,
+        bundle_id: String?,
+        country_code: String,
+        phone_number: String,
+        phone_number_type: String,
+        record_type: String,
+        regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirementWithValue],
+        requirements_met: bool,
+        requirements_status: String,
+        status: String
+      }
+
+    class SubNumberOrderPhoneNumber < Telnyx::Internal::Type::BaseModel
+      attr_reader id: String?
+
+      def id=: (String) -> String
+
+      attr_accessor bundle_id: String?
+
+      attr_reader country_code: String?
+
+      def country_code=: (String) -> String
+
+      attr_reader phone_number: String?
+
+      def phone_number=: (String) -> String
+
+      attr_reader phone_number_type: String?
+
+      def phone_number_type=: (String) -> String
+
+      attr_reader record_type: String?
+
+      def record_type=: (String) -> String
+
+      attr_reader regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirementWithValue]?
+
+      def regulatory_requirements=: (
+        ::Array[Telnyx::SubNumberOrderRegulatoryRequirementWithValue]
+      ) -> ::Array[Telnyx::SubNumberOrderRegulatoryRequirementWithValue]
+
+      attr_reader requirements_met: bool?
+
+      def requirements_met=: (bool) -> bool
+
+      attr_reader requirements_status: String?
+
+      def requirements_status=: (String) -> String
+
+      attr_reader status: String?
+
+      def status=: (String) -> String
+
+      def initialize: (
+        ?id: String,
+        ?bundle_id: String?,
+        ?country_code: String,
+        ?phone_number: String,
+        ?phone_number_type: String,
+        ?record_type: String,
+        ?regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirementWithValue],
+        ?requirements_met: bool,
+        ?requirements_status: String,
+        ?status: String
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        bundle_id: String?,
+        country_code: String,
+        phone_number: String,
+        phone_number_type: String,
+        record_type: String,
+        regulatory_requirements: ::Array[Telnyx::SubNumberOrderRegulatoryRequirementWithValue],
+        requirements_met: bool,
+        requirements_status: String,
+        status: String
+      }
+    end
+  end
+end

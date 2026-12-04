@@ -16,7 +16,9 @@ module Telnyx
       attr_writer :customer_reference
 
       sig do
-        returns(T.nilable(Telnyx::SubNumberOrder::PhoneNumberType::OrSymbol))
+        returns(
+          T.nilable(Telnyx::SubNumberOrder::PhoneNumberType::TaggedSymbol)
+        )
       end
       attr_reader :phone_number_type
 
@@ -80,6 +82,19 @@ module Telnyx
       sig { params(order_request_id: String).void }
       attr_writer :order_request_id
 
+      # The first 50 phone numbers in the sub number order, including their per-number
+      # regulatory requirement statuses. Only present when
+      # filter[include_phone_numbers]=true is used.
+      sig { returns(T.nilable(T::Array[Telnyx::SubNumberOrderPhoneNumber])) }
+      attr_reader :phone_numbers
+
+      sig do
+        params(
+          phone_numbers: T::Array[Telnyx::SubNumberOrderPhoneNumber::OrHash]
+        ).void
+      end
+      attr_writer :phone_numbers
+
       # The count of phone numbers in the number order.
       sig { returns(T.nilable(Integer)) }
       attr_reader :phone_numbers_count
@@ -101,7 +116,7 @@ module Telnyx
       attr_writer :requirements_met
 
       # The status of the order.
-      sig { returns(T.nilable(Telnyx::SubNumberOrder::Status::OrSymbol)) }
+      sig { returns(T.nilable(Telnyx::SubNumberOrder::Status::TaggedSymbol)) }
       attr_reader :status
 
       sig { params(status: Telnyx::SubNumberOrder::Status::OrSymbol).void }
@@ -123,6 +138,7 @@ module Telnyx
           is_block_sub_number_order: T::Boolean,
           order_request_id: String,
           phone_number_type: Telnyx::SubNumberOrder::PhoneNumberType::OrSymbol,
+          phone_numbers: T::Array[Telnyx::SubNumberOrderPhoneNumber::OrHash],
           phone_numbers_count: Integer,
           record_type: String,
           regulatory_requirements:
@@ -144,6 +160,10 @@ module Telnyx
         is_block_sub_number_order: nil,
         order_request_id: nil,
         phone_number_type: nil,
+        # The first 50 phone numbers in the sub number order, including their per-number
+        # regulatory requirement statuses. Only present when
+        # filter[include_phone_numbers]=true is used.
+        phone_numbers: nil,
         # The count of phone numbers in the number order.
         phone_numbers_count: nil,
         record_type: nil,
@@ -168,13 +188,14 @@ module Telnyx
             is_block_sub_number_order: T::Boolean,
             order_request_id: String,
             phone_number_type:
-              Telnyx::SubNumberOrder::PhoneNumberType::OrSymbol,
+              Telnyx::SubNumberOrder::PhoneNumberType::TaggedSymbol,
+            phone_numbers: T::Array[Telnyx::SubNumberOrderPhoneNumber],
             phone_numbers_count: Integer,
             record_type: String,
             regulatory_requirements:
               T::Array[Telnyx::SubNumberOrderRegulatoryRequirement],
             requirements_met: T::Boolean,
-            status: Telnyx::SubNumberOrder::Status::OrSymbol,
+            status: Telnyx::SubNumberOrder::Status::TaggedSymbol,
             updated_at: Time,
             user_id: String
           }

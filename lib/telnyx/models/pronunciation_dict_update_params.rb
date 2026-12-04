@@ -13,7 +13,8 @@ module Telnyx
       required :id, String
 
       # @!attribute items
-      #   Updated list of pronunciation items (alias or phoneme type).
+      #   Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each
+      #   `text` must be unique, ignoring case.
       #
       #   @return [Array<Telnyx::Models::PronunciationDictAliasItem, Telnyx::Models::PronunciationDictPhonemeItem>, nil]
       optional :items, -> { Telnyx::Internal::Type::ArrayOf[union: Telnyx::PronunciationDictItem] }
@@ -25,9 +26,12 @@ module Telnyx
       optional :name, String
 
       # @!method initialize(id:, items: nil, name: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {Telnyx::Models::PronunciationDictUpdateParams} for more details.
+      #
       #   @param id [String]
       #
-      #   @param items [Array<Telnyx::Models::PronunciationDictAliasItem, Telnyx::Models::PronunciationDictPhonemeItem>] Updated list of pronunciation items (alias or phoneme type).
+      #   @param items [Array<Telnyx::Models::PronunciationDictAliasItem, Telnyx::Models::PronunciationDictPhonemeItem>] Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each
       #
       #   @param name [String] Updated dictionary name.
       #

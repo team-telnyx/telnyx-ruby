@@ -34,6 +34,7 @@ module Telnyx
             Telnyx::MobilePhoneNumberUpdateParams::CnamListing::OrHash,
           connection_id: T.nilable(String),
           customer_reference: T.nilable(String),
+          hd_voice_enabled: T::Boolean,
           inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound::OrHash,
           inbound_call_screening:
             Telnyx::MobilePhoneNumberUpdateParams::InboundCallScreening::OrSymbol,
@@ -54,6 +55,8 @@ module Telnyx
         cnam_listing: nil,
         connection_id: nil,
         customer_reference: nil,
+        # Enable or disable HD voice for the phone number.
+        hd_voice_enabled: nil,
         inbound: nil,
         inbound_call_screening: nil,
         noise_suppression: nil,

@@ -5,7 +5,8 @@ module Telnyx
         field_type: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::field_type,
         field_value: String,
         record_type: String,
-        requirement_id: String
+        requirement_id: String,
+        status: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status
       }
 
     class SubNumberOrderRegulatoryRequirementWithValue < Telnyx::Internal::Type::BaseModel
@@ -27,18 +28,26 @@ module Telnyx
 
       def record_type=: (String) -> String
 
+      attr_reader status: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status?
+
+      def status=: (
+        Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status
+      ) -> Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status
+
       def initialize: (
         ?field_type: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::field_type,
         ?field_value: String,
         ?record_type: String,
-        ?requirement_id: String
+        ?requirement_id: String,
+        ?status: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status
       ) -> void
 
       def to_hash: -> {
         field_type: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::field_type,
         field_value: String,
         record_type: String,
-        requirement_id: String
+        requirement_id: String,
+        status: Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status
       }
 
       type field_type = :textual | :datetime | :address | :document
@@ -52,6 +61,20 @@ module Telnyx
         DOCUMENT: :document
 
         def self?.values: -> ::Array[Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::field_type]
+      end
+
+      type status =
+        :approved | :declined | :"awaiting-value" | :"pending-approval"
+
+      module Status
+        extend Telnyx::Internal::Type::Enum
+
+        APPROVED: :approved
+        DECLINED: :declined
+        AWAITING_VALUE: :"awaiting-value"
+        PENDING_APPROVAL: :"pending-approval"
+
+        def self?.values: -> ::Array[Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue::status]
       end
     end
   end

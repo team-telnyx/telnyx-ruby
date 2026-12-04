@@ -17,7 +17,8 @@ module Telnyx
       sig { returns(String) }
       attr_accessor :id
 
-      # Updated list of pronunciation items (alias or phoneme type).
+      # Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each
+      # `text` must be unique, ignoring case.
       sig do
         returns(
           T.nilable(
@@ -68,7 +69,8 @@ module Telnyx
       end
       def self.new(
         id:,
-        # Updated list of pronunciation items (alias or phoneme type).
+        # Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each
+        # `text` must be unique, ignoring case.
         items: nil,
         # Updated dictionary name.
         name: nil,

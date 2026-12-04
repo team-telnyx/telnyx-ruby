@@ -295,10 +295,17 @@ module Telnyx
       # If supplied with the value `self`, the current leg will be parked after
       # unbridge. If not set, the default behavior is to hang up the leg. When
       # park_after_unbridge is set, link_to becomes required.
-      sig { returns(T.nilable(String)) }
+      sig do
+        returns(T.nilable(Telnyx::CallDialParams::ParkAfterUnbridge::OrSymbol))
+      end
       attr_reader :park_after_unbridge
 
-      sig { params(park_after_unbridge: String).void }
+      sig do
+        params(
+          park_after_unbridge:
+            Telnyx::CallDialParams::ParkAfterUnbridge::OrSymbol
+        ).void
+      end
       attr_writer :park_after_unbridge
 
       # The list of comma-separated codecs in a preferred order for the forked media to
@@ -646,8 +653,8 @@ module Telnyx
       # reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
       # of `time_limit` will be sent. For example, by setting a time limit of 120
       # seconds, a Call Leg will be automatically terminated two minutes after being
-      # answered. The default time limit is 14400 seconds or 4 hours and this is also
-      # the maximum allowed call length.
+      # answered. The default time limit is 14,400 seconds (4 hours). The maximum
+      # allowed call length is 43,200 seconds (12 hours).
       sig { returns(T.nilable(Integer)) }
       attr_reader :time_limit_secs
 
@@ -779,7 +786,8 @@ module Telnyx
           link_to: String,
           media_encryption: Telnyx::CallDialParams::MediaEncryption::OrSymbol,
           media_name: String,
-          park_after_unbridge: String,
+          park_after_unbridge:
+            Telnyx::CallDialParams::ParkAfterUnbridge::OrSymbol,
           preferred_codecs: String,
           prevent_double_bridge: T::Boolean,
           privacy: Telnyx::CallDialParams::Privacy::OrSymbol,
@@ -1087,8 +1095,8 @@ module Telnyx
         # reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
         # of `time_limit` will be sent. For example, by setting a time limit of 120
         # seconds, a Call Leg will be automatically terminated two minutes after being
-        # answered. The default time limit is 14400 seconds or 4 hours and this is also
-        # the maximum allowed call length.
+        # answered. The default time limit is 14,400 seconds (4 hours). The maximum
+        # allowed call length is 43,200 seconds (12 hours).
         time_limit_secs: nil,
         # The number of seconds that Telnyx will wait for the call to be answered by the
         # destination to which it is being called. If the timeout is reached before an
@@ -1148,7 +1156,8 @@ module Telnyx
             link_to: String,
             media_encryption: Telnyx::CallDialParams::MediaEncryption::OrSymbol,
             media_name: String,
-            park_after_unbridge: String,
+            park_after_unbridge:
+              Telnyx::CallDialParams::ParkAfterUnbridge::OrSymbol,
             preferred_codecs: String,
             prevent_double_bridge: T::Boolean,
             privacy: Telnyx::CallDialParams::Privacy::OrSymbol,
@@ -2087,6 +2096,30 @@ module Telnyx
         sig do
           override.returns(
             T::Array[Telnyx::CallDialParams::MediaEncryption::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # If supplied with the value `self`, the current leg will be parked after
+      # unbridge. If not set, the default behavior is to hang up the leg. When
+      # park_after_unbridge is set, link_to becomes required.
+      module ParkAfterUnbridge
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::CallDialParams::ParkAfterUnbridge)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        SELF =
+          T.let(:self, Telnyx::CallDialParams::ParkAfterUnbridge::TaggedSymbol)
+
+        sig do
+          override.returns(
+            T::Array[Telnyx::CallDialParams::ParkAfterUnbridge::TaggedSymbol]
           )
         end
         def self.values

@@ -3,13 +3,17 @@ module Telnyx
     module Messaging10dlc
       type brand_create_params =
         {
+          city: String,
           country: String,
           display_name: String,
           email: String,
           entity_type: Telnyx::Models::Messaging10dlc::entity_type,
+          phone: String,
+          postal_code: String,
+          state: String,
+          street: String,
           vertical: Telnyx::Models::Messaging10dlc::vertical,
           business_contact_email: String,
-          city: String,
           company_name: String,
           ein: String,
           first_name: String,
@@ -18,12 +22,8 @@ module Telnyx
           last_name: String,
           mobile_phone: String,
           mock: bool,
-          phone: String,
-          postal_code: String,
-          state: String,
           stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange,
           stock_symbol: String,
-          street: String,
           webhook_failover_url: String,
           webhook_url: String,
           website: String
@@ -34,6 +34,8 @@ module Telnyx
         extend Telnyx::Internal::Type::RequestParameters::Converter
         include Telnyx::Internal::Type::RequestParameters
 
+        attr_accessor city: String
+
         attr_accessor country: String
 
         attr_accessor display_name: String
@@ -42,15 +44,19 @@ module Telnyx
 
         attr_accessor entity_type: Telnyx::Models::Messaging10dlc::entity_type
 
+        attr_accessor phone: String
+
+        attr_accessor postal_code: String
+
+        attr_accessor state: String
+
+        attr_accessor street: String
+
         attr_accessor vertical: Telnyx::Models::Messaging10dlc::vertical
 
         attr_reader business_contact_email: String?
 
         def business_contact_email=: (String) -> String
-
-        attr_reader city: String?
-
-        def city=: (String) -> String
 
         attr_reader company_name: String?
 
@@ -84,18 +90,6 @@ module Telnyx
 
         def mock=: (bool) -> bool
 
-        attr_reader phone: String?
-
-        def phone=: (String) -> String
-
-        attr_reader postal_code: String?
-
-        def postal_code=: (String) -> String
-
-        attr_reader state: String?
-
-        def state=: (String) -> String
-
         attr_reader stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange?
 
         def stock_exchange=: (
@@ -105,10 +99,6 @@ module Telnyx
         attr_reader stock_symbol: String?
 
         def stock_symbol=: (String) -> String
-
-        attr_reader street: String?
-
-        def street=: (String) -> String
 
         attr_reader webhook_failover_url: String?
 
@@ -123,13 +113,17 @@ module Telnyx
         def website=: (String) -> String
 
         def initialize: (
+          city: String,
           country: String,
           display_name: String,
           email: String,
           entity_type: Telnyx::Models::Messaging10dlc::entity_type,
+          phone: String,
+          postal_code: String,
+          state: String,
+          street: String,
           vertical: Telnyx::Models::Messaging10dlc::vertical,
           ?business_contact_email: String,
-          ?city: String,
           ?company_name: String,
           ?ein: String,
           ?first_name: String,
@@ -138,12 +132,8 @@ module Telnyx
           ?last_name: String,
           ?mobile_phone: String,
           ?mock: bool,
-          ?phone: String,
-          ?postal_code: String,
-          ?state: String,
           ?stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange,
           ?stock_symbol: String,
-          ?street: String,
           ?webhook_failover_url: String,
           ?webhook_url: String,
           ?website: String,
@@ -151,13 +141,17 @@ module Telnyx
         ) -> void
 
         def to_hash: -> {
+          city: String,
           country: String,
           display_name: String,
           email: String,
           entity_type: Telnyx::Models::Messaging10dlc::entity_type,
+          phone: String,
+          postal_code: String,
+          state: String,
+          street: String,
           vertical: Telnyx::Models::Messaging10dlc::vertical,
           business_contact_email: String,
-          city: String,
           company_name: String,
           ein: String,
           first_name: String,
@@ -166,12 +160,8 @@ module Telnyx
           last_name: String,
           mobile_phone: String,
           mock: bool,
-          phone: String,
-          postal_code: String,
-          state: String,
           stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange,
           stock_symbol: String,
-          street: String,
           webhook_failover_url: String,
           webhook_url: String,
           website: String,

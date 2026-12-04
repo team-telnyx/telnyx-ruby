@@ -14,7 +14,9 @@ module Telnyx
           )
         end
 
-      # The format of input audio stream.
+      # The format of input audio stream. Supported formats vary by engine and model;
+      # `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See
+      # [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
       sig do
         returns(
           Telnyx::SpeechToTextRetrieveTranscriptionParams::InputFormat::OrSymbol
@@ -134,7 +136,9 @@ module Telnyx
         ).returns(T.attached_class)
       end
       def self.new(
-        # The format of input audio stream.
+        # The format of input audio stream. Supported formats vary by engine and model;
+        # `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See
+        # [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
         input_format:,
         # The transcription engine to use for processing the audio stream.
         transcription_engine:,
@@ -199,7 +203,9 @@ module Telnyx
       def to_hash
       end
 
-      # The format of input audio stream.
+      # The format of input audio stream. Supported formats vary by engine and model;
+      # `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See
+      # [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
       module InputFormat
         extend Telnyx::Internal::Type::Enum
 
@@ -230,6 +236,16 @@ module Telnyx
         LINEAR32 =
           T.let(
             :linear32,
+            Telnyx::SpeechToTextRetrieveTranscriptionParams::InputFormat::TaggedSymbol
+          )
+        MULAW =
+          T.let(
+            :mulaw,
+            Telnyx::SpeechToTextRetrieveTranscriptionParams::InputFormat::TaggedSymbol
+          )
+        ALAW =
+          T.let(
+            :alaw,
             Telnyx::SpeechToTextRetrieveTranscriptionParams::InputFormat::TaggedSymbol
           )
 
@@ -310,6 +326,11 @@ module Telnyx
         COHERE =
           T.let(
             :Cohere,
+            Telnyx::SpeechToTextRetrieveTranscriptionParams::TranscriptionEngine::TaggedSymbol
+          )
+        FISH_AUDIO =
+          T.let(
+            :FishAudio,
             Telnyx::SpeechToTextRetrieveTranscriptionParams::TranscriptionEngine::TaggedSymbol
           )
 
@@ -445,6 +466,11 @@ module Telnyx
         RESON8_TURNS =
           T.let(
             :"reson8/turns",
+            Telnyx::SpeechToTextRetrieveTranscriptionParams::Model::TaggedSymbol
+          )
+        FISH_TRANSCRIBE_STREAM_2 =
+          T.let(
+            :"fish/transcribe-stream-2",
             Telnyx::SpeechToTextRetrieveTranscriptionParams::Model::TaggedSymbol
           )
         COHERE_AR_STT =

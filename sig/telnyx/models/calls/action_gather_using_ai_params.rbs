@@ -13,8 +13,10 @@ module Telnyx
           interruption_settings: Telnyx::Calls::InterruptionSettings,
           language: Telnyx::Models::Calls::google_transcription_language,
           message_history: ::Array[Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory],
+          pronunciation_dict_id: String,
           send_message_history_updates: bool,
           send_partial_results: bool,
+          timeout_millis: Integer,
           transcription: Telnyx::Calls::TranscriptionConfig,
           user_response_timeout_ms: Integer,
           voice: String,
@@ -68,6 +70,10 @@ module Telnyx
           ::Array[Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory]
         ) -> ::Array[Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory]
 
+        attr_reader pronunciation_dict_id: String?
+
+        def pronunciation_dict_id=: (String) -> String
+
         attr_reader send_message_history_updates: bool?
 
         def send_message_history_updates=: (bool) -> bool
@@ -75,6 +81,10 @@ module Telnyx
         attr_reader send_partial_results: bool?
 
         def send_partial_results=: (bool) -> bool
+
+        attr_reader timeout_millis: Integer?
+
+        def timeout_millis=: (Integer) -> Integer
 
         attr_reader transcription: Telnyx::Calls::TranscriptionConfig?
 
@@ -107,8 +117,10 @@ module Telnyx
           ?interruption_settings: Telnyx::Calls::InterruptionSettings,
           ?language: Telnyx::Models::Calls::google_transcription_language,
           ?message_history: ::Array[Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory],
+          ?pronunciation_dict_id: String,
           ?send_message_history_updates: bool,
           ?send_partial_results: bool,
+          ?timeout_millis: Integer,
           ?transcription: Telnyx::Calls::TranscriptionConfig,
           ?user_response_timeout_ms: Integer,
           ?voice: String,
@@ -127,8 +139,10 @@ module Telnyx
           interruption_settings: Telnyx::Calls::InterruptionSettings,
           language: Telnyx::Models::Calls::google_transcription_language,
           message_history: ::Array[Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory],
+          pronunciation_dict_id: String,
           send_message_history_updates: bool,
           send_partial_results: bool,
+          timeout_millis: Integer,
           transcription: Telnyx::Calls::TranscriptionConfig,
           user_response_timeout_ms: Integer,
           voice: String,

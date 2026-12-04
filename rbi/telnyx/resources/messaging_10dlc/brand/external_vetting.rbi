@@ -41,7 +41,7 @@ module Telnyx
               vetting_id: String,
               vetting_token: String,
               request_options: Telnyx::RequestOptions::OrHash
-            ).returns(Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc)
+            ).returns(Telnyx::Messaging10dlc::Brand::BrandExternalVetting)
           end
           def imports(
             # Unique identifier of the brand.
@@ -68,7 +68,7 @@ module Telnyx
               evp_id: String,
               vetting_class: String,
               request_options: Telnyx::RequestOptions::OrHash
-            ).returns(Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc)
+            ).returns(Telnyx::Messaging10dlc::Brand::BrandExternalVetting)
           end
           def order(
             # Unique identifier of the brand.

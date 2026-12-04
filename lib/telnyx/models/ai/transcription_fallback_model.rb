@@ -7,10 +7,11 @@ module Telnyx
         # @!attribute model
         #   The fallback model. It must be a streaming model other than
         #   `transcription.model` and the other fallbacks: `deepgram/flux`,
-        #   `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/universal-3-6-pro` (or its
-        #   legacy aliases `assemblyai/universal-3-5-pro` and
-        #   `assemblyai/universal-streaming`), `xai/grok-stt`, `soniox/stt-rt-v4`,
-        #   `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, or `reson8/turns`.
+        #   `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` (or
+        #   its legacy aliases `assemblyai/universal-3-6-pro`,
+        #   `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
+        #   `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
+        #   `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
         #
         #   @return [Symbol, Telnyx::Models::AI::TranscriptionFallbackModel::Model]
         required :model, enum: -> { Telnyx::AI::TranscriptionFallbackModel::Model }
@@ -48,10 +49,11 @@ module Telnyx
 
         # The fallback model. It must be a streaming model other than
         # `transcription.model` and the other fallbacks: `deepgram/flux`,
-        # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/universal-3-6-pro` (or its
-        # legacy aliases `assemblyai/universal-3-5-pro` and
-        # `assemblyai/universal-streaming`), `xai/grok-stt`, `soniox/stt-rt-v4`,
-        # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, or `reson8/turns`.
+        # `deepgram/nova-3`, `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` (or
+        # its legacy aliases `assemblyai/universal-3-6-pro`,
+        # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
+        # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
+        # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
         #
         # @see Telnyx::Models::AI::TranscriptionFallbackModel#model
         module Model
@@ -60,6 +62,7 @@ module Telnyx
           DEEPGRAM_FLUX = :"deepgram/flux"
           DEEPGRAM_NOVA_3 = :"deepgram/nova-3"
           DEEPGRAM_NOVA_2 = :"deepgram/nova-2"
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT = :"assemblyai/stt-3-7-realtime-agent"
           ASSEMBLYAI_UNIVERSAL_3_6_PRO = :"assemblyai/universal-3-6-pro"
           ASSEMBLYAI_UNIVERSAL_3_5_PRO = :"assemblyai/universal-3-5-pro"
           ASSEMBLYAI_UNIVERSAL_STREAMING = :"assemblyai/universal-streaming"
@@ -69,6 +72,7 @@ module Telnyx
           SONIOX_STT_RT_V6 = :"soniox/stt-rt-v6"
           HUMAIN_REALTIME = :"humain/realtime"
           RESON8_TURNS = :"reson8/turns"
+          FISH_TRANSCRIBE_STREAM_2 = :"fish/transcribe-stream-2"
 
           # @!method self.values
           #   @return [Array<Symbol>]

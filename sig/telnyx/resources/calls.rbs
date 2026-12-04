@@ -28,7 +28,7 @@ module Telnyx
         ?link_to: String,
         ?media_encryption: Telnyx::Models::CallDialParams::media_encryption,
         ?media_name: String,
-        ?park_after_unbridge: String,
+        ?park_after_unbridge: Telnyx::Models::CallDialParams::park_after_unbridge,
         ?preferred_codecs: String,
         ?prevent_double_bridge: bool,
         ?privacy: Telnyx::Models::CallDialParams::privacy,

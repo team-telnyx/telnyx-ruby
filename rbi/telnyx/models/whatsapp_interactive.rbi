@@ -32,9 +32,7 @@ module Telnyx
       sig { params(header: Telnyx::WhatsappInteractive::Header::OrHash).void }
       attr_writer :header
 
-      sig do
-        returns(T.nilable(Telnyx::WhatsappInteractive::Type::TaggedSymbol))
-      end
+      sig { returns(T.nilable(Telnyx::WhatsappInteractive::Type::OrSymbol)) }
       attr_reader :type
 
       sig { params(type: Telnyx::WhatsappInteractive::Type::OrSymbol).void }
@@ -59,7 +57,7 @@ module Telnyx
             body: Telnyx::WhatsappInteractive::Body,
             footer: Telnyx::WhatsappInteractive::Footer,
             header: Telnyx::WhatsappInteractive::Header,
-            type: Telnyx::WhatsappInteractive::Type::TaggedSymbol
+            type: Telnyx::WhatsappInteractive::Type::OrSymbol
           }
         )
       end
@@ -233,7 +231,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::WhatsappInteractive::Action::Button::Type::TaggedSymbol
+                Telnyx::WhatsappInteractive::Action::Button::Type::OrSymbol
               )
             )
           end
@@ -260,7 +258,7 @@ module Telnyx
               {
                 reply: Telnyx::WhatsappInteractive::Action::Button::Reply,
                 type:
-                  Telnyx::WhatsappInteractive::Action::Button::Type::TaggedSymbol
+                  Telnyx::WhatsappInteractive::Action::Button::Type::OrSymbol
               }
             )
           end
@@ -390,7 +388,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::WhatsappInteractive::Action::Card::Type::TaggedSymbol
+                Telnyx::WhatsappInteractive::Action::Card::Type::OrSymbol
               )
             )
           end
@@ -429,8 +427,7 @@ module Telnyx
                 body: Telnyx::WhatsappInteractive::Action::Card::Body,
                 card_index: Integer,
                 header: Telnyx::WhatsappInteractive::Action::Card::Header,
-                type:
-                  Telnyx::WhatsappInteractive::Action::Card::Type::TaggedSymbol
+                type: Telnyx::WhatsappInteractive::Action::Card::Type::OrSymbol
               }
             )
           end
@@ -528,7 +525,7 @@ module Telnyx
             sig do
               returns(
                 T.nilable(
-                  Telnyx::WhatsappInteractive::Action::Card::Header::Type::TaggedSymbol
+                  Telnyx::WhatsappInteractive::Action::Card::Header::Type::OrSymbol
                 )
               )
             end
@@ -564,7 +561,7 @@ module Telnyx
                 {
                   image: Telnyx::WhatsappMedia,
                   type:
-                    Telnyx::WhatsappInteractive::Action::Card::Header::Type::TaggedSymbol,
+                    Telnyx::WhatsappInteractive::Action::Card::Header::Type::OrSymbol,
                   video: Telnyx::WhatsappMedia
                 }
               )
@@ -650,6 +647,100 @@ module Telnyx
           sig { params(display_text: String).void }
           attr_writer :display_text
 
+          # how the flow starts. navigate opens the screen in flow_action_payload;
+          # data_exchange requests the first screen from the business's flow endpoint.
+          # Defaults to navigate
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::OrSymbol
+              )
+            )
+          end
+          attr_reader :flow_action
+
+          sig do
+            params(
+              flow_action:
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::OrSymbol
+            ).void
+          end
+          attr_writer :flow_action
+
+          # optional initial screen and data. When omitted, the flow opens on its first
+          # entry screen. Must be omitted when flow_action is data_exchange
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload
+              )
+            )
+          end
+          attr_reader :flow_action_payload
+
+          sig do
+            params(
+              flow_action_payload:
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload::OrHash
+            ).void
+          end
+          attr_writer :flow_action_payload
+
+          # text of the button that opens the flow, 1-20 characters, no emoji. Required for
+          # flow messages
+          sig { returns(T.nilable(String)) }
+          attr_reader :flow_cta
+
+          sig { params(flow_cta: String).void }
+          attr_writer :flow_cta
+
+          # ID of the flow to open. Provide exactly one of flow_id or flow_name
+          sig { returns(T.nilable(String)) }
+          attr_reader :flow_id
+
+          sig { params(flow_id: String).void }
+          attr_writer :flow_id
+
+          # flow message version, must be 3. Required for flow messages
+          sig { returns(T.nilable(String)) }
+          attr_reader :flow_message_version
+
+          sig { params(flow_message_version: String).void }
+          attr_writer :flow_message_version
+
+          # name of the flow to open. Provide exactly one of flow_id or flow_name
+          sig { returns(T.nilable(String)) }
+          attr_reader :flow_name
+
+          sig { params(flow_name: String).void }
+          attr_writer :flow_name
+
+          # business-generated identifier for the flow session. Returned in the flow
+          # response for correlation
+          sig { returns(T.nilable(String)) }
+          attr_reader :flow_token
+
+          sig { params(flow_token: String).void }
+          attr_writer :flow_token
+
+          # use draft to test an unpublished flow. Defaults to published
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::WhatsappInteractive::Action::Parameters::Mode::OrSymbol
+              )
+            )
+          end
+          attr_reader :mode
+
+          sig do
+            params(
+              mode:
+                Telnyx::WhatsappInteractive::Action::Parameters::Mode::OrSymbol
+            ).void
+          end
+          attr_writer :mode
+
           # button URL to load when tapped by the user
           sig { returns(T.nilable(String)) }
           attr_reader :url
@@ -658,18 +749,190 @@ module Telnyx
           attr_writer :url
 
           sig do
-            params(display_text: String, url: String).returns(T.attached_class)
+            params(
+              display_text: String,
+              flow_action:
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::OrSymbol,
+              flow_action_payload:
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload::OrHash,
+              flow_cta: String,
+              flow_id: String,
+              flow_message_version: String,
+              flow_name: String,
+              flow_token: String,
+              mode:
+                Telnyx::WhatsappInteractive::Action::Parameters::Mode::OrSymbol,
+              url: String
+            ).returns(T.attached_class)
           end
           def self.new(
             # button label text, 20 character maximum
             display_text: nil,
+            # how the flow starts. navigate opens the screen in flow_action_payload;
+            # data_exchange requests the first screen from the business's flow endpoint.
+            # Defaults to navigate
+            flow_action: nil,
+            # optional initial screen and data. When omitted, the flow opens on its first
+            # entry screen. Must be omitted when flow_action is data_exchange
+            flow_action_payload: nil,
+            # text of the button that opens the flow, 1-20 characters, no emoji. Required for
+            # flow messages
+            flow_cta: nil,
+            # ID of the flow to open. Provide exactly one of flow_id or flow_name
+            flow_id: nil,
+            # flow message version, must be 3. Required for flow messages
+            flow_message_version: nil,
+            # name of the flow to open. Provide exactly one of flow_id or flow_name
+            flow_name: nil,
+            # business-generated identifier for the flow session. Returned in the flow
+            # response for correlation
+            flow_token: nil,
+            # use draft to test an unpublished flow. Defaults to published
+            mode: nil,
             # button URL to load when tapped by the user
             url: nil
           )
           end
 
-          sig { override.returns({ display_text: String, url: String }) }
+          sig do
+            override.returns(
+              {
+                display_text: String,
+                flow_action:
+                  Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::OrSymbol,
+                flow_action_payload:
+                  Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload,
+                flow_cta: String,
+                flow_id: String,
+                flow_message_version: String,
+                flow_name: String,
+                flow_token: String,
+                mode:
+                  Telnyx::WhatsappInteractive::Action::Parameters::Mode::OrSymbol,
+                url: String
+              }
+            )
+          end
           def to_hash
+          end
+
+          # how the flow starts. navigate opens the screen in flow_action_payload;
+          # data_exchange requests the first screen from the business's flow endpoint.
+          # Defaults to navigate
+          module FlowAction
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::WhatsappInteractive::Action::Parameters::FlowAction
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            NAVIGATE =
+              T.let(
+                :navigate,
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::TaggedSymbol
+              )
+            DATA_EXCHANGE =
+              T.let(
+                :data_exchange,
+                Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::WhatsappInteractive::Action::Parameters::FlowAction::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          class FlowActionPayload < Telnyx::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload,
+                  Telnyx::Internal::AnyHash
+                )
+              end
+
+            # input data for the first screen. Must be a non-empty object when provided
+            sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+            attr_reader :data
+
+            sig { params(data: T::Hash[Symbol, T.anything]).void }
+            attr_writer :data
+
+            # ID of the first screen to show
+            sig { returns(T.nilable(String)) }
+            attr_reader :screen
+
+            sig { params(screen: String).void }
+            attr_writer :screen
+
+            # optional initial screen and data. When omitted, the flow opens on its first
+            # entry screen. Must be omitted when flow_action is data_exchange
+            sig do
+              params(data: T::Hash[Symbol, T.anything], screen: String).returns(
+                T.attached_class
+              )
+            end
+            def self.new(
+              # input data for the first screen. Must be a non-empty object when provided
+              data: nil,
+              # ID of the first screen to show
+              screen: nil
+            )
+            end
+
+            sig do
+              override.returns(
+                { data: T::Hash[Symbol, T.anything], screen: String }
+              )
+            end
+            def to_hash
+            end
+          end
+
+          # use draft to test an unpublished flow. Defaults to published
+          module Mode
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::WhatsappInteractive::Action::Parameters::Mode
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            DRAFT =
+              T.let(
+                :draft,
+                Telnyx::WhatsappInteractive::Action::Parameters::Mode::TaggedSymbol
+              )
+            PUBLISHED =
+              T.let(
+                :published,
+                Telnyx::WhatsappInteractive::Action::Parameters::Mode::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::WhatsappInteractive::Action::Parameters::Mode::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
           end
         end
 
@@ -910,6 +1173,11 @@ module Telnyx
             )
           end
 
+        # header type. Required when a header is provided; the matching document, image,
+        # text, or video field must be set
+        sig { returns(Telnyx::WhatsappInteractive::Header::Type::OrSymbol) }
+        attr_accessor :type
+
         sig { returns(T.nilable(Telnyx::WhatsappMedia)) }
         attr_reader :document
 
@@ -943,6 +1211,7 @@ module Telnyx
 
         sig do
           params(
+            type: Telnyx::WhatsappInteractive::Header::Type::OrSymbol,
             document: Telnyx::WhatsappMedia::OrHash,
             image: Telnyx::WhatsappMedia::OrHash,
             sub_text: String,
@@ -951,6 +1220,9 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
+          # header type. Required when a header is provided; the matching document, image,
+          # text, or video field must be set
+          type:,
           document: nil,
           image: nil,
           sub_text: nil,
@@ -963,6 +1235,7 @@ module Telnyx
         sig do
           override.returns(
             {
+              type: Telnyx::WhatsappInteractive::Header::Type::OrSymbol,
               document: Telnyx::WhatsappMedia,
               image: Telnyx::WhatsappMedia,
               sub_text: String,
@@ -972,6 +1245,47 @@ module Telnyx
           )
         end
         def to_hash
+        end
+
+        # header type. Required when a header is provided; the matching document, image,
+        # text, or video field must be set
+        module Type
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Telnyx::WhatsappInteractive::Header::Type)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          DOCUMENT =
+            T.let(
+              :document,
+              Telnyx::WhatsappInteractive::Header::Type::TaggedSymbol
+            )
+          IMAGE =
+            T.let(
+              :image,
+              Telnyx::WhatsappInteractive::Header::Type::TaggedSymbol
+            )
+          TEXT =
+            T.let(
+              :text,
+              Telnyx::WhatsappInteractive::Header::Type::TaggedSymbol
+            )
+          VIDEO =
+            T.let(
+              :video,
+              Telnyx::WhatsappInteractive::Header::Type::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[Telnyx::WhatsappInteractive::Header::Type::TaggedSymbol]
+            )
+          end
+          def self.values
+          end
         end
       end
 
@@ -993,6 +1307,7 @@ module Telnyx
             :location_request_message,
             Telnyx::WhatsappInteractive::Type::TaggedSymbol
           )
+        FLOW = T.let(:flow, Telnyx::WhatsappInteractive::Type::TaggedSymbol)
 
         sig do
           override.returns(
