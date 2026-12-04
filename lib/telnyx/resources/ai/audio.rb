@@ -17,7 +17,7 @@ module Telnyx
         #
         # @param file [Pathname, StringIO, IO, String, Telnyx::FilePart] The audio file object to transcribe, in one of these formats: flac, mp3, mp4, mp
         #
-        # @param file_url [String] Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg
+        # @param file_url [String] Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, oga
         #
         # @param language [String] The language of the audio to be transcribed. `deepgram/nova-3` supports ~49 lang
         #

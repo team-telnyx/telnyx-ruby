@@ -57,7 +57,7 @@ module Telnyx
         attr_writer :custom_file_name
 
         # Defines the maximum length for the recording in seconds. The minimum value is 0.
-        # The maximum value is 14400. The default value is 0 (infinite)
+        # The maximum value is 43,200. The default value is 0 (infinite)
         sig { returns(T.nilable(Integer)) }
         attr_reader :max_length
 
@@ -96,6 +96,9 @@ module Telnyx
         # numbers, addresses and other identifying numbers) and `phi` (health details such
         # as medications, doses and conditions). Redaction works on English speech only.
         # Redacted recordings are charged at the Deepgram speech-to-text rate.
+        #
+        # Note: when redaction is enabled, transcription is forced on and requires a
+        # Deepgram transcription engine with an English transcription language.
         sig do
           returns(
             T.nilable(
@@ -271,7 +274,7 @@ module Telnyx
           # Telnyx will still add a Unix timestamp suffix.
           custom_file_name: nil,
           # Defines the maximum length for the recording in seconds. The minimum value is 0.
-          # The maximum value is 14400. The default value is 0 (infinite)
+          # The maximum value is 43,200. The default value is 0 (infinite)
           max_length: nil,
           # If enabled, a beep sound will be played at the start of a recording.
           play_beep: nil,
@@ -284,6 +287,9 @@ module Telnyx
           # numbers, addresses and other identifying numbers) and `phi` (health details such
           # as medications, doses and conditions). Redaction works on English speech only.
           # Redacted recordings are charged at the Deepgram speech-to-text rate.
+          #
+          # Note: when redaction is enabled, transcription is forced on and requires a
+          # Deepgram transcription engine with an English transcription language.
           redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected. The timer only starts when the speech is detected. Please
@@ -528,9 +534,29 @@ module Telnyx
               :B,
               Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
             )
+          DEEPGRAM_LOWERCASE =
+            T.let(
+              :deepgram,
+              Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
+            )
+          DEEPGRAM_CAPITALIZED =
+            T.let(
+              :Deepgram,
+              Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
+            )
+          DEEPGRAM_NOVA_2 =
+            T.let(
+              :"deepgram/nova-2",
+              Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
+            )
           DEEPGRAM_NOVA_3 =
             T.let(
               :"deepgram/nova-3",
+              Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
+            )
+          SPEECHMATICS_STANDARD =
+            T.let(
+              :"speechmatics/standard",
               Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
             )
 
@@ -1783,6 +1809,11 @@ module Telnyx
           ZU_ZA =
             T.let(
               :"zu-ZA",
+              Telnyx::Calls::ActionStartRecordingParams::TranscriptionLanguage::TaggedSymbol
+            )
+          MULTI =
+            T.let(
+              :multi,
               Telnyx::Calls::ActionStartRecordingParams::TranscriptionLanguage::TaggedSymbol
             )
 

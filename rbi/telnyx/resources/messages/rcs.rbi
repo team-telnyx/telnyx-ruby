@@ -37,6 +37,7 @@ module Telnyx
             mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback::OrHash,
             sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback::OrHash,
             type: Telnyx::Messages::RcSendParams::Type::OrSymbol,
+            webhook_failover_url: String,
             webhook_url: String,
             idempotency_key: String,
             request_options: Telnyx::RequestOptions::OrHash
@@ -57,6 +58,9 @@ module Telnyx
           sms_fallback: nil,
           # Body param: Message type - must be set to "RCS"
           type: nil,
+          # Body param: The failover URL where webhooks related to this message will be sent
+          # if the primary `webhook_url` is unreachable.
+          webhook_failover_url: nil,
           # Body param: The URL where webhooks related to this message will be sent.
           webhook_url: nil,
           # Header param: Optional opaque, unquoted key for safely retrying the same logical

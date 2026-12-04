@@ -1023,8 +1023,6 @@ module Telnyx
 
   class InboundMessage = Telnyx::Models::InboundMessage
 
-  class InboundMessagePayload = Telnyx::Models::InboundMessagePayload
-
   class InboundMessageWebhookEvent = Telnyx::Models::InboundMessageWebhookEvent
 
   class InboundSipHeader = Telnyx::Models::InboundSipHeader
@@ -1243,8 +1241,6 @@ module Telnyx
 
   class MessagingInboundMessagePayload = Telnyx::Models::MessagingInboundMessagePayload
 
-  class MessagingMessagingProfile = Telnyx::Models::MessagingMessagingProfile
-
   module MessagingMetricsTimeFrame = Telnyx::Models::MessagingMetricsTimeFrame
 
   class MessagingNumbersBulkUpdateCreateParams = Telnyx::Models::MessagingNumbersBulkUpdateCreateParams
@@ -1439,8 +1435,6 @@ module Telnyx
 
   class NumberOrderStatusUpdate = Telnyx::Models::NumberOrderStatusUpdate
 
-  class NumberOrderStatusUpdateWebhookEvent = Telnyx::Models::NumberOrderStatusUpdateWebhookEvent
-
   class NumberOrderUpdateParams = Telnyx::Models::NumberOrderUpdateParams
 
   class NumberOrderWithPhoneNumbers = Telnyx::Models::NumberOrderWithPhoneNumbers
@@ -1471,8 +1465,6 @@ module Telnyx
 
   class NumbersPhoneNumberDetailed = Telnyx::Models::NumbersPhoneNumberDetailed
 
-  class NumbersSubNumberOrder = Telnyx::Models::NumbersSubNumberOrder
-
   class OAuthClient = Telnyx::Models::OAuthClient
 
   class OAuthClientCreateParams = Telnyx::Models::OAuthClientCreateParams
@@ -1496,8 +1488,6 @@ module Telnyx
   class OAuthGrantsParams = Telnyx::Models::OAuthGrantsParams
 
   class OAuthIntrospectParams = Telnyx::Models::OAuthIntrospectParams
-
-  class OAuthOAuthPaginationMeta = Telnyx::Models::OAuthOAuthPaginationMeta
 
   class OAuthRegisterParams = Telnyx::Models::OAuthRegisterParams
 
@@ -2031,6 +2021,8 @@ module Telnyx
 
   class SubNumberOrderListParams = Telnyx::Models::SubNumberOrderListParams
 
+  class SubNumberOrderPhoneNumber = Telnyx::Models::SubNumberOrderPhoneNumber
+
   class SubNumberOrderRegulatoryRequirement = Telnyx::Models::SubNumberOrderRegulatoryRequirement
 
   class SubNumberOrderRegulatoryRequirementWithValue = Telnyx::Models::SubNumberOrderRegulatoryRequirementWithValue
@@ -2208,8 +2200,6 @@ module Telnyx
   class UserAddress = Telnyx::Models::UserAddress
 
   class UserAddressCreateParams = Telnyx::Models::UserAddressCreateParams
-
-  class UserAddressesUserAddress = Telnyx::Models::UserAddressesUserAddress
 
   class UserAddressListParams = Telnyx::Models::UserAddressListParams
 
@@ -2444,8 +2434,6 @@ module Telnyx
   class WirelessPrivateWirelessGateway = Telnyx::Models::WirelessPrivateWirelessGateway
 
   class WirelessRetrieveRegionsParams = Telnyx::Models::WirelessRetrieveRegionsParams
-
-  class WirelessWirelessBlocklist = Telnyx::Models::WirelessWirelessBlocklist
 
   module X402 = Telnyx::Models::X402
 

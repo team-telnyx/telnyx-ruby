@@ -1165,8 +1165,6 @@ module Telnyx
 
   InboundMessage = Telnyx::Models::InboundMessage
 
-  InboundMessagePayload = Telnyx::Models::InboundMessagePayload
-
   InboundMessageWebhookEvent = Telnyx::Models::InboundMessageWebhookEvent
 
   InboundSipHeader = Telnyx::Models::InboundSipHeader
@@ -1416,8 +1414,6 @@ module Telnyx
   MessagingInboundMessagePayload =
     Telnyx::Models::MessagingInboundMessagePayload
 
-  MessagingMessagingProfile = Telnyx::Models::MessagingMessagingProfile
-
   MessagingMetricsTimeFrame = Telnyx::Models::MessagingMetricsTimeFrame
 
   MessagingNumbersBulkUpdateCreateParams =
@@ -1650,9 +1646,6 @@ module Telnyx
 
   NumberOrderStatusUpdate = Telnyx::Models::NumberOrderStatusUpdate
 
-  NumberOrderStatusUpdateWebhookEvent =
-    Telnyx::Models::NumberOrderStatusUpdateWebhookEvent
-
   NumberOrderUpdateParams = Telnyx::Models::NumberOrderUpdateParams
 
   NumberOrderWithPhoneNumbers = Telnyx::Models::NumberOrderWithPhoneNumbers
@@ -1688,8 +1681,6 @@ module Telnyx
 
   NumbersPhoneNumberDetailed = Telnyx::Models::NumbersPhoneNumberDetailed
 
-  NumbersSubNumberOrder = Telnyx::Models::NumbersSubNumberOrder
-
   OAuthClient = Telnyx::Models::OAuthClient
 
   OAuthClientCreateParams = Telnyx::Models::OAuthClientCreateParams
@@ -1713,8 +1704,6 @@ module Telnyx
   OAuthGrantsParams = Telnyx::Models::OAuthGrantsParams
 
   OAuthIntrospectParams = Telnyx::Models::OAuthIntrospectParams
-
-  OAuthOAuthPaginationMeta = Telnyx::Models::OAuthOAuthPaginationMeta
 
   OAuthRegisterParams = Telnyx::Models::OAuthRegisterParams
 
@@ -2298,6 +2287,8 @@ module Telnyx
 
   SubNumberOrderListParams = Telnyx::Models::SubNumberOrderListParams
 
+  SubNumberOrderPhoneNumber = Telnyx::Models::SubNumberOrderPhoneNumber
+
   SubNumberOrderRegulatoryRequirement =
     Telnyx::Models::SubNumberOrderRegulatoryRequirement
 
@@ -2506,8 +2497,6 @@ module Telnyx
   UserAddress = Telnyx::Models::UserAddress
 
   UserAddressCreateParams = Telnyx::Models::UserAddressCreateParams
-
-  UserAddressesUserAddress = Telnyx::Models::UserAddressesUserAddress
 
   UserAddressListParams = Telnyx::Models::UserAddressListParams
 
@@ -2770,8 +2759,6 @@ module Telnyx
     Telnyx::Models::WirelessPrivateWirelessGateway
 
   WirelessRetrieveRegionsParams = Telnyx::Models::WirelessRetrieveRegionsParams
-
-  WirelessWirelessBlocklist = Telnyx::Models::WirelessWirelessBlocklist
 
   X402 = Telnyx::Models::X402
 

@@ -1,18 +1,15 @@
 module Telnyx
   module Models
-    type user_address_retrieve_response =
-      { data: Telnyx::UserAddressesUserAddress }
+    type user_address_retrieve_response = { data: Telnyx::UserAddress }
 
     class UserAddressRetrieveResponse < Telnyx::Internal::Type::BaseModel
-      attr_reader data: Telnyx::UserAddressesUserAddress?
+      attr_reader data: Telnyx::UserAddress?
 
-      def data=: (
-        Telnyx::UserAddressesUserAddress
-      ) -> Telnyx::UserAddressesUserAddress
+      def data=: (Telnyx::UserAddress) -> Telnyx::UserAddress
 
-      def initialize: (?data: Telnyx::UserAddressesUserAddress) -> void
+      def initialize: (?data: Telnyx::UserAddress) -> void
 
-      def to_hash: -> { data: Telnyx::UserAddressesUserAddress }
+      def to_hash: -> { data: Telnyx::UserAddress }
     end
   end
 end

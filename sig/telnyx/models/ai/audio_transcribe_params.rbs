@@ -81,6 +81,7 @@ module Telnyx
           | :"nvidia/parakeet-v3"
           | :"omi-health/omi-med-stt-v1"
           | :"reson8/prerecorded"
+          | :"fish/transcribe-2-pro"
 
         module Model
           extend Telnyx::Internal::Type::Enum
@@ -94,6 +95,7 @@ module Telnyx
           NVIDIA_PARAKEET_V3: :"nvidia/parakeet-v3"
           OMI_HEALTH_OMI_MED_STT_V1: :"omi-health/omi-med-stt-v1"
           RESON8_PRERECORDED: :"reson8/prerecorded"
+          FISH_TRANSCRIBE_2_PRO: :"fish/transcribe-2-pro"
 
           def self?.values: -> ::Array[Telnyx::Models::AI::AudioTranscribeParams::model]
         end

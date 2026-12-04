@@ -10,6 +10,7 @@ module Telnyx
           mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback,
           sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback,
           type: Telnyx::Models::Messages::RcSendParams::type_,
+          webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String
         }
@@ -45,6 +46,10 @@ module Telnyx
           Telnyx::Models::Messages::RcSendParams::type_
         ) -> Telnyx::Models::Messages::RcSendParams::type_
 
+        attr_reader webhook_failover_url: String?
+
+        def webhook_failover_url=: (String) -> String
+
         attr_reader webhook_url: String?
 
         def webhook_url=: (String) -> String
@@ -61,6 +66,7 @@ module Telnyx
           ?mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback,
           ?sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback,
           ?type: Telnyx::Models::Messages::RcSendParams::type_,
+          ?webhook_failover_url: String,
           ?webhook_url: String,
           ?idempotency_key: String,
           ?request_options: Telnyx::request_opts
@@ -74,6 +80,7 @@ module Telnyx
           mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback,
           sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback,
           type: Telnyx::Models::Messages::RcSendParams::type_,
+          webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
           request_options: Telnyx::RequestOptions

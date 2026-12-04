@@ -29,6 +29,15 @@ module Telnyx
 
       # Returns the detailed configuration and current state of the phone number
       # identified by `id`.
+      #
+      # ### Get this number's emergency address
+      #
+      # If `emergency_address_id` is set, use it with
+      # `GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response
+      # also includes `emergency_enabled` and `emergency_status`.
+      #
+      # See
+      # [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).
       sig do
         params(
           id: String,
@@ -47,12 +56,14 @@ module Telnyx
       sig do
         params(
           phone_number_id: String,
-          address_id: String,
           billing_group_id: String,
           connection_id: String,
           customer_reference: String,
+          deletion_lock_enabled: T::Boolean,
           external_pin: String,
           hd_voice_enabled: T::Boolean,
+          noise_suppression:
+            Telnyx::PhoneNumberUpdateParams::NoiseSuppression::OrSymbol,
           tags: T::Array[String],
           request_options: Telnyx::RequestOptions::OrHash
         ).returns(Telnyx::Models::PhoneNumberUpdateResponse)
@@ -60,14 +71,15 @@ module Telnyx
       def update(
         # Identifies the resource.
         phone_number_id,
-        # Identifies the address associated with the phone number.
-        address_id: nil,
         # Identifies the billing group associated with the phone number.
         billing_group_id: nil,
         # Identifies the connection associated with the phone number.
         connection_id: nil,
         # A customer reference string for customer look ups.
         customer_reference: nil,
+        # Enables deletion lock for the phone number. The lock can be disabled by setting
+        # this field to false through PATCH /phone_numbers/{id}.
+        deletion_lock_enabled: nil,
         # If someone attempts to port your phone number away from Telnyx and your phone
         # number has an external PIN set, we will attempt to verify that you provided the
         # correct external PIN to the winning carrier. Note that not all carriers
@@ -75,6 +87,8 @@ module Telnyx
         external_pin: nil,
         # Indicates whether HD voice is enabled for this number.
         hd_voice_enabled: nil,
+        # Direction in which noise suppression is applied, or disabled.
+        noise_suppression: nil,
         # A list of user-assigned tags to help organize phone numbers.
         tags: nil,
         request_options: {}

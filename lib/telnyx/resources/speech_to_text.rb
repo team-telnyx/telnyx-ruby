@@ -64,21 +64,21 @@ module Telnyx
       # `Authorization: Bearer <API_KEY>` header.
       #
       # Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`,
-      # `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`.
+      # `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.
       #
       # **Connection flow:**
       #
       # 1. Open WebSocket with query parameters specifying engine, input format, and
       #    language.
-      # 2. Send binary audio frames (mp3, wav, linear16, or linear32 format, per
-      #    `input_format`).
+      # 2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw
+      #    format, per `input_format`).
       # 3. Receive JSON transcript frames with `transcript`, `is_final`, and
       #    `confidence` fields.
       # 4. Close connection when done.
       #
       # @overload retrieve_transcription(input_format:, transcription_engine:, endpointing: nil, interim_results: nil, keyterm: nil, keywords: nil, language: nil, model: nil, redact: nil, sample_rate: nil, request_options: {})
       #
-      # @param input_format [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::InputFormat] The format of input audio stream.
+      # @param input_format [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::InputFormat] The format of input audio stream. Supported formats vary by engine and model; `m
       #
       # @param transcription_engine [Symbol, Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::TranscriptionEngine] The transcription engine to use for processing the audio stream.
       #

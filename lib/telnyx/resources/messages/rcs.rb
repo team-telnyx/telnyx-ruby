@@ -39,7 +39,7 @@ module Telnyx
         # Queues an outbound RCS message through the selected RCS agent. Check recipient
         # capabilities before sending features that require RCS support.
         #
-        # @overload send_(agent_id:, agent_message:, messaging_profile_id:, to:, mms_fallback: nil, sms_fallback: nil, type: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+        # @overload send_(agent_id:, agent_message:, messaging_profile_id:, to:, mms_fallback: nil, sms_fallback: nil, type: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
         #
         # @param agent_id [String] Body param: RCS Agent ID
         #
@@ -54,6 +54,8 @@ module Telnyx
         # @param sms_fallback [Telnyx::Models::Messages::RcSendParams::SMSFallback] Body param
         #
         # @param type [Symbol, Telnyx::Models::Messages::RcSendParams::Type] Body param: Message type - must be set to "RCS"
+        #
+        # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
         #
         # @param webhook_url [String] Body param: The URL where webhooks related to this message will be sent.
         #

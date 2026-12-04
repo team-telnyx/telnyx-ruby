@@ -232,6 +232,16 @@ module Telnyx
               :"Workshop Alerts",
               Telnyx::MessagingTollfree::Verification::UseCaseCategories::TaggedSymbol
             )
+          EMPLOYEE_ALERTS =
+            T.let(
+              :"Employee Alerts",
+              Telnyx::MessagingTollfree::Verification::UseCaseCategories::TaggedSymbol
+            )
+          NOTIFICATIONS =
+            T.let(
+              :Notifications,
+              Telnyx::MessagingTollfree::Verification::UseCaseCategories::TaggedSymbol
+            )
 
           sig do
             override.returns(

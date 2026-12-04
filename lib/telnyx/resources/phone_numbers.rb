@@ -30,6 +30,15 @@ module Telnyx
       # Returns the detailed configuration and current state of the phone number
       # identified by `id`.
       #
+      # ### Get this number's emergency address
+      #
+      # If `emergency_address_id` is set, use it with
+      # `GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response
+      # also includes `emergency_enabled` and `emergency_status`.
+      #
+      # See
+      # [Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).
+      #
       # @overload retrieve(id, request_options: {})
       #
       # @param id [String] Identifies the resource.
@@ -54,11 +63,9 @@ module Telnyx
       # Updates the configurable settings of the specified phone number. The response
       # contains the complete updated phone-number representation.
       #
-      # @overload update(phone_number_id, address_id: nil, billing_group_id: nil, connection_id: nil, customer_reference: nil, external_pin: nil, hd_voice_enabled: nil, tags: nil, request_options: {})
+      # @overload update(phone_number_id, billing_group_id: nil, connection_id: nil, customer_reference: nil, deletion_lock_enabled: nil, external_pin: nil, hd_voice_enabled: nil, noise_suppression: nil, tags: nil, request_options: {})
       #
       # @param phone_number_id [String] Identifies the resource.
-      #
-      # @param address_id [String] Identifies the address associated with the phone number.
       #
       # @param billing_group_id [String] Identifies the billing group associated with the phone number.
       #
@@ -66,9 +73,13 @@ module Telnyx
       #
       # @param customer_reference [String] A customer reference string for customer look ups.
       #
+      # @param deletion_lock_enabled [Boolean] Enables deletion lock for the phone number. The lock can be disabled by setting
+      #
       # @param external_pin [String] If someone attempts to port your phone number away from Telnyx and your phone nu
       #
       # @param hd_voice_enabled [Boolean] Indicates whether HD voice is enabled for this number.
+      #
+      # @param noise_suppression [Symbol, Telnyx::Models::PhoneNumberUpdateParams::NoiseSuppression] Direction in which noise suppression is applied, or disabled.
       #
       # @param tags [Array<String>] A list of user-assigned tags to help organize phone numbers.
       #

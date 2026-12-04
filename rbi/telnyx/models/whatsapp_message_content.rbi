@@ -80,9 +80,7 @@ module Telnyx
       sig { params(text: Telnyx::WhatsappMessageContent::Text::OrHash).void }
       attr_writer :text
 
-      sig do
-        returns(T.nilable(Telnyx::WhatsappMessageContent::Type::TaggedSymbol))
-      end
+      sig { returns(T.nilable(Telnyx::WhatsappMessageContent::Type::OrSymbol)) }
       attr_reader :type
 
       sig { params(type: Telnyx::WhatsappMessageContent::Type::OrSymbol).void }
@@ -146,7 +144,7 @@ module Telnyx
             sticker: Telnyx::WhatsappMedia,
             template: Telnyx::WhatsappMessageContent::Template,
             text: Telnyx::WhatsappMessageContent::Text,
-            type: Telnyx::WhatsappMessageContent::Type::TaggedSymbol,
+            type: Telnyx::WhatsappMessageContent::Type::OrSymbol,
             video: Telnyx::WhatsappMedia
           }
         )
@@ -292,7 +290,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::WhatsappMessageContent::Template::Component::SubType::TaggedSymbol
+                Telnyx::WhatsappMessageContent::Template::Component::SubType::OrSymbol
               )
             )
           end
@@ -309,7 +307,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::WhatsappMessageContent::Template::Component::Type::TaggedSymbol
+                Telnyx::WhatsappMessageContent::Template::Component::Type::OrSymbol
               )
             )
           end
@@ -354,9 +352,9 @@ module Telnyx
                     Telnyx::WhatsappMessageContent::Template::Component::Parameter
                   ],
                 sub_type:
-                  Telnyx::WhatsappMessageContent::Template::Component::SubType::TaggedSymbol,
+                  Telnyx::WhatsappMessageContent::Template::Component::SubType::OrSymbol,
                 type:
-                  Telnyx::WhatsappMessageContent::Template::Component::Type::TaggedSymbol
+                  Telnyx::WhatsappMessageContent::Template::Component::Type::OrSymbol
               }
             )
           end
@@ -372,6 +370,24 @@ module Telnyx
                 )
               end
 
+            # Flow button parameters. Used with type action on a flow button component
+            sig do
+              returns(
+                T.nilable(
+                  Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action
+                )
+              )
+            end
+            attr_reader :action
+
+            sig do
+              params(
+                action:
+                  Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action::OrHash
+              ).void
+            end
+            attr_writer :action
+
             sig { returns(T.nilable(String)) }
             attr_reader :text
 
@@ -381,7 +397,7 @@ module Telnyx
             sig do
               returns(
                 T.nilable(
-                  Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::TaggedSymbol
+                  Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::OrSymbol
                 )
               )
             end
@@ -397,24 +413,85 @@ module Telnyx
 
             sig do
               params(
+                action:
+                  Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action::OrHash,
                 text: String,
                 type:
                   Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::OrSymbol
               ).returns(T.attached_class)
             end
-            def self.new(text: nil, type: nil)
+            def self.new(
+              # Flow button parameters. Used with type action on a flow button component
+              action: nil,
+              text: nil,
+              type: nil
+            )
             end
 
             sig do
               override.returns(
                 {
+                  action:
+                    Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action,
                   text: String,
                   type:
-                    Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::TaggedSymbol
+                    Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::OrSymbol
                 }
               )
             end
             def to_hash
+            end
+
+            class Action < Telnyx::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action,
+                    Telnyx::Internal::AnyHash
+                  )
+                end
+
+              # input data for the first screen of the flow
+              sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+              attr_reader :flow_action_data
+
+              sig { params(flow_action_data: T::Hash[Symbol, T.anything]).void }
+              attr_writer :flow_action_data
+
+              # business-generated identifier for the flow session. Returned in the flow
+              # response for correlation
+              sig { returns(T.nilable(String)) }
+              attr_reader :flow_token
+
+              sig { params(flow_token: String).void }
+              attr_writer :flow_token
+
+              # Flow button parameters. Used with type action on a flow button component
+              sig do
+                params(
+                  flow_action_data: T::Hash[Symbol, T.anything],
+                  flow_token: String
+                ).returns(T.attached_class)
+              end
+              def self.new(
+                # input data for the first screen of the flow
+                flow_action_data: nil,
+                # business-generated identifier for the flow session. Returned in the flow
+                # response for correlation
+                flow_token: nil
+              )
+              end
+
+              sig do
+                override.returns(
+                  {
+                    flow_action_data: T::Hash[Symbol, T.anything],
+                    flow_token: String
+                  }
+                )
+              end
+              def to_hash
+              end
             end
 
             module Type
@@ -459,6 +536,11 @@ module Telnyx
                   :date_time,
                   Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::TaggedSymbol
                 )
+              ACTION =
+                T.let(
+                  :action,
+                  Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type::TaggedSymbol
+                )
 
               sig do
                 override.returns(
@@ -492,6 +574,11 @@ module Telnyx
             URL =
               T.let(
                 :url,
+                Telnyx::WhatsappMessageContent::Template::Component::SubType::TaggedSymbol
+              )
+            FLOW =
+              T.let(
+                :flow,
                 Telnyx::WhatsappMessageContent::Template::Component::SubType::TaggedSymbol
               )
 

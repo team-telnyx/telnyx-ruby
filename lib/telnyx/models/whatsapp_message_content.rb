@@ -178,6 +178,12 @@ module Telnyx
           #   @param type [Symbol, Telnyx::Models::WhatsappMessageContent::Template::Component::Type]
 
           class Parameter < Telnyx::Internal::Type::BaseModel
+            # @!attribute action
+            #   Flow button parameters. Used with type action on a flow button component
+            #
+            #   @return [Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::Action, nil]
+            optional :action, -> { Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action }
+
             # @!attribute text
             #
             #   @return [String, nil]
@@ -188,9 +194,39 @@ module Telnyx
             #   @return [Symbol, Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::Type, nil]
             optional :type, enum: -> { Telnyx::WhatsappMessageContent::Template::Component::Parameter::Type }
 
-            # @!method initialize(text: nil, type: nil)
+            # @!method initialize(action: nil, text: nil, type: nil)
+            #   @param action [Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::Action] Flow button parameters. Used with type action on a flow button component
+            #
             #   @param text [String]
+            #
             #   @param type [Symbol, Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::Type]
+
+            # @see Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter#action
+            class Action < Telnyx::Internal::Type::BaseModel
+              # @!attribute flow_action_data
+              #   input data for the first screen of the flow
+              #
+              #   @return [Hash{Symbol=>Object}, nil]
+              optional :flow_action_data, Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+
+              # @!attribute flow_token
+              #   business-generated identifier for the flow session. Returned in the flow
+              #   response for correlation
+              #
+              #   @return [String, nil]
+              optional :flow_token, String
+
+              # @!method initialize(flow_action_data: nil, flow_token: nil)
+              #   Some parameter documentations has been truncated, see
+              #   {Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::Action}
+              #   for more details.
+              #
+              #   Flow button parameters. Used with type action on a flow button component
+              #
+              #   @param flow_action_data [Hash{Symbol=>Object}] input data for the first screen of the flow
+              #
+              #   @param flow_token [String] business-generated identifier for the flow session. Returned in the flow respons
+            end
 
             # @see Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter#type
             module Type
@@ -202,6 +238,7 @@ module Telnyx
               DOCUMENT = :document
               CURRENCY = :currency
               DATE_TIME = :date_time
+              ACTION = :action
 
               # @!method self.values
               #   @return [Array<Symbol>]
@@ -214,6 +251,7 @@ module Telnyx
 
             QUICK_REPLY = :quick_reply
             URL = :url
+            FLOW = :flow
 
             # @!method self.values
             #   @return [Array<Symbol>]

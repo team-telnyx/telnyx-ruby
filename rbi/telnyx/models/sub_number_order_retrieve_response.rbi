@@ -11,21 +11,19 @@ module Telnyx
           )
         end
 
-      sig { returns(T.nilable(Telnyx::NumbersSubNumberOrder)) }
+      sig { returns(T.nilable(Telnyx::SubNumberOrder)) }
       attr_reader :data
 
-      sig { params(data: Telnyx::NumbersSubNumberOrder::OrHash).void }
+      sig { params(data: Telnyx::SubNumberOrder::OrHash).void }
       attr_writer :data
 
       sig do
-        params(data: Telnyx::NumbersSubNumberOrder::OrHash).returns(
-          T.attached_class
-        )
+        params(data: Telnyx::SubNumberOrder::OrHash).returns(T.attached_class)
       end
       def self.new(data: nil)
       end
 
-      sig { override.returns({ data: Telnyx::NumbersSubNumberOrder }) }
+      sig { override.returns({ data: Telnyx::SubNumberOrder }) }
       def to_hash
       end
     end

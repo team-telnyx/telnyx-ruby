@@ -154,8 +154,8 @@ module Telnyx
         #   or is transferred). If supplied with the value `self`, the current leg will be
         #   parked after unbridge. If not set, the default behavior is to hang up the leg.
         #
-        #   @return [String, nil]
-        optional :park_after_unbridge, String
+        #   @return [Symbol, Telnyx::Models::Calls::ActionTransferParams::ParkAfterUnbridge, nil]
+        optional :park_after_unbridge, enum: -> { Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge }
 
         # @!attribute preferred_codecs
         #   The list of comma-separated codecs in order of preference to be used during the
@@ -244,17 +244,6 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::Calls::ActionTransferParams::RecordTrim, nil]
         optional :record_trim, enum: -> { Telnyx::Calls::ActionTransferParams::RecordTrim }
 
-        # @!attribute route_to_mobile
-        #   When set to true, routes the call directly to the mobile device associated with
-        #   the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-        #   configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-        #   → Call Interception. Use this when transferring an intercepted call to the
-        #   mobile device to prevent the call from being intercepted again. Defaults to
-        #   false.
-        #
-        #   @return [Boolean, nil]
-        optional :route_to_mobile, Telnyx::Internal::Type::Boolean
-
         # @!attribute send_digits_on_answer
         #   DTMF digits to send automatically after the transfer destination answers. Useful
         #   for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once
@@ -316,8 +305,8 @@ module Telnyx
         #   reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
         #   of `time_limit` will be sent. For example, by setting a time limit of 120
         #   seconds, a Call Leg will be automatically terminated two minutes after being
-        #   answered. The default time limit is 14400 seconds or 4 hours and this is also
-        #   the maximum allowed call length.
+        #   answered. The default time limit is 14,400 seconds (4 hours). The maximum
+        #   allowed call length is 43,200 seconds (12 hours).
         #
         #   @return [Integer, nil]
         optional :time_limit_secs, Integer
@@ -369,7 +358,7 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::Calls::ActionTransferParams::WebhookURLsMethod, nil]
         optional :webhook_urls_method, enum: -> { Telnyx::Calls::ActionTransferParams::WebhookURLsMethod }
 
-        # @!method initialize(call_control_id:, to:, answering_machine_detection: nil, answering_machine_detection_config: nil, audio_url: nil, client_state: nil, command_id: nil, custom_headers: nil, diversion: nil, early_media: nil, from: nil, from_display_name: nil, media_encryption: nil, media_name: nil, mute_dtmf: nil, park_after_unbridge: nil, preferred_codecs: nil, privacy: nil, record: nil, record_channels: nil, record_custom_file_name: nil, record_format: nil, record_max_length: nil, record_redaction: nil, record_timeout_secs: nil, record_track: nil, record_trim: nil, route_to_mobile: nil, send_digits_on_answer: nil, sip_auth_password: nil, sip_auth_username: nil, sip_headers: nil, sip_region: nil, sip_transport_protocol: nil, sound_modifications: nil, target_leg_client_state: nil, time_limit_secs: nil, timeout_secs: nil, webhook_retries_policies: nil, webhook_url: nil, webhook_url_method: nil, webhook_urls: nil, webhook_urls_method: nil, request_options: {})
+        # @!method initialize(call_control_id:, to:, answering_machine_detection: nil, answering_machine_detection_config: nil, audio_url: nil, client_state: nil, command_id: nil, custom_headers: nil, diversion: nil, early_media: nil, from: nil, from_display_name: nil, media_encryption: nil, media_name: nil, mute_dtmf: nil, park_after_unbridge: nil, preferred_codecs: nil, privacy: nil, record: nil, record_channels: nil, record_custom_file_name: nil, record_format: nil, record_max_length: nil, record_redaction: nil, record_timeout_secs: nil, record_track: nil, record_trim: nil, send_digits_on_answer: nil, sip_auth_password: nil, sip_auth_username: nil, sip_headers: nil, sip_region: nil, sip_transport_protocol: nil, sound_modifications: nil, target_leg_client_state: nil, time_limit_secs: nil, timeout_secs: nil, webhook_retries_policies: nil, webhook_url: nil, webhook_url_method: nil, webhook_urls: nil, webhook_urls_method: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::ActionTransferParams} for more details.
         #
@@ -403,7 +392,7 @@ module Telnyx
         #
         #   @param mute_dtmf [Symbol, Telnyx::Models::Calls::ActionTransferParams::MuteDtmf] When enabled, DTMF tones are not passed to the call participant. The webhooks co
         #
-        #   @param park_after_unbridge [String] Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
+        #   @param park_after_unbridge [Symbol, Telnyx::Models::Calls::ActionTransferParams::ParkAfterUnbridge] Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
         #
         #   @param preferred_codecs [String] The list of comma-separated codecs in order of preference to be used during the
         #
@@ -426,8 +415,6 @@ module Telnyx
         #   @param record_track [Symbol, Telnyx::Models::Calls::ActionTransferParams::RecordTrack] The audio track to be recorded. Can be either `both`, `inbound` or `outbound`. I
         #
         #   @param record_trim [Symbol, Telnyx::Models::Calls::ActionTransferParams::RecordTrim] When set to `trim-silence`, silence will be removed from the beginning and end o
-        #
-        #   @param route_to_mobile [Boolean] When set to true, routes the call directly to the mobile device associated with
         #
         #   @param send_digits_on_answer [String] DTMF digits to send automatically after the transfer destination answers. Useful
         #
@@ -718,6 +705,18 @@ module Telnyx
           BOTH = :both
           SELF = :self
           OPPOSITE = :opposite
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
+        # or is transferred). If supplied with the value `self`, the current leg will be
+        # parked after unbridge. If not set, the default behavior is to hang up the leg.
+        module ParkAfterUnbridge
+          extend Telnyx::Internal::Type::Enum
+
+          SELF = :self
 
           # @!method self.values
           #   @return [Array<Symbol>]

@@ -1,18 +1,16 @@
 module Telnyx
   module Models
     type wireless_blocklist_create_response =
-      { data: Telnyx::WirelessWirelessBlocklist }
+      { data: Telnyx::WirelessBlocklist }
 
     class WirelessBlocklistCreateResponse < Telnyx::Internal::Type::BaseModel
-      attr_reader data: Telnyx::WirelessWirelessBlocklist?
+      attr_reader data: Telnyx::WirelessBlocklist?
 
-      def data=: (
-        Telnyx::WirelessWirelessBlocklist
-      ) -> Telnyx::WirelessWirelessBlocklist
+      def data=: (Telnyx::WirelessBlocklist) -> Telnyx::WirelessBlocklist
 
-      def initialize: (?data: Telnyx::WirelessWirelessBlocklist) -> void
+      def initialize: (?data: Telnyx::WirelessBlocklist) -> void
 
-      def to_hash: -> { data: Telnyx::WirelessWirelessBlocklist }
+      def to_hash: -> { data: Telnyx::WirelessBlocklist }
     end
   end
 end

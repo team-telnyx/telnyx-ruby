@@ -8,10 +8,15 @@ class Telnyx::Test::Resources::Messaging10dlc::BrandTest < Telnyx::Test::Resourc
 
     response =
       @telnyx.messaging_10dlc.brand.create(
+        city: "New York",
         country: "US",
         display_name: "ABC Mobile",
         email: "email",
         entity_type: :PRIVATE_PROFIT,
+        phone: "+12024567890",
+        postal_code: "10001",
+        state: "NY",
+        street: "123",
         vertical: :TECHNOLOGY
       )
 
@@ -73,18 +78,10 @@ class Telnyx::Test::Resources::Messaging10dlc::BrandTest < Telnyx::Test::Resourc
     end
   end
 
-  def test_update_required_params
+  def test_update
     skip("Mock server tests are disabled")
 
-    response =
-      @telnyx.messaging_10dlc.brand.update(
-        "brandId",
-        country: "US",
-        display_name: "ABC Mobile",
-        email: "email",
-        entity_type: :PRIVATE_PROFIT,
-        vertical: :TECHNOLOGY
-      )
+    response = @telnyx.messaging_10dlc.brand.update("brandId")
 
     assert_pattern do
       response => Telnyx::Messaging10dlc::TelnyxBrand

@@ -13,36 +13,6 @@ module Telnyx
         #   @return [String]
         required :brand_id, String
 
-        # @!attribute country
-        #   ISO2 2 characters country code. Example: US - United States
-        #
-        #   @return [String]
-        required :country, String
-
-        # @!attribute display_name
-        #   Display or marketing name of the brand.
-        #
-        #   @return [String]
-        required :display_name, String, api_name: :displayName
-
-        # @!attribute email
-        #   Valid email address of brand support contact.
-        #
-        #   @return [String]
-        required :email, String
-
-        # @!attribute entity_type
-        #   Entity type behind the brand. This is the form of business establishment.
-        #
-        #   @return [Symbol, Telnyx::Models::Messaging10dlc::EntityType]
-        required :entity_type, enum: -> { Telnyx::Messaging10dlc::EntityType }, api_name: :entityType
-
-        # @!attribute vertical
-        #   Vertical or industry segment of the brand or campaign.
-        #
-        #   @return [Symbol, Telnyx::Models::Messaging10dlc::Vertical]
-        required :vertical, enum: -> { Telnyx::Messaging10dlc::Vertical }
-
         # @!attribute alt_business_id
         #   Alternate business identifier such as DUNS, LEI, or GIIN
         #
@@ -78,12 +48,36 @@ module Telnyx
         #   @return [String, nil]
         optional :company_name, String, api_name: :companyName
 
+        # @!attribute country
+        #   ISO2 2 characters country code. Example: US - United States
+        #
+        #   @return [String, nil]
+        optional :country, String
+
+        # @!attribute display_name
+        #   Display or marketing name of the brand.
+        #
+        #   @return [String, nil]
+        optional :display_name, String, api_name: :displayName
+
         # @!attribute ein
         #   (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
         #   in U.S.
         #
         #   @return [String, nil]
         optional :ein, String
+
+        # @!attribute email
+        #   Valid email address of brand support contact.
+        #
+        #   @return [String, nil]
+        optional :email, String
+
+        # @!attribute entity_type
+        #   Entity type behind the brand. This is the form of business establishment.
+        #
+        #   @return [Symbol, Telnyx::Models::Messaging10dlc::EntityType, nil]
+        optional :entity_type, enum: -> { Telnyx::Messaging10dlc::EntityType }, api_name: :entityType
 
         # @!attribute first_name
         #   First name of business contact.
@@ -152,6 +146,12 @@ module Telnyx
         #   @return [String, nil]
         optional :street, String
 
+        # @!attribute vertical
+        #   Vertical or industry segment of the brand or campaign.
+        #
+        #   @return [Symbol, Telnyx::Models::Messaging10dlc::Vertical, nil]
+        optional :vertical, enum: -> { Telnyx::Messaging10dlc::Vertical }
+
         # @!attribute webhook_failover_url
         #   Webhook failover URL for brand status updates.
         #
@@ -170,21 +170,11 @@ module Telnyx
         #   @return [String, nil]
         optional :website, String
 
-        # @!method initialize(brand_id:, country:, display_name:, email:, entity_type:, vertical:, alt_business_id: nil, alt_business_id_type: nil, business_contact_email: nil, city: nil, company_name: nil, ein: nil, first_name: nil, identity_status: nil, ip_address: nil, is_reseller: nil, last_name: nil, phone: nil, postal_code: nil, state: nil, stock_exchange: nil, stock_symbol: nil, street: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
+        # @!method initialize(brand_id:, alt_business_id: nil, alt_business_id_type: nil, business_contact_email: nil, city: nil, company_name: nil, country: nil, display_name: nil, ein: nil, email: nil, entity_type: nil, first_name: nil, identity_status: nil, ip_address: nil, is_reseller: nil, last_name: nil, phone: nil, postal_code: nil, state: nil, stock_exchange: nil, stock_symbol: nil, street: nil, vertical: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Messaging10dlc::BrandUpdateParams} for more details.
         #
         #   @param brand_id [String]
-        #
-        #   @param country [String] ISO2 2 characters country code. Example: US - United States
-        #
-        #   @param display_name [String] Display or marketing name of the brand.
-        #
-        #   @param email [String] Valid email address of brand support contact.
-        #
-        #   @param entity_type [Symbol, Telnyx::Models::Messaging10dlc::EntityType] Entity type behind the brand. This is the form of business establishment.
-        #
-        #   @param vertical [Symbol, Telnyx::Models::Messaging10dlc::Vertical] Vertical or industry segment of the brand or campaign.
         #
         #   @param alt_business_id [String] Alternate business identifier such as DUNS, LEI, or GIIN
         #
@@ -196,7 +186,15 @@ module Telnyx
         #
         #   @param company_name [String] (Required for Non-profit/private/public) Legal company name.
         #
+        #   @param country [String] ISO2 2 characters country code. Example: US - United States
+        #
+        #   @param display_name [String] Display or marketing name of the brand.
+        #
         #   @param ein [String] (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
+        #
+        #   @param email [String] Valid email address of brand support contact.
+        #
+        #   @param entity_type [Symbol, Telnyx::Models::Messaging10dlc::EntityType] Entity type behind the brand. This is the form of business establishment.
         #
         #   @param first_name [String] First name of business contact.
         #
@@ -219,6 +217,8 @@ module Telnyx
         #   @param stock_symbol [String] (Required for public company) stock symbol.
         #
         #   @param street [String] Street number and name.
+        #
+        #   @param vertical [Symbol, Telnyx::Models::Messaging10dlc::Vertical] Vertical or industry segment of the brand or campaign.
         #
         #   @param webhook_failover_url [String] Webhook failover URL for brand status updates.
         #

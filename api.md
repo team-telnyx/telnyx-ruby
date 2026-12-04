@@ -100,7 +100,7 @@ Methods:
 
 - <code title="post /oauth_clients">client.oauth_clients.<a href="./lib/telnyx/resources/oauth_clients.rb">create</a>(\*\*params)</code>
 - <code title="get /oauth_clients/{id}">client.oauth_clients.<a href="./lib/telnyx/resources/oauth_clients.rb">retrieve</a>(\*\*params)</code>
-- <code title="put /oauth_clients/{id}">client.oauth_clients.<a href="./lib/telnyx/resources/oauth_clients.rb">update</a>(\*\*params)</code>
+- <code title="patch /oauth_clients/{id}">client.oauth_clients.<a href="./lib/telnyx/resources/oauth_clients.rb">update</a>(\*\*params)</code>
 - <code title="get /oauth_clients">client.oauth_clients.<a href="./lib/telnyx/resources/oauth_clients.rb">list</a>(\*\*params)</code>
 - <code title="delete /oauth_clients/{id}">client.oauth_clients.<a href="./lib/telnyx/resources/oauth_clients.rb">delete</a>(\*\*params)</code>
 
@@ -1151,7 +1151,7 @@ Methods:
 
 Methods:
 
-- <code title="get /global_ip_assignments_usage">client.global_ip_assignments_usage.<a href="./lib/telnyx/resources/global_ip_assignments_usage.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /global_ip_assignments/usage">client.global_ip_assignments_usage.<a href="./lib/telnyx/resources/global_ip_assignments_usage.rb">retrieve</a>(\*\*params)</code>
 
 # GlobalIPHealthCheckTypes
 
@@ -2834,9 +2834,9 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/whatsapp_message_templates/{id}">client.whatsapp_message_templates.<a href="./lib/telnyx/resources/whatsapp_message_templates.rb">retrieve</a>(\*\*params)</code>
-- <code title="patch /v2/whatsapp_message_templates/{id}">client.whatsapp_message_templates.<a href="./lib/telnyx/resources/whatsapp_message_templates.rb">update</a>(\*\*params)</code>
-- <code title="delete /v2/whatsapp_message_templates/{id}">client.whatsapp_message_templates.<a href="./lib/telnyx/resources/whatsapp_message_templates.rb">delete</a>(\*\*params)</code>
+- <code title="get /whatsapp/message_templates/{id}">client.whatsapp_message_templates.<a href="./lib/telnyx/resources/whatsapp_message_templates.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /whatsapp/message_templates/{id}">client.whatsapp_message_templates.<a href="./lib/telnyx/resources/whatsapp_message_templates.rb">update</a>(\*\*params)</code>
+- <code title="delete /whatsapp/message_templates/{id}">client.whatsapp_message_templates.<a href="./lib/telnyx/resources/whatsapp_message_templates.rb">delete</a>(\*\*params)</code>
 
 # X402
 

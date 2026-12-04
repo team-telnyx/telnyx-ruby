@@ -91,7 +91,7 @@ module Telnyx
       #
       # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::WirelessWirelessBlocklist>]
+      # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::WirelessBlocklist>]
       #
       # @see Telnyx::Models::WirelessBlocklistListParams
       def list(params = {})
@@ -107,7 +107,7 @@ module Telnyx
             page_size: "page[size]"
           ),
           page: Telnyx::Internal::DefaultFlatPagination,
-          model: Telnyx::WirelessWirelessBlocklist,
+          model: Telnyx::WirelessBlocklist,
           options: options
         )
       end

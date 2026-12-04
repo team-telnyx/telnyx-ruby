@@ -31,6 +31,7 @@ module Telnyx
           :"deepgram/flux"
           | :"deepgram/nova-3"
           | :"deepgram/nova-2"
+          | :"assemblyai/stt-3-7-realtime-agent"
           | :"assemblyai/universal-3-6-pro"
           | :"assemblyai/universal-3-5-pro"
           | :"assemblyai/universal-streaming"
@@ -40,6 +41,7 @@ module Telnyx
           | :"soniox/stt-rt-v6"
           | :"humain/realtime"
           | :"reson8/turns"
+          | :"fish/transcribe-stream-2"
 
         module Model
           extend Telnyx::Internal::Type::Enum
@@ -47,6 +49,7 @@ module Telnyx
           DEEPGRAM_FLUX: :"deepgram/flux"
           DEEPGRAM_NOVA_3: :"deepgram/nova-3"
           DEEPGRAM_NOVA_2: :"deepgram/nova-2"
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT: :"assemblyai/stt-3-7-realtime-agent"
           ASSEMBLYAI_UNIVERSAL_3_6_PRO: :"assemblyai/universal-3-6-pro"
           ASSEMBLYAI_UNIVERSAL_3_5_PRO: :"assemblyai/universal-3-5-pro"
           ASSEMBLYAI_UNIVERSAL_STREAMING: :"assemblyai/universal-streaming"
@@ -56,6 +59,7 @@ module Telnyx
           SONIOX_STT_RT_V6: :"soniox/stt-rt-v6"
           HUMAIN_REALTIME: :"humain/realtime"
           RESON8_TURNS: :"reson8/turns"
+          FISH_TRANSCRIBE_STREAM_2: :"fish/transcribe-stream-2"
 
           def self?.values: -> ::Array[Telnyx::Models::AI::TranscriptionFallbackModel::model]
         end

@@ -19,7 +19,7 @@ module Telnyx
       def retrieve(id, params = {})
         @client.request(
           method: :get,
-          path: ["v2/whatsapp_message_templates/%1$s", id],
+          path: ["whatsapp/message_templates/%1$s", id],
           model: Telnyx::Models::WhatsappMessageTemplateRetrieveResponse,
           options: params[:request_options]
         )
@@ -44,7 +44,7 @@ module Telnyx
         parsed, options = Telnyx::WhatsappMessageTemplateUpdateParams.dump_request(params)
         @client.request(
           method: :patch,
-          path: ["v2/whatsapp_message_templates/%1$s", id],
+          path: ["whatsapp/message_templates/%1$s", id],
           body: parsed,
           model: Telnyx::Models::WhatsappMessageTemplateUpdateResponse,
           options: options
@@ -65,7 +65,7 @@ module Telnyx
       def delete(id, params = {})
         @client.request(
           method: :delete,
-          path: ["v2/whatsapp_message_templates/%1$s", id],
+          path: ["whatsapp/message_templates/%1$s", id],
           model: NilClass,
           options: params[:request_options]
         )

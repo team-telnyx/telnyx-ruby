@@ -93,7 +93,7 @@ module Telnyx
       def update(id, params = {})
         parsed, options = Telnyx::OAuthClientUpdateParams.dump_request(params)
         @client.request(
-          method: :put,
+          method: :patch,
           path: ["oauth_clients/%1$s", id],
           body: parsed,
           model: Telnyx::Models::OAuthClientUpdateResponse,

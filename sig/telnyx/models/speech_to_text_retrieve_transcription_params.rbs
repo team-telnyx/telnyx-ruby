@@ -85,7 +85,7 @@ module Telnyx
         request_options: Telnyx::RequestOptions
       }
 
-      type input_format = :mp3 | :wav | :linear16 | :linear32
+      type input_format = :mp3 | :wav | :linear16 | :linear32 | :mulaw | :alaw
 
       module InputFormat
         extend Telnyx::Internal::Type::Enum
@@ -94,6 +94,8 @@ module Telnyx
         WAV: :wav
         LINEAR16: :linear16
         LINEAR32: :linear32
+        MULAW: :mulaw
+        ALAW: :alaw
 
         def self?.values: -> ::Array[Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::input_format]
       end
@@ -110,6 +112,7 @@ module Telnyx
         | :Humain
         | :Reson8
         | :Cohere
+        | :FishAudio
 
       module TranscriptionEngine
         extend Telnyx::Internal::Type::Enum
@@ -125,6 +128,7 @@ module Telnyx
         HUMAIN: :Humain
         RESON8: :Reson8
         COHERE: :Cohere
+        FISH_AUDIO: :FishAudio
 
         def self?.values: -> ::Array[Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::transcription_engine]
       end
@@ -152,6 +156,7 @@ module Telnyx
         | :"omi-health/omi-med-stt-v1"
         | :"humain/realtime"
         | :"reson8/turns"
+        | :"fish/transcribe-stream-2"
         | :"cohere/ar-stt"
 
       module Model
@@ -179,6 +184,7 @@ module Telnyx
         OMI_HEALTH_OMI_MED_STT_V1: :"omi-health/omi-med-stt-v1"
         HUMAIN_REALTIME: :"humain/realtime"
         RESON8_TURNS: :"reson8/turns"
+        FISH_TRANSCRIBE_STREAM_2: :"fish/transcribe-stream-2"
         COHERE_AR_STT: :"cohere/ar-stt"
 
         def self?.values: -> ::Array[Telnyx::Models::SpeechToTextRetrieveTranscriptionParams::model]

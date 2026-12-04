@@ -17,8 +17,8 @@ module Telnyx
         #   The Call Control ID of the call you want to bridge with, can't be used together
         #   with queue parameter or video_room_id parameter.
         #
-        #   @return [String]
-        required :call_control_id_to_bridge_with, String, api_name: :call_control_id
+        #   @return [String, nil]
+        optional :call_control_id_to_bridge_with, String, api_name: :call_control_id
 
         # @!attribute client_state
         #   Use this field to add state to every subsequent webhook. It must be a valid
@@ -53,8 +53,8 @@ module Telnyx
         #   or is transferred). If supplied with the value `self`, the current leg will be
         #   parked after unbridge. If not set, the default behavior is to hang up the leg.
         #
-        #   @return [String, nil]
-        optional :park_after_unbridge, String
+        #   @return [Symbol, Telnyx::Models::Calls::ActionBridgeParams::ParkAfterUnbridge, nil]
+        optional :park_after_unbridge, enum: -> { Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge }
 
         # @!attribute play_ringtone
         #   Specifies whether to play a ringtone if the call you want to bridge with has not
@@ -174,7 +174,7 @@ module Telnyx
         #   @return [String, nil]
         optional :video_room_id, String
 
-        # @!method initialize(call_control_id_to_bridge:, call_control_id_to_bridge_with:, client_state: nil, command_id: nil, hold_after_unbridge: nil, mute_dtmf: nil, park_after_unbridge: nil, play_ringtone: nil, prevent_double_bridge: nil, queue: nil, record: nil, record_channels: nil, record_custom_file_name: nil, record_format: nil, record_max_length: nil, record_redaction: nil, record_timeout_secs: nil, record_track: nil, record_trim: nil, ringtone: nil, video_room_context: nil, video_room_id: nil, request_options: {})
+        # @!method initialize(call_control_id_to_bridge:, call_control_id_to_bridge_with: nil, client_state: nil, command_id: nil, hold_after_unbridge: nil, mute_dtmf: nil, park_after_unbridge: nil, play_ringtone: nil, prevent_double_bridge: nil, queue: nil, record: nil, record_channels: nil, record_custom_file_name: nil, record_format: nil, record_max_length: nil, record_redaction: nil, record_timeout_secs: nil, record_track: nil, record_trim: nil, ringtone: nil, video_room_context: nil, video_room_id: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::ActionBridgeParams} for more details.
         #
@@ -190,7 +190,7 @@ module Telnyx
         #
         #   @param mute_dtmf [Symbol, Telnyx::Models::Calls::ActionBridgeParams::MuteDtmf] When enabled, DTMF tones are not passed to the call participant. The webhooks co
         #
-        #   @param park_after_unbridge [String] Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
+        #   @param park_after_unbridge [Symbol, Telnyx::Models::Calls::ActionBridgeParams::ParkAfterUnbridge] Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
         #
         #   @param play_ringtone [Boolean] Specifies whether to play a ringtone if the call you want to bridge with has not
         #
@@ -234,6 +234,19 @@ module Telnyx
           BOTH = :both
           SELF = :self
           OPPOSITE = :opposite
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
+
+        # Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
+        # or is transferred). If supplied with the value `self`, the current leg will be
+        # parked after unbridge. If not set, the default behavior is to hang up the leg.
+        module ParkAfterUnbridge
+          extend Telnyx::Internal::Type::Enum
+
+          SELF = :self
+          BOTH = :both
 
           # @!method self.values
           #   @return [Array<Symbol>]

@@ -17,8 +17,11 @@ module Telnyx
 
         # The Call Control ID of the call you want to bridge with, can't be used together
         # with queue parameter or video_room_id parameter.
-        sig { returns(String) }
-        attr_accessor :call_control_id_to_bridge_with
+        sig { returns(T.nilable(String)) }
+        attr_reader :call_control_id_to_bridge_with
+
+        sig { params(call_control_id_to_bridge_with: String).void }
+        attr_writer :call_control_id_to_bridge_with
 
         # Use this field to add state to every subsequent webhook. It must be a valid
         # Base-64 encoded string.
@@ -63,10 +66,21 @@ module Telnyx
         # Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
         # or is transferred). If supplied with the value `self`, the current leg will be
         # parked after unbridge. If not set, the default behavior is to hang up the leg.
-        sig { returns(T.nilable(String)) }
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::OrSymbol
+            )
+          )
+        end
         attr_reader :park_after_unbridge
 
-        sig { params(park_after_unbridge: String).void }
+        sig do
+          params(
+            park_after_unbridge:
+              Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::OrSymbol
+          ).void
+        end
         attr_writer :park_after_unbridge
 
         # Specifies whether to play a ringtone if the call you want to bridge with has not
@@ -277,7 +291,8 @@ module Telnyx
             command_id: String,
             hold_after_unbridge: T::Boolean,
             mute_dtmf: Telnyx::Calls::ActionBridgeParams::MuteDtmf::OrSymbol,
-            park_after_unbridge: String,
+            park_after_unbridge:
+              Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::OrSymbol,
             play_ringtone: T::Boolean,
             prevent_double_bridge: T::Boolean,
             queue: String,
@@ -307,7 +322,7 @@ module Telnyx
           call_control_id_to_bridge:,
           # The Call Control ID of the call you want to bridge with, can't be used together
           # with queue parameter or video_room_id parameter.
-          call_control_id_to_bridge_with:,
+          call_control_id_to_bridge_with: nil,
           # Use this field to add state to every subsequent webhook. It must be a valid
           # Base-64 encoded string.
           client_state: nil,
@@ -394,7 +409,8 @@ module Telnyx
               command_id: String,
               hold_after_unbridge: T::Boolean,
               mute_dtmf: Telnyx::Calls::ActionBridgeParams::MuteDtmf::OrSymbol,
-              park_after_unbridge: String,
+              park_after_unbridge:
+                Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::OrSymbol,
               play_ringtone: T::Boolean,
               prevent_double_bridge: T::Boolean,
               queue: String,
@@ -460,6 +476,43 @@ module Telnyx
             override.returns(
               T::Array[
                 Telnyx::Calls::ActionBridgeParams::MuteDtmf::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
+        # or is transferred). If supplied with the value `self`, the current leg will be
+        # parked after unbridge. If not set, the default behavior is to hang up the leg.
+        module ParkAfterUnbridge
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          SELF =
+            T.let(
+              :self,
+              Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::TaggedSymbol
+            )
+          BOTH =
+            T.let(
+              :both,
+              Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::TaggedSymbol
               ]
             )
           end

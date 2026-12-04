@@ -6,11 +6,11 @@ module Telnyx
     class WirelessBlocklistCreateResponse < Telnyx::Internal::Type::BaseModel
       # @!attribute data
       #
-      #   @return [Telnyx::Models::WirelessWirelessBlocklist, nil]
-      optional :data, -> { Telnyx::WirelessWirelessBlocklist }
+      #   @return [Telnyx::Models::WirelessBlocklist, nil]
+      optional :data, -> { Telnyx::WirelessBlocklist }
 
       # @!method initialize(data: nil)
-      #   @param data [Telnyx::Models::WirelessWirelessBlocklist]
+      #   @param data [Telnyx::Models::WirelessBlocklist]
     end
   end
 end

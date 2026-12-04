@@ -81,7 +81,7 @@ module Telnyx
       # messaging resources include: long-code, short-code, number-pool, and
       # alphanumeric-sender-id.
       #
-      # @overload send_(to:, auto_detect: nil, encoding: nil, from: nil, media_urls: nil, messaging_profile_id: nil, send_at: nil, subject: nil, text: nil, type: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload send_(to:, auto_detect: nil, encoding: nil, from: nil, media_urls: nil, messaging_profile_id: nil, send_at: nil, subject: nil, tags: nil, text: nil, type: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param to [String] Body param: Receiving address (+E.164 formatted phone number or short code).
       #
@@ -91,7 +91,7 @@ module Telnyx
       #
       # @param from [String] Body param: Sending address (+E.164 formatted phone number, alphanumeric sender
       #
-      # @param media_urls [Array<String>] Body param: A list of media URLs. The total media size must be less than 1 MB.
+      # @param media_urls [Array<String>] Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
       #
       # @param messaging_profile_id [String] Body param: Unique identifier for a messaging profile.
       #
@@ -99,11 +99,15 @@ module Telnyx
       #
       # @param subject [String] Body param: Subject of multimedia message
       #
+      # @param tags [Array<String>] Body param: A list of user-defined tags to help organize and report on messages.
+      #
       # @param text [String] Body param: Message body (i.e., content) as a non-empty string.
       #
       # @param type [Symbol, Telnyx::Models::MessageSendParams::Type] Body param: The protocol for sending the message, either SMS or MMS.
       #
       # @param use_profile_webhooks [Boolean] Body param: If the profile this number is associated with has webhooks, use them
+      #
+      # @param validity_period_secs [Float] Body param: The number of milliseconds for which the message is valid for delive
       #
       # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
       #
@@ -135,19 +139,23 @@ module Telnyx
       # Queues an MMS addressed to multiple recipients as a group conversation. Delivery
       # events are reported asynchronously through messaging webhooks.
       #
-      # @overload send_group_mms(from:, to:, media_urls: nil, subject: nil, text: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload send_group_mms(from:, to:, media_urls: nil, subject: nil, tags: nil, text: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param from [String] Body param: Phone number, in +E.164 format, used to send the message.
       #
       # @param to [Array<String>] Body param: A list of destinations. No more than 8 destinations are allowed.
       #
-      # @param media_urls [Array<String>] Body param: A list of media URLs. The total media size must be less than 1 MB.
+      # @param media_urls [Array<String>] Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
       #
       # @param subject [String] Body param: Subject of multimedia message
+      #
+      # @param tags [Array<String>] Body param: A list of user-defined tags to help organize and report on messages.
       #
       # @param text [String] Body param: Message body (i.e., content) as a non-empty string.
       #
       # @param use_profile_webhooks [Boolean] Body param: If the profile this number is associated with has webhooks, use them
+      #
+      # @param validity_period_secs [Float] Body param: The number of milliseconds for which the message is valid for delive
       #
       # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
       #
@@ -179,7 +187,7 @@ module Telnyx
       # Queues an outbound SMS or MMS using a long-code sender. Delivery progress and
       # final disposition are reported asynchronously through messaging webhooks.
       #
-      # @overload send_long_code(from:, to:, auto_detect: nil, encoding: nil, media_urls: nil, subject: nil, text: nil, type: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload send_long_code(from:, to:, auto_detect: nil, encoding: nil, media_urls: nil, subject: nil, tags: nil, text: nil, type: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param from [String] Body param: Phone number, in +E.164 format, used to send the message.
       #
@@ -189,15 +197,19 @@ module Telnyx
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendLongCodeParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #
-      # @param media_urls [Array<String>] Body param: A list of media URLs. The total media size must be less than 1 MB.
+      # @param media_urls [Array<String>] Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
       #
       # @param subject [String] Body param: Subject of multimedia message
+      #
+      # @param tags [Array<String>] Body param: A list of user-defined tags to help organize and report on messages.
       #
       # @param text [String] Body param: Message body (i.e., content) as a non-empty string.
       #
       # @param type [Symbol, Telnyx::Models::MessageSendLongCodeParams::Type] Body param: The protocol for sending the message, either SMS or MMS.
       #
       # @param use_profile_webhooks [Boolean] Body param: If the profile this number is associated with has webhooks, use them
+      #
+      # @param validity_period_secs [Float] Body param: The number of milliseconds for which the message is valid for delive
       #
       # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
       #
@@ -229,7 +241,7 @@ module Telnyx
       # Queues an outbound message using a number pool. Telnyx selects an eligible
       # sender from the pool according to its messaging profile configuration.
       #
-      # @overload send_number_pool(messaging_profile_id:, to:, auto_detect: nil, encoding: nil, media_urls: nil, subject: nil, text: nil, type: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload send_number_pool(messaging_profile_id:, to:, auto_detect: nil, encoding: nil, media_urls: nil, subject: nil, tags: nil, text: nil, type: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param messaging_profile_id [String] Body param: Unique identifier for a messaging profile.
       #
@@ -239,15 +251,19 @@ module Telnyx
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendNumberPoolParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #
-      # @param media_urls [Array<String>] Body param: A list of media URLs. The total media size must be less than 1 MB.
+      # @param media_urls [Array<String>] Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
       #
       # @param subject [String] Body param: Subject of multimedia message
+      #
+      # @param tags [Array<String>] Body param: A list of user-defined tags to help organize and report on messages.
       #
       # @param text [String] Body param: Message body (i.e., content) as a non-empty string.
       #
       # @param type [Symbol, Telnyx::Models::MessageSendNumberPoolParams::Type] Body param: The protocol for sending the message, either SMS or MMS.
       #
       # @param use_profile_webhooks [Boolean] Body param: If the profile this number is associated with has webhooks, use them
+      #
+      # @param validity_period_secs [Float] Body param: The number of milliseconds for which the message is valid for delive
       #
       # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
       #
@@ -279,7 +295,7 @@ module Telnyx
       # Queues an outbound SMS or MMS using a short-code sender. Delivery progress and
       # final disposition are reported asynchronously through messaging webhooks.
       #
-      # @overload send_short_code(from:, to:, auto_detect: nil, encoding: nil, media_urls: nil, subject: nil, text: nil, type: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload send_short_code(from:, to:, auto_detect: nil, encoding: nil, media_urls: nil, subject: nil, tags: nil, text: nil, type: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param from [String] Body param: Phone number, in +E.164 format, used to send the message.
       #
@@ -289,15 +305,19 @@ module Telnyx
       #
       # @param encoding [Symbol, Telnyx::Models::MessageSendShortCodeParams::Encoding] Body param: Encoding to use for the message. `auto` (default) uses smart encodin
       #
-      # @param media_urls [Array<String>] Body param: A list of media URLs. The total media size must be less than 1 MB.
+      # @param media_urls [Array<String>] Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
       #
       # @param subject [String] Body param: Subject of multimedia message
+      #
+      # @param tags [Array<String>] Body param: A list of user-defined tags to help organize and report on messages.
       #
       # @param text [String] Body param: Message body (i.e., content) as a non-empty string.
       #
       # @param type [Symbol, Telnyx::Models::MessageSendShortCodeParams::Type] Body param: The protocol for sending the message, either SMS or MMS.
       #
       # @param use_profile_webhooks [Boolean] Body param: If the profile this number is associated with has webhooks, use them
+      #
+      # @param validity_period_secs [Float] Body param: The number of milliseconds for which the message is valid for delive
       #
       # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
       #
@@ -328,7 +348,7 @@ module Telnyx
       #
       # Send an SMS message using an alphanumeric sender ID. This is SMS only.
       #
-      # @overload send_with_alphanumeric_sender(from:, messaging_profile_id:, text:, to:, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload send_with_alphanumeric_sender(from:, messaging_profile_id:, text:, to:, tags: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param from [String] Body param: A valid alphanumeric sender ID on the user's account.
       #
@@ -338,7 +358,11 @@ module Telnyx
       #
       # @param to [String] Body param: Receiving address (+E.164 formatted phone number).
       #
+      # @param tags [Array<String>] Body param: A list of user-defined tags to help organize and report on messages.
+      #
       # @param use_profile_webhooks [Boolean] Body param: If true, use the messaging profile's webhook settings.
+      #
+      # @param validity_period_secs [Float] Body param: The number of milliseconds for which the message is valid for delive
       #
       # @param webhook_failover_url [String, nil] Body param: Failover callback URL for delivery status updates.
       #
@@ -372,17 +396,19 @@ module Telnyx
       # in the `whatsapp_message` field. Delivery progress and final disposition are
       # reported asynchronously through messaging webhooks.
       #
-      # @overload whatsapp(from:, to:, whatsapp_message:, messaging_profile_id: nil, type: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @overload whatsapp(from:, to:, whatsapp_message:, messaging_profile_id: nil, type: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #
       # @param from [String] Body param: Phone number in +E.164 format associated with Whatsapp account
       #
       # @param to [String] Body param: Recipient phone number in +E.164 format, or the business-scoped user
       #
-      # @param whatsapp_message [Telnyx::Models::MessageWhatsappParams::WhatsappMessage] Body param
+      # @param whatsapp_message [Telnyx::Models::WhatsappMessageContent] Body param
       #
       # @param messaging_profile_id [String] Body param: Messaging profile ID - required if the 'from' number is not SMS-enab
       #
       # @param type [Symbol, Telnyx::Models::MessageWhatsappParams::Type] Body param: Message type - must be set to "WHATSAPP"
+      #
+      # @param webhook_failover_url [String] Body param: The failover URL where webhooks related to this message will be sent
       #
       # @param webhook_url [String] Body param: The URL where webhooks related to this message will be sent.
       #

@@ -113,6 +113,13 @@ module Telnyx
         end
         attr_writer :message_history
 
+        # The ID of a pronunciation dictionary to use for this gather.
+        sig { returns(T.nilable(String)) }
+        attr_reader :pronunciation_dict_id
+
+        sig { params(pronunciation_dict_id: String).void }
+        attr_writer :pronunciation_dict_id
+
         # Default is `false`. If set to `true`, the voice assistant will send updates to
         # the message history via the `call.ai_gather.message_history_updated` callback in
         # real time as the message history is updated.
@@ -131,6 +138,13 @@ module Telnyx
 
         sig { params(send_partial_results: T::Boolean).void }
         attr_writer :send_partial_results
+
+        # Override the time to wait for the user response (in milliseconds).
+        sig { returns(T.nilable(Integer)) }
+        attr_reader :timeout_millis
+
+        sig { params(timeout_millis: Integer).void }
+        attr_writer :timeout_millis
 
         # The settings associated with speech to text for the voice assistant. This is
         # only relevant if the assistant uses a text-to-text language model. Any assistant
@@ -177,8 +191,8 @@ module Telnyx
         #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
         #   `Max`, `TTS2`.
         # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-        #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-        #   `VoiceId` is a Fish Voice-Library reference ID.
+        #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+        #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
         # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
         #   Supported model: `tts-rt-v2`. Browse the catalog via the
         #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -246,8 +260,10 @@ module Telnyx
               T::Array[
                 Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory::OrHash
               ],
+            pronunciation_dict_id: String,
             send_message_history_updates: T::Boolean,
             send_partial_results: T::Boolean,
+            timeout_millis: Integer,
             transcription: Telnyx::Calls::TranscriptionConfig::OrHash,
             user_response_timeout_ms: Integer,
             voice: String,
@@ -294,6 +310,8 @@ module Telnyx
           # useful to keep the context of the conversation, or to pass additional
           # information to the voice assistant.
           message_history: nil,
+          # The ID of a pronunciation dictionary to use for this gather.
+          pronunciation_dict_id: nil,
           # Default is `false`. If set to `true`, the voice assistant will send updates to
           # the message history via the `call.ai_gather.message_history_updated` callback in
           # real time as the message history is updated.
@@ -303,6 +321,8 @@ module Telnyx
           # individual fields are gathered. If set to `false`, the voice assistant will only
           # send the final result via the `call.ai_gather.ended` callback.
           send_partial_results: nil,
+          # Override the time to wait for the user response (in milliseconds).
+          timeout_millis: nil,
           # The settings associated with speech to text for the voice assistant. This is
           # only relevant if the assistant uses a text-to-text language model. Any assistant
           # using a model with native audio support (e.g. `fixie-ai/ultravox-v0_4`) will
@@ -336,8 +356,8 @@ module Telnyx
           #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-          #   `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -373,8 +393,10 @@ module Telnyx
                 T::Array[
                   Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory
                 ],
+              pronunciation_dict_id: String,
               send_message_history_updates: T::Boolean,
               send_partial_results: T::Boolean,
+              timeout_millis: Integer,
               transcription: Telnyx::Calls::TranscriptionConfig,
               user_response_timeout_ms: Integer,
               voice: String,

@@ -336,20 +336,134 @@ module Telnyx
           end
         end
 
-        type parameters = { display_text: String, url: String }
+        type parameters =
+          {
+            display_text: String,
+            flow_action: Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action,
+            flow_action_payload: Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload,
+            flow_cta: String,
+            flow_id: String,
+            flow_message_version: String,
+            flow_name: String,
+            flow_token: String,
+            mode: Telnyx::Models::WhatsappInteractive::Action::Parameters::mode,
+            url: String
+          }
 
         class Parameters < Telnyx::Internal::Type::BaseModel
           attr_reader display_text: String?
 
           def display_text=: (String) -> String
 
+          attr_reader flow_action: Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action?
+
+          def flow_action=: (
+            Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action
+          ) -> Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action
+
+          attr_reader flow_action_payload: Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload?
+
+          def flow_action_payload=: (
+            Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload
+          ) -> Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload
+
+          attr_reader flow_cta: String?
+
+          def flow_cta=: (String) -> String
+
+          attr_reader flow_id: String?
+
+          def flow_id=: (String) -> String
+
+          attr_reader flow_message_version: String?
+
+          def flow_message_version=: (String) -> String
+
+          attr_reader flow_name: String?
+
+          def flow_name=: (String) -> String
+
+          attr_reader flow_token: String?
+
+          def flow_token=: (String) -> String
+
+          attr_reader mode: Telnyx::Models::WhatsappInteractive::Action::Parameters::mode?
+
+          def mode=: (
+            Telnyx::Models::WhatsappInteractive::Action::Parameters::mode
+          ) -> Telnyx::Models::WhatsappInteractive::Action::Parameters::mode
+
           attr_reader url: String?
 
           def url=: (String) -> String
 
-          def initialize: (?display_text: String, ?url: String) -> void
+          def initialize: (
+            ?display_text: String,
+            ?flow_action: Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action,
+            ?flow_action_payload: Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload,
+            ?flow_cta: String,
+            ?flow_id: String,
+            ?flow_message_version: String,
+            ?flow_name: String,
+            ?flow_token: String,
+            ?mode: Telnyx::Models::WhatsappInteractive::Action::Parameters::mode,
+            ?url: String
+          ) -> void
 
-          def to_hash: -> { display_text: String, url: String }
+          def to_hash: -> {
+            display_text: String,
+            flow_action: Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action,
+            flow_action_payload: Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload,
+            flow_cta: String,
+            flow_id: String,
+            flow_message_version: String,
+            flow_name: String,
+            flow_token: String,
+            mode: Telnyx::Models::WhatsappInteractive::Action::Parameters::mode,
+            url: String
+          }
+
+          type flow_action = :navigate | :data_exchange
+
+          module FlowAction
+            extend Telnyx::Internal::Type::Enum
+
+            NAVIGATE: :navigate
+            DATA_EXCHANGE: :data_exchange
+
+            def self?.values: -> ::Array[Telnyx::Models::WhatsappInteractive::Action::Parameters::flow_action]
+          end
+
+          type flow_action_payload =
+            { data: ::Hash[Symbol, top], screen: String }
+
+          class FlowActionPayload < Telnyx::Internal::Type::BaseModel
+            attr_reader data: ::Hash[Symbol, top]?
+
+            def data=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+            attr_reader screen: String?
+
+            def screen=: (String) -> String
+
+            def initialize: (
+              ?data: ::Hash[Symbol, top],
+              ?screen: String
+            ) -> void
+
+            def to_hash: -> { data: ::Hash[Symbol, top], screen: String }
+          end
+
+          type mode = :draft | :published
+
+          module Mode
+            extend Telnyx::Internal::Type::Enum
+
+            DRAFT: :draft
+            PUBLISHED: :published
+
+            def self?.values: -> ::Array[Telnyx::Models::WhatsappInteractive::Action::Parameters::mode]
+          end
         end
 
         type section =
@@ -452,6 +566,7 @@ module Telnyx
 
       type header =
         {
+          type: Telnyx::Models::WhatsappInteractive::Header::type_,
           document: Telnyx::WhatsappMedia,
           image: Telnyx::WhatsappMedia,
           sub_text: String,
@@ -460,6 +575,8 @@ module Telnyx
         }
 
       class Header < Telnyx::Internal::Type::BaseModel
+        attr_accessor type: Telnyx::Models::WhatsappInteractive::Header::type_
+
         attr_reader document: Telnyx::WhatsappMedia?
 
         def document=: (Telnyx::WhatsappMedia) -> Telnyx::WhatsappMedia
@@ -481,6 +598,7 @@ module Telnyx
         def video=: (Telnyx::WhatsappMedia) -> Telnyx::WhatsappMedia
 
         def initialize: (
+          type: Telnyx::Models::WhatsappInteractive::Header::type_,
           ?document: Telnyx::WhatsappMedia,
           ?image: Telnyx::WhatsappMedia,
           ?sub_text: String,
@@ -489,16 +607,35 @@ module Telnyx
         ) -> void
 
         def to_hash: -> {
+          type: Telnyx::Models::WhatsappInteractive::Header::type_,
           document: Telnyx::WhatsappMedia,
           image: Telnyx::WhatsappMedia,
           sub_text: String,
           text: String,
           video: Telnyx::WhatsappMedia
         }
+
+        type type_ = :document | :image | :text | :video
+
+        module Type
+          extend Telnyx::Internal::Type::Enum
+
+          DOCUMENT: :document
+          IMAGE: :image
+          TEXT: :text
+          VIDEO: :video
+
+          def self?.values: -> ::Array[Telnyx::Models::WhatsappInteractive::Header::type_]
+        end
       end
 
       type type_ =
-        :cta_url | :list | :carousel | :button | :location_request_message
+        :cta_url
+        | :list
+        | :carousel
+        | :button
+        | :location_request_message
+        | :flow
 
       module Type
         extend Telnyx::Internal::Type::Enum
@@ -508,6 +645,7 @@ module Telnyx
         CAROUSEL: :carousel
         BUTTON: :button
         LOCATION_REQUEST_MESSAGE: :location_request_message
+        FLOW: :flow
 
         def self?.values: -> ::Array[Telnyx::Models::WhatsappInteractive::type_]
       end

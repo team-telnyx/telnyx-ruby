@@ -69,9 +69,11 @@ module Telnyx
           messaging_profile_id: String,
           send_at: T.nilable(Time),
           subject: String,
+          tags: T::Array[String],
           text: String,
           type: Telnyx::MessageSendParams::Type::OrSymbol,
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
@@ -99,7 +101,8 @@ module Telnyx
         # **Required if sending with a phone number, short code, or alphanumeric sender
         # ID.**
         from: nil,
-        # Body param: A list of media URLs. The total media size must be less than 1 MB.
+        # Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
+        # be no more than 5 MiB.
         #
         # **Required for MMS**
         media_urls: nil,
@@ -109,9 +112,14 @@ module Telnyx
         messaging_profile_id: nil,
         # Body param: ISO 8601 formatted date indicating when to send the message -
         # accurate up till a minute.
+        #
+        # The `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least
+        # 5 minutes and no more than 5 days in the future.
         send_at: nil,
         # Body param: Subject of multimedia message
         subject: nil,
+        # Body param: A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Body param: Message body (i.e., content) as a non-empty string.
         #
         # **Required for SMS**
@@ -122,6 +130,10 @@ module Telnyx
         # for delivery notifications. If webhooks are also specified on the message
         # itself, they will be attempted first, then those on the profile.
         use_profile_webhooks: nil,
+        # Body param: The number of milliseconds for which the message is valid for
+        # delivery. Note: despite the field name, the value is in **milliseconds**.
+        # Defaults to 3600000 (1 hour).
+        validity_period_secs: nil,
         # Body param: The failover URL where webhooks related to this message will be sent
         # if sending to the primary URL fails.
         webhook_failover_url: nil,
@@ -148,8 +160,10 @@ module Telnyx
           to: T::Array[String],
           media_urls: T::Array[String],
           subject: String,
+          tags: T::Array[String],
           text: String,
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
@@ -161,16 +175,23 @@ module Telnyx
         from:,
         # Body param: A list of destinations. No more than 8 destinations are allowed.
         to:,
-        # Body param: A list of media URLs. The total media size must be less than 1 MB.
+        # Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
+        # be no more than 5 MiB.
         media_urls: nil,
         # Body param: Subject of multimedia message
         subject: nil,
+        # Body param: A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Body param: Message body (i.e., content) as a non-empty string.
         text: nil,
         # Body param: If the profile this number is associated with has webhooks, use them
         # for delivery notifications. If webhooks are also specified on the message
         # itself, they will be attempted first, then those on the profile.
         use_profile_webhooks: nil,
+        # Body param: The number of milliseconds for which the message is valid for
+        # delivery. Note: despite the field name, the value is in **milliseconds**.
+        # Defaults to 3600000 (1 hour).
+        validity_period_secs: nil,
         # Body param: The failover URL where webhooks related to this message will be sent
         # if sending to the primary URL fails.
         webhook_failover_url: nil,
@@ -199,9 +220,11 @@ module Telnyx
           encoding: Telnyx::MessageSendLongCodeParams::Encoding::OrSymbol,
           media_urls: T::Array[String],
           subject: String,
+          tags: T::Array[String],
           text: String,
           type: Telnyx::MessageSendLongCodeParams::Type::OrSymbol,
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
@@ -225,12 +248,15 @@ module Telnyx
         # encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set,
         # this overrides the messaging profile's `smart_encoding` setting.
         encoding: nil,
-        # Body param: A list of media URLs. The total media size must be less than 1 MB.
+        # Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
+        # be no more than 5 MiB.
         #
         # **Required for MMS**
         media_urls: nil,
         # Body param: Subject of multimedia message
         subject: nil,
+        # Body param: A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Body param: Message body (i.e., content) as a non-empty string.
         #
         # **Required for SMS**
@@ -241,6 +267,10 @@ module Telnyx
         # for delivery notifications. If webhooks are also specified on the message
         # itself, they will be attempted first, then those on the profile.
         use_profile_webhooks: nil,
+        # Body param: The number of milliseconds for which the message is valid for
+        # delivery. Note: despite the field name, the value is in **milliseconds**.
+        # Defaults to 3600000 (1 hour).
+        validity_period_secs: nil,
         # Body param: The failover URL where webhooks related to this message will be sent
         # if sending to the primary URL fails.
         webhook_failover_url: nil,
@@ -269,9 +299,11 @@ module Telnyx
           encoding: Telnyx::MessageSendNumberPoolParams::Encoding::OrSymbol,
           media_urls: T::Array[String],
           subject: String,
+          tags: T::Array[String],
           text: String,
           type: Telnyx::MessageSendNumberPoolParams::Type::OrSymbol,
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
@@ -295,12 +327,15 @@ module Telnyx
         # encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set,
         # this overrides the messaging profile's `smart_encoding` setting.
         encoding: nil,
-        # Body param: A list of media URLs. The total media size must be less than 1 MB.
+        # Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
+        # be no more than 5 MiB.
         #
         # **Required for MMS**
         media_urls: nil,
         # Body param: Subject of multimedia message
         subject: nil,
+        # Body param: A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Body param: Message body (i.e., content) as a non-empty string.
         #
         # **Required for SMS**
@@ -311,6 +346,10 @@ module Telnyx
         # for delivery notifications. If webhooks are also specified on the message
         # itself, they will be attempted first, then those on the profile.
         use_profile_webhooks: nil,
+        # Body param: The number of milliseconds for which the message is valid for
+        # delivery. Note: despite the field name, the value is in **milliseconds**.
+        # Defaults to 3600000 (1 hour).
+        validity_period_secs: nil,
         # Body param: The failover URL where webhooks related to this message will be sent
         # if sending to the primary URL fails.
         webhook_failover_url: nil,
@@ -339,9 +378,11 @@ module Telnyx
           encoding: Telnyx::MessageSendShortCodeParams::Encoding::OrSymbol,
           media_urls: T::Array[String],
           subject: String,
+          tags: T::Array[String],
           text: String,
           type: Telnyx::MessageSendShortCodeParams::Type::OrSymbol,
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
@@ -365,12 +406,15 @@ module Telnyx
         # encoded). `ucs2` forces UCS-2 encoding and disables smart encoding. When set,
         # this overrides the messaging profile's `smart_encoding` setting.
         encoding: nil,
-        # Body param: A list of media URLs. The total media size must be less than 1 MB.
+        # Body param: A list of media URLs. The sum of the sizes of all `media_url`s must
+        # be no more than 5 MiB.
         #
         # **Required for MMS**
         media_urls: nil,
         # Body param: Subject of multimedia message
         subject: nil,
+        # Body param: A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Body param: Message body (i.e., content) as a non-empty string.
         #
         # **Required for SMS**
@@ -381,6 +425,10 @@ module Telnyx
         # for delivery notifications. If webhooks are also specified on the message
         # itself, they will be attempted first, then those on the profile.
         use_profile_webhooks: nil,
+        # Body param: The number of milliseconds for which the message is valid for
+        # delivery. Note: despite the field name, the value is in **milliseconds**.
+        # Defaults to 3600000 (1 hour).
+        validity_period_secs: nil,
         # Body param: The failover URL where webhooks related to this message will be sent
         # if sending to the primary URL fails.
         webhook_failover_url: nil,
@@ -406,7 +454,9 @@ module Telnyx
           messaging_profile_id: String,
           text: String,
           to: String,
+          tags: T::Array[String],
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: T.nilable(String),
           webhook_url: T.nilable(String),
           idempotency_key: String,
@@ -422,8 +472,14 @@ module Telnyx
         text:,
         # Body param: Receiving address (+E.164 formatted phone number).
         to:,
+        # Body param: A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Body param: If true, use the messaging profile's webhook settings.
         use_profile_webhooks: nil,
+        # Body param: The number of milliseconds for which the message is valid for
+        # delivery. Note: despite the field name, the value is in **milliseconds**.
+        # Defaults to 3600000 (1 hour).
+        validity_period_secs: nil,
         # Body param: Failover callback URL for delivery status updates.
         webhook_failover_url: nil,
         # Body param: Callback URL for delivery status updates.
@@ -449,10 +505,10 @@ module Telnyx
         params(
           from: String,
           to: String,
-          whatsapp_message:
-            Telnyx::MessageWhatsappParams::WhatsappMessage::OrHash,
+          whatsapp_message: Telnyx::WhatsappMessageContent::OrHash,
           messaging_profile_id: String,
           type: Telnyx::MessageWhatsappParams::Type::OrSymbol,
+          webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
           request_options: Telnyx::RequestOptions::OrHash
@@ -472,6 +528,9 @@ module Telnyx
         messaging_profile_id: nil,
         # Body param: Message type - must be set to "WHATSAPP"
         type: nil,
+        # Body param: The failover URL where webhooks related to this message will be sent
+        # if the primary `webhook_url` is unreachable.
+        webhook_failover_url: nil,
         # Body param: The URL where webhooks related to this message will be sent.
         webhook_url: nil,
         # Header param: Optional opaque, unquoted key for safely retrying the same logical
