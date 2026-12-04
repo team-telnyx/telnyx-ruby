@@ -2258,6 +2258,8 @@ module Telnyx
 
   UsageReportListParams = Telnyx::Models::UsageReportListParams
 
+  UsageReportRetrieveSummaryParams = Telnyx::Models::UsageReportRetrieveSummaryParams
+
   UserAddress = Telnyx::Models::UserAddress
 
   UserAddressCreateParams = Telnyx::Models::UserAddressCreateParams

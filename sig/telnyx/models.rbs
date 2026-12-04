@@ -2197,6 +2197,8 @@ module Telnyx
 
   class UsageReportListParams = Telnyx::Models::UsageReportListParams
 
+  class UsageReportRetrieveSummaryParams = Telnyx::Models::UsageReportRetrieveSummaryParams
+
   class UserAddress = Telnyx::Models::UserAddress
 
   class UserAddressCreateParams = Telnyx::Models::UserAddressCreateParams

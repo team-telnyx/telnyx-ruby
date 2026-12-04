@@ -35,4 +35,21 @@ class Telnyx::Test::Resources::UsageReportsTest < Telnyx::Test::ResourceTest
       }
     end
   end
+
+  def test_retrieve_summary
+    skip("Mock server tests are disabled")
+
+    response = @telnyx.usage_reports.retrieve_summary
+
+    assert_pattern do
+      response => Telnyx::Models::UsageReportRetrieveSummaryResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data]) | nil,
+        meta: Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta | nil
+      }
+    end
+  end
 end

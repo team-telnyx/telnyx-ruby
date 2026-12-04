@@ -2410,6 +2410,7 @@ Methods:
 
 - <code title="get /usage_reports">client.usage_reports.<a href="./lib/telnyx/resources/usage_reports.rb">list</a>(\*\*params)</code>
 - <code title="get /usage_reports/options">client.usage_reports.<a href="./lib/telnyx/resources/usage_reports.rb">get_options</a>(\*\*params)</code>
+- <code title="get /usage_reports/summary">client.usage_reports.<a href="./lib/telnyx/resources/usage_reports.rb">retrieve_summary</a>(\*\*params)</code>
 
 # UserAddresses
 
