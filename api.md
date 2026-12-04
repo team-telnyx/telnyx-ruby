@@ -378,6 +378,13 @@ Methods:
 
 - <code title="get /ai/conversations/conversation-insights/aggregates">client.ai.conversations.conversation_insights.<a href="./lib/telnyx/resources/ai/conversations/conversation_insights.rb">retrieve_aggregates</a>(\*\*params)</code>
 
+### Quality
+
+Methods:
+
+- <code title="get /ai/conversations/quality">client.ai.conversations.quality.<a href="./lib/telnyx/resources/ai/conversations/quality.rb">list</a>(\*\*params)</code>
+- <code title="get /ai/conversations/{conversation_id}/quality">client.ai.conversations.quality.<a href="./lib/telnyx/resources/ai/conversations/quality.rb">get</a>(\*\*params)</code>
+
 ## Embeddings
 
 Methods:

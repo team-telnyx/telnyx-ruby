@@ -21,6 +21,10 @@ module Telnyx
         # @return [Telnyx::Resources::AI::Conversations::ConversationInsights]
         attr_reader :conversation_insights
 
+        # Manage historical AI assistant conversations
+        # @return [Telnyx::Resources::AI::Conversations::Quality]
+        attr_reader :quality
+
         # Some parameter documentations has been truncated, see
         # {Telnyx::Models::AI::ConversationCreateParams} for more details.
         #
@@ -295,6 +299,7 @@ module Telnyx
           @insights = Telnyx::Resources::AI::Conversations::Insights.new(client: client)
           @messages = Telnyx::Resources::AI::Conversations::Messages.new(client: client)
           @conversation_insights = Telnyx::Resources::AI::Conversations::ConversationInsights.new(client: client)
+          @quality = Telnyx::Resources::AI::Conversations::Quality.new(client: client)
         end
       end
     end
