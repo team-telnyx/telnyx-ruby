@@ -2,18 +2,18 @@ module Telnyx
   module Models
     module SimCards
       type action_enable_voice_response =
-        { data: Telnyx::SimCards::WirelessSimCardAction }
+        { data: Telnyx::SimCards::SimCardAction }
 
       class ActionEnableVoiceResponse < Telnyx::Internal::Type::BaseModel
-        attr_reader data: Telnyx::SimCards::WirelessSimCardAction?
+        attr_reader data: Telnyx::SimCards::SimCardAction?
 
         def data=: (
-          Telnyx::SimCards::WirelessSimCardAction
-        ) -> Telnyx::SimCards::WirelessSimCardAction
+          Telnyx::SimCards::SimCardAction
+        ) -> Telnyx::SimCards::SimCardAction
 
-        def initialize: (?data: Telnyx::SimCards::WirelessSimCardAction) -> void
+        def initialize: (?data: Telnyx::SimCards::SimCardAction) -> void
 
-        def to_hash: -> { data: Telnyx::SimCards::WirelessSimCardAction }
+        def to_hash: -> { data: Telnyx::SimCards::SimCardAction }
       end
     end
   end

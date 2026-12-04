@@ -65,6 +65,7 @@ class Telnyx::Test::Resources::PhoneNumbers::MessagingTest < Telnyx::Test::Resou
         phone_number: String | nil,
         record_type: Telnyx::PhoneNumberWithMessagingSettings::RecordType | nil,
         tags: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
+        test_mode: Telnyx::Internal::Type::Boolean | nil,
         traffic_type: String | nil,
         type: Telnyx::PhoneNumberWithMessagingSettings::Type | nil,
         updated_at: Time | nil

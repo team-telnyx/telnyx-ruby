@@ -29,7 +29,7 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
       )
 
     assert_pattern do
-      response => Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress
+      response => Telnyx::MessagingTollfree::Verification::VerificationRequestEgress
     end
 
     assert_pattern do
@@ -61,7 +61,7 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
         business_registration_type: String | nil,
         campaign_verify_authorization_token: String | nil,
         doing_business_as: String | nil,
-        entity_type: Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType | nil,
+        entity_type: Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType | nil,
         help_message_response: String | nil,
         isv_reseller: String | nil,
         opt_in_confirmation_response: String | nil,
@@ -81,7 +81,7 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
       @telnyx.messaging_tollfree.verification.requests.retrieve("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
 
     assert_pattern do
-      response => Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveResponse
+      response => Telnyx::MessagingTollfree::Verification::VerificationRequestStatus
     end
 
     assert_pattern do
@@ -114,7 +114,7 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
         campaign_verify_authorization_token: String | nil,
         created_at: Time | nil,
         doing_business_as: String | nil,
-        entity_type: Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType | nil,
+        entity_type: Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType | nil,
         help_message_response: String | nil,
         isv_reseller: String | nil,
         opt_in_confirmation_response: String | nil,
@@ -155,7 +155,7 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
       )
 
     assert_pattern do
-      response => Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress
+      response => Telnyx::MessagingTollfree::Verification::VerificationRequestEgress
     end
 
     assert_pattern do
@@ -187,7 +187,7 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
         business_registration_type: String | nil,
         campaign_verify_authorization_token: String | nil,
         doing_business_as: String | nil,
-        entity_type: Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType | nil,
+        entity_type: Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType | nil,
         help_message_response: String | nil,
         isv_reseller: String | nil,
         opt_in_confirmation_response: String | nil,
@@ -268,28 +268,6 @@ class Telnyx::Test::Resources::MessagingTollfree::Verification::RequestsTest < T
 
     assert_pattern do
       response => nil
-    end
-  end
-
-  def test_retrieve_status_history_required_params
-    skip("Mock server tests are disabled")
-
-    response =
-      @telnyx.messaging_tollfree.verification.requests.retrieve_status_history(
-        "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-        page_number: 1,
-        page_size: 1
-      )
-
-    assert_pattern do
-      response => Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse
-    end
-
-    assert_pattern do
-      response => {
-        records: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse::Record]),
-        total_records: Integer
-      }
     end
   end
 end

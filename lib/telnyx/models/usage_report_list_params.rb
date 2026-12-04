@@ -20,7 +20,9 @@ module Telnyx
       required :metrics, Telnyx::Internal::Type::ArrayOf[String]
 
       # @!attribute product
-      #   Telnyx product
+      #   Product to report on, for example `sip-trunking` or `messaging`. The valid
+      #   values are the `product` values returned by `GET /usage_reports/options`;
+      #   `GET /usage_reports/summary` returns the products with usage in a time range.
       #
       #   @return [String]
       required :product, String
@@ -96,7 +98,7 @@ module Telnyx
       #
       #   @param metrics [Array<String>] Specified product usage values
       #
-      #   @param product [String] Telnyx product
+      #   @param product [String] Product to report on, for example `sip-trunking` or `messaging`. The valid value
       #
       #   @param date_range [String] A more user-friendly way to specify the timespan you want to filter by. More opt
       #

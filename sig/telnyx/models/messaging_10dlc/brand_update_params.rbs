@@ -4,17 +4,16 @@ module Telnyx
       type brand_update_params =
         {
           brand_id: String,
-          country: String,
-          display_name: String,
-          email: String,
-          entity_type: Telnyx::Models::Messaging10dlc::entity_type,
-          vertical: Telnyx::Models::Messaging10dlc::vertical,
           alt_business_id: String,
           alt_business_id_type: Telnyx::Models::Messaging10dlc::alt_business_id_type,
           business_contact_email: String,
           city: String,
           company_name: String,
+          country: String,
+          display_name: String,
           ein: String,
+          email: String,
+          entity_type: Telnyx::Models::Messaging10dlc::entity_type,
           first_name: String,
           identity_status: Telnyx::Models::Messaging10dlc::brand_identity_status,
           ip_address: String,
@@ -26,6 +25,7 @@ module Telnyx
           stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange,
           stock_symbol: String,
           street: String,
+          vertical: Telnyx::Models::Messaging10dlc::vertical,
           webhook_failover_url: String,
           webhook_url: String,
           website: String
@@ -37,16 +37,6 @@ module Telnyx
         include Telnyx::Internal::Type::RequestParameters
 
         attr_accessor brand_id: String
-
-        attr_accessor country: String
-
-        attr_accessor display_name: String
-
-        attr_accessor email: String
-
-        attr_accessor entity_type: Telnyx::Models::Messaging10dlc::entity_type
-
-        attr_accessor vertical: Telnyx::Models::Messaging10dlc::vertical
 
         attr_reader alt_business_id: String?
 
@@ -70,9 +60,27 @@ module Telnyx
 
         def company_name=: (String) -> String
 
+        attr_reader country: String?
+
+        def country=: (String) -> String
+
+        attr_reader display_name: String?
+
+        def display_name=: (String) -> String
+
         attr_reader ein: String?
 
         def ein=: (String) -> String
+
+        attr_reader email: String?
+
+        def email=: (String) -> String
+
+        attr_reader entity_type: Telnyx::Models::Messaging10dlc::entity_type?
+
+        def entity_type=: (
+          Telnyx::Models::Messaging10dlc::entity_type
+        ) -> Telnyx::Models::Messaging10dlc::entity_type
 
         attr_reader first_name: String?
 
@@ -122,6 +130,12 @@ module Telnyx
 
         def street=: (String) -> String
 
+        attr_reader vertical: Telnyx::Models::Messaging10dlc::vertical?
+
+        def vertical=: (
+          Telnyx::Models::Messaging10dlc::vertical
+        ) -> Telnyx::Models::Messaging10dlc::vertical
+
         attr_reader webhook_failover_url: String?
 
         def webhook_failover_url=: (String) -> String
@@ -136,17 +150,16 @@ module Telnyx
 
         def initialize: (
           brand_id: String,
-          country: String,
-          display_name: String,
-          email: String,
-          entity_type: Telnyx::Models::Messaging10dlc::entity_type,
-          vertical: Telnyx::Models::Messaging10dlc::vertical,
           ?alt_business_id: String,
           ?alt_business_id_type: Telnyx::Models::Messaging10dlc::alt_business_id_type,
           ?business_contact_email: String,
           ?city: String,
           ?company_name: String,
+          ?country: String,
+          ?display_name: String,
           ?ein: String,
+          ?email: String,
+          ?entity_type: Telnyx::Models::Messaging10dlc::entity_type,
           ?first_name: String,
           ?identity_status: Telnyx::Models::Messaging10dlc::brand_identity_status,
           ?ip_address: String,
@@ -158,6 +171,7 @@ module Telnyx
           ?stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange,
           ?stock_symbol: String,
           ?street: String,
+          ?vertical: Telnyx::Models::Messaging10dlc::vertical,
           ?webhook_failover_url: String,
           ?webhook_url: String,
           ?website: String,
@@ -166,17 +180,16 @@ module Telnyx
 
         def to_hash: -> {
           brand_id: String,
-          country: String,
-          display_name: String,
-          email: String,
-          entity_type: Telnyx::Models::Messaging10dlc::entity_type,
-          vertical: Telnyx::Models::Messaging10dlc::vertical,
           alt_business_id: String,
           alt_business_id_type: Telnyx::Models::Messaging10dlc::alt_business_id_type,
           business_contact_email: String,
           city: String,
           company_name: String,
+          country: String,
+          display_name: String,
           ein: String,
+          email: String,
+          entity_type: Telnyx::Models::Messaging10dlc::entity_type,
           first_name: String,
           identity_status: Telnyx::Models::Messaging10dlc::brand_identity_status,
           ip_address: String,
@@ -188,6 +201,7 @@ module Telnyx
           stock_exchange: Telnyx::Models::Messaging10dlc::stock_exchange,
           stock_symbol: String,
           street: String,
+          vertical: Telnyx::Models::Messaging10dlc::vertical,
           webhook_failover_url: String,
           webhook_url: String,
           website: String,

@@ -22,7 +22,7 @@ class Telnyx::Test::Resources::UserAddressesTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::UserAddressesUserAddress | nil
+        data: Telnyx::UserAddress | nil
       }
     end
   end
@@ -38,7 +38,7 @@ class Telnyx::Test::Resources::UserAddressesTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::UserAddressesUserAddress | nil
+        data: Telnyx::UserAddress | nil
       }
     end
   end
@@ -56,7 +56,7 @@ class Telnyx::Test::Resources::UserAddressesTest < Telnyx::Test::ResourceTest
     return if row.nil?
 
     assert_pattern do
-      row => Telnyx::UserAddressesUserAddress
+      row => Telnyx::UserAddress
     end
 
     assert_pattern do

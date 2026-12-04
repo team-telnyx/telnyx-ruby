@@ -50,7 +50,8 @@ module Telnyx
       sig { params(from: String).void }
       attr_writer :from
 
-      # A list of media URLs. The total media size must be less than 1 MB.
+      # A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+      # than 5 MiB.
       #
       # **Required for MMS**
       sig { returns(T.nilable(T::Array[String])) }
@@ -70,6 +71,9 @@ module Telnyx
 
       # ISO 8601 formatted date indicating when to send the message - accurate up till a
       # minute.
+      #
+      # The `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least
+      # 5 minutes and no more than 5 days in the future.
       sig { returns(T.nilable(Time)) }
       attr_accessor :send_at
 
@@ -79,6 +83,13 @@ module Telnyx
 
       sig { params(subject: String).void }
       attr_writer :subject
+
+      # A list of user-defined tags to help organize and report on messages.
+      sig { returns(T.nilable(T::Array[String])) }
+      attr_reader :tags
+
+      sig { params(tags: T::Array[String]).void }
+      attr_writer :tags
 
       # Message body (i.e., content) as a non-empty string.
       #
@@ -104,6 +115,15 @@ module Telnyx
 
       sig { params(use_profile_webhooks: T::Boolean).void }
       attr_writer :use_profile_webhooks
+
+      # The number of milliseconds for which the message is valid for delivery. Note:
+      # despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+      # hour).
+      sig { returns(T.nilable(Float)) }
+      attr_reader :validity_period_secs
+
+      sig { params(validity_period_secs: Float).void }
+      attr_writer :validity_period_secs
 
       # The failover URL where webhooks related to this message will be sent if sending
       # to the primary URL fails.
@@ -136,9 +156,11 @@ module Telnyx
           messaging_profile_id: String,
           send_at: T.nilable(Time),
           subject: String,
+          tags: T::Array[String],
           text: String,
           type: Telnyx::MessageSendParams::Type::OrSymbol,
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: String,
           webhook_url: String,
           idempotency_key: String,
@@ -166,7 +188,8 @@ module Telnyx
         # **Required if sending with a phone number, short code, or alphanumeric sender
         # ID.**
         from: nil,
-        # A list of media URLs. The total media size must be less than 1 MB.
+        # A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+        # than 5 MiB.
         #
         # **Required for MMS**
         media_urls: nil,
@@ -176,9 +199,14 @@ module Telnyx
         messaging_profile_id: nil,
         # ISO 8601 formatted date indicating when to send the message - accurate up till a
         # minute.
+        #
+        # The `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least
+        # 5 minutes and no more than 5 days in the future.
         send_at: nil,
         # Subject of multimedia message
         subject: nil,
+        # A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # Message body (i.e., content) as a non-empty string.
         #
         # **Required for SMS**
@@ -189,6 +217,10 @@ module Telnyx
         # delivery notifications. If webhooks are also specified on the message itself,
         # they will be attempted first, then those on the profile.
         use_profile_webhooks: nil,
+        # The number of milliseconds for which the message is valid for delivery. Note:
+        # despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+        # hour).
+        validity_period_secs: nil,
         # The failover URL where webhooks related to this message will be sent if sending
         # to the primary URL fails.
         webhook_failover_url: nil,
@@ -210,9 +242,11 @@ module Telnyx
             messaging_profile_id: String,
             send_at: T.nilable(Time),
             subject: String,
+            tags: T::Array[String],
             text: String,
             type: Telnyx::MessageSendParams::Type::OrSymbol,
             use_profile_webhooks: T::Boolean,
+            validity_period_secs: Float,
             webhook_failover_url: String,
             webhook_url: String,
             idempotency_key: String,

@@ -19,7 +19,9 @@ module Telnyx
       sig { returns(T::Array[String]) }
       attr_accessor :metrics
 
-      # Telnyx product
+      # Product to report on, for example `sip-trunking` or `messaging`. The valid
+      # values are the `product` values returned by `GET /usage_reports/options`;
+      # `GET /usage_reports/summary` returns the products with usage in a time range.
       sig { returns(String) }
       attr_accessor :product
 
@@ -123,7 +125,9 @@ module Telnyx
         dimensions:,
         # Specified product usage values
         metrics:,
-        # Telnyx product
+        # Product to report on, for example `sip-trunking` or `messaging`. The valid
+        # values are the `product` values returned by `GET /usage_reports/options`;
+        # `GET /usage_reports/summary` returns the products with usage in a time range.
         product:,
         # A more user-friendly way to specify the timespan you want to filter by. More
         # options can be found in the Telnyx API Reference docs.

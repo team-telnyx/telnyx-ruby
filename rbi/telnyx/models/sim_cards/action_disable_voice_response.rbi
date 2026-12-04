@@ -14,16 +14,14 @@ module Telnyx
 
         # This object represents a SIM card action. It allows tracking the current status
         # of an operation that impacts the SIM card.
-        sig { returns(T.nilable(Telnyx::SimCards::WirelessSimCardAction)) }
+        sig { returns(T.nilable(Telnyx::SimCards::SimCardAction)) }
         attr_reader :data
 
-        sig do
-          params(data: Telnyx::SimCards::WirelessSimCardAction::OrHash).void
-        end
+        sig { params(data: Telnyx::SimCards::SimCardAction::OrHash).void }
         attr_writer :data
 
         sig do
-          params(data: Telnyx::SimCards::WirelessSimCardAction::OrHash).returns(
+          params(data: Telnyx::SimCards::SimCardAction::OrHash).returns(
             T.attached_class
           )
         end
@@ -34,9 +32,7 @@ module Telnyx
         )
         end
 
-        sig do
-          override.returns({ data: Telnyx::SimCards::WirelessSimCardAction })
-        end
+        sig { override.returns({ data: Telnyx::SimCards::SimCardAction }) }
         def to_hash
         end
       end

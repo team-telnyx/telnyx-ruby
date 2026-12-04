@@ -66,6 +66,8 @@ module Telnyx
 
         variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::RESON8 }
 
+        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::FISH }
+
         variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::COHERE }
 
         variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::AZURE }
@@ -96,6 +98,7 @@ module Telnyx
         PARAKEET = :parakeet
         HUMAIN = :humain
         RESON8 = :reson8
+        FISH = :fish
         COHERE = :cohere
         AZURE = :azure
         OPENAI = :openai

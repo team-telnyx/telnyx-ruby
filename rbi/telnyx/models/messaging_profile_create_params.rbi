@@ -112,6 +112,26 @@ module Telnyx
       end
       attr_writer :number_pool_settings
 
+      # Enables message content redaction for allowlisted organizations. Contact support
+      # to enable access. For organizations not on the allowlist, creation uses
+      # redaction_enabled=false and redaction_level=2.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :redaction_enabled
+
+      sig { params(redaction_enabled: T::Boolean).void }
+      attr_writer :redaction_enabled
+
+      # Applies when redaction_enabled is true. Level 1 redacts message records and
+      # reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+      # message body, media, and source phone number in inbound webhook payloads.
+      # Available only to allowlisted organizations. For organizations not on the
+      # allowlist, creation uses redaction_enabled=false and redaction_level=2.
+      sig { returns(T.nilable(Integer)) }
+      attr_reader :redaction_level
+
+      sig { params(redaction_level: Integer).void }
+      attr_writer :redaction_level
+
       # The resource group ID to associate with this messaging profile.
       sig { returns(T.nilable(String)) }
       attr_accessor :resource_group_id
@@ -187,6 +207,8 @@ module Telnyx
           mms_transcoding: T::Boolean,
           mobile_only: T::Boolean,
           number_pool_settings: T.nilable(Telnyx::NumberPoolSettings::OrHash),
+          redaction_enabled: T::Boolean,
+          redaction_level: Integer,
           resource_group_id: T.nilable(String),
           smart_encoding: T::Boolean,
           url_shortener_settings:
@@ -237,6 +259,16 @@ module Telnyx
         #
         # To disable this feature, set the object field to `null`.
         number_pool_settings: nil,
+        # Enables message content redaction for allowlisted organizations. Contact support
+        # to enable access. For organizations not on the allowlist, creation uses
+        # redaction_enabled=false and redaction_level=2.
+        redaction_enabled: nil,
+        # Applies when redaction_enabled is true. Level 1 redacts message records and
+        # reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+        # message body, media, and source phone number in inbound webhook payloads.
+        # Available only to allowlisted organizations. For organizations not on the
+        # allowlist, creation uses redaction_enabled=false and redaction_level=2.
+        redaction_level: nil,
         # The resource group ID to associate with this messaging profile.
         resource_group_id: nil,
         # Enables automatic character encoding optimization for SMS messages. When
@@ -280,6 +312,8 @@ module Telnyx
             mms_transcoding: T::Boolean,
             mobile_only: T::Boolean,
             number_pool_settings: T.nilable(Telnyx::NumberPoolSettings),
+            redaction_enabled: T::Boolean,
+            redaction_level: Integer,
             resource_group_id: T.nilable(String),
             smart_encoding: T::Boolean,
             url_shortener_settings: T.nilable(Telnyx::URLShortenerSettings),

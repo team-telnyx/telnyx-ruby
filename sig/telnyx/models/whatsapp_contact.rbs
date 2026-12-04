@@ -5,7 +5,7 @@ module Telnyx
         addresses: ::Array[Telnyx::WhatsappContact::Address],
         birthday: String,
         emails: ::Array[Telnyx::WhatsappContact::Email],
-        name: String,
+        name: Telnyx::WhatsappContact::Name,
         org: Telnyx::WhatsappContact::Org,
         phones: ::Array[Telnyx::WhatsappContact::Phone],
         urls: ::Array[Telnyx::WhatsappContact::URL]
@@ -28,9 +28,11 @@ module Telnyx
         ::Array[Telnyx::WhatsappContact::Email]
       ) -> ::Array[Telnyx::WhatsappContact::Email]
 
-      attr_reader name: String?
+      attr_reader name: Telnyx::WhatsappContact::Name?
 
-      def name=: (String) -> String
+      def name=: (
+        Telnyx::WhatsappContact::Name
+      ) -> Telnyx::WhatsappContact::Name
 
       attr_reader org: Telnyx::WhatsappContact::Org?
 
@@ -52,7 +54,7 @@ module Telnyx
         ?addresses: ::Array[Telnyx::WhatsappContact::Address],
         ?birthday: String,
         ?emails: ::Array[Telnyx::WhatsappContact::Email],
-        ?name: String,
+        ?name: Telnyx::WhatsappContact::Name,
         ?org: Telnyx::WhatsappContact::Org,
         ?phones: ::Array[Telnyx::WhatsappContact::Phone],
         ?urls: ::Array[Telnyx::WhatsappContact::URL]
@@ -62,7 +64,7 @@ module Telnyx
         addresses: ::Array[Telnyx::WhatsappContact::Address],
         birthday: String,
         emails: ::Array[Telnyx::WhatsappContact::Email],
-        name: String,
+        name: Telnyx::WhatsappContact::Name,
         org: Telnyx::WhatsappContact::Org,
         phones: ::Array[Telnyx::WhatsappContact::Phone],
         urls: ::Array[Telnyx::WhatsappContact::URL]
@@ -143,6 +145,58 @@ module Telnyx
         def initialize: (?email: String, ?type: String) -> void
 
         def to_hash: -> { email: String, type: String }
+      end
+
+      type name_ =
+        {
+          formatted_name: String,
+          first_name: String,
+          last_name: String,
+          middle_name: String,
+          prefix: String,
+          suffix: String
+        }
+
+      class Name < Telnyx::Internal::Type::BaseModel
+        attr_accessor formatted_name: String
+
+        attr_reader first_name: String?
+
+        def first_name=: (String) -> String
+
+        attr_reader last_name: String?
+
+        def last_name=: (String) -> String
+
+        attr_reader middle_name: String?
+
+        def middle_name=: (String) -> String
+
+        attr_reader prefix: String?
+
+        def prefix=: (String) -> String
+
+        attr_reader suffix: String?
+
+        def suffix=: (String) -> String
+
+        def initialize: (
+          formatted_name: String,
+          ?first_name: String,
+          ?last_name: String,
+          ?middle_name: String,
+          ?prefix: String,
+          ?suffix: String
+        ) -> void
+
+        def to_hash: -> {
+          formatted_name: String,
+          first_name: String,
+          last_name: String,
+          middle_name: String,
+          prefix: String,
+          suffix: String
+        }
       end
 
       type org = { company: String, department: String, title: String }

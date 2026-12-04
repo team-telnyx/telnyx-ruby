@@ -65,6 +65,7 @@ module Telnyx
 
       type filter =
         {
+          enterprise: Telnyx::Models::SimCardListParams::Filter::enterprise,
           iccid: String,
           msisdn: String,
           status: ::Array[Telnyx::Models::SimCardListParams::Filter::status],
@@ -72,6 +73,12 @@ module Telnyx
         }
 
       class Filter < Telnyx::Internal::Type::BaseModel
+        attr_reader enterprise: Telnyx::Models::SimCardListParams::Filter::enterprise?
+
+        def enterprise=: (
+          Telnyx::Models::SimCardListParams::Filter::enterprise
+        ) -> Telnyx::Models::SimCardListParams::Filter::enterprise
+
         attr_reader iccid: String?
 
         def iccid=: (String) -> String
@@ -91,6 +98,7 @@ module Telnyx
         def tags=: (::Array[String]) -> ::Array[String]
 
         def initialize: (
+          ?enterprise: Telnyx::Models::SimCardListParams::Filter::enterprise,
           ?iccid: String,
           ?msisdn: String,
           ?status: ::Array[Telnyx::Models::SimCardListParams::Filter::status],
@@ -98,11 +106,23 @@ module Telnyx
         ) -> void
 
         def to_hash: -> {
+          enterprise: Telnyx::Models::SimCardListParams::Filter::enterprise,
           iccid: String,
           msisdn: String,
           status: ::Array[Telnyx::Models::SimCardListParams::Filter::status],
           tags: ::Array[String]
         }
+
+        type enterprise = :true | :false
+
+        module Enterprise
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::SimCardListParams::Filter::enterprise]
+        end
 
         type status =
           :enabled

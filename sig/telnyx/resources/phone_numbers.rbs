@@ -20,12 +20,13 @@ module Telnyx
 
       def update: (
         String phone_number_id,
-        ?address_id: String,
         ?billing_group_id: String,
         ?connection_id: String,
         ?customer_reference: String,
+        ?deletion_lock_enabled: bool,
         ?external_pin: String,
         ?hd_voice_enabled: bool,
+        ?noise_suppression: Telnyx::Models::PhoneNumberUpdateParams::noise_suppression,
         ?tags: ::Array[String],
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Models::PhoneNumberUpdateResponse

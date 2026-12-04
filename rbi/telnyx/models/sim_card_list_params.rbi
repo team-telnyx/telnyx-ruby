@@ -103,6 +103,22 @@ module Telnyx
             T.any(Telnyx::SimCardListParams::Filter, Telnyx::Internal::AnyHash)
           end
 
+        # When true, returns only SIM cards on the enterprise organization EID whitelist.
+        # When false or omitted, applies no enterprise filtering.
+        sig do
+          returns(
+            T.nilable(Telnyx::SimCardListParams::Filter::Enterprise::OrSymbol)
+          )
+        end
+        attr_reader :enterprise
+
+        sig do
+          params(
+            enterprise: Telnyx::SimCardListParams::Filter::Enterprise::OrSymbol
+          ).void
+        end
+        attr_writer :enterprise
+
         # A search string to partially match for the SIM card's ICCID.
         sig { returns(T.nilable(String)) }
         attr_reader :iccid
@@ -154,6 +170,7 @@ module Telnyx
         # filter[iccid], filter[msisdn], filter[status], filter[tags]
         sig do
           params(
+            enterprise: Telnyx::SimCardListParams::Filter::Enterprise::OrSymbol,
             iccid: String,
             msisdn: String,
             status:
@@ -162,6 +179,9 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
+          # When true, returns only SIM cards on the enterprise organization EID whitelist.
+          # When false or omitted, applies no enterprise filtering.
+          enterprise: nil,
           # A search string to partially match for the SIM card's ICCID.
           iccid: nil,
           # A search string to match for the SIM card's MSISDN.
@@ -184,6 +204,8 @@ module Telnyx
         sig do
           override.returns(
             {
+              enterprise:
+                Telnyx::SimCardListParams::Filter::Enterprise::OrSymbol,
               iccid: String,
               msisdn: String,
               status:
@@ -193,6 +215,39 @@ module Telnyx
           )
         end
         def to_hash
+        end
+
+        # When true, returns only SIM cards on the enterprise organization EID whitelist.
+        # When false or omitted, applies no enterprise filtering.
+        module Enterprise
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Telnyx::SimCardListParams::Filter::Enterprise)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::SimCardListParams::Filter::Enterprise::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::SimCardListParams::Filter::Enterprise::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::SimCardListParams::Filter::Enterprise::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
 
         module Status

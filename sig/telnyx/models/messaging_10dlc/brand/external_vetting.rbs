@@ -6,10 +6,13 @@ module Telnyx
           {
             create_date: String,
             evp_id: String,
+            expiration_date: Time?,
+            valid_until: Time?,
             vetted_date: String,
             vetting_class: String,
             vetting_id: String,
             vetting_score: Integer,
+            vetting_status: Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status,
             vetting_token: String
           }
 
@@ -21,6 +24,10 @@ module Telnyx
           attr_reader evp_id: String?
 
           def evp_id=: (String) -> String
+
+          attr_accessor expiration_date: Time?
+
+          attr_accessor valid_until: Time?
 
           attr_reader vetted_date: String?
 
@@ -38,6 +45,12 @@ module Telnyx
 
           def vetting_score=: (Integer) -> Integer
 
+          attr_reader vetting_status: Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status?
+
+          def vetting_status=: (
+            Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status
+          ) -> Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status
+
           attr_reader vetting_token: String?
 
           def vetting_token=: (String) -> String
@@ -45,22 +58,43 @@ module Telnyx
           def initialize: (
             ?create_date: String,
             ?evp_id: String,
+            ?expiration_date: Time?,
+            ?valid_until: Time?,
             ?vetted_date: String,
             ?vetting_class: String,
             ?vetting_id: String,
             ?vetting_score: Integer,
+            ?vetting_status: Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status,
             ?vetting_token: String
           ) -> void
 
           def to_hash: -> {
             create_date: String,
             evp_id: String,
+            expiration_date: Time?,
+            valid_until: Time?,
             vetted_date: String,
             vetting_class: String,
             vetting_id: String,
             vetting_score: Integer,
+            vetting_status: Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status,
             vetting_token: String
           }
+
+          type vetting_status =
+            :PENDING | :UNSCORE | :ACTIVE | :FAILED | :EXPIRED
+
+          module VettingStatus
+            extend Telnyx::Internal::Type::Enum
+
+            PENDING: :PENDING
+            UNSCORE: :UNSCORE
+            ACTIVE: :ACTIVE
+            FAILED: :FAILED
+            EXPIRED: :EXPIRED
+
+            def self?.values: -> ::Array[Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting::vetting_status]
+          end
         end
       end
     end

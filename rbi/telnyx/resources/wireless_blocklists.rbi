@@ -68,9 +68,7 @@ module Telnyx
           page_size: Integer,
           request_options: Telnyx::RequestOptions::OrHash
         ).returns(
-          Telnyx::Internal::DefaultFlatPagination[
-            Telnyx::WirelessWirelessBlocklist
-          ]
+          Telnyx::Internal::DefaultFlatPagination[Telnyx::WirelessBlocklist]
         )
       end
       def list(

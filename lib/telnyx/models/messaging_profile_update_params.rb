@@ -93,18 +93,19 @@ module Telnyx
       optional :number_pool_settings, -> { Telnyx::NumberPoolSettings }, nil?: true
 
       # @!attribute redaction_enabled
-      #   Set to true to enable message content redaction on this profile, or false to
-      #   disable it. Ignored if the organization is not on the redaction allowlist. See
-      #   the [Message Redaction guide](/docs/messaging/messages/message-redaction) for
-      #   what is redacted.
+      #   Enables message content redaction for allowlisted organizations. Contact support
+      #   to enable access. Updates to these fields are ignored for organizations not on
+      #   the allowlist.
       #
       #   @return [Boolean, nil]
       optional :redaction_enabled, Telnyx::Internal::Type::Boolean
 
       # @!attribute redaction_level
-      #   The redaction level to apply when redaction is enabled. 1: redact message
-      #   records and reporting only. 2 (default): also redact inbound webhook payloads.
-      #   See the [Message Redaction guide](/docs/messaging/messages/message-redaction).
+      #   Applies when redaction_enabled is true. Level 1 redacts message records and
+      #   reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+      #   message body, media, and source phone number in inbound webhook payloads.
+      #   Available only to allowlisted organizations. Updates to these fields are ignored
+      #   for organizations not on the allowlist.
       #
       #   @return [Integer, nil]
       optional :redaction_level, Integer
@@ -195,9 +196,9 @@ module Telnyx
       #
       #   @param number_pool_settings [Telnyx::Models::NumberPoolSettings, nil] Number Pool allows you to send messages from a pool of numbers of different type
       #
-      #   @param redaction_enabled [Boolean] Set to true to enable message content redaction on this profile, or false to dis
+      #   @param redaction_enabled [Boolean] Enables message content redaction for allowlisted organizations. Contact support
       #
-      #   @param redaction_level [Integer] The redaction level to apply when redaction is enabled. 1: redact message record
+      #   @param redaction_level [Integer] Applies when redaction_enabled is true. Level 1 redacts message records and repo
       #
       #   @param smart_encoding [Boolean] Enables automatic character encoding optimization for SMS messages. When enabled
       #

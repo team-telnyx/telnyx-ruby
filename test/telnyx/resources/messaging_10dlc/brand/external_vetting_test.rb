@@ -24,7 +24,7 @@ class Telnyx::Test::Resources::Messaging10dlc::Brand::ExternalVettingTest < Teln
       )
 
     assert_pattern do
-      response => Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc
+      response => Telnyx::Messaging10dlc::Brand::BrandExternalVetting
     end
 
     assert_pattern do
@@ -37,7 +37,7 @@ class Telnyx::Test::Resources::Messaging10dlc::Brand::ExternalVettingTest < Teln
         vetting_class: String | nil,
         vetting_id: String | nil,
         vetting_score: Integer | nil,
-        vetting_status: Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc::VettingStatus | nil,
+        vetting_status: Telnyx::Messaging10dlc::Brand::BrandExternalVetting::VettingStatus | nil,
         vetting_token: String | nil
       }
     end
@@ -54,7 +54,7 @@ class Telnyx::Test::Resources::Messaging10dlc::Brand::ExternalVettingTest < Teln
       )
 
     assert_pattern do
-      response => Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc
+      response => Telnyx::Messaging10dlc::Brand::BrandExternalVetting
     end
 
     assert_pattern do
@@ -67,7 +67,7 @@ class Telnyx::Test::Resources::Messaging10dlc::Brand::ExternalVettingTest < Teln
         vetting_class: String | nil,
         vetting_id: String | nil,
         vetting_score: Integer | nil,
-        vetting_status: Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc::VettingStatus | nil,
+        vetting_status: Telnyx::Messaging10dlc::Brand::BrandExternalVetting::VettingStatus | nil,
         vetting_token: String | nil
       }
     end

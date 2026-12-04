@@ -20,7 +20,7 @@ module Telnyx
         #
         # @param keywords [Array<String>] Keywords that trigger this rule, 1 to 20 characters each. Matching ignores case
         #
-        # @param op [Symbol, Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema::Op] What a matching inbound message does: `stop` opts the sender out (creates a bloc
+        # @param op [Symbol, Telnyx::Models::MessagingProfiles::AutoRespConfigCreate::Op] What a matching inbound message does: `stop` opts the sender out (creates a bloc
         #
         # @param resp_text [String] Reply sent to the sender when the rule matches.
         #
@@ -84,7 +84,7 @@ module Telnyx
         #
         # @param keywords [Array<String>] Body param: Keywords that trigger this rule, 1 to 20 characters each. Matching i
         #
-        # @param op [Symbol, Telnyx::Models::MessagingProfiles::MessagingAutoRespConfigCreateSchema::Op] Body param: What a matching inbound message does: `stop` opts the sender out (cr
+        # @param op [Symbol, Telnyx::Models::MessagingProfiles::AutoRespConfigCreate::Op] Body param: What a matching inbound message does: `stop` opts the sender out (cr
         #
         # @param resp_text [String] Body param: Reply sent to the sender when the rule matches.
         #

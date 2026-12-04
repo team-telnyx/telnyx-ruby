@@ -10,14 +10,19 @@ module Telnyx
       required :alphabet, enum: -> { Telnyx::PronunciationDictPhonemeItem::Alphabet }
 
       # @!attribute phoneme
-      #   The phoneme notation representing the desired pronunciation.
+      #   The phoneme notation representing the desired pronunciation: 1-500 characters
+      #   and at most 4,000 bytes (UTF-8).
       #
       #   @return [String]
       required :phoneme, String
 
       # @!attribute text
-      #   The text to match in the input. Case-insensitive matching is used during
-      #   synthesis.
+      #   The text to match in the input: 1-200 characters and at most 1,600 bytes
+      #   (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter,
+      #   digit or underscore matches whole words only; other text matches anywhere,
+      #   including inside a word, and only its ASCII letters match case-insensitively.
+      #   When items overlap, the leftmost match wins, and the longest match wins at the
+      #   same position.
       #
       #   @return [String]
       required :text, String
@@ -37,9 +42,9 @@ module Telnyx
       #
       #   @param alphabet [Symbol, Telnyx::Models::PronunciationDictPhonemeItem::Alphabet] The phonetic alphabet used for the phoneme notation.
       #
-      #   @param phoneme [String] The phoneme notation representing the desired pronunciation.
+      #   @param phoneme [String] The phoneme notation representing the desired pronunciation: 1-500 characters an
       #
-      #   @param text [String] The text to match in the input. Case-insensitive matching is used during synthes
+      #   @param text [String] The text to match in the input: 1-200 characters and at most 1,600 bytes (UTF-8)
       #
       #   @param type [Symbol, Telnyx::Models::PronunciationDictPhonemeItem::Type] The item type.
 

@@ -8,8 +8,9 @@ module Telnyx
       include Telnyx::Internal::Type::RequestParameters
 
       # @!attribute product
-      #   Options (dimensions and metrics) for a given product. If none specified, all
-      #   products will be returned.
+      #   Product to return options (dimensions and metrics) for, for example
+      #   `sip-trunking` or `messaging`. Omit it to return every product, which is the
+      #   full list of valid `product` values.
       #
       #   @return [String, nil]
       optional :product, String
@@ -24,7 +25,7 @@ module Telnyx
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::UsageReportGetOptionsParams} for more details.
       #
-      #   @param product [String] Options (dimensions and metrics) for a given product. If none specified, all pro
+      #   @param product [String] Product to return options (dimensions and metrics) for, for example `sip-trunkin
       #
       #   @param authorization_bearer [String] Authenticates the request with your Telnyx API V2 KEY
       #

@@ -14,10 +14,11 @@ module Telnyx
 
         # The language booster's model. It must be the same kind of model as
         # `transcription.model`: both streaming (`deepgram/flux`, `deepgram/nova-3`,
-        # `deepgram/nova-2`, `assemblyai/universal-3-6-pro` or its legacy aliases
-        # `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`,
-        # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-        # `humain/realtime`, `reson8/turns`) or both non-streaming (`azure/fast`,
+        # `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` or its legacy aliases
+        # `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        # `assemblyai/universal-streaming`, `xai/grok-stt`, `soniox/stt-rt-v4`,
+        # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, `reson8/turns`,
+        # `fish/transcribe-stream-2`) or both non-streaming (`azure/fast`,
         # `nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`, `cohere/ar-stt`,
         # `distil-whisper/distil-large-v2`, `openai/whisper-large-v3-turbo`,
         # `telnyx/basira`). It can be the same model as `transcription.model` on a
@@ -90,10 +91,11 @@ module Telnyx
         def self.new(
           # The language booster's model. It must be the same kind of model as
           # `transcription.model`: both streaming (`deepgram/flux`, `deepgram/nova-3`,
-          # `deepgram/nova-2`, `assemblyai/universal-3-6-pro` or its legacy aliases
-          # `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`,
-          # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-          # `humain/realtime`, `reson8/turns`) or both non-streaming (`azure/fast`,
+          # `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` or its legacy aliases
+          # `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+          # `assemblyai/universal-streaming`, `xai/grok-stt`, `soniox/stt-rt-v4`,
+          # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, `reson8/turns`,
+          # `fish/transcribe-stream-2`) or both non-streaming (`azure/fast`,
           # `nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`, `cohere/ar-stt`,
           # `distil-whisper/distil-large-v2`, `openai/whisper-large-v3-turbo`,
           # `telnyx/basira`). It can be the same model as `transcription.model` on a
@@ -147,10 +149,11 @@ module Telnyx
 
         # The language booster's model. It must be the same kind of model as
         # `transcription.model`: both streaming (`deepgram/flux`, `deepgram/nova-3`,
-        # `deepgram/nova-2`, `assemblyai/universal-3-6-pro` or its legacy aliases
-        # `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`,
-        # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-        # `humain/realtime`, `reson8/turns`) or both non-streaming (`azure/fast`,
+        # `deepgram/nova-2`, `assemblyai/stt-3-7-realtime-agent` or its legacy aliases
+        # `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        # `assemblyai/universal-streaming`, `xai/grok-stt`, `soniox/stt-rt-v4`,
+        # `soniox/stt-rt-v5`, `soniox/stt-rt-v6`, `humain/realtime`, `reson8/turns`,
+        # `fish/transcribe-stream-2`) or both non-streaming (`azure/fast`,
         # `nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`, `cohere/ar-stt`,
         # `distil-whisper/distil-large-v2`, `openai/whisper-large-v3-turbo`,
         # `telnyx/basira`). It can be the same model as `transcription.model` on a
@@ -182,6 +185,11 @@ module Telnyx
           AZURE_FAST =
             T.let(
               :"azure/fast",
+              Telnyx::AI::TranscriptionChallenger::Model::TaggedSymbol
+            )
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT =
+            T.let(
+              :"assemblyai/stt-3-7-realtime-agent",
               Telnyx::AI::TranscriptionChallenger::Model::TaggedSymbol
             )
           ASSEMBLYAI_UNIVERSAL_3_6_PRO =
@@ -237,6 +245,11 @@ module Telnyx
           RESON8_TURNS =
             T.let(
               :"reson8/turns",
+              Telnyx::AI::TranscriptionChallenger::Model::TaggedSymbol
+            )
+          FISH_TRANSCRIBE_STREAM_2 =
+            T.let(
+              :"fish/transcribe-stream-2",
               Telnyx::AI::TranscriptionChallenger::Model::TaggedSymbol
             )
           COHERE_AR_STT =

@@ -16,6 +16,13 @@ module Telnyx
       #   @return [String, nil]
       optional :prefix, String
 
+      # @!attribute prevent_additional_segments
+      #   When true, preserves the original message body if URL replacement would increase
+      #   the number of SMS message parts (segments).
+      #
+      #   @return [Boolean, nil]
+      optional :prevent_additional_segments, Telnyx::Internal::Type::Boolean
+
       # @!attribute replace_blacklist_only
       #   Use the link replacement tool only for links that are specifically blacklisted
       #   by Telnyx.
@@ -30,7 +37,7 @@ module Telnyx
       #   @return [Boolean, nil]
       optional :send_webhooks, Telnyx::Internal::Type::Boolean
 
-      # @!method initialize(domain:, prefix: nil, replace_blacklist_only: nil, send_webhooks: nil)
+      # @!method initialize(domain:, prefix: nil, prevent_additional_segments: nil, replace_blacklist_only: nil, send_webhooks: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::URLShortenerSettings} for more details.
       #
@@ -45,6 +52,8 @@ module Telnyx
       #   @param domain [String] One of the domains provided by the Telnyx URL shortener service.
       #
       #   @param prefix [String] Optional prefix that can be used to identify your brand, and will appear in the
+      #
+      #   @param prevent_additional_segments [Boolean] When true, preserves the original message body if URL replacement would increase
       #
       #   @param replace_blacklist_only [Boolean] Use the link replacement tool only for links that are specifically blacklisted b
       #

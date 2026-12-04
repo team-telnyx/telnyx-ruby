@@ -32,7 +32,7 @@ module Telnyx
         # Updates the messaging product, messaging profile, or both for the specified
         # phone number.
         #
-        # @overload update(id, messaging_product: nil, messaging_profile_id: nil, tags: nil, request_options: {})
+        # @overload update(id, messaging_product: nil, messaging_profile_id: nil, tags: nil, test_mode: nil, request_options: {})
         #
         # @param id [String] The phone number to update.
         #
@@ -41,6 +41,8 @@ module Telnyx
         # @param messaging_profile_id [String] Configure the messaging profile this phone number is assigned to:
         #
         # @param tags [Array<String>] Tags to set on this phone number.
+        #
+        # @param test_mode [Boolean] If true, one can send test messages from this number to the verified phone numbe
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #

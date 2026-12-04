@@ -52,7 +52,8 @@ module Telnyx
 
       # @!attribute daily_spend_limit_enabled
       #   Specifies whether to enforce the daily_spend_limit on this outbound voice
-      #   profile.
+      #   profile. Supported emergency calls can still be placed after the daily spend
+      #   limit has been reached.
       #
       #   @return [Boolean, nil]
       optional :daily_spend_limit_enabled, Telnyx::Internal::Type::Boolean
@@ -66,7 +67,7 @@ module Telnyx
 
       # @!attribute max_destination_rate
       #   Maximum rate (price per minute) for a Destination to be allowed when making
-      #   outbound calls.
+      #   outbound calls. Supported emergency calls are exempt from this restriction.
       #
       #   @return [Float, nil]
       optional :max_destination_rate, Float
@@ -96,7 +97,8 @@ module Telnyx
 
       # @!attribute whitelisted_destinations
       #   The list of destinations you want to be able to call using this outbound voice
-      #   profile formatted in alpha2.
+      #   profile formatted in alpha2. Supported emergency calls are exempt from this
+      #   restriction.
       #
       #   @return [Array<String>, nil]
       optional :whitelisted_destinations, Telnyx::Internal::Type::ArrayOf[String]

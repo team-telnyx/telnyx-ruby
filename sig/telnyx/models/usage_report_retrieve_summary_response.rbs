@@ -1,0 +1,100 @@
+module Telnyx
+  module Models
+    type usage_report_retrieve_summary_response =
+      {
+        data: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data],
+        meta: Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta
+      }
+
+    class UsageReportRetrieveSummaryResponse < Telnyx::Internal::Type::BaseModel
+      attr_reader data: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data]?
+
+      def data=: (
+        ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data]
+      ) -> ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data]
+
+      attr_reader meta: Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta?
+
+      def meta=: (
+        Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta
+      ) -> Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta
+
+      def initialize: (
+        ?data: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data],
+        ?meta: Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta
+      ) -> void
+
+      def to_hash: -> {
+        data: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data],
+        meta: Telnyx::Models::UsageReportRetrieveSummaryResponse::Meta
+      }
+
+      type data =
+        {
+          costs: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data::Cost],
+          product: String,
+          record_count: Integer
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_reader costs: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data::Cost]?
+
+        def costs=: (
+          ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data::Cost]
+        ) -> ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data::Cost]
+
+        attr_reader product: String?
+
+        def product=: (String) -> String
+
+        attr_reader record_count: Integer?
+
+        def record_count=: (Integer) -> Integer
+
+        def initialize: (
+          ?costs: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data::Cost],
+          ?product: String,
+          ?record_count: Integer
+        ) -> void
+
+        def to_hash: -> {
+          costs: ::Array[Telnyx::Models::UsageReportRetrieveSummaryResponse::Data::Cost],
+          product: String,
+          record_count: Integer
+        }
+
+        type cost = { amount: Float, currency: String }
+
+        class Cost < Telnyx::Internal::Type::BaseModel
+          attr_reader amount: Float?
+
+          def amount=: (Float) -> Float
+
+          attr_reader currency: String?
+
+          def currency=: (String) -> String
+
+          def initialize: (?amount: Float, ?currency: String) -> void
+
+          def to_hash: -> { amount: Float, currency: String }
+        end
+      end
+
+      type meta = { end_time: String, start_time: String }
+
+      class Meta < Telnyx::Internal::Type::BaseModel
+        attr_reader end_time: String?
+
+        def end_time=: (String) -> String
+
+        attr_reader start_time: String?
+
+        def start_time=: (String) -> String
+
+        def initialize: (?end_time: String, ?start_time: String) -> void
+
+        def to_hash: -> { end_time: String, start_time: String }
+      end
+    end
+  end
+end

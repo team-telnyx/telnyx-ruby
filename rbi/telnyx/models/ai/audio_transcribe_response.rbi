@@ -17,9 +17,9 @@ module Telnyx
         attr_accessor :text
 
         # The duration of the audio file in seconds. Returned by
-        # `distil-whisper/distil-large-v2` and the `deepgram/*` models when
-        # `response_format` is `verbose_json`. Not returned by
-        # `openai/whisper-large-v3-turbo`.
+        # `distil-whisper/distil-large-v2`, the `deepgram/*` models, `reson8/prerecorded`,
+        # and `fish/transcribe-2-pro` when `response_format` is `verbose_json`. Not
+        # returned by `openai/whisper-large-v3-turbo`.
         sig { returns(T.nilable(Float)) }
         attr_reader :duration
 
@@ -27,9 +27,11 @@ module Telnyx
         attr_writer :duration
 
         # Segments of the transcribed text and their corresponding details. Returned by
-        # `distil-whisper/distil-large-v2` and the `deepgram/*` models when
-        # `response_format` is `verbose_json`; Deepgram segments also carry nested `words`
-        # and `speakers`. Not returned by `openai/whisper-large-v3-turbo`.
+        # `distil-whisper/distil-large-v2`, the `deepgram/*` models, `reson8/prerecorded`,
+        # and `fish/transcribe-2-pro` when `response_format` is `verbose_json`; Deepgram,
+        # `reson8/prerecorded`, and `fish/transcribe-2-pro` segments also carry nested
+        # `words`, and `speakers` when diarized. Not returned by
+        # `openai/whisper-large-v3-turbo`.
         sig do
           returns(
             T.nilable(
@@ -73,7 +75,8 @@ module Telnyx
         # (`nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`) return `text` only.
         # `reson8/prerecorded` returns `text` and, in `verbose_json` mode, `duration` and
         # `segments` with `words`; with `diarize`, one segment per speaker turn with
-        # speaker labels.
+        # speaker labels. `fish/transcribe-2-pro` returns the same shape as
+        # `reson8/prerecorded`.
         sig do
           params(
             text: String,
@@ -89,14 +92,16 @@ module Telnyx
           # The transcribed text for the audio file.
           text:,
           # The duration of the audio file in seconds. Returned by
-          # `distil-whisper/distil-large-v2` and the `deepgram/*` models when
-          # `response_format` is `verbose_json`. Not returned by
-          # `openai/whisper-large-v3-turbo`.
+          # `distil-whisper/distil-large-v2`, the `deepgram/*` models, `reson8/prerecorded`,
+          # and `fish/transcribe-2-pro` when `response_format` is `verbose_json`. Not
+          # returned by `openai/whisper-large-v3-turbo`.
           duration: nil,
           # Segments of the transcribed text and their corresponding details. Returned by
-          # `distil-whisper/distil-large-v2` and the `deepgram/*` models when
-          # `response_format` is `verbose_json`; Deepgram segments also carry nested `words`
-          # and `speakers`. Not returned by `openai/whisper-large-v3-turbo`.
+          # `distil-whisper/distil-large-v2`, the `deepgram/*` models, `reson8/prerecorded`,
+          # and `fish/transcribe-2-pro` when `response_format` is `verbose_json`; Deepgram,
+          # `reson8/prerecorded`, and `fish/transcribe-2-pro` segments also carry nested
+          # `words`, and `speakers` when diarized. Not returned by
+          # `openai/whisper-large-v3-turbo`.
           segments: nil,
           # Word-level timestamps and optional speaker labels. Only returned by the
           # `deepgram/*` models when word-level output is enabled via `model_config`.
@@ -153,10 +158,10 @@ module Telnyx
           sig { params(channel: Integer).void }
           attr_writer :channel
 
-          # Speaker indices heard in this segment. Returned by the `deepgram/*` models and
-          # `reson8/prerecorded` when `diarize` is enabled via `model_config`. With
-          # `multichannel`, speakers are numbered per channel from 0, so identify a speaker
-          # by (`channel`, speaker).
+          # Speaker indices heard in this segment. Returned by the `deepgram/*` models,
+          # `reson8/prerecorded`, and `fish/transcribe-2-pro` when `diarize` is enabled via
+          # `model_config`. With `multichannel`, speakers are numbered per channel from 0,
+          # so identify a speaker by (`channel`, speaker).
           sig { returns(T.nilable(T::Array[Integer])) }
           attr_reader :speakers
 
@@ -165,7 +170,7 @@ module Telnyx
 
           # Word-level timing detail for this segment. Returned by the `deepgram/*` models
           # when word-level output is enabled via `model_config`, and by
-          # `reson8/prerecorded`.
+          # `reson8/prerecorded` and `fish/transcribe-2-pro`.
           sig do
             returns(
               T.nilable(T::Array[Telnyx::AI::AudioTranscriptionResponseWord])
@@ -207,14 +212,14 @@ module Telnyx
             # channel. Segments from all channels are merged in one list ordered by start
             # time.
             channel: nil,
-            # Speaker indices heard in this segment. Returned by the `deepgram/*` models and
-            # `reson8/prerecorded` when `diarize` is enabled via `model_config`. With
-            # `multichannel`, speakers are numbered per channel from 0, so identify a speaker
-            # by (`channel`, speaker).
+            # Speaker indices heard in this segment. Returned by the `deepgram/*` models,
+            # `reson8/prerecorded`, and `fish/transcribe-2-pro` when `diarize` is enabled via
+            # `model_config`. With `multichannel`, speakers are numbered per channel from 0,
+            # so identify a speaker by (`channel`, speaker).
             speakers: nil,
             # Word-level timing detail for this segment. Returned by the `deepgram/*` models
             # when word-level output is enabled via `model_config`, and by
-            # `reson8/prerecorded`.
+            # `reson8/prerecorded` and `fish/transcribe-2-pro`.
             words: nil
           )
           end

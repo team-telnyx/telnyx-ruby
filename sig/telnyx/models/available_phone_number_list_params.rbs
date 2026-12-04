@@ -27,18 +27,24 @@ module Telnyx
       type filter =
         {
           administrative_area: String,
+          aged_numbers: bool,
           best_effort: bool,
+          consecutive: Integer,
           country_code: String,
           exclude_held_numbers: bool,
+          exclude_prev_owned_numbers: bool,
           features: ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature],
+          international_sms_capable: bool,
           limit: Integer,
           locality: String,
-          national_destination_code: String,
+          national_destination_code: ::Array[String],
+          only_reserved_numbers: bool,
           phone_number: Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumber,
           phone_number_type: Telnyx::Models::AvailablePhoneNumberListParams::Filter::phone_number_type,
           quickship: bool,
           rate_center: String,
-          reservable: bool
+          reservable: bool,
+          telnyx_bundle: bool
         }
 
       class Filter < Telnyx::Internal::Type::BaseModel
@@ -46,9 +52,17 @@ module Telnyx
 
         def administrative_area=: (String) -> String
 
+        attr_reader aged_numbers: bool?
+
+        def aged_numbers=: (bool) -> bool
+
         attr_reader best_effort: bool?
 
         def best_effort=: (bool) -> bool
+
+        attr_reader consecutive: Integer?
+
+        def consecutive=: (Integer) -> Integer
 
         attr_reader country_code: String?
 
@@ -58,11 +72,19 @@ module Telnyx
 
         def exclude_held_numbers=: (bool) -> bool
 
+        attr_reader exclude_prev_owned_numbers: bool?
+
+        def exclude_prev_owned_numbers=: (bool) -> bool
+
         attr_reader features: ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature]?
 
         def features=: (
           ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature]
         ) -> ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature]
+
+        attr_reader international_sms_capable: bool?
+
+        def international_sms_capable=: (bool) -> bool
 
         attr_reader limit: Integer?
 
@@ -72,9 +94,13 @@ module Telnyx
 
         def locality=: (String) -> String
 
-        attr_reader national_destination_code: String?
+        attr_reader national_destination_code: ::Array[String]?
 
-        def national_destination_code=: (String) -> String
+        def national_destination_code=: (::Array[String]) -> ::Array[String]
+
+        attr_reader only_reserved_numbers: bool?
+
+        def only_reserved_numbers=: (bool) -> bool
 
         attr_reader phone_number: Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumber?
 
@@ -100,36 +126,52 @@ module Telnyx
 
         def reservable=: (bool) -> bool
 
+        attr_reader telnyx_bundle: bool?
+
+        def telnyx_bundle=: (bool) -> bool
+
         def initialize: (
           ?administrative_area: String,
+          ?aged_numbers: bool,
           ?best_effort: bool,
+          ?consecutive: Integer,
           ?country_code: String,
           ?exclude_held_numbers: bool,
+          ?exclude_prev_owned_numbers: bool,
           ?features: ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature],
+          ?international_sms_capable: bool,
           ?limit: Integer,
           ?locality: String,
-          ?national_destination_code: String,
+          ?national_destination_code: ::Array[String],
+          ?only_reserved_numbers: bool,
           ?phone_number: Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumber,
           ?phone_number_type: Telnyx::Models::AvailablePhoneNumberListParams::Filter::phone_number_type,
           ?quickship: bool,
           ?rate_center: String,
-          ?reservable: bool
+          ?reservable: bool,
+          ?telnyx_bundle: bool
         ) -> void
 
         def to_hash: -> {
           administrative_area: String,
+          aged_numbers: bool,
           best_effort: bool,
+          consecutive: Integer,
           country_code: String,
           exclude_held_numbers: bool,
+          exclude_prev_owned_numbers: bool,
           features: ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature],
+          international_sms_capable: bool,
           limit: Integer,
           locality: String,
-          national_destination_code: String,
+          national_destination_code: ::Array[String],
+          only_reserved_numbers: bool,
           phone_number: Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumber,
           phone_number_type: Telnyx::Models::AvailablePhoneNumberListParams::Filter::phone_number_type,
           quickship: bool,
           rate_center: String,
-          reservable: bool
+          reservable: bool,
+          telnyx_bundle: bool
         }
 
         type feature =
@@ -141,6 +183,8 @@ module Telnyx
           | :hd_voice
           | :international_sms
           | :local_calling
+          | :sms_in
+          | :sms_out
 
         module Feature
           extend Telnyx::Internal::Type::Enum
@@ -153,6 +197,8 @@ module Telnyx
           HD_VOICE: :hd_voice
           INTERNATIONAL_SMS: :international_sms
           LOCAL_CALLING: :local_calling
+          SMS_IN: :sms_in
+          SMS_OUT: :sms_out
 
           def self?.values: -> ::Array[Telnyx::Models::AvailablePhoneNumberListParams::Filter::feature]
         end

@@ -1,0 +1,142 @@
+module Telnyx
+  module Models
+    module AI
+      class ConversationQuality = Conversations::ConversationQuality
+
+      module Conversations
+        type conversation_quality =
+          {
+            assistant_id: String,
+            assistant_turn_count: Integer,
+            assistant_version_id: String?,
+            conversation_id: String,
+            duration_ms: Integer,
+            end_reason: Telnyx::Models::AI::Conversations::ConversationQuality::end_reason,
+            ended_at: Time,
+            error_count: Integer,
+            llm_failure: bool,
+            loop_detected: bool,
+            max_repeated_replies: Integer,
+            :response_latency_p50_ms => Integer?,
+            :response_latency_p95_ms => Integer?,
+            silence_timeout_count: Integer,
+            started_at: Time,
+            stt_failure: bool,
+            task_success: bool?,
+            time_to_first_speech_ms: Integer?,
+            tts_failure: bool,
+            user_turn_count: Integer
+          }
+
+        class ConversationQuality < Telnyx::Internal::Type::BaseModel
+          attr_accessor assistant_id: String
+
+          attr_accessor assistant_turn_count: Integer
+
+          attr_accessor assistant_version_id: String?
+
+          attr_accessor conversation_id: String
+
+          attr_accessor duration_ms: Integer
+
+          attr_accessor end_reason: Telnyx::Models::AI::Conversations::ConversationQuality::end_reason
+
+          attr_accessor ended_at: Time
+
+          attr_accessor error_count: Integer
+
+          attr_accessor llm_failure: bool
+
+          attr_accessor loop_detected: bool
+
+          attr_accessor max_repeated_replies: Integer
+
+          attr_accessor response_latency_p50_ms: Integer?
+
+          attr_accessor response_latency_p95_ms: Integer?
+
+          attr_accessor silence_timeout_count: Integer
+
+          attr_accessor started_at: Time
+
+          attr_accessor stt_failure: bool
+
+          attr_accessor task_success: bool?
+
+          attr_accessor time_to_first_speech_ms: Integer?
+
+          attr_accessor tts_failure: bool
+
+          attr_accessor user_turn_count: Integer
+
+          def initialize: (
+            assistant_id: String,
+            assistant_turn_count: Integer,
+            assistant_version_id: String?,
+            conversation_id: String,
+            duration_ms: Integer,
+            end_reason: Telnyx::Models::AI::Conversations::ConversationQuality::end_reason,
+            ended_at: Time,
+            error_count: Integer,
+            llm_failure: bool,
+            loop_detected: bool,
+            max_repeated_replies: Integer,
+            response_latency_p50_ms: Integer?,
+            response_latency_p95_ms: Integer?,
+            silence_timeout_count: Integer,
+            started_at: Time,
+            stt_failure: bool,
+            task_success: bool?,
+            time_to_first_speech_ms: Integer?,
+            tts_failure: bool,
+            user_turn_count: Integer
+          ) -> void
+
+          def to_hash: -> {
+            assistant_id: String,
+            assistant_turn_count: Integer,
+            assistant_version_id: String?,
+            conversation_id: String,
+            duration_ms: Integer,
+            end_reason: Telnyx::Models::AI::Conversations::ConversationQuality::end_reason,
+            ended_at: Time,
+            error_count: Integer,
+            llm_failure: bool,
+            loop_detected: bool,
+            max_repeated_replies: Integer,
+            :response_latency_p50_ms => Integer?,
+            :response_latency_p95_ms => Integer?,
+            silence_timeout_count: Integer,
+            started_at: Time,
+            stt_failure: bool,
+            task_success: bool?,
+            time_to_first_speech_ms: Integer?,
+            tts_failure: bool,
+            user_turn_count: Integer
+          }
+
+          type end_reason =
+            :user_hangup
+            | :assistant_hangup
+            | :transfer
+            | :error
+            | :timeout
+            | :other
+
+          module EndReason
+            extend Telnyx::Internal::Type::Enum
+
+            USER_HANGUP: :user_hangup
+            ASSISTANT_HANGUP: :assistant_hangup
+            TRANSFER: :transfer
+            ERROR: :error
+            TIMEOUT: :timeout
+            OTHER: :other
+
+            def self?.values: -> ::Array[Telnyx::Models::AI::Conversations::ConversationQuality::end_reason]
+          end
+        end
+      end
+    end
+  end
+end

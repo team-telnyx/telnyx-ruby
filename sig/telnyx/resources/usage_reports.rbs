@@ -24,6 +24,14 @@ module Telnyx
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::Models::UsageReportGetOptionsResponse
 
+      def retrieve_summary: (
+        ?date_range: String,
+        ?end_date: String,
+        ?start_date: String,
+        ?authorization_bearer: String,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::UsageReportRetrieveSummaryResponse
+
       def initialize: (client: Telnyx::Client) -> void
     end
   end

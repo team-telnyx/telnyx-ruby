@@ -2,6 +2,7 @@
 
 module Telnyx
   module Models
+    # @see Telnyx::Resources::MessagingProfiles#list
     class MessagingProfile < Telnyx::Internal::Type::BaseModel
       # @!attribute ai_assistant_id
       #   The AI assistant ID associated with this messaging profile.
@@ -35,11 +36,25 @@ module Telnyx
       #   @return [Boolean, nil]
       optional :enabled, Telnyx::Internal::Type::Boolean
 
+      # @!attribute features
+      #   Telnyx product features the messaging customer can enable on the messaging
+      #   profile. Keys map to individual feature flags; unknown keys are accepted and
+      #   preserved for forward compatibility with rolling deployments.
+      #
+      #   @return [Telnyx::Models::MessagingProfileFeatures, nil]
+      optional :features, -> { Telnyx::MessagingProfileFeatures }, nil?: true
+
       # @!attribute health_webhook_url
       #   DEPRECATED: health check url service checking
       #
       #   @return [String, nil]
       optional :health_webhook_url, String, nil?: true
+
+      # @!attribute mm7_metadata
+      #   MM7 settings for inbound messages
+      #
+      #   @return [Telnyx::Models::Mm7Metadata, nil]
+      optional :mm7_metadata, -> { Telnyx::Mm7Metadata }, nil?: true
 
       # @!attribute mms_fall_back_to_sms
       #   enables SMS fallback for MMS messages.
@@ -82,14 +97,20 @@ module Telnyx
       optional :organization_id, String
 
       # @!attribute redaction_enabled
-      #   Indicates whether message content redaction is enabled for this profile.
+      #   Indicates whether message content redaction is enabled for this profile. When
+      #   enabled, message text, MMS media, and the counterparty phone number are redacted
+      #   in message records and reporting. Requires organization activation — contact
+      #   support to enable. The field is only present in responses for organizations with
+      #   redaction access.
       #
       #   @return [Boolean, nil]
       optional :redaction_enabled, Telnyx::Internal::Type::Boolean
 
       # @!attribute redaction_level
-      #   Determines how much information is redacted in messages for privacy or
-      #   compliance purposes.
+      #   Determines how much information is redacted for privacy or compliance purposes.
+      #   Level 1: message records and reporting are redacted, but inbound webhook
+      #   payloads are not. Level 2 (default): message records, reporting, and inbound
+      #   webhook payloads are all redacted.
       #
       #   @return [Integer, nil]
       optional :redaction_level, Integer
@@ -180,7 +201,7 @@ module Telnyx
         optional :updated_at, Time
       end
 
-      # @!method initialize(id: nil, ai_assistant_id: nil, alpha_sender: nil, created_at: nil, daily_spend_limit: nil, daily_spend_limit_enabled: nil, enabled: nil, health_webhook_url: nil, mms_fall_back_to_sms: nil, mms_transcoding: nil, mobile_only: nil, name: nil, number_pool_settings: nil, organization_id: nil, record_type: nil, redaction_enabled: nil, redaction_level: nil, resource_group_id: nil, smart_encoding: nil, updated_at: nil, url_shortener_settings: nil, v1_secret: nil, webhook_api_version: nil, webhook_failover_url: nil, webhook_url: nil, whitelisted_destinations: nil)
+      # @!method initialize(id: nil, ai_assistant_id: nil, alpha_sender: nil, created_at: nil, daily_spend_limit: nil, daily_spend_limit_enabled: nil, enabled: nil, features: nil, health_webhook_url: nil, mm7_metadata: nil, mms_fall_back_to_sms: nil, mms_transcoding: nil, mobile_only: nil, name: nil, number_pool_settings: nil, organization_id: nil, record_type: nil, redaction_enabled: nil, redaction_level: nil, resource_group_id: nil, smart_encoding: nil, updated_at: nil, url_shortener_settings: nil, v1_secret: nil, webhook_api_version: nil, webhook_failover_url: nil, webhook_url: nil, whitelisted_destinations: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::MessagingProfile} for more details.
       #
@@ -198,7 +219,11 @@ module Telnyx
       #
       #   @param enabled [Boolean] Specifies whether the messaging profile is enabled or not.
       #
+      #   @param features [Telnyx::Models::MessagingProfileFeatures, nil] Telnyx product features the messaging customer can enable on the messaging profi
+      #
       #   @param health_webhook_url [String, nil] DEPRECATED: health check url service checking
+      #
+      #   @param mm7_metadata [Telnyx::Models::Mm7Metadata, nil] MM7 settings for inbound messages
       #
       #   @param mms_fall_back_to_sms [Boolean] enables SMS fallback for MMS messages.
       #
@@ -214,9 +239,9 @@ module Telnyx
       #
       #   @param record_type [Symbol, Telnyx::Models::MessagingProfile::RecordType] Identifies the type of the resource.
       #
-      #   @param redaction_enabled [Boolean] Indicates whether message content redaction is enabled for this profile.
+      #   @param redaction_enabled [Boolean] Indicates whether message content redaction is enabled for this profile. When en
       #
-      #   @param redaction_level [Integer] Determines how much information is redacted in messages for privacy or complianc
+      #   @param redaction_level [Integer] Determines how much information is redacted for privacy or compliance purposes.
       #
       #   @param resource_group_id [String, nil] The resource group ID associated with this messaging profile.
       #

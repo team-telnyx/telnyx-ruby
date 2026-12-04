@@ -43,6 +43,14 @@ module Telnyx
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
+      # If true, one can send test messages from this number to the verified phone
+      # number without campaign registration
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :test_mode
+
+      sig { params(test_mode: T::Boolean).void }
+      attr_writer :test_mode
+
       # Identifies the type of resource.
       sig { returns(T.nilable(String)) }
       attr_reader :id
@@ -154,6 +162,7 @@ module Telnyx
           record_type:
             Telnyx::PhoneNumberWithMessagingSettings::RecordType::OrSymbol,
           tags: T::Array[String],
+          test_mode: T::Boolean,
           traffic_type: String,
           type: Telnyx::PhoneNumberWithMessagingSettings::Type::OrSymbol,
           updated_at: Time
@@ -183,6 +192,9 @@ module Telnyx
         record_type: nil,
         # Tags associated with this phone number.
         tags: nil,
+        # If true, one can send test messages from this number to the verified phone
+        # number without campaign registration
+        test_mode: nil,
         # The messaging traffic or use case for which the number is currently configured.
         traffic_type: nil,
         # The type of the phone number
@@ -208,6 +220,7 @@ module Telnyx
             record_type:
               Telnyx::PhoneNumberWithMessagingSettings::RecordType::TaggedSymbol,
             tags: T::Array[String],
+            test_mode: T::Boolean,
             traffic_type: String,
             type: Telnyx::PhoneNumberWithMessagingSettings::Type::TaggedSymbol,
             updated_at: Time

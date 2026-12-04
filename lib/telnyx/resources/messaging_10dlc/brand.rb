@@ -17,7 +17,9 @@ module Telnyx
         # entity that TCR created campaigns will be associated with. Each brand creation
         # will entail an upfront, non-refundable $4 expense.
         #
-        # @overload create(country:, display_name:, email:, entity_type:, vertical:, business_contact_email: nil, city: nil, company_name: nil, ein: nil, first_name: nil, ip_address: nil, is_reseller: nil, last_name: nil, mobile_phone: nil, mock: nil, phone: nil, postal_code: nil, state: nil, stock_exchange: nil, stock_symbol: nil, street: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
+        # @overload create(city:, country:, display_name:, email:, entity_type:, phone:, postal_code:, state:, street:, vertical:, business_contact_email: nil, company_name: nil, ein: nil, first_name: nil, ip_address: nil, is_reseller: nil, last_name: nil, mobile_phone: nil, mock: nil, stock_exchange: nil, stock_symbol: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
+        #
+        # @param city [String] City name
         #
         # @param country [String] ISO2 2 characters country code. Example: US - United States
         #
@@ -27,11 +29,17 @@ module Telnyx
         #
         # @param entity_type [Symbol, Telnyx::Models::Messaging10dlc::EntityType] Entity type behind the brand. This is the form of business establishment.
         #
+        # @param phone [String] Valid phone number in e.164 international format.
+        #
+        # @param postal_code [String] Postal codes. Use 5 digit zipcode for United States
+        #
+        # @param state [String] State. Must be 2 letters code for United States.
+        #
+        # @param street [String] Street number and name.
+        #
         # @param vertical [Symbol, Telnyx::Models::Messaging10dlc::Vertical] Vertical or industry segment of the brand or campaign.
         #
         # @param business_contact_email [String] Business contact email.
-        #
-        # @param city [String] City name
         #
         # @param company_name [String] (Required for Non-profit/private/public) Legal company name.
         #
@@ -49,23 +57,15 @@ module Telnyx
         #
         # @param mock [Boolean] Mock brand for testing purposes. Defaults to false.
         #
-        # @param phone [String] Valid phone number in e.164 international format.
-        #
-        # @param postal_code [String] Postal codes. Use 5 digit zipcode for United States
-        #
-        # @param state [String] State. Must be 2 letters code for United States.
-        #
         # @param stock_exchange [Symbol, Telnyx::Models::Messaging10dlc::StockExchange] (Required for public company) stock exchange.
         #
         # @param stock_symbol [String] (Required for public company) stock symbol.
-        #
-        # @param street [String] Street number and name.
         #
         # @param webhook_failover_url [String] Webhook failover URL for brand status updates.
         #
         # @param webhook_url [String] Webhook URL for brand status updates.
         #
-        # @param website [String] Brand website URL.
+        # @param website [String] Brand website HTTP(S) URL.
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -109,19 +109,9 @@ module Telnyx
         #
         # Update a brand's attributes by `brandId`.
         #
-        # @overload update(brand_id, country:, display_name:, email:, entity_type:, vertical:, alt_business_id: nil, alt_business_id_type: nil, business_contact_email: nil, city: nil, company_name: nil, ein: nil, first_name: nil, identity_status: nil, ip_address: nil, is_reseller: nil, last_name: nil, phone: nil, postal_code: nil, state: nil, stock_exchange: nil, stock_symbol: nil, street: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
+        # @overload update(brand_id, alt_business_id: nil, alt_business_id_type: nil, business_contact_email: nil, city: nil, company_name: nil, country: nil, display_name: nil, ein: nil, email: nil, entity_type: nil, first_name: nil, identity_status: nil, ip_address: nil, is_reseller: nil, last_name: nil, phone: nil, postal_code: nil, state: nil, stock_exchange: nil, stock_symbol: nil, street: nil, vertical: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
         #
         # @param brand_id [String] Unique identifier of the brand.
-        #
-        # @param country [String] ISO2 2 characters country code. Example: US - United States
-        #
-        # @param display_name [String] Display or marketing name of the brand.
-        #
-        # @param email [String] Valid email address of brand support contact.
-        #
-        # @param entity_type [Symbol, Telnyx::Models::Messaging10dlc::EntityType] Entity type behind the brand. This is the form of business establishment.
-        #
-        # @param vertical [Symbol, Telnyx::Models::Messaging10dlc::Vertical] Vertical or industry segment of the brand or campaign.
         #
         # @param alt_business_id [String] Alternate business identifier such as DUNS, LEI, or GIIN
         #
@@ -133,7 +123,15 @@ module Telnyx
         #
         # @param company_name [String] (Required for Non-profit/private/public) Legal company name.
         #
+        # @param country [String] ISO2 2 characters country code. Example: US - United States
+        #
+        # @param display_name [String] Display or marketing name of the brand.
+        #
         # @param ein [String] (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
+        #
+        # @param email [String] Valid email address of brand support contact.
+        #
+        # @param entity_type [Symbol, Telnyx::Models::Messaging10dlc::EntityType] Entity type behind the brand. This is the form of business establishment.
         #
         # @param first_name [String] First name of business contact.
         #
@@ -157,6 +155,8 @@ module Telnyx
         #
         # @param street [String] Street number and name.
         #
+        # @param vertical [Symbol, Telnyx::Models::Messaging10dlc::Vertical] Vertical or industry segment of the brand or campaign.
+        #
         # @param webhook_failover_url [String] Webhook failover URL for brand status updates.
         #
         # @param webhook_url [String] Webhook URL for brand status updates.
@@ -168,7 +168,7 @@ module Telnyx
         # @return [Telnyx::Models::Messaging10dlc::TelnyxBrand]
         #
         # @see Telnyx::Models::Messaging10dlc::BrandUpdateParams
-        def update(brand_id, params)
+        def update(brand_id, params = {})
           parsed, options = Telnyx::Messaging10dlc::BrandUpdateParams.dump_request(params)
           @client.request(
             method: :put,
@@ -315,28 +315,6 @@ module Telnyx
             query: query.transform_keys(brand_id: "brandId"),
             model: Telnyx::Messaging10dlc::BrandSMSOtpStatus,
             options: options
-          )
-        end
-
-        # Requests a new two-factor authentication email for the specified 10DLC brand.
-        # Complete verification through the link delivered to the brand contact before
-        # continuing registration.
-        #
-        # @overload resend_2fa_email(brand_id, request_options: {})
-        #
-        # @param brand_id [String] Unique identifier of the brand.
-        #
-        # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-        #
-        # @return [nil]
-        #
-        # @see Telnyx::Models::Messaging10dlc::BrandResend2faEmailParams
-        def resend_2fa_email(brand_id, params = {})
-          @client.request(
-            method: :post,
-            path: ["10dlc/brand/%1$s/2faEmail", brand_id],
-            model: NilClass,
-            options: params[:request_options]
           )
         end
 

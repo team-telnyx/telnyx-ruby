@@ -209,10 +209,21 @@ module Telnyx
         # Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
         # or is transferred). If supplied with the value `self`, the current leg will be
         # parked after unbridge. If not set, the default behavior is to hang up the leg.
-        sig { returns(T.nilable(String)) }
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::OrSymbol
+            )
+          )
+        end
         attr_reader :park_after_unbridge
 
-        sig { params(park_after_unbridge: String).void }
+        sig do
+          params(
+            park_after_unbridge:
+              Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::OrSymbol
+          ).void
+        end
         attr_writer :park_after_unbridge
 
         # The list of comma-separated codecs in order of preference to be used during the
@@ -385,18 +396,6 @@ module Telnyx
         end
         attr_writer :record_trim
 
-        # When set to true, routes the call directly to the mobile device associated with
-        # the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-        # configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-        # → Call Interception. Use this when transferring an intercepted call to the
-        # mobile device to prevent the call from being intercepted again. Defaults to
-        # false.
-        sig { returns(T.nilable(T::Boolean)) }
-        attr_reader :route_to_mobile
-
-        sig { params(route_to_mobile: T::Boolean).void }
-        attr_writer :route_to_mobile
-
         # DTMF digits to send automatically after the transfer destination answers. Useful
         # for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once
         # the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
@@ -486,8 +485,8 @@ module Telnyx
         # reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
         # of `time_limit` will be sent. For example, by setting a time limit of 120
         # seconds, a Call Leg will be automatically terminated two minutes after being
-        # answered. The default time limit is 14400 seconds or 4 hours and this is also
-        # the maximum allowed call length.
+        # answered. The default time limit is 14,400 seconds (4 hours). The maximum
+        # allowed call length is 43,200 seconds (12 hours).
         sig { returns(T.nilable(Integer)) }
         attr_reader :time_limit_secs
 
@@ -605,7 +604,8 @@ module Telnyx
               Telnyx::Calls::ActionTransferParams::MediaEncryption::OrSymbol,
             media_name: String,
             mute_dtmf: Telnyx::Calls::ActionTransferParams::MuteDtmf::OrSymbol,
-            park_after_unbridge: String,
+            park_after_unbridge:
+              Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::OrSymbol,
             preferred_codecs: String,
             privacy: Telnyx::Calls::ActionTransferParams::Privacy::OrSymbol,
             record: Telnyx::Calls::ActionTransferParams::Record::OrSymbol,
@@ -624,7 +624,6 @@ module Telnyx
               Telnyx::Calls::ActionTransferParams::RecordTrack::OrSymbol,
             record_trim:
               Telnyx::Calls::ActionTransferParams::RecordTrim::OrSymbol,
-            route_to_mobile: T::Boolean,
             send_digits_on_answer: String,
             sip_auth_password: String,
             sip_auth_username: String,
@@ -777,13 +776,6 @@ module Telnyx
           # When set to `trim-silence`, silence will be removed from the beginning and end
           # of the recording.
           record_trim: nil,
-          # When set to true, routes the call directly to the mobile device associated with
-          # the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-          # configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-          # → Call Interception. Use this when transferring an intercepted call to the
-          # mobile device to prevent the call from being intercepted again. Defaults to
-          # false.
-          route_to_mobile: nil,
           # DTMF digits to send automatically after the transfer destination answers. Useful
           # for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once
           # the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
@@ -812,8 +804,8 @@ module Telnyx
           # reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
           # of `time_limit` will be sent. For example, by setting a time limit of 120
           # seconds, a Call Leg will be automatically terminated two minutes after being
-          # answered. The default time limit is 14400 seconds or 4 hours and this is also
-          # the maximum allowed call length.
+          # answered. The default time limit is 14,400 seconds (4 hours). The maximum
+          # allowed call length is 43,200 seconds (12 hours).
           time_limit_secs: nil,
           # The number of seconds that Telnyx will wait for the call to be answered by the
           # destination to which it is being transferred. If the timeout is reached before
@@ -863,7 +855,8 @@ module Telnyx
               media_name: String,
               mute_dtmf:
                 Telnyx::Calls::ActionTransferParams::MuteDtmf::OrSymbol,
-              park_after_unbridge: String,
+              park_after_unbridge:
+                Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::OrSymbol,
               preferred_codecs: String,
               privacy: Telnyx::Calls::ActionTransferParams::Privacy::OrSymbol,
               record: Telnyx::Calls::ActionTransferParams::Record::OrSymbol,
@@ -882,7 +875,6 @@ module Telnyx
                 Telnyx::Calls::ActionTransferParams::RecordTrack::OrSymbol,
               record_trim:
                 Telnyx::Calls::ActionTransferParams::RecordTrim::OrSymbol,
-              route_to_mobile: T::Boolean,
               send_digits_on_answer: String,
               sip_auth_password: String,
               sip_auth_username: String,
@@ -1399,6 +1391,38 @@ module Telnyx
             override.returns(
               T::Array[
                 Telnyx::Calls::ActionTransferParams::MuteDtmf::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up
+        # or is transferred). If supplied with the value `self`, the current leg will be
+        # parked after unbridge. If not set, the default behavior is to hang up the leg.
+        module ParkAfterUnbridge
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          SELF =
+            T.let(
+              :self,
+              Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::TaggedSymbol
               ]
             )
           end

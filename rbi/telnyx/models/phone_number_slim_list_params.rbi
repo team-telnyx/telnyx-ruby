@@ -120,6 +120,24 @@ module Telnyx
             )
           end
 
+        # This parameter has no effect. It does not include deleted or ported-out numbers.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::OrSymbol
+            )
+          )
+        end
+        attr_reader :all_numbers
+
+        sig do
+          params(
+            all_numbers:
+              Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::OrSymbol
+          ).void
+        end
+        attr_writer :all_numbers
+
         # Filter by the billing_group_id associated with phone numbers. To filter to only
         # phone numbers that have no billing group associated them, set the value of this
         # filter to the string 'null'.
@@ -128,6 +146,13 @@ module Telnyx
 
         sig { params(billing_group_id: String).void }
         attr_writer :billing_group_id
+
+        # Filter by the bundle the phone number is assigned to.
+        sig { returns(T.nilable(String)) }
+        attr_reader :bundle_id
+
+        sig { params(bundle_id: String).void }
+        attr_writer :bundle_id
 
         # Filter by connection_id.
         sig { returns(T.nilable(String)) }
@@ -171,6 +196,120 @@ module Telnyx
         sig { params(emergency_address_id: String).void }
         attr_writer :emergency_address_id
 
+        # Filter by emergency status using a scalar value (filter[emergency_status]) or
+        # nested equality (filter[emergency_status][eq]).
+        sig do
+          returns(
+            T.nilable(
+              T.any(
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::OrSymbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators
+              )
+            )
+          )
+        end
+        attr_reader :emergency_status
+
+        sig do
+          params(
+            emergency_status:
+              T.any(
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::OrSymbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::OrHash
+              )
+          ).void
+        end
+        attr_writer :emergency_status
+
+        # If "true", return only numbers assigned to a bundle. If "false", only numbers
+        # without a bundle.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::OrSymbol
+            )
+          )
+        end
+        attr_reader :has_bundle
+
+        sig do
+          params(
+            has_bundle:
+              Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::OrSymbol
+          ).void
+        end
+        attr_writer :has_bundle
+
+        # If "true", return only numbers with inbound call interception configured. If
+        # "false", only numbers without.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::OrSymbol
+            )
+          )
+        end
+        attr_reader :inbound_call_interception_enabled
+
+        sig do
+          params(
+            inbound_call_interception_enabled:
+              Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::OrSymbol
+          ).void
+        end
+        attr_writer :inbound_call_interception_enabled
+
+        # Filter by the ID of the inbound interception application.
+        sig { returns(T.nilable(String)) }
+        attr_reader :inbound_interception_app_id
+
+        sig { params(inbound_interception_app_id: String).void }
+        attr_writer :inbound_interception_app_id
+
+        # Filter by the name of the inbound interception application.
+        sig { returns(T.nilable(String)) }
+        attr_reader :inbound_interception_app_name
+
+        sig { params(inbound_interception_app_name: String).void }
+        attr_writer :inbound_interception_app_name
+
+        # If "true", return only numbers with mobile voice enabled.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::OrSymbol
+            )
+          )
+        end
+        attr_reader :mobile_voice_enabled
+
+        sig do
+          params(
+            mobile_voice_enabled:
+              Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::OrSymbol
+          ).void
+        end
+        attr_writer :mobile_voice_enabled
+
+        # If "true", return only numbers with no connection set or a connection that only
+        # forwards. Cannot be used with connection filters.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::OrSymbol
+            )
+          )
+        end
+        attr_reader :no_connection_or_forward_only
+
+        sig do
+          params(
+            no_connection_or_forward_only:
+              Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::OrSymbol
+          ).void
+        end
+        attr_writer :no_connection_or_forward_only
+
         # Filter phone numbers by phone number type.
         sig do
           returns(
@@ -186,6 +325,39 @@ module Telnyx
           ).void
         end
         attr_writer :number_type
+
+        # If "true", return only numbers with outbound call interception configured. If
+        # "false", only numbers without.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::OrSymbol
+            )
+          )
+        end
+        attr_reader :outbound_call_interception_enabled
+
+        sig do
+          params(
+            outbound_call_interception_enabled:
+              Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::OrSymbol
+          ).void
+        end
+        attr_writer :outbound_call_interception_enabled
+
+        # Filter by the ID of the outbound interception application.
+        sig { returns(T.nilable(String)) }
+        attr_reader :outbound_interception_app_id
+
+        sig { params(outbound_interception_app_id: String).void }
+        attr_writer :outbound_interception_app_id
+
+        # Filter by the name of the outbound interception application.
+        sig { returns(T.nilable(String)) }
+        attr_reader :outbound_interception_app_name
+
+        sig { params(outbound_interception_app_name: String).void }
+        attr_writer :outbound_interception_app_name
 
         # Filter by phone number. Requires at least three digits. Non-numerical characters
         # will result in no values being returned.
@@ -274,6 +446,14 @@ module Telnyx
         end
         attr_writer :voice_usage_payment_method
 
+        # When true, returns numbers with no tags. When false, no tag filtering is
+        # applied.
+        sig { returns(T.nilable(String)) }
+        attr_reader :without_tags
+
+        sig { params(without_tags: String).void }
+        attr_writer :without_tags
+
         # Consolidated filter parameter (deepObject style). Originally: filter[tag],
         # filter[phone_number], filter[status], filter[country_iso_alpha2],
         # filter[connection_id], filter[voice.connection_name],
@@ -282,14 +462,36 @@ module Telnyx
         # filter[source]
         sig do
           params(
+            all_numbers:
+              Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::OrSymbol,
             billing_group_id: String,
+            bundle_id: String,
             connection_id: String,
             country_iso_alpha2:
               Telnyx::PhoneNumberSlimListParams::Filter::CountryISOAlpha2::Variants,
             customer_reference: String,
             emergency_address_id: String,
+            emergency_status:
+              T.any(
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::OrSymbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::OrHash
+              ),
+            has_bundle:
+              Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::OrSymbol,
+            inbound_call_interception_enabled:
+              Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::OrSymbol,
+            inbound_interception_app_id: String,
+            inbound_interception_app_name: String,
+            mobile_voice_enabled:
+              Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::OrSymbol,
+            no_connection_or_forward_only:
+              Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::OrSymbol,
             number_type:
               Telnyx::PhoneNumberSlimListParams::Filter::NumberType::OrHash,
+            outbound_call_interception_enabled:
+              Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::OrSymbol,
+            outbound_interception_app_id: String,
+            outbound_interception_app_name: String,
             phone_number: String,
             source: Telnyx::PhoneNumberSlimListParams::Filter::Source::OrSymbol,
             status: Telnyx::PhoneNumberSlimListParams::Filter::Status::OrSymbol,
@@ -297,14 +499,19 @@ module Telnyx
             voice_connection_name:
               Telnyx::PhoneNumberSlimListParams::Filter::VoiceConnectionName::OrHash,
             voice_usage_payment_method:
-              Telnyx::PhoneNumberSlimListParams::Filter::VoiceUsagePaymentMethod::OrSymbol
+              Telnyx::PhoneNumberSlimListParams::Filter::VoiceUsagePaymentMethod::OrSymbol,
+            without_tags: String
           ).returns(T.attached_class)
         end
         def self.new(
+          # This parameter has no effect. It does not include deleted or ported-out numbers.
+          all_numbers: nil,
           # Filter by the billing_group_id associated with phone numbers. To filter to only
           # phone numbers that have no billing group associated them, set the value of this
           # filter to the string 'null'.
           billing_group_id: nil,
+          # Filter by the bundle the phone number is assigned to.
+          bundle_id: nil,
           # Filter by connection_id.
           connection_id: nil,
           # Filter by phone number country ISO alpha-2 code. Can be a single value or an
@@ -316,8 +523,33 @@ module Telnyx
           # phone numbers that have no emergency address associated with them, set the value
           # of this filter to the string 'null'.
           emergency_address_id: nil,
+          # Filter by emergency status using a scalar value (filter[emergency_status]) or
+          # nested equality (filter[emergency_status][eq]).
+          emergency_status: nil,
+          # If "true", return only numbers assigned to a bundle. If "false", only numbers
+          # without a bundle.
+          has_bundle: nil,
+          # If "true", return only numbers with inbound call interception configured. If
+          # "false", only numbers without.
+          inbound_call_interception_enabled: nil,
+          # Filter by the ID of the inbound interception application.
+          inbound_interception_app_id: nil,
+          # Filter by the name of the inbound interception application.
+          inbound_interception_app_name: nil,
+          # If "true", return only numbers with mobile voice enabled.
+          mobile_voice_enabled: nil,
+          # If "true", return only numbers with no connection set or a connection that only
+          # forwards. Cannot be used with connection filters.
+          no_connection_or_forward_only: nil,
           # Filter phone numbers by phone number type.
           number_type: nil,
+          # If "true", return only numbers with outbound call interception configured. If
+          # "false", only numbers without.
+          outbound_call_interception_enabled: nil,
+          # Filter by the ID of the outbound interception application.
+          outbound_interception_app_id: nil,
+          # Filter by the name of the outbound interception application.
+          outbound_interception_app_name: nil,
           # Filter by phone number. Requires at least three digits. Non-numerical characters
           # will result in no values being returned.
           phone_number: nil,
@@ -332,21 +564,46 @@ module Telnyx
           # param).
           voice_connection_name: nil,
           # Filter by usage_payment_method.
-          voice_usage_payment_method: nil
+          voice_usage_payment_method: nil,
+          # When true, returns numbers with no tags. When false, no tag filtering is
+          # applied.
+          without_tags: nil
         )
         end
 
         sig do
           override.returns(
             {
+              all_numbers:
+                Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::OrSymbol,
               billing_group_id: String,
+              bundle_id: String,
               connection_id: String,
               country_iso_alpha2:
                 Telnyx::PhoneNumberSlimListParams::Filter::CountryISOAlpha2::Variants,
               customer_reference: String,
               emergency_address_id: String,
+              emergency_status:
+                T.any(
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::OrSymbol,
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators
+                ),
+              has_bundle:
+                Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::OrSymbol,
+              inbound_call_interception_enabled:
+                Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::OrSymbol,
+              inbound_interception_app_id: String,
+              inbound_interception_app_name: String,
+              mobile_voice_enabled:
+                Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::OrSymbol,
+              no_connection_or_forward_only:
+                Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::OrSymbol,
               number_type:
                 Telnyx::PhoneNumberSlimListParams::Filter::NumberType,
+              outbound_call_interception_enabled:
+                Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::OrSymbol,
+              outbound_interception_app_id: String,
+              outbound_interception_app_name: String,
               phone_number: String,
               source:
                 Telnyx::PhoneNumberSlimListParams::Filter::Source::OrSymbol,
@@ -356,11 +613,47 @@ module Telnyx
               voice_connection_name:
                 Telnyx::PhoneNumberSlimListParams::Filter::VoiceConnectionName,
               voice_usage_payment_method:
-                Telnyx::PhoneNumberSlimListParams::Filter::VoiceUsagePaymentMethod::OrSymbol
+                Telnyx::PhoneNumberSlimListParams::Filter::VoiceUsagePaymentMethod::OrSymbol,
+              without_tags: String
             }
           )
         end
         def to_hash
+        end
+
+        # This parameter has no effect. It does not include deleted or ported-out numbers.
+        module AllNumbers
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::AllNumbers::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
 
         # Filter by phone number country ISO alpha-2 code. Can be a single value or an
@@ -385,6 +678,318 @@ module Telnyx
               Telnyx::Internal::Type::ArrayOf[String],
               Telnyx::Internal::Type::Converter
             )
+        end
+
+        # Filter by emergency status using a scalar value (filter[emergency_status]) or
+        # nested equality (filter[emergency_status][eq]).
+        module EmergencyStatus
+          extend Telnyx::Internal::Type::Union
+
+          Variants =
+            T.type_alias do
+              T.any(
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators
+              )
+            end
+
+          module EmergencyStatusValue
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            DISABLED =
+              T.let(
+                :disabled,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol
+              )
+            PROVISIONING =
+              T.let(
+                :provisioning,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol
+              )
+            ACTIVE =
+              T.let(
+                :active,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol
+              )
+            DEPROVISIONING =
+              T.let(
+                :deprovisioning,
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol
+              )
+            PROVISIONING_FAILED =
+              T.let(
+                :"provisioning-failed",
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::EmergencyStatusValue::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          class Operators < Telnyx::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators,
+                  Telnyx::Internal::AnyHash
+                )
+              end
+
+            sig do
+              returns(
+                T.nilable(
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::OrSymbol
+                )
+              )
+            end
+            attr_reader :eq
+
+            sig do
+              params(
+                eq:
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::OrSymbol
+              ).void
+            end
+            attr_writer :eq
+
+            sig do
+              params(
+                eq:
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::OrSymbol
+              ).returns(T.attached_class)
+            end
+            def self.new(eq: nil)
+            end
+
+            sig do
+              override.returns(
+                {
+                  eq:
+                    Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::OrSymbol
+                }
+              )
+            end
+            def to_hash
+            end
+
+            module Eq
+              extend Telnyx::Internal::Type::Enum
+
+              TaggedSymbol =
+                T.type_alias do
+                  T.all(
+                    Symbol,
+                    Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq
+                  )
+                end
+              OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+              DISABLED =
+                T.let(
+                  :disabled,
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::TaggedSymbol
+                )
+              PROVISIONING =
+                T.let(
+                  :provisioning,
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::TaggedSymbol
+                )
+              ACTIVE =
+                T.let(
+                  :active,
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::TaggedSymbol
+                )
+              DEPROVISIONING =
+                T.let(
+                  :deprovisioning,
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::TaggedSymbol
+                )
+              PROVISIONING_FAILED =
+                T.let(
+                  :"provisioning-failed",
+                  Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::TaggedSymbol
+                )
+
+              sig do
+                override.returns(
+                  T::Array[
+                    Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::Eq::TaggedSymbol
+                  ]
+                )
+              end
+              def self.values
+              end
+            end
+          end
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Variants
+              ]
+            )
+          end
+          def self.variants
+          end
+        end
+
+        # If "true", return only numbers assigned to a bundle. If "false", only numbers
+        # without a bundle.
+        module HasBundle
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::HasBundle
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::HasBundle::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # If "true", return only numbers with inbound call interception configured. If
+        # "false", only numbers without.
+        module InboundCallInterceptionEnabled
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::InboundCallInterceptionEnabled::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # If "true", return only numbers with mobile voice enabled.
+        module MobileVoiceEnabled
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::MobileVoiceEnabled::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # If "true", return only numbers with no connection set or a connection that only
+        # forwards. Cannot be used with connection filters.
+        module NoConnectionOrForwardOnly
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::NoConnectionOrForwardOnly::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
 
         class NumberType < Telnyx::Internal::Type::BaseModel
@@ -489,6 +1094,42 @@ module Telnyx
           end
         end
 
+        # If "true", return only numbers with outbound call interception configured. If
+        # "false", only numbers without.
+        module OutboundCallInterceptionEnabled
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          TRUE =
+            T.let(
+              :true,
+              Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::TaggedSymbol
+            )
+          FALSE =
+            T.let(
+              :false,
+              Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PhoneNumberSlimListParams::Filter::OutboundCallInterceptionEnabled::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
         # Filter phone numbers by their source. Use 'ported' for numbers ported from other
         # carriers, or 'purchased' for numbers bought directly from Telnyx.
         module Source
@@ -544,7 +1185,7 @@ module Telnyx
             )
           PORT_PENDING =
             T.let(
-              :port_pending,
+              :"port-pending",
               Telnyx::PhoneNumberSlimListParams::Filter::Status::TaggedSymbol
             )
           ACTIVE =
@@ -575,6 +1216,26 @@ module Telnyx
           PORT_OUT_PENDING =
             T.let(
               :"port-out-pending",
+              Telnyx::PhoneNumberSlimListParams::Filter::Status::TaggedSymbol
+            )
+          REQUIREMENT_INFO_PENDING =
+            T.let(
+              :"requirement-info-pending",
+              Telnyx::PhoneNumberSlimListParams::Filter::Status::TaggedSymbol
+            )
+          REQUIREMENT_INFO_UNDER_REVIEW =
+            T.let(
+              :"requirement-info-under-review",
+              Telnyx::PhoneNumberSlimListParams::Filter::Status::TaggedSymbol
+            )
+          REQUIREMENT_INFO_EXCEPTION =
+            T.let(
+              :"requirement-info-exception",
+              Telnyx::PhoneNumberSlimListParams::Filter::Status::TaggedSymbol
+            )
+          PROVISION_PENDING =
+            T.let(
+              :"provision-pending",
               Telnyx::PhoneNumberSlimListParams::Filter::Status::TaggedSymbol
             )
 
@@ -735,6 +1396,10 @@ module Telnyx
             :usage_payment_method,
             Telnyx::PhoneNumberSlimListParams::Sort::TaggedSymbol
           )
+        TAGS =
+          T.let(:tags, Telnyx::PhoneNumberSlimListParams::Sort::TaggedSymbol)
+        MINUS_TAGS =
+          T.let(:"-tags", Telnyx::PhoneNumberSlimListParams::Sort::TaggedSymbol)
 
         sig do
           override.returns(

@@ -18,26 +18,6 @@ module Telnyx
         sig { returns(String) }
         attr_accessor :brand_id
 
-        # ISO2 2 characters country code. Example: US - United States
-        sig { returns(String) }
-        attr_accessor :country
-
-        # Display or marketing name of the brand.
-        sig { returns(String) }
-        attr_accessor :display_name
-
-        # Valid email address of brand support contact.
-        sig { returns(String) }
-        attr_accessor :email
-
-        # Entity type behind the brand. This is the form of business establishment.
-        sig { returns(Telnyx::Messaging10dlc::EntityType::OrSymbol) }
-        attr_accessor :entity_type
-
-        # Vertical or industry segment of the brand or campaign.
-        sig { returns(Telnyx::Messaging10dlc::Vertical::OrSymbol) }
-        attr_accessor :vertical
-
         # Alternate business identifier such as DUNS, LEI, or GIIN
         sig { returns(T.nilable(String)) }
         attr_reader :alt_business_id
@@ -85,6 +65,20 @@ module Telnyx
         sig { params(company_name: String).void }
         attr_writer :company_name
 
+        # ISO2 2 characters country code. Example: US - United States
+        sig { returns(T.nilable(String)) }
+        attr_reader :country
+
+        sig { params(country: String).void }
+        attr_writer :country
+
+        # Display or marketing name of the brand.
+        sig { returns(T.nilable(String)) }
+        attr_reader :display_name
+
+        sig { params(display_name: String).void }
+        attr_writer :display_name
+
         # (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
         # in U.S.
         sig { returns(T.nilable(String)) }
@@ -92,6 +86,22 @@ module Telnyx
 
         sig { params(ein: String).void }
         attr_writer :ein
+
+        # Valid email address of brand support contact.
+        sig { returns(T.nilable(String)) }
+        attr_reader :email
+
+        sig { params(email: String).void }
+        attr_writer :email
+
+        # Entity type behind the brand. This is the form of business establishment.
+        sig { returns(T.nilable(Telnyx::Messaging10dlc::EntityType::OrSymbol)) }
+        attr_reader :entity_type
+
+        sig do
+          params(entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol).void
+        end
+        attr_writer :entity_type
 
         # First name of business contact.
         sig { returns(T.nilable(String)) }
@@ -184,6 +194,15 @@ module Telnyx
         sig { params(street: String).void }
         attr_writer :street
 
+        # Vertical or industry segment of the brand or campaign.
+        sig { returns(T.nilable(Telnyx::Messaging10dlc::Vertical::OrSymbol)) }
+        attr_reader :vertical
+
+        sig do
+          params(vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol).void
+        end
+        attr_writer :vertical
+
         # Webhook failover URL for brand status updates.
         sig { returns(T.nilable(String)) }
         attr_reader :webhook_failover_url
@@ -208,18 +227,17 @@ module Telnyx
         sig do
           params(
             brand_id: String,
-            country: String,
-            display_name: String,
-            email: String,
-            entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
-            vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
             alt_business_id: String,
             alt_business_id_type:
               Telnyx::Messaging10dlc::AltBusinessIDType::OrSymbol,
             business_contact_email: String,
             city: String,
             company_name: String,
+            country: String,
+            display_name: String,
             ein: String,
+            email: String,
+            entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
             first_name: String,
             identity_status:
               Telnyx::Messaging10dlc::BrandIdentityStatus::OrSymbol,
@@ -232,6 +250,7 @@ module Telnyx
             stock_exchange: Telnyx::Messaging10dlc::StockExchange::OrSymbol,
             stock_symbol: String,
             street: String,
+            vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
             webhook_failover_url: String,
             webhook_url: String,
             website: String,
@@ -240,16 +259,6 @@ module Telnyx
         end
         def self.new(
           brand_id:,
-          # ISO2 2 characters country code. Example: US - United States
-          country:,
-          # Display or marketing name of the brand.
-          display_name:,
-          # Valid email address of brand support contact.
-          email:,
-          # Entity type behind the brand. This is the form of business establishment.
-          entity_type:,
-          # Vertical or industry segment of the brand or campaign.
-          vertical:,
           # Alternate business identifier such as DUNS, LEI, or GIIN
           alt_business_id: nil,
           # An enumeration.
@@ -263,9 +272,17 @@ module Telnyx
           city: nil,
           # (Required for Non-profit/private/public) Legal company name.
           company_name: nil,
+          # ISO2 2 characters country code. Example: US - United States
+          country: nil,
+          # Display or marketing name of the brand.
+          display_name: nil,
           # (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
           # in U.S.
           ein: nil,
+          # Valid email address of brand support contact.
+          email: nil,
+          # Entity type behind the brand. This is the form of business establishment.
+          entity_type: nil,
           # First name of business contact.
           first_name: nil,
           # The verification status of an active brand
@@ -287,6 +304,8 @@ module Telnyx
           stock_symbol: nil,
           # Street number and name.
           street: nil,
+          # Vertical or industry segment of the brand or campaign.
+          vertical: nil,
           # Webhook failover URL for brand status updates.
           webhook_failover_url: nil,
           # Webhook URL for brand status updates.
@@ -301,18 +320,17 @@ module Telnyx
           override.returns(
             {
               brand_id: String,
-              country: String,
-              display_name: String,
-              email: String,
-              entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
-              vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
               alt_business_id: String,
               alt_business_id_type:
                 Telnyx::Messaging10dlc::AltBusinessIDType::OrSymbol,
               business_contact_email: String,
               city: String,
               company_name: String,
+              country: String,
+              display_name: String,
               ein: String,
+              email: String,
+              entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
               first_name: String,
               identity_status:
                 Telnyx::Messaging10dlc::BrandIdentityStatus::OrSymbol,
@@ -325,6 +343,7 @@ module Telnyx
               stock_exchange: Telnyx::Messaging10dlc::StockExchange::OrSymbol,
               stock_symbol: String,
               street: String,
+              vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
               webhook_failover_url: String,
               webhook_url: String,
               website: String,

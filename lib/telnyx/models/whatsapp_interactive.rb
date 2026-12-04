@@ -262,16 +262,139 @@ module Telnyx
           #   @return [String, nil]
           optional :display_text, String
 
+          # @!attribute flow_action
+          #   how the flow starts. navigate opens the screen in flow_action_payload;
+          #   data_exchange requests the first screen from the business's flow endpoint.
+          #   Defaults to navigate
+          #
+          #   @return [Symbol, Telnyx::Models::WhatsappInteractive::Action::Parameters::FlowAction, nil]
+          optional :flow_action, enum: -> { Telnyx::WhatsappInteractive::Action::Parameters::FlowAction }
+
+          # @!attribute flow_action_payload
+          #   optional initial screen and data. When omitted, the flow opens on its first
+          #   entry screen. Must be omitted when flow_action is data_exchange
+          #
+          #   @return [Telnyx::Models::WhatsappInteractive::Action::Parameters::FlowActionPayload, nil]
+          optional :flow_action_payload, -> { Telnyx::WhatsappInteractive::Action::Parameters::FlowActionPayload }
+
+          # @!attribute flow_cta
+          #   text of the button that opens the flow, 1-20 characters, no emoji. Required for
+          #   flow messages
+          #
+          #   @return [String, nil]
+          optional :flow_cta, String
+
+          # @!attribute flow_id
+          #   ID of the flow to open. Provide exactly one of flow_id or flow_name
+          #
+          #   @return [String, nil]
+          optional :flow_id, String
+
+          # @!attribute flow_message_version
+          #   flow message version, must be 3. Required for flow messages
+          #
+          #   @return [String, nil]
+          optional :flow_message_version, String
+
+          # @!attribute flow_name
+          #   name of the flow to open. Provide exactly one of flow_id or flow_name
+          #
+          #   @return [String, nil]
+          optional :flow_name, String
+
+          # @!attribute flow_token
+          #   business-generated identifier for the flow session. Returned in the flow
+          #   response for correlation
+          #
+          #   @return [String, nil]
+          optional :flow_token, String
+
+          # @!attribute mode
+          #   use draft to test an unpublished flow. Defaults to published
+          #
+          #   @return [Symbol, Telnyx::Models::WhatsappInteractive::Action::Parameters::Mode, nil]
+          optional :mode, enum: -> { Telnyx::WhatsappInteractive::Action::Parameters::Mode }
+
           # @!attribute url
           #   button URL to load when tapped by the user
           #
           #   @return [String, nil]
           optional :url, String
 
-          # @!method initialize(display_text: nil, url: nil)
+          # @!method initialize(display_text: nil, flow_action: nil, flow_action_payload: nil, flow_cta: nil, flow_id: nil, flow_message_version: nil, flow_name: nil, flow_token: nil, mode: nil, url: nil)
+          #   Some parameter documentations has been truncated, see
+          #   {Telnyx::Models::WhatsappInteractive::Action::Parameters} for more details.
+          #
           #   @param display_text [String] button label text, 20 character maximum
           #
+          #   @param flow_action [Symbol, Telnyx::Models::WhatsappInteractive::Action::Parameters::FlowAction] how the flow starts. navigate opens the screen in flow_action_payload; data_exch
+          #
+          #   @param flow_action_payload [Telnyx::Models::WhatsappInteractive::Action::Parameters::FlowActionPayload] optional initial screen and data. When omitted, the flow opens on its first entr
+          #
+          #   @param flow_cta [String] text of the button that opens the flow, 1-20 characters, no emoji. Required for
+          #
+          #   @param flow_id [String] ID of the flow to open. Provide exactly one of flow_id or flow_name
+          #
+          #   @param flow_message_version [String] flow message version, must be 3. Required for flow messages
+          #
+          #   @param flow_name [String] name of the flow to open. Provide exactly one of flow_id or flow_name
+          #
+          #   @param flow_token [String] business-generated identifier for the flow session. Returned in the flow respons
+          #
+          #   @param mode [Symbol, Telnyx::Models::WhatsappInteractive::Action::Parameters::Mode] use draft to test an unpublished flow. Defaults to published
+          #
           #   @param url [String] button URL to load when tapped by the user
+
+          # how the flow starts. navigate opens the screen in flow_action_payload;
+          # data_exchange requests the first screen from the business's flow endpoint.
+          # Defaults to navigate
+          #
+          # @see Telnyx::Models::WhatsappInteractive::Action::Parameters#flow_action
+          module FlowAction
+            extend Telnyx::Internal::Type::Enum
+
+            NAVIGATE = :navigate
+            DATA_EXCHANGE = :data_exchange
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
+
+          # @see Telnyx::Models::WhatsappInteractive::Action::Parameters#flow_action_payload
+          class FlowActionPayload < Telnyx::Internal::Type::BaseModel
+            # @!attribute data
+            #   input data for the first screen. Must be a non-empty object when provided
+            #
+            #   @return [Hash{Symbol=>Object}, nil]
+            optional :data, Telnyx::Internal::Type::HashOf[Telnyx::Internal::Type::Unknown]
+
+            # @!attribute screen
+            #   ID of the first screen to show
+            #
+            #   @return [String, nil]
+            optional :screen, String
+
+            # @!method initialize(data: nil, screen: nil)
+            #   optional initial screen and data. When omitted, the flow opens on its first
+            #   entry screen. Must be omitted when flow_action is data_exchange
+            #
+            #   @param data [Hash{Symbol=>Object}] input data for the first screen. Must be a non-empty object when provided
+            #
+            #   @param screen [String] ID of the first screen to show
+          end
+
+          # use draft to test an unpublished flow. Defaults to published
+          #
+          # @see Telnyx::Models::WhatsappInteractive::Action::Parameters#mode
+          module Mode
+            extend Telnyx::Internal::Type::Enum
+
+            DRAFT = :draft
+            PUBLISHED = :published
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
         end
 
         class Section < Telnyx::Internal::Type::BaseModel
@@ -364,6 +487,13 @@ module Telnyx
 
       # @see Telnyx::Models::WhatsappInteractive#header
       class Header < Telnyx::Internal::Type::BaseModel
+        # @!attribute type
+        #   header type. Required when a header is provided; the matching document, image,
+        #   text, or video field must be set
+        #
+        #   @return [Symbol, Telnyx::Models::WhatsappInteractive::Header::Type]
+        required :type, enum: -> { Telnyx::WhatsappInteractive::Header::Type }
+
         # @!attribute document
         #
         #   @return [Telnyx::Models::WhatsappMedia, nil]
@@ -390,7 +520,12 @@ module Telnyx
         #   @return [Telnyx::Models::WhatsappMedia, nil]
         optional :video, -> { Telnyx::WhatsappMedia }
 
-        # @!method initialize(document: nil, image: nil, sub_text: nil, text: nil, video: nil)
+        # @!method initialize(type:, document: nil, image: nil, sub_text: nil, text: nil, video: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::WhatsappInteractive::Header} for more details.
+        #
+        #   @param type [Symbol, Telnyx::Models::WhatsappInteractive::Header::Type] header type. Required when a header is provided; the matching document, image, t
+        #
         #   @param document [Telnyx::Models::WhatsappMedia]
         #
         #   @param image [Telnyx::Models::WhatsappMedia]
@@ -400,6 +535,22 @@ module Telnyx
         #   @param text [String] header text, 60 character maximum
         #
         #   @param video [Telnyx::Models::WhatsappMedia]
+
+        # header type. Required when a header is provided; the matching document, image,
+        # text, or video field must be set
+        #
+        # @see Telnyx::Models::WhatsappInteractive::Header#type
+        module Type
+          extend Telnyx::Internal::Type::Enum
+
+          DOCUMENT = :document
+          IMAGE = :image
+          TEXT = :text
+          VIDEO = :video
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
 
       # @see Telnyx::Models::WhatsappInteractive#type
@@ -411,6 +562,7 @@ module Telnyx
         CAROUSEL = :carousel
         BUTTON = :button
         LOCATION_REQUEST_MESSAGE = :location_request_message
+        FLOW = :flow
 
         # @!method self.values
         #   @return [Array<Symbol>]

@@ -294,7 +294,8 @@ module Telnyx
             command_id: String,
             hold_after_unbridge: T::Boolean,
             mute_dtmf: Telnyx::Calls::ActionBridgeParams::MuteDtmf::OrSymbol,
-            park_after_unbridge: String,
+            park_after_unbridge:
+              Telnyx::Calls::ActionBridgeParams::ParkAfterUnbridge::OrSymbol,
             play_ringtone: T::Boolean,
             prevent_double_bridge: T::Boolean,
             queue: String,
@@ -325,7 +326,7 @@ module Telnyx
           call_control_id_to_bridge,
           # The Call Control ID of the call you want to bridge with, can't be used together
           # with queue parameter or video_room_id parameter.
-          call_control_id_to_bridge_with:,
+          call_control_id_to_bridge_with: nil,
           # Use this field to add state to every subsequent webhook. It must be a valid
           # Base-64 encoded string.
           client_state: nil,
@@ -529,8 +530,10 @@ module Telnyx
               T::Array[
                 Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory::OrHash
               ],
+            pronunciation_dict_id: String,
             send_message_history_updates: T::Boolean,
             send_partial_results: T::Boolean,
+            timeout_millis: Integer,
             transcription: Telnyx::Calls::TranscriptionConfig::OrHash,
             user_response_timeout_ms: Integer,
             voice: String,
@@ -578,6 +581,8 @@ module Telnyx
           # useful to keep the context of the conversation, or to pass additional
           # information to the voice assistant.
           message_history: nil,
+          # The ID of a pronunciation dictionary to use for this gather.
+          pronunciation_dict_id: nil,
           # Default is `false`. If set to `true`, the voice assistant will send updates to
           # the message history via the `call.ai_gather.message_history_updated` callback in
           # real time as the message history is updated.
@@ -587,6 +592,8 @@ module Telnyx
           # individual fields are gathered. If set to `false`, the voice assistant will only
           # send the final result via the `call.ai_gather.ended` callback.
           send_partial_results: nil,
+          # Override the time to wait for the user response (in milliseconds).
+          timeout_millis: nil,
           # The settings associated with speech to text for the voice assistant. This is
           # only relevant if the assistant uses a text-to-text language model. Any assistant
           # using a model with native audio support (e.g. `fixie-ai/ultravox-v0_4`) will
@@ -620,8 +627,8 @@ module Telnyx
           #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-          #   `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -821,8 +828,8 @@ module Telnyx
           #   `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-          #   `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1395,8 +1402,8 @@ module Telnyx
           #   `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`,
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-          #   `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1689,8 +1696,8 @@ module Telnyx
           #   `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-          #   `VoiceId` is a Fish Voice-Library reference ID.
+          #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1928,7 +1935,7 @@ module Telnyx
           # Telnyx will still add a Unix timestamp suffix.
           custom_file_name: nil,
           # Defines the maximum length for the recording in seconds. The minimum value is 0.
-          # The maximum value is 14400. The default value is 0 (infinite)
+          # The maximum value is 43,200. The default value is 0 (infinite)
           max_length: nil,
           # If enabled, a beep sound will be played at the start of a recording.
           play_beep: nil,
@@ -1941,6 +1948,9 @@ module Telnyx
           # numbers, addresses and other identifying numbers) and `phi` (health details such
           # as medications, doses and conditions). Redaction works on English speech only.
           # Redacted recordings are charged at the Deepgram speech-to-text rate.
+          #
+          # Note: when redaction is enabled, transcription is forced on and requires a
+          # Deepgram transcription engine with an English transcription language.
           redaction: nil,
           # The number of seconds that Telnyx will wait for the recording to be stopped if
           # silence is detected. The timer only starts when the speech is detected. Please
@@ -2145,6 +2155,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineParakeetConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineHumainConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineReson8Config::OrHash,
+                Telnyx::Calls::TranscriptionEngineFishAudioConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineBConfig::OrHash,
@@ -2508,7 +2519,8 @@ module Telnyx
               Telnyx::Calls::ActionTransferParams::MediaEncryption::OrSymbol,
             media_name: String,
             mute_dtmf: Telnyx::Calls::ActionTransferParams::MuteDtmf::OrSymbol,
-            park_after_unbridge: String,
+            park_after_unbridge:
+              Telnyx::Calls::ActionTransferParams::ParkAfterUnbridge::OrSymbol,
             preferred_codecs: String,
             privacy: Telnyx::Calls::ActionTransferParams::Privacy::OrSymbol,
             record: Telnyx::Calls::ActionTransferParams::Record::OrSymbol,
@@ -2527,7 +2539,6 @@ module Telnyx
               Telnyx::Calls::ActionTransferParams::RecordTrack::OrSymbol,
             record_trim:
               Telnyx::Calls::ActionTransferParams::RecordTrim::OrSymbol,
-            route_to_mobile: T::Boolean,
             send_digits_on_answer: String,
             sip_auth_password: String,
             sip_auth_username: String,
@@ -2681,13 +2692,6 @@ module Telnyx
           # When set to `trim-silence`, silence will be removed from the beginning and end
           # of the recording.
           record_trim: nil,
-          # When set to true, routes the call directly to the mobile device associated with
-          # the destination Telnyx Mobile number, bypassing Inbound Calls Interception
-          # configured in the Telnyx Portal under Mobile Numbers → select the number → Voice
-          # → Call Interception. Use this when transferring an intercepted call to the
-          # mobile device to prevent the call from being intercepted again. Defaults to
-          # false.
-          route_to_mobile: nil,
           # DTMF digits to send automatically after the transfer destination answers. Useful
           # for reaching an extension behind an IVR (e.g. `"200"` to dial extension 200 once
           # the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause),
@@ -2716,8 +2720,8 @@ module Telnyx
           # reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
           # of `time_limit` will be sent. For example, by setting a time limit of 120
           # seconds, a Call Leg will be automatically terminated two minutes after being
-          # answered. The default time limit is 14400 seconds or 4 hours and this is also
-          # the maximum allowed call length.
+          # answered. The default time limit is 14,400 seconds (4 hours). The maximum
+          # allowed call length is 43,200 seconds (12 hours).
           time_limit_secs: nil,
           # The number of seconds that Telnyx will wait for the call to be answered by the
           # destination to which it is being transferred. If the timeout is reached before

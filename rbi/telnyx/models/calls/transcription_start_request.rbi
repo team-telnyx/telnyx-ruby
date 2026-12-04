@@ -80,6 +80,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineParakeetConfig,
                 Telnyx::Calls::TranscriptionEngineHumainConfig,
                 Telnyx::Calls::TranscriptionEngineReson8Config,
+                Telnyx::Calls::TranscriptionEngineFishAudioConfig,
                 Telnyx::Calls::TranscriptionEngineCohereConfig,
                 Telnyx::Calls::TranscriptionEngineAConfig,
                 Telnyx::Calls::TranscriptionEngineBConfig,
@@ -110,6 +111,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineParakeetConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineHumainConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineReson8Config::OrHash,
+                Telnyx::Calls::TranscriptionEngineFishAudioConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineBConfig::OrHash,
@@ -155,6 +157,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineParakeetConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineHumainConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineReson8Config::OrHash,
+                Telnyx::Calls::TranscriptionEngineFishAudioConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineAConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineBConfig::OrHash,
@@ -216,6 +219,7 @@ module Telnyx
                   Telnyx::Calls::TranscriptionEngineParakeetConfig,
                   Telnyx::Calls::TranscriptionEngineHumainConfig,
                   Telnyx::Calls::TranscriptionEngineReson8Config,
+                  Telnyx::Calls::TranscriptionEngineFishAudioConfig,
                   Telnyx::Calls::TranscriptionEngineCohereConfig,
                   Telnyx::Calls::TranscriptionEngineAConfig,
                   Telnyx::Calls::TranscriptionEngineBConfig,
@@ -323,6 +327,11 @@ module Telnyx
               :Cohere,
               Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngine::TaggedSymbol
             )
+          FISH_AUDIO =
+            T.let(
+              :FishAudio,
+              Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngine::TaggedSymbol
+            )
           A =
             T.let(
               :A,
@@ -361,6 +370,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineParakeetConfig,
                 Telnyx::Calls::TranscriptionEngineHumainConfig,
                 Telnyx::Calls::TranscriptionEngineReson8Config,
+                Telnyx::Calls::TranscriptionEngineFishAudioConfig,
                 Telnyx::Calls::TranscriptionEngineCohereConfig,
                 Telnyx::Calls::TranscriptionEngineAConfig,
                 Telnyx::Calls::TranscriptionEngineBConfig,

@@ -58,34 +58,6 @@ module Telnyx
         )
       end
 
-      # Resends the one-time sign-in (magic) link for an eligible bot signup account.
-      # Eligibility (account exists, was registered through bot signup, is active, and
-      # has not exceeded the resend limit or rate window) is evaluated server-side; the
-      # response is intentionally uniform and does not reveal whether the account exists
-      # or whether a link was actually sent. This endpoint is public and
-      # unauthenticated, gated by the freemium feature flags and per-country
-      # availability.
-      #
-      # @overload resend_magic_link(email:, request_options: {})
-      #
-      # @param email [String] Email address of the bot signup account to resend the magic link to.
-      #
-      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-      #
-      # @return [Telnyx::Models::SuccessResponse]
-      #
-      # @see Telnyx::Models::BotSignupResendMagicLinkParams
-      def resend_magic_link(params)
-        parsed, options = Telnyx::BotSignupResendMagicLinkParams.dump_request(params)
-        @client.request(
-          method: :post,
-          path: "bot_signup/resend_magic_link",
-          body: parsed,
-          model: Telnyx::SuccessResponse,
-          options: options
-        )
-      end
-
       # @api private
       #
       # @param client [Telnyx::Client]

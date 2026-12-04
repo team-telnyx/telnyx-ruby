@@ -65,24 +65,47 @@ module Telnyx
 
       type filter =
         {
+          all_numbers: Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers,
           billing_group_id: String,
+          bundle_id: String,
           connection_id: String,
           :country_iso_alpha2 => Telnyx::Models::PhoneNumberSlimListParams::Filter::country_iso_alpha2,
           customer_reference: String,
           emergency_address_id: String,
+          emergency_status: Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status,
+          has_bundle: Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle,
+          inbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled,
+          inbound_interception_app_id: String,
+          inbound_interception_app_name: String,
+          mobile_voice_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled,
+          no_connection_or_forward_only: Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only,
           number_type: Telnyx::PhoneNumberSlimListParams::Filter::NumberType,
+          outbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled,
+          outbound_interception_app_id: String,
+          outbound_interception_app_name: String,
           phone_number: String,
           source: Telnyx::Models::PhoneNumberSlimListParams::Filter::source,
           status: Telnyx::Models::PhoneNumberSlimListParams::Filter::status,
           tag: String,
           voice_connection_name: Telnyx::PhoneNumberSlimListParams::Filter::VoiceConnectionName,
-          voice_usage_payment_method: Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method
+          voice_usage_payment_method: Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method,
+          without_tags: String
         }
 
       class Filter < Telnyx::Internal::Type::BaseModel
+        attr_reader all_numbers: Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers?
+
+        def all_numbers=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers
+
         attr_reader billing_group_id: String?
 
         def billing_group_id=: (String) -> String
+
+        attr_reader bundle_id: String?
+
+        def bundle_id=: (String) -> String
 
         attr_reader connection_id: String?
 
@@ -102,11 +125,63 @@ module Telnyx
 
         def emergency_address_id=: (String) -> String
 
+        attr_reader emergency_status: Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status?
+
+        def emergency_status=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status
+
+        attr_reader has_bundle: Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle?
+
+        def has_bundle=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle
+
+        attr_reader inbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled?
+
+        def inbound_call_interception_enabled=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled
+
+        attr_reader inbound_interception_app_id: String?
+
+        def inbound_interception_app_id=: (String) -> String
+
+        attr_reader inbound_interception_app_name: String?
+
+        def inbound_interception_app_name=: (String) -> String
+
+        attr_reader mobile_voice_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled?
+
+        def mobile_voice_enabled=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled
+
+        attr_reader no_connection_or_forward_only: Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only?
+
+        def no_connection_or_forward_only=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only
+
         attr_reader number_type: Telnyx::PhoneNumberSlimListParams::Filter::NumberType?
 
         def number_type=: (
           Telnyx::PhoneNumberSlimListParams::Filter::NumberType
         ) -> Telnyx::PhoneNumberSlimListParams::Filter::NumberType
+
+        attr_reader outbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled?
+
+        def outbound_call_interception_enabled=: (
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled
+        ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled
+
+        attr_reader outbound_interception_app_id: String?
+
+        def outbound_interception_app_id=: (String) -> String
+
+        attr_reader outbound_interception_app_name: String?
+
+        def outbound_interception_app_name=: (String) -> String
 
         attr_reader phone_number: String?
 
@@ -140,35 +215,76 @@ module Telnyx
           Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method
         ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method
 
+        attr_reader without_tags: String?
+
+        def without_tags=: (String) -> String
+
         def initialize: (
+          ?all_numbers: Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers,
           ?billing_group_id: String,
+          ?bundle_id: String,
           ?connection_id: String,
           ?country_iso_alpha2: Telnyx::Models::PhoneNumberSlimListParams::Filter::country_iso_alpha2,
           ?customer_reference: String,
           ?emergency_address_id: String,
+          ?emergency_status: Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status,
+          ?has_bundle: Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle,
+          ?inbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled,
+          ?inbound_interception_app_id: String,
+          ?inbound_interception_app_name: String,
+          ?mobile_voice_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled,
+          ?no_connection_or_forward_only: Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only,
           ?number_type: Telnyx::PhoneNumberSlimListParams::Filter::NumberType,
+          ?outbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled,
+          ?outbound_interception_app_id: String,
+          ?outbound_interception_app_name: String,
           ?phone_number: String,
           ?source: Telnyx::Models::PhoneNumberSlimListParams::Filter::source,
           ?status: Telnyx::Models::PhoneNumberSlimListParams::Filter::status,
           ?tag: String,
           ?voice_connection_name: Telnyx::PhoneNumberSlimListParams::Filter::VoiceConnectionName,
-          ?voice_usage_payment_method: Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method
+          ?voice_usage_payment_method: Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method,
+          ?without_tags: String
         ) -> void
 
         def to_hash: -> {
+          all_numbers: Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers,
           billing_group_id: String,
+          bundle_id: String,
           connection_id: String,
           :country_iso_alpha2 => Telnyx::Models::PhoneNumberSlimListParams::Filter::country_iso_alpha2,
           customer_reference: String,
           emergency_address_id: String,
+          emergency_status: Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status,
+          has_bundle: Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle,
+          inbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled,
+          inbound_interception_app_id: String,
+          inbound_interception_app_name: String,
+          mobile_voice_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled,
+          no_connection_or_forward_only: Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only,
           number_type: Telnyx::PhoneNumberSlimListParams::Filter::NumberType,
+          outbound_call_interception_enabled: Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled,
+          outbound_interception_app_id: String,
+          outbound_interception_app_name: String,
           phone_number: String,
           source: Telnyx::Models::PhoneNumberSlimListParams::Filter::source,
           status: Telnyx::Models::PhoneNumberSlimListParams::Filter::status,
           tag: String,
           voice_connection_name: Telnyx::PhoneNumberSlimListParams::Filter::VoiceConnectionName,
-          voice_usage_payment_method: Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method
+          voice_usage_payment_method: Telnyx::Models::PhoneNumberSlimListParams::Filter::voice_usage_payment_method,
+          without_tags: String
         }
+
+        type all_numbers = :true | :false
+
+        module AllNumbers
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::all_numbers]
+        end
 
         type country_iso_alpha2 = String | ::Array[String]
 
@@ -178,6 +294,119 @@ module Telnyx
           def self?.variants: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::country_iso_alpha2]
 
           StringArray: Telnyx::Internal::Type::Converter
+        end
+
+        type emergency_status =
+          Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::emergency_status_value
+          | Telnyx::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators
+
+        module EmergencyStatus
+          extend Telnyx::Internal::Type::Union
+
+          type emergency_status_value =
+            :disabled
+            | :provisioning
+            | :active
+            | :deprovisioning
+            | :"provisioning-failed"
+
+          module EmergencyStatusValue
+            extend Telnyx::Internal::Type::Enum
+
+            DISABLED: :disabled
+            PROVISIONING: :provisioning
+            ACTIVE: :active
+            DEPROVISIONING: :deprovisioning
+            PROVISIONING_FAILED: :"provisioning-failed"
+
+            def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::emergency_status_value]
+          end
+
+          type operators =
+            {
+              eq: Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq
+            }
+
+          class Operators < Telnyx::Internal::Type::BaseModel
+            attr_reader eq: Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq?
+
+            def eq=: (
+              Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq
+            ) -> Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq
+
+            def initialize: (
+              ?eq: Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq
+            ) -> void
+
+            def to_hash: -> {
+              eq: Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq
+            }
+
+            type eq =
+              :disabled
+              | :provisioning
+              | :active
+              | :deprovisioning
+              | :"provisioning-failed"
+
+            module Eq
+              extend Telnyx::Internal::Type::Enum
+
+              DISABLED: :disabled
+              PROVISIONING: :provisioning
+              ACTIVE: :active
+              DEPROVISIONING: :deprovisioning
+              PROVISIONING_FAILED: :"provisioning-failed"
+
+              def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::EmergencyStatus::Operators::eq]
+            end
+          end
+
+          def self?.variants: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::emergency_status]
+        end
+
+        type has_bundle = :true | :false
+
+        module HasBundle
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::has_bundle]
+        end
+
+        type inbound_call_interception_enabled = :true | :false
+
+        module InboundCallInterceptionEnabled
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::inbound_call_interception_enabled]
+        end
+
+        type mobile_voice_enabled = :true | :false
+
+        module MobileVoiceEnabled
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::mobile_voice_enabled]
+        end
+
+        type no_connection_or_forward_only = :true | :false
+
+        module NoConnectionOrForwardOnly
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::no_connection_or_forward_only]
         end
 
         type number_type =
@@ -215,6 +444,17 @@ module Telnyx
           end
         end
 
+        type outbound_call_interception_enabled = :true | :false
+
+        module OutboundCallInterceptionEnabled
+          extend Telnyx::Internal::Type::Enum
+
+          TRUE: :true
+          FALSE: :false
+
+          def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::outbound_call_interception_enabled]
+        end
+
         type source = :ported | :purchased
 
         module Source
@@ -229,26 +469,34 @@ module Telnyx
         type status =
           :"purchase-pending"
           | :"purchase-failed"
-          | :port_pending
+          | :"port-pending"
           | :active
           | :deleted
           | :"port-failed"
           | :"emergency-only"
           | :"ported-out"
           | :"port-out-pending"
+          | :"requirement-info-pending"
+          | :"requirement-info-under-review"
+          | :"requirement-info-exception"
+          | :"provision-pending"
 
         module Status
           extend Telnyx::Internal::Type::Enum
 
           PURCHASE_PENDING: :"purchase-pending"
           PURCHASE_FAILED: :"purchase-failed"
-          PORT_PENDING: :port_pending
+          PORT_PENDING: :"port-pending"
           ACTIVE: :active
           DELETED: :deleted
           PORT_FAILED: :"port-failed"
           EMERGENCY_ONLY: :"emergency-only"
           PORTED_OUT: :"ported-out"
           PORT_OUT_PENDING: :"port-out-pending"
+          REQUIREMENT_INFO_PENDING: :"requirement-info-pending"
+          REQUIREMENT_INFO_UNDER_REVIEW: :"requirement-info-under-review"
+          REQUIREMENT_INFO_EXCEPTION: :"requirement-info-exception"
+          PROVISION_PENDING: :"provision-pending"
 
           def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::Filter::status]
         end
@@ -306,7 +554,12 @@ module Telnyx
       end
 
       type sort =
-        :purchased_at | :phone_number | :connection_name | :usage_payment_method
+        :purchased_at
+        | :phone_number
+        | :connection_name
+        | :usage_payment_method
+        | :tags
+        | :"-tags"
 
       module Sort
         extend Telnyx::Internal::Type::Enum
@@ -315,6 +568,8 @@ module Telnyx
         PHONE_NUMBER: :phone_number
         CONNECTION_NAME: :connection_name
         USAGE_PAYMENT_METHOD: :usage_payment_method
+        TAGS: :tags
+        MINUS_TAGS: :"-tags"
 
         def self?.values: -> ::Array[Telnyx::Models::PhoneNumberSlimListParams::sort]
       end

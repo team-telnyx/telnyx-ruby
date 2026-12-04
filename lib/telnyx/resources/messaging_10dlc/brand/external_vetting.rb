@@ -57,7 +57,7 @@ module Telnyx
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @return [Telnyx::Models::Messaging10dlc::Brand::ExternalVetting10dlc]
+          # @return [Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting]
           #
           # @see Telnyx::Models::Messaging10dlc::Brand::ExternalVettingImportsParams
           def imports(brand_id, params)
@@ -66,7 +66,7 @@ module Telnyx
               method: :put,
               path: ["10dlc/brand/%1$s/externalVetting", brand_id],
               body: parsed,
-              model: Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc,
+              model: Telnyx::Messaging10dlc::Brand::BrandExternalVetting,
               options: options
             )
           end
@@ -87,7 +87,7 @@ module Telnyx
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @return [Telnyx::Models::Messaging10dlc::Brand::ExternalVetting10dlc]
+          # @return [Telnyx::Models::Messaging10dlc::Brand::BrandExternalVetting]
           #
           # @see Telnyx::Models::Messaging10dlc::Brand::ExternalVettingOrderParams
           def order(brand_id, params)
@@ -96,7 +96,7 @@ module Telnyx
               method: :post,
               path: ["10dlc/brand/%1$s/externalVetting", brand_id],
               body: parsed,
-              model: Telnyx::Messaging10dlc::Brand::ExternalVetting10dlc,
+              model: Telnyx::Messaging10dlc::Brand::BrandExternalVetting,
               options: options
             )
           end

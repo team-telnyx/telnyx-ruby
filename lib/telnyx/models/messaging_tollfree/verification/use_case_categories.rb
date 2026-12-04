@@ -51,6 +51,8 @@ module Telnyx
           WAITLIST_ALERTS = :"Waitlist Alerts"
           WEBINAR_REMINDERS = :"Webinar Reminders"
           WORKSHOP_ALERTS = :"Workshop Alerts"
+          EMPLOYEE_ALERTS = :"Employee Alerts"
+          NOTIFICATIONS = :Notifications
 
           # @!method self.values
           #   @return [Array<Symbol>]
