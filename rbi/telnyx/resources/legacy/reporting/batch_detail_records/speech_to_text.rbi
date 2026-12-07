@@ -44,11 +44,15 @@ module Telnyx
 
             # Retrieves all Speech to Text batch report requests for the authenticated user
             sig do
-              params(request_options: Telnyx::RequestOptions::OrHash).returns(
+              params(
+                page_number: Integer,
+                page_size: Integer,
+                request_options: Telnyx::RequestOptions::OrHash
+              ).returns(
                 Telnyx::Models::Legacy::Reporting::BatchDetailRecords::SpeechToTextListResponse
               )
             end
-            def list(request_options: {})
+            def list(page_number: nil, page_size: nil, request_options: {})
             end
 
             # Deletes a specific Speech to Text batch report request by ID

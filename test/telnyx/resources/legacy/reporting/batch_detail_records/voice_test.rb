@@ -46,13 +46,35 @@ class Telnyx::Test::Resources::Legacy::Reporting::BatchDetailRecords::VoiceTest 
     response = @telnyx.legacy.reporting.batch_detail_records.voice.list
 
     assert_pattern do
-      response => Telnyx::Models::Legacy::Reporting::BatchDetailRecords::VoiceListResponse
+      response => Telnyx::Internal::DefaultFlatPagination
+    end
+
+    row = response.to_enum.first
+    return if row.nil?
+
+    assert_pattern do
+      row => Telnyx::Legacy::Reporting::BatchDetailRecords::CdrDetailedReqResponse
     end
 
     assert_pattern do
-      response => {
-        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Legacy::Reporting::BatchDetailRecords::CdrDetailedReqResponse]) | nil,
-        meta: Telnyx::Legacy::Reporting::BatchDetailRecords::BatchCsvPaginationMeta705dfa7312 | nil
+      row => {
+        id: String | nil,
+        call_types: ^(Telnyx::Internal::Type::ArrayOf[Integer]) | nil,
+        connections: ^(Telnyx::Internal::Type::ArrayOf[Integer]) | nil,
+        created_at: String | nil,
+        end_time: String | nil,
+        filters: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Legacy::Reporting::Filter]) | nil,
+        managed_accounts: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
+        record_type: String | nil,
+        record_types: ^(Telnyx::Internal::Type::ArrayOf[Integer]) | nil,
+        report_name: String | nil,
+        report_url: String | nil,
+        retry_: Integer | nil,
+        source: String | nil,
+        start_time: String | nil,
+        status: Integer | nil,
+        timezone: String | nil,
+        updated_at: String | nil
       }
     end
   end

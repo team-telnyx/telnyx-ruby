@@ -16,6 +16,8 @@ module Telnyx
             ) -> Telnyx::Models::Legacy::Reporting::BatchDetailRecords::SpeechToTextRetrieveResponse
 
             def list: (
+              ?page_number: Integer,
+              ?page_size: Integer,
               ?request_options: Telnyx::request_opts
             ) -> Telnyx::Models::Legacy::Reporting::BatchDetailRecords::SpeechToTextListResponse
 

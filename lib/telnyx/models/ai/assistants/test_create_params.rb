@@ -10,8 +10,8 @@ module Telnyx
           include Telnyx::Internal::Type::RequestParameters
 
           # @!attribute destination
-          #   The target destination for the test conversation. Format depends on the channel:
-          #   phone number for SMS/voice, webhook URL for web chat, etc.
+          #   The target destination for the test conversation. Use the assistant ID for
+          #   `web_chat` (the default channel), or an E.164 phone number for `phone_call`.
           #
           #   @return [String]
           required :destination, String
@@ -74,7 +74,8 @@ module Telnyx
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::AI::Assistants::TestCreateParams} for more details.
           #
-          #   @param destination [String] The target destination for the test conversation. Format depends on the channel:
+          #   @param destination [String] The target destination for the test conversation. Use the assistant ID for
+          #   `web\_
           #
           #   @param instructions [String] Detailed instructions that define the test scenario and what the assistant shoul
           #

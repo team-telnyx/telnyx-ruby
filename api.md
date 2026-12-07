@@ -27,7 +27,7 @@ Methods:
 
 - <code title="post /legacy/reporting/batch_detail_records/messaging">client.legacy.reporting.batch_detail_records.messaging.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/messaging.rb">create</a>(\*\*params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/messaging/{id}">client.legacy.reporting.batch_detail_records.messaging.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/messaging.rb">retrieve</a>(\*\*params)</code>
-- <code title="get /legacy/reporting/batch_detail_records/messaging">client.legacy.reporting.batch_detail_records.messaging.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/messaging.rb">list</a>()</code>
+- <code title="get /legacy/reporting/batch_detail_records/messaging">client.legacy.reporting.batch_detail_records.messaging.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/messaging.rb">list</a>(\*\*params)</code>
 - <code title="delete /legacy/reporting/batch_detail_records/messaging/{id}">client.legacy.reporting.batch_detail_records.messaging.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/messaging.rb">delete</a>(\*\*params)</code>
 
 #### SpeechToText
@@ -36,7 +36,7 @@ Methods:
 
 - <code title="post /legacy/reporting/batch_detail_records/speech_to_text">client.legacy.reporting.batch_detail_records.speech_to_text.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/speech_to_text.rb">create</a>(\*\*params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/speech_to_text/{id}">client.legacy.reporting.batch_detail_records.speech_to_text.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/speech_to_text.rb">retrieve</a>(\*\*params)</code>
-- <code title="get /legacy/reporting/batch_detail_records/speech_to_text">client.legacy.reporting.batch_detail_records.speech_to_text.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/speech_to_text.rb">list</a>()</code>
+- <code title="get /legacy/reporting/batch_detail_records/speech_to_text">client.legacy.reporting.batch_detail_records.speech_to_text.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/speech_to_text.rb">list</a>(\*\*params)</code>
 - <code title="delete /legacy/reporting/batch_detail_records/speech_to_text/{id}">client.legacy.reporting.batch_detail_records.speech_to_text.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/speech_to_text.rb">delete</a>(\*\*params)</code>
 
 #### Voice
@@ -45,7 +45,7 @@ Methods:
 
 - <code title="post /legacy/reporting/batch_detail_records/voice">client.legacy.reporting.batch_detail_records.voice.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/voice.rb">create</a>(\*\*params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/voice/{id}">client.legacy.reporting.batch_detail_records.voice.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/voice.rb">retrieve</a>(\*\*params)</code>
-- <code title="get /legacy/reporting/batch_detail_records/voice">client.legacy.reporting.batch_detail_records.voice.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/voice.rb">list</a>()</code>
+- <code title="get /legacy/reporting/batch_detail_records/voice">client.legacy.reporting.batch_detail_records.voice.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/voice.rb">list</a>(\*\*params)</code>
 - <code title="delete /legacy/reporting/batch_detail_records/voice/{id}">client.legacy.reporting.batch_detail_records.voice.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/voice.rb">delete</a>(\*\*params)</code>
 - <code title="get /legacy/reporting/batch_detail_records/voice/fields">client.legacy.reporting.batch_detail_records.voice.<a href="./lib/telnyx/resources/legacy/reporting/batch_detail_records/voice.rb">retrieve_fields</a>()</code>
 

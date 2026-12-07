@@ -22,7 +22,7 @@ module Telnyx
           #
           # @overload create(destination:, instructions:, name:, rubric:, description: nil, max_duration_seconds: nil, telnyx_conversation_channel: nil, test_suite: nil, idempotency_key: nil, request_options: {})
           #
-          # @param destination [String] Body param: The target destination for the test conversation. Format depends on
+          # @param destination [String] Body param: The target destination for the test conversation. Use the assistant
           #
           # @param instructions [String] Body param: Detailed instructions that define the test scenario and what the ass
           #

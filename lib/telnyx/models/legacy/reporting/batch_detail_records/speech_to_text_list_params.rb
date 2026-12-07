@@ -10,7 +10,19 @@ module Telnyx
             extend Telnyx::Internal::Type::RequestParameters::Converter
             include Telnyx::Internal::Type::RequestParameters
 
-            # @!method initialize(request_options: {})
+            # @!attribute page_number
+            #
+            #   @return [Integer, nil]
+            optional :page_number, Integer
+
+            # @!attribute page_size
+            #
+            #   @return [Integer, nil]
+            optional :page_size, Integer
+
+            # @!method initialize(page_number: nil, page_size: nil, request_options: {})
+            #   @param page_number [Integer]
+            #   @param page_size [Integer]
             #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
           end
         end

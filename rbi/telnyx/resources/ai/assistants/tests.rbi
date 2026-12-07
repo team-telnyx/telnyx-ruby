@@ -35,8 +35,9 @@ module Telnyx
             ).returns(Telnyx::AI::Assistants::AssistantTest)
           end
           def create(
-            # Body param: The target destination for the test conversation. Format depends on
-            # the channel: phone number for SMS/voice, webhook URL for web chat, etc.
+            # Body param: The target destination for the test conversation. Use the assistant
+            # ID for `web_chat` (the default channel), or an E.164 phone number for
+            # `phone_call`.
             destination:,
             # Body param: Detailed instructions that define the test scenario and what the
             # assistant should accomplish. This guides the test execution and evaluation.
