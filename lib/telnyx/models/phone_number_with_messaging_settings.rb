@@ -33,6 +33,13 @@ module Telnyx
       #   @return [Array<String>, nil]
       optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
+      # @!attribute test_mode
+      #   If true, one can send test messages from this number to the verified phone
+      #   number without campaign registration
+      #
+      #   @return [Boolean, nil]
+      optional :test_mode, Telnyx::Internal::Type::Boolean
+
       response_only do
         # @!attribute id
         #   Identifies the type of resource.
@@ -94,7 +101,7 @@ module Telnyx
         optional :updated_at, Time
       end
 
-      # @!method initialize(id: nil, country_code: nil, created_at: nil, eligible_messaging_products: nil, features: nil, health: nil, messaging_product: nil, messaging_profile_id: nil, organization_id: nil, phone_number: nil, record_type: nil, tags: nil, traffic_type: nil, type: nil, updated_at: nil)
+      # @!method initialize(id: nil, country_code: nil, created_at: nil, eligible_messaging_products: nil, features: nil, health: nil, messaging_product: nil, messaging_profile_id: nil, organization_id: nil, phone_number: nil, record_type: nil, tags: nil, test_mode: nil, traffic_type: nil, type: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::PhoneNumberWithMessagingSettings} for more details.
       #
@@ -121,6 +128,8 @@ module Telnyx
       #   @param record_type [Symbol, Telnyx::Models::PhoneNumberWithMessagingSettings::RecordType] Identifies the type of the resource.
       #
       #   @param tags [Array<String>] Tags associated with this phone number.
+      #
+      #   @param test_mode [Boolean] If true, one can send test messages from this number to the verified phone numbe
       #
       #   @param traffic_type [String] The messaging traffic or use case for which the number is currently configured.
       #

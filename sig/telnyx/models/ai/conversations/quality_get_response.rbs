@@ -1,0 +1,22 @@
+module Telnyx
+  module Models
+    module AI
+      module Conversations
+        type quality_get_response =
+          { data: Telnyx::AI::Conversations::ConversationQuality }
+
+        class QualityGetResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::AI::Conversations::ConversationQuality
+
+          def initialize: (
+            data: Telnyx::AI::Conversations::ConversationQuality
+          ) -> void
+
+          def to_hash: -> {
+            data: Telnyx::AI::Conversations::ConversationQuality
+          }
+        end
+      end
+    end
+  end
+end

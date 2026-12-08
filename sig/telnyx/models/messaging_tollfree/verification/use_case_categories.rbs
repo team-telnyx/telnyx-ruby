@@ -46,6 +46,8 @@ module Telnyx
           | :"Waitlist Alerts"
           | :"Webinar Reminders"
           | :"Workshop Alerts"
+          | :"Employee Alerts"
+          | :Notifications
 
         module UseCaseCategories
           extend Telnyx::Internal::Type::Enum
@@ -93,6 +95,8 @@ module Telnyx
           WAITLIST_ALERTS: :"Waitlist Alerts"
           WEBINAR_REMINDERS: :"Webinar Reminders"
           WORKSHOP_ALERTS: :"Workshop Alerts"
+          EMPLOYEE_ALERTS: :"Employee Alerts"
+          NOTIFICATIONS: :Notifications
 
           def self?.values: -> ::Array[Telnyx::Models::MessagingTollfree::Verification::use_case_categories]
         end

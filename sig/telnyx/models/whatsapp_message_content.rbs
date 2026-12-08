@@ -202,11 +202,18 @@ module Telnyx
 
           type parameter =
             {
+              action: Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action,
               text: String,
               type: Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::type_
             }
 
           class Parameter < Telnyx::Internal::Type::BaseModel
+            attr_reader action: Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action?
+
+            def action=: (
+              Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action
+            ) -> Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action
+
             attr_reader text: String?
 
             def text=: (String) -> String
@@ -218,17 +225,50 @@ module Telnyx
             ) -> Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::type_
 
             def initialize: (
+              ?action: Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action,
               ?text: String,
               ?type: Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::type_
             ) -> void
 
             def to_hash: -> {
+              action: Telnyx::WhatsappMessageContent::Template::Component::Parameter::Action,
               text: String,
               type: Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::type_
             }
 
+            type action =
+              { flow_action_data: ::Hash[Symbol, top], flow_token: String }
+
+            class Action < Telnyx::Internal::Type::BaseModel
+              attr_reader flow_action_data: ::Hash[Symbol, top]?
+
+              def flow_action_data=: (
+                ::Hash[Symbol, top]
+              ) -> ::Hash[Symbol, top]
+
+              attr_reader flow_token: String?
+
+              def flow_token=: (String) -> String
+
+              def initialize: (
+                ?flow_action_data: ::Hash[Symbol, top],
+                ?flow_token: String
+              ) -> void
+
+              def to_hash: -> {
+                flow_action_data: ::Hash[Symbol, top],
+                flow_token: String
+              }
+            end
+
             type type_ =
-              :text | :image | :video | :document | :currency | :date_time
+              :text
+              | :image
+              | :video
+              | :document
+              | :currency
+              | :date_time
+              | :action
 
             module Type
               extend Telnyx::Internal::Type::Enum
@@ -239,18 +279,20 @@ module Telnyx
               DOCUMENT: :document
               CURRENCY: :currency
               DATE_TIME: :date_time
+              ACTION: :action
 
               def self?.values: -> ::Array[Telnyx::Models::WhatsappMessageContent::Template::Component::Parameter::type_]
             end
           end
 
-          type sub_type = :quick_reply | :url
+          type sub_type = :quick_reply | :url | :flow
 
           module SubType
             extend Telnyx::Internal::Type::Enum
 
             QUICK_REPLY: :quick_reply
             URL: :url
+            FLOW: :flow
 
             def self?.values: -> ::Array[Telnyx::Models::WhatsappMessageContent::Template::Component::sub_type]
           end

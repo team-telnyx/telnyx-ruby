@@ -16,6 +16,8 @@ module Telnyx
         mms_transcoding: bool,
         mobile_only: bool,
         number_pool_settings: Telnyx::NumberPoolSettings?,
+        redaction_enabled: bool,
+        redaction_level: Integer,
         resource_group_id: String?,
         smart_encoding: bool,
         url_shortener_settings: Telnyx::URLShortenerSettings?,
@@ -69,6 +71,14 @@ module Telnyx
 
       attr_accessor number_pool_settings: Telnyx::NumberPoolSettings?
 
+      attr_reader redaction_enabled: bool?
+
+      def redaction_enabled=: (bool) -> bool
+
+      attr_reader redaction_level: Integer?
+
+      def redaction_level=: (Integer) -> Integer
+
       attr_accessor resource_group_id: String?
 
       attr_reader smart_encoding: bool?
@@ -102,6 +112,8 @@ module Telnyx
         ?mms_transcoding: bool,
         ?mobile_only: bool,
         ?number_pool_settings: Telnyx::NumberPoolSettings?,
+        ?redaction_enabled: bool,
+        ?redaction_level: Integer,
         ?resource_group_id: String?,
         ?smart_encoding: bool,
         ?url_shortener_settings: Telnyx::URLShortenerSettings?,
@@ -126,6 +138,8 @@ module Telnyx
         mms_transcoding: bool,
         mobile_only: bool,
         number_pool_settings: Telnyx::NumberPoolSettings?,
+        redaction_enabled: bool,
+        redaction_level: Integer,
         resource_group_id: String?,
         smart_encoding: bool,
         url_shortener_settings: Telnyx::URLShortenerSettings?,

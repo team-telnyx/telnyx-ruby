@@ -15,7 +15,7 @@ class Telnyx::Test::Resources::WirelessBlocklistsTest < Telnyx::Test::ResourceTe
 
     assert_pattern do
       response => {
-        data: Telnyx::WirelessWirelessBlocklist | nil
+        data: Telnyx::WirelessBlocklist | nil
       }
     end
   end
@@ -31,7 +31,7 @@ class Telnyx::Test::Resources::WirelessBlocklistsTest < Telnyx::Test::ResourceTe
 
     assert_pattern do
       response => {
-        data: Telnyx::WirelessWirelessBlocklist | nil
+        data: Telnyx::WirelessBlocklist | nil
       }
     end
   end
@@ -47,7 +47,7 @@ class Telnyx::Test::Resources::WirelessBlocklistsTest < Telnyx::Test::ResourceTe
 
     assert_pattern do
       response => {
-        data: Telnyx::WirelessWirelessBlocklist | nil
+        data: Telnyx::WirelessBlocklist | nil
       }
     end
   end
@@ -65,7 +65,7 @@ class Telnyx::Test::Resources::WirelessBlocklistsTest < Telnyx::Test::ResourceTe
     return if row.nil?
 
     assert_pattern do
-      row => Telnyx::WirelessWirelessBlocklist
+      row => Telnyx::WirelessBlocklist
     end
 
     assert_pattern do
@@ -73,7 +73,7 @@ class Telnyx::Test::Resources::WirelessBlocklistsTest < Telnyx::Test::ResourceTe
         id: String | nil,
         created_at: String | nil,
         name: String | nil,
-        type: Telnyx::WirelessWirelessBlocklist::Type | nil,
+        type: Telnyx::WirelessBlocklist::Type | nil,
         updated_at: String | nil,
         values: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil
       }

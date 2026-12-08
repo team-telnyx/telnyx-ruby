@@ -47,6 +47,13 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::Messages::RcSendParams::Type, nil]
         optional :type, enum: -> { Telnyx::Messages::RcSendParams::Type }
 
+        # @!attribute webhook_failover_url
+        #   The failover URL where webhooks related to this message will be sent if the
+        #   primary `webhook_url` is unreachable.
+        #
+        #   @return [String, nil]
+        optional :webhook_failover_url, String
+
         # @!attribute webhook_url
         #   The URL where webhooks related to this message will be sent.
         #
@@ -58,7 +65,10 @@ module Telnyx
         #   @return [String, nil]
         optional :idempotency_key, String
 
-        # @!method initialize(agent_id:, agent_message:, messaging_profile_id:, to:, mms_fallback: nil, sms_fallback: nil, type: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+        # @!method initialize(agent_id:, agent_message:, messaging_profile_id:, to:, mms_fallback: nil, sms_fallback: nil, type: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::Messages::RcSendParams} for more details.
+        #
         #   @param agent_id [String] RCS Agent ID
         #
         #   @param agent_message [Telnyx::Models::RcsAgentMessage]
@@ -72,6 +82,8 @@ module Telnyx
         #   @param sms_fallback [Telnyx::Models::Messages::RcSendParams::SMSFallback]
         #
         #   @param type [Symbol, Telnyx::Models::Messages::RcSendParams::Type] Message type - must be set to "RCS"
+        #
+        #   @param webhook_failover_url [String] The failover URL where webhooks related to this message will be sent if the prim
         #
         #   @param webhook_url [String] The URL where webhooks related to this message will be sent.
         #

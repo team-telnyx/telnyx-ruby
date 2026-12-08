@@ -101,6 +101,24 @@ module Telnyx
       #   @return [Telnyx::Models::NumberPoolSettings, nil]
       optional :number_pool_settings, -> { Telnyx::NumberPoolSettings }, nil?: true
 
+      # @!attribute redaction_enabled
+      #   Enables message content redaction for allowlisted organizations. Contact support
+      #   to enable access. For organizations not on the allowlist, creation uses
+      #   redaction_enabled=false and redaction_level=2.
+      #
+      #   @return [Boolean, nil]
+      optional :redaction_enabled, Telnyx::Internal::Type::Boolean
+
+      # @!attribute redaction_level
+      #   Applies when redaction_enabled is true. Level 1 redacts message records and
+      #   reporting, but not inbound webhook payloads. Level 2 (default) also redacts
+      #   message body, media, and source phone number in inbound webhook payloads.
+      #   Available only to allowlisted organizations. For organizations not on the
+      #   allowlist, creation uses redaction_enabled=false and redaction_level=2.
+      #
+      #   @return [Integer, nil]
+      optional :redaction_level, Integer
+
       # @!attribute resource_group_id
       #   The resource group ID to associate with this messaging profile.
       #
@@ -147,7 +165,7 @@ module Telnyx
       #   @return [String, nil]
       optional :webhook_url, String, nil?: true
 
-      # @!method initialize(name:, whitelisted_destinations:, ai_assistant_id: nil, alpha_sender: nil, daily_spend_limit: nil, daily_spend_limit_enabled: nil, enabled: nil, features: nil, health_webhook_url: nil, mm7_metadata: nil, mms_fall_back_to_sms: nil, mms_transcoding: nil, mobile_only: nil, number_pool_settings: nil, resource_group_id: nil, smart_encoding: nil, url_shortener_settings: nil, webhook_api_version: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
+      # @!method initialize(name:, whitelisted_destinations:, ai_assistant_id: nil, alpha_sender: nil, daily_spend_limit: nil, daily_spend_limit_enabled: nil, enabled: nil, features: nil, health_webhook_url: nil, mm7_metadata: nil, mms_fall_back_to_sms: nil, mms_transcoding: nil, mobile_only: nil, number_pool_settings: nil, redaction_enabled: nil, redaction_level: nil, resource_group_id: nil, smart_encoding: nil, url_shortener_settings: nil, webhook_api_version: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::MessagingProfileCreateParams} for more details.
       #
@@ -178,6 +196,10 @@ module Telnyx
       #   @param mobile_only [Boolean] Send messages only to mobile phone numbers.
       #
       #   @param number_pool_settings [Telnyx::Models::NumberPoolSettings, nil] Number Pool allows you to send messages from a pool of numbers of different type
+      #
+      #   @param redaction_enabled [Boolean] Enables message content redaction for allowlisted organizations. Contact support
+      #
+      #   @param redaction_level [Integer] Applies when redaction_enabled is true. Level 1 redacts message records and repo
       #
       #   @param resource_group_id [String, nil] The resource group ID to associate with this messaging profile.
       #

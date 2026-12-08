@@ -129,6 +129,7 @@ module Telnyx
         SUBMITTED = :submitted
         EXCEPTION = :exception
         FOC_DATE_CONFIRMED = :"foc-date-confirmed"
+        ACTIVATION_IN_PROGRESS = :"activation-in-progress"
         CANCEL_PENDING = :"cancel-pending"
         PORTED = :ported
         CANCELLED = :cancelled

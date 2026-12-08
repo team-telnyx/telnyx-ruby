@@ -30,12 +30,28 @@ module Telnyx
       sig { returns(String) }
       attr_accessor :to
 
+      # A list of user-defined tags to help organize and report on messages.
+      sig { returns(T.nilable(T::Array[String])) }
+      attr_reader :tags
+
+      sig { params(tags: T::Array[String]).void }
+      attr_writer :tags
+
       # If true, use the messaging profile's webhook settings.
       sig { returns(T.nilable(T::Boolean)) }
       attr_reader :use_profile_webhooks
 
       sig { params(use_profile_webhooks: T::Boolean).void }
       attr_writer :use_profile_webhooks
+
+      # The number of milliseconds for which the message is valid for delivery. Note:
+      # despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+      # hour).
+      sig { returns(T.nilable(Float)) }
+      attr_reader :validity_period_secs
+
+      sig { params(validity_period_secs: Float).void }
+      attr_writer :validity_period_secs
 
       # Failover callback URL for delivery status updates.
       sig { returns(T.nilable(String)) }
@@ -57,7 +73,9 @@ module Telnyx
           messaging_profile_id: String,
           text: String,
           to: String,
+          tags: T::Array[String],
           use_profile_webhooks: T::Boolean,
+          validity_period_secs: Float,
           webhook_failover_url: T.nilable(String),
           webhook_url: T.nilable(String),
           idempotency_key: String,
@@ -73,8 +91,14 @@ module Telnyx
         text:,
         # Receiving address (+E.164 formatted phone number).
         to:,
+        # A list of user-defined tags to help organize and report on messages.
+        tags: nil,
         # If true, use the messaging profile's webhook settings.
         use_profile_webhooks: nil,
+        # The number of milliseconds for which the message is valid for delivery. Note:
+        # despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+        # hour).
+        validity_period_secs: nil,
         # Failover callback URL for delivery status updates.
         webhook_failover_url: nil,
         # Callback URL for delivery status updates.
@@ -91,7 +115,9 @@ module Telnyx
             messaging_profile_id: String,
             text: String,
             to: String,
+            tags: T::Array[String],
             use_profile_webhooks: T::Boolean,
+            validity_period_secs: Float,
             webhook_failover_url: T.nilable(String),
             webhook_url: T.nilable(String),
             idempotency_key: String,

@@ -5,7 +5,6 @@ module Telnyx
         id: String,
         created_at: String,
         name: String,
-        record_type: String,
         type: Telnyx::Models::WirelessBlocklist::type_,
         updated_at: String,
         values: ::Array[String]
@@ -34,10 +33,6 @@ module Telnyx
 
       def created_at=: (String) -> String
 
-      attr_reader record_type: String?
-
-      def record_type=: (String) -> String
-
       attr_reader updated_at: String?
 
       def updated_at=: (String) -> String
@@ -46,7 +41,6 @@ module Telnyx
         ?id: String,
         ?created_at: String,
         ?name: String,
-        ?record_type: String,
         ?type: Telnyx::Models::WirelessBlocklist::type_,
         ?updated_at: String,
         ?values: ::Array[String]
@@ -56,7 +50,6 @@ module Telnyx
         id: String,
         created_at: String,
         name: String,
-        record_type: String,
         type: Telnyx::Models::WirelessBlocklist::type_,
         updated_at: String,
         values: ::Array[String]

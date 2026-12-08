@@ -41,32 +41,6 @@ module Telnyx
       )
       end
 
-      # Updates a stored SIPREC connector configuration.
-      sig do
-        params(
-          connector_name: String,
-          host: String,
-          name: String,
-          port: Integer,
-          app_subdomain: String,
-          request_options: Telnyx::RequestOptions::OrHash
-        ).returns(Telnyx::SiprecConnectorResponse)
-      end
-      def update(
-        # Uniquely identifies a SIPREC connector.
-        connector_name,
-        # Hostname/IPv4 address of the SIPREC SRS.
-        host:,
-        # Name for the SIPREC connector resource.
-        name:,
-        # Port for the SIPREC SRS.
-        port:,
-        # Subdomain to route the call when using Telnyx SRS (optional for non-Telnyx SRS).
-        app_subdomain: nil,
-        request_options: {}
-      )
-      end
-
       # Deletes the stored SIPREC connector with the specified connector name.
       sig do
         params(

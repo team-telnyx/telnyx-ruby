@@ -53,6 +53,14 @@ module Telnyx
         #   @return [String, nil]
         optional :order_request_id, String
 
+        # @!attribute phone_numbers
+        #   The first 50 phone numbers in the sub number order, including their per-number
+        #   regulatory requirement statuses. Only present when
+        #   filter[include_phone_numbers]=true is used.
+        #
+        #   @return [Array<Telnyx::Models::SubNumberOrderPhoneNumber>, nil]
+        optional :phone_numbers, -> { Telnyx::Internal::Type::ArrayOf[Telnyx::SubNumberOrderPhoneNumber] }
+
         # @!attribute phone_numbers_count
         #   The count of phone numbers in the number order.
         #
@@ -83,7 +91,10 @@ module Telnyx
         optional :updated_at, Time
       end
 
-      # @!method initialize(id: nil, country_code: nil, created_at: nil, customer_reference: nil, is_block_sub_number_order: nil, order_request_id: nil, phone_number_type: nil, phone_numbers_count: nil, record_type: nil, regulatory_requirements: nil, requirements_met: nil, status: nil, updated_at: nil, user_id: nil)
+      # @!method initialize(id: nil, country_code: nil, created_at: nil, customer_reference: nil, is_block_sub_number_order: nil, order_request_id: nil, phone_number_type: nil, phone_numbers: nil, phone_numbers_count: nil, record_type: nil, regulatory_requirements: nil, requirements_met: nil, status: nil, updated_at: nil, user_id: nil)
+      #   Some parameter documentations has been truncated, see
+      #   {Telnyx::Models::SubNumberOrder} for more details.
+      #
       #   @param id [String]
       #
       #   @param country_code [String]
@@ -97,6 +108,8 @@ module Telnyx
       #   @param order_request_id [String]
       #
       #   @param phone_number_type [Symbol, Telnyx::Models::SubNumberOrder::PhoneNumberType]
+      #
+      #   @param phone_numbers [Array<Telnyx::Models::SubNumberOrderPhoneNumber>] The first 50 phone numbers in the sub number order, including their per-number r
       #
       #   @param phone_numbers_count [Integer] The count of phone numbers in the number order.
       #

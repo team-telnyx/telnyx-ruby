@@ -46,13 +46,32 @@ class Telnyx::Test::Resources::Legacy::Reporting::BatchDetailRecords::MessagingT
     response = @telnyx.legacy.reporting.batch_detail_records.messaging.list
 
     assert_pattern do
-      response => Telnyx::Models::Legacy::Reporting::BatchDetailRecords::MessagingListResponse
+      response => Telnyx::Internal::DefaultFlatPagination
+    end
+
+    row = response.to_enum.first
+    return if row.nil?
+
+    assert_pattern do
+      row => Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse
     end
 
     assert_pattern do
-      response => {
-        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse]) | nil,
-        meta: Telnyx::Legacy::Reporting::BatchDetailRecords::BatchCsvPaginationMeta705dfa7312 | nil
+      row => {
+        id: String | nil,
+        connections: ^(Telnyx::Internal::Type::ArrayOf[Integer]) | nil,
+        created_at: Time | nil,
+        directions: ^(Telnyx::Internal::Type::ArrayOf[enum: Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse::Direction]) | nil,
+        end_date: Time | nil,
+        filters: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Legacy::Reporting::Filter]) | nil,
+        profiles: ^(Telnyx::Internal::Type::ArrayOf[String]) | nil,
+        record_type: String | nil,
+        record_types: ^(Telnyx::Internal::Type::ArrayOf[enum: Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse::RecordType]) | nil,
+        report_name: String | nil,
+        report_url: String | nil,
+        start_date: Time | nil,
+        status: Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse::Status | nil,
+        updated_at: Time | nil
       }
     end
   end

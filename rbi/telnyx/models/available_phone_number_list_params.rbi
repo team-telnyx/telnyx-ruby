@@ -73,6 +73,15 @@ module Telnyx
         sig { params(administrative_area: String).void }
         attr_writer :administrative_area
 
+        # When true, filters available warehouse inventory to numbers whose modified_on
+        # timestamp is at least 120 days old. Reserved or held numbers are not subject to
+        # this age condition; behavior for other inventory providers may differ.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :aged_numbers
+
+        sig { params(aged_numbers: T::Boolean).void }
+        attr_writer :aged_numbers
+
         # Filter to determine if best effort results should be included. Only available in
         # USA/CANADA.
         sig { returns(T.nilable(T::Boolean)) }
@@ -80,6 +89,14 @@ module Telnyx
 
         sig { params(best_effort: T::Boolean).void }
         attr_writer :best_effort
+
+        # Return consecutive blocks of available numbers. Determines the block size for
+        # consecutive number search.
+        sig { returns(T.nilable(Integer)) }
+        attr_reader :consecutive
+
+        sig { params(consecutive: Integer).void }
+        attr_writer :consecutive
 
         # Filter phone numbers by country.
         sig { returns(T.nilable(String)) }
@@ -95,6 +112,13 @@ module Telnyx
 
         sig { params(exclude_held_numbers: T::Boolean).void }
         attr_writer :exclude_held_numbers
+
+        # When true, excludes numbers previously owned by the account.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :exclude_prev_owned_numbers
+
+        sig { params(exclude_prev_owned_numbers: T::Boolean).void }
+        attr_writer :exclude_prev_owned_numbers
 
         # Filter phone numbers with specific features.
         sig do
@@ -118,7 +142,15 @@ module Telnyx
         end
         attr_writer :features
 
-        # Limits the number of results.
+        # Filter to numbers that support international SMS.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :international_sms_capable
+
+        sig { params(international_sms_capable: T::Boolean).void }
+        attr_writer :international_sms_capable
+
+        # Limits the number of results. Defaults to 50. Values above the normal limit of
+        # 500 are clamped; account-specific limits may differ.
         sig { returns(T.nilable(Integer)) }
         attr_reader :limit
 
@@ -132,12 +164,20 @@ module Telnyx
         sig { params(locality: String).void }
         attr_writer :locality
 
-        # Filter by the national destination code of the number.
-        sig { returns(T.nilable(String)) }
+        # Filter by the national destination code (area code) of the number. Accepts a
+        # single value, a comma-separated list, or repeated parameters.
+        sig { returns(T.nilable(T::Array[String])) }
         attr_reader :national_destination_code
 
-        sig { params(national_destination_code: String).void }
+        sig { params(national_destination_code: T::Array[String]).void }
         attr_writer :national_destination_code
+
+        # When true, returns only numbers currently reserved for the account.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :only_reserved_numbers
+
+        sig { params(only_reserved_numbers: T::Boolean).void }
+        attr_writer :only_reserved_numbers
 
         # Filter phone numbers by pattern matching.
         sig do
@@ -198,6 +238,14 @@ module Telnyx
         sig { params(reservable: T::Boolean).void }
         attr_writer :reservable
 
+        # When true, filters for numbers eligible for a Telnyx bundle, not numbers already
+        # assigned to a bundle.
+        sig { returns(T.nilable(T::Boolean)) }
+        attr_reader :telnyx_bundle
+
+        sig { params(telnyx_bundle: T::Boolean).void }
+        attr_writer :telnyx_bundle
+
         # Consolidated filter parameter (deepObject style). Originally:
         # filter[phone_number], filter[locality], filter[administrative_area],
         # filter[country_code], filter[national_destination_code], filter[rate_center],
@@ -206,44 +254,65 @@ module Telnyx
         sig do
           params(
             administrative_area: String,
+            aged_numbers: T::Boolean,
             best_effort: T::Boolean,
+            consecutive: Integer,
             country_code: String,
             exclude_held_numbers: T::Boolean,
+            exclude_prev_owned_numbers: T::Boolean,
             features:
               T::Array[
                 Telnyx::AvailablePhoneNumberListParams::Filter::Feature::OrSymbol
               ],
+            international_sms_capable: T::Boolean,
             limit: Integer,
             locality: String,
-            national_destination_code: String,
+            national_destination_code: T::Array[String],
+            only_reserved_numbers: T::Boolean,
             phone_number:
               Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumber::OrHash,
             phone_number_type:
               Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumberType::OrSymbol,
             quickship: T::Boolean,
             rate_center: String,
-            reservable: T::Boolean
+            reservable: T::Boolean,
+            telnyx_bundle: T::Boolean
           ).returns(T.attached_class)
         end
         def self.new(
           # Find numbers in a particular US state or CA province.
           administrative_area: nil,
+          # When true, filters available warehouse inventory to numbers whose modified_on
+          # timestamp is at least 120 days old. Reserved or held numbers are not subject to
+          # this age condition; behavior for other inventory providers may differ.
+          aged_numbers: nil,
           # Filter to determine if best effort results should be included. Only available in
           # USA/CANADA.
           best_effort: nil,
+          # Return consecutive blocks of available numbers. Determines the block size for
+          # consecutive number search.
+          consecutive: nil,
           # Filter phone numbers by country.
           country_code: nil,
           # Filter to exclude phone numbers that are currently on hold/reserved for your
           # account.
           exclude_held_numbers: nil,
+          # When true, excludes numbers previously owned by the account.
+          exclude_prev_owned_numbers: nil,
           # Filter phone numbers with specific features.
           features: nil,
-          # Limits the number of results.
+          # Filter to numbers that support international SMS.
+          international_sms_capable: nil,
+          # Limits the number of results. Defaults to 50. Values above the normal limit of
+          # 500 are clamped; account-specific limits may differ.
           limit: nil,
           # Filter phone numbers by city.
           locality: nil,
-          # Filter by the national destination code of the number.
+          # Filter by the national destination code (area code) of the number. Accepts a
+          # single value, a comma-separated list, or repeated parameters.
           national_destination_code: nil,
+          # When true, returns only numbers currently reserved for the account.
+          only_reserved_numbers: nil,
           # Filter phone numbers by pattern matching.
           phone_number: nil,
           # Filter phone numbers by number type.
@@ -255,7 +324,10 @@ module Telnyx
           # Canada numbers.
           rate_center: nil,
           # Filter to ensure only numbers that can be reserved are included in the results.
-          reservable: nil
+          reservable: nil,
+          # When true, filters for numbers eligible for a Telnyx bundle, not numbers already
+          # assigned to a bundle.
+          telnyx_bundle: nil
         )
         end
 
@@ -263,23 +335,29 @@ module Telnyx
           override.returns(
             {
               administrative_area: String,
+              aged_numbers: T::Boolean,
               best_effort: T::Boolean,
+              consecutive: Integer,
               country_code: String,
               exclude_held_numbers: T::Boolean,
+              exclude_prev_owned_numbers: T::Boolean,
               features:
                 T::Array[
                   Telnyx::AvailablePhoneNumberListParams::Filter::Feature::OrSymbol
                 ],
+              international_sms_capable: T::Boolean,
               limit: Integer,
               locality: String,
-              national_destination_code: String,
+              national_destination_code: T::Array[String],
+              only_reserved_numbers: T::Boolean,
               phone_number:
                 Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumber,
               phone_number_type:
                 Telnyx::AvailablePhoneNumberListParams::Filter::PhoneNumberType::OrSymbol,
               quickship: T::Boolean,
               rate_center: String,
-              reservable: T::Boolean
+              reservable: T::Boolean,
+              telnyx_bundle: T::Boolean
             }
           )
         end
@@ -336,6 +414,16 @@ module Telnyx
           LOCAL_CALLING =
             T.let(
               :local_calling,
+              Telnyx::AvailablePhoneNumberListParams::Filter::Feature::TaggedSymbol
+            )
+          SMS_IN =
+            T.let(
+              :sms_in,
+              Telnyx::AvailablePhoneNumberListParams::Filter::Feature::TaggedSymbol
+            )
+          SMS_OUT =
+            T.let(
+              :sms_out,
               Telnyx::AvailablePhoneNumberListParams::Filter::Feature::TaggedSymbol
             )
 

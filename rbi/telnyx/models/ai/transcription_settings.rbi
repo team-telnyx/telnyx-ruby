@@ -66,7 +66,11 @@ module Telnyx
         # Spanish and English bilingual, and the spelling and script variants `en-US`,
         # `en-GB`, `en-AU`, `cmn-Hans`, and `cmn-Hant`; `en` alone uses the default
         # spelling); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or
-        # `multi` is rejected with a 400.
+        # `multi` is rejected with a 400. For `fish/transcribe-stream-2`, supported values
+        # are `auto` (the default) and `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`,
+        # `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`,
+        # `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh`; Fish Audio detects the language
+        # of each turn, so a code is validated but does not change recognition.
         sig { returns(T.nilable(String)) }
         attr_reader :language
 
@@ -86,10 +90,10 @@ module Telnyx
         #   auto-detect; set `language` from Speechmatics' Realtime language list
         #   (defaults to `en`).
         # - `azure/fast` is a multilingual Azure transcription model.
-        # - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) is a
+        # - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) is a
         #   multilingual streaming model with configurable turn detection. The legacy
-        #   aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`
-        #   are still accepted and run the same model.
+        #   aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        #   `assemblyai/universal-streaming` are still accepted and run the same model.
         # - `xai/grok-stt` is a multilingual Grok STT model.
         # - `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are
         #   multilingual streaming models with automatic language detection, configurable
@@ -102,6 +106,8 @@ module Telnyx
         #   code-switching support.
         # - `reson8/turns` is a turn-based streaming model covering 10 European languages
         #   with automatic language detection.
+        # - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that
+        #   detects the language of each turn across 29 languages.
         # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
         # - `telnyx/basira` is a non-streaming Arabic transcription model.
         # - Any other `model` is the name of a community STT engine published by another
@@ -198,7 +204,11 @@ module Telnyx
           # Spanish and English bilingual, and the spelling and script variants `en-US`,
           # `en-GB`, `en-AU`, `cmn-Hans`, and `cmn-Hant`; `en` alone uses the default
           # spelling); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or
-          # `multi` is rejected with a 400.
+          # `multi` is rejected with a 400. For `fish/transcribe-stream-2`, supported values
+          # are `auto` (the default) and `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`,
+          # `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`,
+          # `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh`; Fish Audio detects the language
+          # of each turn, so a code is validated but does not change recognition.
           language: nil,
           # The speech to text model to be used by the voice assistant. All Deepgram models
           # are run on-premise.
@@ -213,10 +223,10 @@ module Telnyx
           #   auto-detect; set `language` from Speechmatics' Realtime language list
           #   (defaults to `en`).
           # - `azure/fast` is a multilingual Azure transcription model.
-          # - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) is a
+          # - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) is a
           #   multilingual streaming model with configurable turn detection. The legacy
-          #   aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`
-          #   are still accepted and run the same model.
+          #   aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+          #   `assemblyai/universal-streaming` are still accepted and run the same model.
           # - `xai/grok-stt` is a multilingual Grok STT model.
           # - `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are
           #   multilingual streaming models with automatic language detection, configurable
@@ -229,6 +239,8 @@ module Telnyx
           #   code-switching support.
           # - `reson8/turns` is a turn-based streaming model covering 10 European languages
           #   with automatic language detection.
+          # - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that
+          #   detects the language of each turn across 29 languages.
           # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
           # - `telnyx/basira` is a non-streaming Arabic transcription model.
           # - Any other `model` is the name of a community STT engine published by another
@@ -279,10 +291,10 @@ module Telnyx
         #   auto-detect; set `language` from Speechmatics' Realtime language list
         #   (defaults to `en`).
         # - `azure/fast` is a multilingual Azure transcription model.
-        # - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) is a
+        # - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) is a
         #   multilingual streaming model with configurable turn detection. The legacy
-        #   aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`
-        #   are still accepted and run the same model.
+        #   aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        #   `assemblyai/universal-streaming` are still accepted and run the same model.
         # - `xai/grok-stt` is a multilingual Grok STT model.
         # - `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are
         #   multilingual streaming models with automatic language detection, configurable
@@ -295,6 +307,8 @@ module Telnyx
         #   code-switching support.
         # - `reson8/turns` is a turn-based streaming model covering 10 European languages
         #   with automatic language detection.
+        # - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that
+        #   detects the language of each turn across 29 languages.
         # - `cohere/ar-stt` is a non-streaming Arabic and English transcription model.
         # - `telnyx/basira` is a non-streaming Arabic transcription model.
         # - Any other `model` is the name of a community STT engine published by another
@@ -358,6 +372,11 @@ module Telnyx
               :"azure/fast",
               Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol
             )
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT =
+            T.let(
+              :"assemblyai/stt-3-7-realtime-agent",
+              Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol
+            )
           ASSEMBLYAI_UNIVERSAL_3_6_PRO =
             T.let(
               :"assemblyai/universal-3-6-pro",
@@ -411,6 +430,11 @@ module Telnyx
           RESON8_TURNS =
             T.let(
               :"reson8/turns",
+              Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol
+            )
+          FISH_TRANSCRIBE_STREAM_2 =
+            T.let(
+              :"fish/transcribe-stream-2",
               Telnyx::AI::TranscriptionSettings::Model::TaggedSymbol
             )
           COHERE_AR_STT =

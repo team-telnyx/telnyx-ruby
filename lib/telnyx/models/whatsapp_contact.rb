@@ -20,8 +20,8 @@ module Telnyx
 
       # @!attribute name
       #
-      #   @return [String, nil]
-      optional :name, String
+      #   @return [Telnyx::Models::WhatsappContact::Name, nil]
+      optional :name, -> { Telnyx::WhatsappContact::Name }
 
       # @!attribute org
       #
@@ -42,7 +42,7 @@ module Telnyx
       #   @param addresses [Array<Telnyx::Models::WhatsappContact::Address>]
       #   @param birthday [String]
       #   @param emails [Array<Telnyx::Models::WhatsappContact::Email>]
-      #   @param name [String]
+      #   @param name [Telnyx::Models::WhatsappContact::Name]
       #   @param org [Telnyx::Models::WhatsappContact::Org]
       #   @param phones [Array<Telnyx::Models::WhatsappContact::Phone>]
       #   @param urls [Array<Telnyx::Models::WhatsappContact::URL>]
@@ -107,6 +107,53 @@ module Telnyx
         # @!method initialize(email: nil, type: nil)
         #   @param email [String]
         #   @param type [String]
+      end
+
+      # @see Telnyx::Models::WhatsappContact#name
+      class Name < Telnyx::Internal::Type::BaseModel
+        # @!attribute formatted_name
+        #   contact's full name as displayed in the message
+        #
+        #   @return [String]
+        required :formatted_name, String
+
+        # @!attribute first_name
+        #
+        #   @return [String, nil]
+        optional :first_name, String
+
+        # @!attribute last_name
+        #
+        #   @return [String, nil]
+        optional :last_name, String
+
+        # @!attribute middle_name
+        #
+        #   @return [String, nil]
+        optional :middle_name, String
+
+        # @!attribute prefix
+        #
+        #   @return [String, nil]
+        optional :prefix, String
+
+        # @!attribute suffix
+        #
+        #   @return [String, nil]
+        optional :suffix, String
+
+        # @!method initialize(formatted_name:, first_name: nil, last_name: nil, middle_name: nil, prefix: nil, suffix: nil)
+        #   @param formatted_name [String] contact's full name as displayed in the message
+        #
+        #   @param first_name [String]
+        #
+        #   @param last_name [String]
+        #
+        #   @param middle_name [String]
+        #
+        #   @param prefix [String]
+        #
+        #   @param suffix [String]
       end
 
       # @see Telnyx::Models::WhatsappContact#org

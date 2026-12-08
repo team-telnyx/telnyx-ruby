@@ -17,6 +17,7 @@ module Telnyx
           ?mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback,
           ?sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback,
           ?type: Telnyx::Models::Messages::RcSendParams::type_,
+          ?webhook_failover_url: String,
           ?webhook_url: String,
           ?idempotency_key: String,
           ?request_options: Telnyx::request_opts

@@ -35,22 +35,6 @@ class Telnyx::Test::Resources::NotificationChannelsTest < Telnyx::Test::Resource
     end
   end
 
-  def test_update
-    skip("Mock server tests are disabled")
-
-    response = @telnyx.notification_channels.update("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
-
-    assert_pattern do
-      response => Telnyx::Models::NotificationChannelUpdateResponse
-    end
-
-    assert_pattern do
-      response => {
-        data: Telnyx::NotificationChannel | nil
-      }
-    end
-  end
-
   def test_list
     skip("Mock server tests are disabled")
 

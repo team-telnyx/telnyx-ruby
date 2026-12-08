@@ -12,8 +12,7 @@ module Telnyx
             profile_id: String,
             country_code: String,
             keywords: T::Array[String],
-            op:
-              Telnyx::MessagingProfiles::MessagingAutoRespConfigCreateSchema::Op::OrSymbol,
+            op: Telnyx::MessagingProfiles::AutoRespConfigCreate::Op::OrSymbol,
             resp_text: String,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::MessagingProfiles::AutoRespConfigResponse)
@@ -69,8 +68,7 @@ module Telnyx
             profile_id: String,
             country_code: String,
             keywords: T::Array[String],
-            op:
-              Telnyx::MessagingProfiles::MessagingAutoRespConfigCreateSchema::Op::OrSymbol,
+            op: Telnyx::MessagingProfiles::AutoRespConfigCreate::Op::OrSymbol,
             resp_text: String,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::MessagingProfiles::AutoRespConfigResponse)

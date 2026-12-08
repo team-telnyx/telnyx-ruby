@@ -79,22 +79,6 @@ class Telnyx::Test::Resources::MessagesTest < Telnyx::Test::ResourceTest
     end
   end
 
-  def test_schedule_required_params
-    skip("Mock server tests are disabled")
-
-    response = @telnyx.messages.schedule(to: "+18445550001")
-
-    assert_pattern do
-      response => Telnyx::Models::MessageScheduleResponse
-    end
-
-    assert_pattern do
-      response => {
-        data: Telnyx::OutboundMessagePayload | nil
-      }
-    end
-  end
-
   def test_send__required_params
     skip("Mock server tests are disabled")
 

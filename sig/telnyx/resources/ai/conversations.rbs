@@ -10,6 +10,8 @@ module Telnyx
 
         attr_reader conversation_insights: Telnyx::Resources::AI::Conversations::ConversationInsights
 
+        attr_reader quality: Telnyx::Resources::AI::Conversations::Quality
+
         def create: (
           ?metadata: ::Hash[Symbol, String],
           ?name: String,

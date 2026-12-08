@@ -9,6 +9,7 @@ module Telnyx
         cnam_listing: Telnyx::MobilePhoneNumberUpdateParams::CnamListing,
         connection_id: String?,
         customer_reference: String?,
+        hd_voice_enabled: bool,
         inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound,
         inbound_call_screening: Telnyx::Models::MobilePhoneNumberUpdateParams::inbound_call_screening,
         noise_suppression: bool,
@@ -49,6 +50,10 @@ module Telnyx
 
       attr_accessor customer_reference: String?
 
+      attr_reader hd_voice_enabled: bool?
+
+      def hd_voice_enabled=: (bool) -> bool
+
       attr_reader inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound?
 
       def inbound=: (
@@ -83,6 +88,7 @@ module Telnyx
         ?cnam_listing: Telnyx::MobilePhoneNumberUpdateParams::CnamListing,
         ?connection_id: String?,
         ?customer_reference: String?,
+        ?hd_voice_enabled: bool,
         ?inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound,
         ?inbound_call_screening: Telnyx::Models::MobilePhoneNumberUpdateParams::inbound_call_screening,
         ?noise_suppression: bool,
@@ -99,6 +105,7 @@ module Telnyx
         cnam_listing: Telnyx::MobilePhoneNumberUpdateParams::CnamListing,
         connection_id: String?,
         customer_reference: String?,
+        hd_voice_enabled: bool,
         inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound,
         inbound_call_screening: Telnyx::Models::MobilePhoneNumberUpdateParams::inbound_call_screening,
         noise_suppression: bool,

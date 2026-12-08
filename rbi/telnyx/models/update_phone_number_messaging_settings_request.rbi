@@ -40,11 +40,20 @@ module Telnyx
       sig { params(tags: T::Array[String]).void }
       attr_writer :tags
 
+      # If true, one can send test messages from this number to the verified phone
+      # number.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :test_mode
+
+      sig { params(test_mode: T::Boolean).void }
+      attr_writer :test_mode
+
       sig do
         params(
           messaging_product: String,
           messaging_profile_id: String,
-          tags: T::Array[String]
+          tags: T::Array[String],
+          test_mode: T::Boolean
         ).returns(T.attached_class)
       end
       def self.new(
@@ -61,7 +70,10 @@ module Telnyx
         #   to that messaging profile
         messaging_profile_id: nil,
         # Tags to set on this phone number.
-        tags: nil
+        tags: nil,
+        # If true, one can send test messages from this number to the verified phone
+        # number.
+        test_mode: nil
       )
       end
 
@@ -70,7 +82,8 @@ module Telnyx
           {
             messaging_product: String,
             messaging_profile_id: String,
-            tags: T::Array[String]
+            tags: T::Array[String],
+            test_mode: T::Boolean
           }
         )
       end

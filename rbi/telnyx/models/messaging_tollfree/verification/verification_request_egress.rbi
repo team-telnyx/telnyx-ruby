@@ -53,7 +53,9 @@ module Telnyx
 
           # Message Volume Enums
           sig do
-            returns(Telnyx::MessagingTollfree::Verification::Volume::OrSymbol)
+            returns(
+              Telnyx::MessagingTollfree::Verification::Volume::TaggedSymbol
+            )
           end
           attr_accessor :message_volume
 
@@ -78,7 +80,7 @@ module Telnyx
           # Tollfree usecase categories
           sig do
             returns(
-              Telnyx::MessagingTollfree::Verification::UseCaseCategories::OrSymbol
+              Telnyx::MessagingTollfree::Verification::UseCaseCategories::TaggedSymbol
             )
           end
           attr_accessor :use_case
@@ -134,7 +136,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType::OrSymbol
+                Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType::TaggedSymbol
               )
             )
           end
@@ -188,7 +190,7 @@ module Telnyx
           sig do
             returns(
               T.nilable(
-                Telnyx::MessagingTollfree::Verification::TfVerificationStatus::OrSymbol
+                Telnyx::MessagingTollfree::Verification::TfVerificationStatus::TaggedSymbol
               )
             )
           end
@@ -319,7 +321,7 @@ module Telnyx
                 business_zip: String,
                 corporate_website: String,
                 message_volume:
-                  Telnyx::MessagingTollfree::Verification::Volume::OrSymbol,
+                  Telnyx::MessagingTollfree::Verification::Volume::TaggedSymbol,
                 opt_in_workflow: String,
                 opt_in_workflow_image_urls:
                   T::Array[Telnyx::MessagingTollfree::Verification::URL],
@@ -329,7 +331,7 @@ module Telnyx
                   ],
                 production_message_content: String,
                 use_case:
-                  Telnyx::MessagingTollfree::Verification::UseCaseCategories::OrSymbol,
+                  Telnyx::MessagingTollfree::Verification::UseCaseCategories::TaggedSymbol,
                 use_case_summary: String,
                 verification_request_id: String,
                 age_gated_content: T::Boolean,
@@ -340,7 +342,7 @@ module Telnyx
                 campaign_verify_authorization_token: T.nilable(String),
                 doing_business_as: String,
                 entity_type:
-                  Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType::OrSymbol,
+                  Telnyx::MessagingTollfree::Verification::TollFreeVerificationEntityType::TaggedSymbol,
                 help_message_response: String,
                 isv_reseller: String,
                 opt_in_confirmation_response: String,
@@ -348,7 +350,7 @@ module Telnyx
                 privacy_policy_url: String,
                 terms_and_condition_url: String,
                 verification_status:
-                  Telnyx::MessagingTollfree::Verification::TfVerificationStatus::OrSymbol,
+                  Telnyx::MessagingTollfree::Verification::TfVerificationStatus::TaggedSymbol,
                 webhook_url: String
               }
             )

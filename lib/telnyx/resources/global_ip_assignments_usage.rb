@@ -23,7 +23,7 @@ module Telnyx
         query = Telnyx::Internal::Util.encode_query_params(parsed)
         @client.request(
           method: :get,
-          path: "global_ip_assignments_usage",
+          path: "global_ip_assignments/usage",
           query: query,
           model: Telnyx::Models::GlobalIPAssignmentsUsageRetrieveResponse,
           options: options

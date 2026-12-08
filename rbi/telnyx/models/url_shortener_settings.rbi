@@ -20,6 +20,14 @@ module Telnyx
       sig { params(prefix: String).void }
       attr_writer :prefix
 
+      # When true, preserves the original message body if URL replacement would increase
+      # the number of SMS message parts (segments).
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :prevent_additional_segments
+
+      sig { params(prevent_additional_segments: T::Boolean).void }
+      attr_writer :prevent_additional_segments
+
       # Use the link replacement tool only for links that are specifically blacklisted
       # by Telnyx.
       sig { returns(T.nilable(T::Boolean)) }
@@ -47,6 +55,7 @@ module Telnyx
         params(
           domain: String,
           prefix: String,
+          prevent_additional_segments: T::Boolean,
           replace_blacklist_only: T::Boolean,
           send_webhooks: T::Boolean
         ).returns(T.attached_class)
@@ -57,6 +66,9 @@ module Telnyx
         # Optional prefix that can be used to identify your brand, and will appear in the
         # Telnyx generated URLs after the domain name.
         prefix: nil,
+        # When true, preserves the original message body if URL replacement would increase
+        # the number of SMS message parts (segments).
+        prevent_additional_segments: nil,
         # Use the link replacement tool only for links that are specifically blacklisted
         # by Telnyx.
         replace_blacklist_only: nil,
@@ -71,6 +83,7 @@ module Telnyx
           {
             domain: String,
             prefix: String,
+            prevent_additional_segments: T::Boolean,
             replace_blacklist_only: T::Boolean,
             send_webhooks: T::Boolean
           }

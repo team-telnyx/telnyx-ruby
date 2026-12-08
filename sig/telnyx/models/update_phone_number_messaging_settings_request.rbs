@@ -4,7 +4,8 @@ module Telnyx
       {
         messaging_product: String,
         messaging_profile_id: String,
-        tags: ::Array[String]
+        tags: ::Array[String],
+        test_mode: bool
       }
 
     class UpdatePhoneNumberMessagingSettingsRequest < Telnyx::Internal::Type::BaseModel
@@ -20,16 +21,22 @@ module Telnyx
 
       def tags=: (::Array[String]) -> ::Array[String]
 
+      attr_reader test_mode: bool?
+
+      def test_mode=: (bool) -> bool
+
       def initialize: (
         ?messaging_product: String,
         ?messaging_profile_id: String,
-        ?tags: ::Array[String]
+        ?tags: ::Array[String],
+        ?test_mode: bool
       ) -> void
 
       def to_hash: -> {
         messaging_product: String,
         messaging_profile_id: String,
-        tags: ::Array[String]
+        tags: ::Array[String],
+        test_mode: bool
       }
     end
   end

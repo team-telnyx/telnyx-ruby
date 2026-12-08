@@ -72,6 +72,13 @@ module Telnyx
       sig { returns(T.nilable(String)) }
       attr_accessor :customer_reference
 
+      # Enable or disable HD voice for the phone number.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :hd_voice_enabled
+
+      sig { params(hd_voice_enabled: T::Boolean).void }
+      attr_writer :hd_voice_enabled
+
       sig { returns(T.nilable(Telnyx::MobilePhoneNumberUpdateParams::Inbound)) }
       attr_reader :inbound
 
@@ -135,6 +142,7 @@ module Telnyx
             Telnyx::MobilePhoneNumberUpdateParams::CnamListing::OrHash,
           connection_id: T.nilable(String),
           customer_reference: T.nilable(String),
+          hd_voice_enabled: T::Boolean,
           inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound::OrHash,
           inbound_call_screening:
             Telnyx::MobilePhoneNumberUpdateParams::InboundCallScreening::OrSymbol,
@@ -154,6 +162,8 @@ module Telnyx
         cnam_listing: nil,
         connection_id: nil,
         customer_reference: nil,
+        # Enable or disable HD voice for the phone number.
+        hd_voice_enabled: nil,
         inbound: nil,
         inbound_call_screening: nil,
         noise_suppression: nil,
@@ -175,6 +185,7 @@ module Telnyx
             cnam_listing: Telnyx::MobilePhoneNumberUpdateParams::CnamListing,
             connection_id: T.nilable(String),
             customer_reference: T.nilable(String),
+            hd_voice_enabled: T::Boolean,
             inbound: Telnyx::MobilePhoneNumberUpdateParams::Inbound,
             inbound_call_screening:
               Telnyx::MobilePhoneNumberUpdateParams::InboundCallScreening::OrSymbol,

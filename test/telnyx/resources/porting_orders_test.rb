@@ -160,23 +160,13 @@ class Telnyx::Test::Resources::PortingOrdersTest < Telnyx::Test::ResourceTest
     response = @telnyx.porting_orders.retrieve_requirements("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e")
 
     assert_pattern do
-      response => Telnyx::Internal::DefaultFlatPagination
-    end
-
-    row = response.to_enum.first
-    return if row.nil?
-
-    assert_pattern do
-      row => Telnyx::Models::PortingOrderRetrieveRequirementsResponse
+      response => Telnyx::Models::PortingOrderRetrieveRequirementsResponse
     end
 
     assert_pattern do
-      row => {
-        field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::FieldType | nil,
-        field_value: String | nil,
-        record_type: String | nil,
-        requirement_status: String | nil,
-        requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType | nil
+      response => {
+        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data]) | nil,
+        meta: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta | nil
       }
     end
   end

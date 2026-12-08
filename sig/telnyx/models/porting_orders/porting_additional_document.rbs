@@ -11,7 +11,10 @@ module Telnyx
           filename: String,
           porting_order_id: String,
           record_type: String,
-          updated_at: Time
+          reject_details: String?,
+          reject_reason: Telnyx::Models::PortingOrders::PortingAdditionalDocument::reject_reason?,
+          updated_at: Time,
+          validation_status: Telnyx::Models::PortingOrders::PortingAdditionalDocument::validation_status?
         }
 
       class PortingAdditionalDocument < Telnyx::Internal::Type::BaseModel
@@ -45,9 +48,15 @@ module Telnyx
 
         def porting_order_id=: (String) -> String
 
+        attr_accessor reject_details: String?
+
+        attr_accessor reject_reason: Telnyx::Models::PortingOrders::PortingAdditionalDocument::reject_reason?
+
         attr_reader updated_at: Time?
 
         def updated_at=: (Time) -> Time
+
+        attr_accessor validation_status: Telnyx::Models::PortingOrders::PortingAdditionalDocument::validation_status?
 
         attr_reader record_type: String?
 
@@ -62,7 +71,10 @@ module Telnyx
           ?filename: String,
           ?porting_order_id: String,
           ?record_type: String,
-          ?updated_at: Time
+          ?reject_details: String?,
+          ?reject_reason: Telnyx::Models::PortingOrders::PortingAdditionalDocument::reject_reason?,
+          ?updated_at: Time,
+          ?validation_status: Telnyx::Models::PortingOrders::PortingAdditionalDocument::validation_status?
         ) -> void
 
         def to_hash: -> {
@@ -74,7 +86,10 @@ module Telnyx
           filename: String,
           porting_order_id: String,
           record_type: String,
-          updated_at: Time
+          reject_details: String?,
+          reject_reason: Telnyx::Models::PortingOrders::PortingAdditionalDocument::reject_reason?,
+          updated_at: Time,
+          validation_status: Telnyx::Models::PortingOrders::PortingAdditionalDocument::validation_status?
         }
 
         type document_type = :loa | :invoice | :csr | :other
@@ -88,6 +103,41 @@ module Telnyx
           OTHER: :other
 
           def self?.values: -> ::Array[Telnyx::Models::PortingOrders::PortingAdditionalDocument::document_type]
+        end
+
+        type reject_reason =
+          :blank_or_unreadable
+          | :unsupported_format
+          | :corrupted_file
+          | :data_mismatch
+          | :download_failed
+          | :other
+
+        module RejectReason
+          extend Telnyx::Internal::Type::Enum
+
+          BLANK_OR_UNREADABLE: :blank_or_unreadable
+          UNSUPPORTED_FORMAT: :unsupported_format
+          CORRUPTED_FILE: :corrupted_file
+          DATA_MISMATCH: :data_mismatch
+          DOWNLOAD_FAILED: :download_failed
+          OTHER: :other
+
+          def self?.values: -> ::Array[Telnyx::Models::PortingOrders::PortingAdditionalDocument::reject_reason]
+        end
+
+        type validation_status =
+          :pending | :validated | :validated_with_warnings | :rejected
+
+        module ValidationStatus
+          extend Telnyx::Internal::Type::Enum
+
+          PENDING: :pending
+          VALIDATED: :validated
+          VALIDATED_WITH_WARNINGS: :validated_with_warnings
+          REJECTED: :rejected
+
+          def self?.values: -> ::Array[Telnyx::Models::PortingOrders::PortingAdditionalDocument::validation_status]
         end
       end
     end

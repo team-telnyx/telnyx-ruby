@@ -80,7 +80,7 @@ module Telnyx
             Telnyx::FaxSendingStarted,
             Telnyx::HostedNumberOrderEventWebhookEvent,
             Telnyx::InboundMessageWebhookEvent,
-            Telnyx::NumberOrderStatusUpdateWebhookEvent,
+            Telnyx::NumberOrderStatusUpdate,
             Telnyx::NumberReputationExternalVerificationStatusChangedWebhookEvent,
             Telnyx::NumberReputationNumberFlaggedWebhookEvent,
             Telnyx::NumberReputationNumberRemovedWebhookEvent,

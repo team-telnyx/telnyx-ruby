@@ -4,33 +4,48 @@ module Telnyx
       type avatar_settings_request =
         {
           avatar_id: String,
-          background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id,
           model: Telnyx::Models::AI::AvatarSettingsRequest::model,
-          provider: :telnyx
+          provider: :telnyx,
+          background_color: String?,
+          background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id?
         }
 
       class AvatarSettingsRequest < Telnyx::Internal::Type::BaseModel
         attr_accessor avatar_id: String
 
-        attr_accessor background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id
-
         attr_accessor model: Telnyx::Models::AI::AvatarSettingsRequest::model
 
         attr_accessor provider: :telnyx
 
+        attr_accessor background_color: String?
+
+        attr_accessor background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id?
+
         def initialize: (
           avatar_id: String,
-          background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id,
           model: Telnyx::Models::AI::AvatarSettingsRequest::model,
+          ?background_color: String?,
+          ?background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id?,
           ?provider: :telnyx
         ) -> void
 
         def to_hash: -> {
           avatar_id: String,
-          background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id,
           model: Telnyx::Models::AI::AvatarSettingsRequest::model,
-          provider: :telnyx
+          provider: :telnyx,
+          background_color: String?,
+          background_id: Telnyx::Models::AI::AvatarSettingsRequest::background_id?
         }
+
+        type model = :"foxtrot-1"
+
+        module Model
+          extend Telnyx::Internal::Type::Enum
+
+          FOXTROT_1: :"foxtrot-1"
+
+          def self?.values: -> ::Array[Telnyx::Models::AI::AvatarSettingsRequest::model]
+        end
 
         type background_id =
           :office | :studio | :reception | :illustrated_workspace
@@ -44,16 +59,6 @@ module Telnyx
           ILLUSTRATED_WORKSPACE: :illustrated_workspace
 
           def self?.values: -> ::Array[Telnyx::Models::AI::AvatarSettingsRequest::background_id]
-        end
-
-        type model = :"foxtrot-1"
-
-        module Model
-          extend Telnyx::Internal::Type::Enum
-
-          FOXTROT_1: :"foxtrot-1"
-
-          def self?.values: -> ::Array[Telnyx::Models::AI::AvatarSettingsRequest::model]
         end
       end
     end

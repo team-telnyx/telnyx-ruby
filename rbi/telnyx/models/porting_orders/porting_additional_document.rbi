@@ -72,12 +72,53 @@ module Telnyx
         sig { params(porting_order_id: String).void }
         attr_writer :porting_order_id
 
+        # Human-readable detail matching reject_reason; null unless validation_status is
+        # rejected.
+        sig { returns(T.nilable(String)) }
+        attr_accessor :reject_details
+
+        # Structured reason the document was rejected; null unless validation_status is
+        # rejected. other is used only for documents too large for automated processing
+        # (upload a smaller file or contact support).
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+          )
+        end
+        attr_accessor :reject_reason
+
         # ISO 8601 formatted date indicating when the resource was updated.
         sig { returns(T.nilable(Time)) }
         attr_reader :updated_at
 
         sig { params(updated_at: Time).void }
         attr_writer :updated_at
+
+        # Document validation outcome. pending: the document passed sync checks and awaits
+        # a possible async AI verdict, or sync validation failed open on a newly inserted
+        # row (transient download error or unexpected exception — sync checks not known to
+        # have passed). An async verdict is possible only when the porting order is not in
+        # draft status, the document_validation_worker feature flag is enabled, the
+        # document type is invoice or csr, the row is not a re-upload conflict, and
+        # enqueue succeeded — otherwise the row keeps its sync verdict (pending stays
+        # pending; rejected stays rejected). Sync validation produces only pending or
+        # rejected; validated and validated_with_warnings are produced exclusively by the
+        # async validator. rejected is the document's most recent validation outcome — fix
+        # per reject_details and re-upload under a NEW document_id (re-posting the same
+        # porting_order_id + document_id + document_type is a conflict: the stored verdict
+        # is preserved and no new validation is enqueued) — and is not guaranteed
+        # permanent: a later successful async pass can overwrite it. Transient async
+        # download failures preserve the stored verdict.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
+            )
+          )
+        end
+        attr_accessor :validation_status
 
         # Identifies the type of the resource.
         sig { returns(T.nilable(String)) }
@@ -97,7 +138,16 @@ module Telnyx
             filename: String,
             porting_order_id: String,
             record_type: String,
-            updated_at: Time
+            reject_details: T.nilable(String),
+            reject_reason:
+              T.nilable(
+                Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::OrSymbol
+              ),
+            updated_at: Time,
+            validation_status:
+              T.nilable(
+                Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::OrSymbol
+              )
           ).returns(T.attached_class)
         end
         def self.new(
@@ -117,8 +167,31 @@ module Telnyx
           porting_order_id: nil,
           # Identifies the type of the resource.
           record_type: nil,
+          # Human-readable detail matching reject_reason; null unless validation_status is
+          # rejected.
+          reject_details: nil,
+          # Structured reason the document was rejected; null unless validation_status is
+          # rejected. other is used only for documents too large for automated processing
+          # (upload a smaller file or contact support).
+          reject_reason: nil,
           # ISO 8601 formatted date indicating when the resource was updated.
-          updated_at: nil
+          updated_at: nil,
+          # Document validation outcome. pending: the document passed sync checks and awaits
+          # a possible async AI verdict, or sync validation failed open on a newly inserted
+          # row (transient download error or unexpected exception — sync checks not known to
+          # have passed). An async verdict is possible only when the porting order is not in
+          # draft status, the document_validation_worker feature flag is enabled, the
+          # document type is invoice or csr, the row is not a re-upload conflict, and
+          # enqueue succeeded — otherwise the row keeps its sync verdict (pending stays
+          # pending; rejected stays rejected). Sync validation produces only pending or
+          # rejected; validated and validated_with_warnings are produced exclusively by the
+          # async validator. rejected is the document's most recent validation outcome — fix
+          # per reject_details and re-upload under a NEW document_id (re-posting the same
+          # porting_order_id + document_id + document_type is a conflict: the stored verdict
+          # is preserved and no new validation is enqueued) — and is not guaranteed
+          # permanent: a later successful async pass can overwrite it. Transient async
+          # download failures preserve the stored verdict.
+          validation_status: nil
         )
         end
 
@@ -134,7 +207,16 @@ module Telnyx
               filename: String,
               porting_order_id: String,
               record_type: String,
-              updated_at: Time
+              reject_details: T.nilable(String),
+              reject_reason:
+                T.nilable(
+                  Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+                ),
+              updated_at: Time,
+              validation_status:
+                T.nilable(
+                  Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
+                )
             }
           )
         end
@@ -179,6 +261,122 @@ module Telnyx
             override.returns(
               T::Array[
                 Telnyx::PortingOrders::PortingAdditionalDocument::DocumentType::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # Structured reason the document was rejected; null unless validation_status is
+        # rejected. other is used only for documents too large for automated processing
+        # (upload a smaller file or contact support).
+        module RejectReason
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          BLANK_OR_UNREADABLE =
+            T.let(
+              :blank_or_unreadable,
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+          UNSUPPORTED_FORMAT =
+            T.let(
+              :unsupported_format,
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+          CORRUPTED_FILE =
+            T.let(
+              :corrupted_file,
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+          DATA_MISMATCH =
+            T.let(
+              :data_mismatch,
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+          DOWNLOAD_FAILED =
+            T.let(
+              :download_failed,
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+          OTHER =
+            T.let(
+              :other,
+              Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
+        end
+
+        # Document validation outcome. pending: the document passed sync checks and awaits
+        # a possible async AI verdict, or sync validation failed open on a newly inserted
+        # row (transient download error or unexpected exception — sync checks not known to
+        # have passed). An async verdict is possible only when the porting order is not in
+        # draft status, the document_validation_worker feature flag is enabled, the
+        # document type is invoice or csr, the row is not a re-upload conflict, and
+        # enqueue succeeded — otherwise the row keeps its sync verdict (pending stays
+        # pending; rejected stays rejected). Sync validation produces only pending or
+        # rejected; validated and validated_with_warnings are produced exclusively by the
+        # async validator. rejected is the document's most recent validation outcome — fix
+        # per reject_details and re-upload under a NEW document_id (re-posting the same
+        # porting_order_id + document_id + document_type is a conflict: the stored verdict
+        # is preserved and no new validation is enqueued) — and is not guaranteed
+        # permanent: a later successful async pass can overwrite it. Transient async
+        # download failures preserve the stored verdict.
+        module ValidationStatus
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(
+                Symbol,
+                Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus
+              )
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          PENDING =
+            T.let(
+              :pending,
+              Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
+            )
+          VALIDATED =
+            T.let(
+              :validated,
+              Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
+            )
+          VALIDATED_WITH_WARNINGS =
+            T.let(
+              :validated_with_warnings,
+              Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
+            )
+          REJECTED =
+            T.let(
+              :rejected,
+              Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus::TaggedSymbol
               ]
             )
           end

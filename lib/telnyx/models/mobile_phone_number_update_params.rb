@@ -44,6 +44,12 @@ module Telnyx
       #   @return [String, nil]
       optional :customer_reference, String, nil?: true
 
+      # @!attribute hd_voice_enabled
+      #   Enable or disable HD voice for the phone number.
+      #
+      #   @return [Boolean, nil]
+      optional :hd_voice_enabled, Telnyx::Internal::Type::Boolean
+
       # @!attribute inbound
       #
       #   @return [Telnyx::Models::MobilePhoneNumberUpdateParams::Inbound, nil]
@@ -69,7 +75,7 @@ module Telnyx
       #   @return [Array<String>, nil]
       optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
-      # @!method initialize(id:, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, connection_id: nil, customer_reference: nil, inbound: nil, inbound_call_screening: nil, noise_suppression: nil, outbound: nil, tags: nil, request_options: {})
+      # @!method initialize(id:, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, connection_id: nil, customer_reference: nil, hd_voice_enabled: nil, inbound: nil, inbound_call_screening: nil, noise_suppression: nil, outbound: nil, tags: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::MobilePhoneNumberUpdateParams} for more details.
       #
@@ -86,6 +92,8 @@ module Telnyx
       #   @param connection_id [String, nil]
       #
       #   @param customer_reference [String, nil]
+      #
+      #   @param hd_voice_enabled [Boolean] Enable or disable HD voice for the phone number.
       #
       #   @param inbound [Telnyx::Models::MobilePhoneNumberUpdateParams::Inbound]
       #

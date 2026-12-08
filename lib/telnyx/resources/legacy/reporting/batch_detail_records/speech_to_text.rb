@@ -54,19 +54,25 @@ module Telnyx
 
             # Retrieves all Speech to Text batch report requests for the authenticated user
             #
-            # @overload list(request_options: {})
+            # @overload list(page_number: nil, page_size: nil, request_options: {})
             #
+            # @param page_number [Integer]
+            # @param page_size [Integer]
             # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
             #
             # @return [Telnyx::Models::Legacy::Reporting::BatchDetailRecords::SpeechToTextListResponse]
             #
             # @see Telnyx::Models::Legacy::Reporting::BatchDetailRecords::SpeechToTextListParams
             def list(params = {})
+              parsed, options =
+                Telnyx::Legacy::Reporting::BatchDetailRecords::SpeechToTextListParams.dump_request(params)
+              query = Telnyx::Internal::Util.encode_query_params(parsed)
               @client.request(
                 method: :get,
                 path: "legacy/reporting/batch_detail_records/speech_to_text",
+                query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
                 model: Telnyx::Models::Legacy::Reporting::BatchDetailRecords::SpeechToTextListResponse,
-                options: params[:request_options]
+                options: options
               )
             end
 

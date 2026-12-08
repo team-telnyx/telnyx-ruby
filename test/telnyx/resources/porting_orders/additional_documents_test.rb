@@ -45,7 +45,10 @@ class Telnyx::Test::Resources::PortingOrders::AdditionalDocumentsTest < Telnyx::
         filename: String | nil,
         porting_order_id: String | nil,
         record_type: String | nil,
-        updated_at: Time | nil
+        reject_details: String | nil,
+        reject_reason: Telnyx::PortingOrders::PortingAdditionalDocument::RejectReason | nil,
+        updated_at: Time | nil,
+        validation_status: Telnyx::PortingOrders::PortingAdditionalDocument::ValidationStatus | nil
       }
     end
   end

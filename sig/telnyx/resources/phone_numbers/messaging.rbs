@@ -12,6 +12,7 @@ module Telnyx
           ?messaging_product: String,
           ?messaging_profile_id: String,
           ?tags: ::Array[String],
+          ?test_mode: bool,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Models::PhoneNumbers::MessagingUpdateResponse
 

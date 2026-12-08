@@ -11,6 +11,8 @@ module Telnyx
       # include a `call_leg_id` which can be used to correlate the command with
       # subsequent webhooks.
       #
+      # Emergency calls are not supported.
+      #
       # To place the call with an AI assistant from the start, include `assistant.id`
       # and any per-call overrides in the `assistant` object; Telnyx attempts to warm up
       # the assistant before placing the call and starts it automatically when the
@@ -71,7 +73,8 @@ module Telnyx
           link_to: String,
           media_encryption: Telnyx::CallDialParams::MediaEncryption::OrSymbol,
           media_name: String,
-          park_after_unbridge: String,
+          park_after_unbridge:
+            Telnyx::CallDialParams::ParkAfterUnbridge::OrSymbol,
           preferred_codecs: String,
           prevent_double_bridge: T::Boolean,
           privacy: Telnyx::CallDialParams::Privacy::OrSymbol,
@@ -379,8 +382,8 @@ module Telnyx
         # reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
         # of `time_limit` will be sent. For example, by setting a time limit of 120
         # seconds, a Call Leg will be automatically terminated two minutes after being
-        # answered. The default time limit is 14400 seconds or 4 hours and this is also
-        # the maximum allowed call length.
+        # answered. The default time limit is 14,400 seconds (4 hours). The maximum
+        # allowed call length is 43,200 seconds (12 hours).
         time_limit_secs: nil,
         # The number of seconds that Telnyx will wait for the call to be answered by the
         # destination to which it is being called. If the timeout is reached before an

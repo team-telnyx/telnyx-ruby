@@ -1,18 +1,15 @@
 module Telnyx
   module Models
-    type sub_number_order_retrieve_response =
-      { data: Telnyx::NumbersSubNumberOrder }
+    type sub_number_order_retrieve_response = { data: Telnyx::SubNumberOrder }
 
     class SubNumberOrderRetrieveResponse < Telnyx::Internal::Type::BaseModel
-      attr_reader data: Telnyx::NumbersSubNumberOrder?
+      attr_reader data: Telnyx::SubNumberOrder?
 
-      def data=: (
-        Telnyx::NumbersSubNumberOrder
-      ) -> Telnyx::NumbersSubNumberOrder
+      def data=: (Telnyx::SubNumberOrder) -> Telnyx::SubNumberOrder
 
-      def initialize: (?data: Telnyx::NumbersSubNumberOrder) -> void
+      def initialize: (?data: Telnyx::SubNumberOrder) -> void
 
-      def to_hash: -> { data: Telnyx::NumbersSubNumberOrder }
+      def to_hash: -> { data: Telnyx::SubNumberOrder }
     end
   end
 end

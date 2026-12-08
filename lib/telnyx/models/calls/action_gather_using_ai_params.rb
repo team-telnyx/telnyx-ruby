@@ -78,6 +78,12 @@ module Telnyx
         optional :message_history,
                  -> { Telnyx::Internal::Type::ArrayOf[Telnyx::Calls::ActionGatherUsingAIParams::MessageHistory] }
 
+        # @!attribute pronunciation_dict_id
+        #   The ID of a pronunciation dictionary to use for this gather.
+        #
+        #   @return [String, nil]
+        optional :pronunciation_dict_id, String
+
         # @!attribute send_message_history_updates
         #   Default is `false`. If set to `true`, the voice assistant will send updates to
         #   the message history via the `call.ai_gather.message_history_updated` callback in
@@ -94,6 +100,12 @@ module Telnyx
         #
         #   @return [Boolean, nil]
         optional :send_partial_results, Telnyx::Internal::Type::Boolean
+
+        # @!attribute timeout_millis
+        #   Override the time to wait for the user response (in milliseconds).
+        #
+        #   @return [Integer, nil]
+        optional :timeout_millis, Integer
 
         # @!attribute transcription
         #   The settings associated with speech to text for the voice assistant. This is
@@ -137,8 +149,8 @@ module Telnyx
         #     `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`,
         #     `Max`, `TTS2`.
         #   - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
-        #     `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`.
-        #     `VoiceId` is a Fish Voice-Library reference ID.
+        #     `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
+        #     `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
         #   - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
         #     Supported model: `tts-rt-v2`. Browse the catalog via the
         #     [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -161,7 +173,7 @@ module Telnyx
         #   @return [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings, nil]
         optional :voice_settings, union: -> { Telnyx::Calls::ActionGatherUsingAIParams::VoiceSettings }
 
-        # @!method initialize(call_control_id:, parameters:, assistant: nil, client_state: nil, command_id: nil, gather_ended_speech: nil, greeting: nil, interruption_settings: nil, language: nil, message_history: nil, send_message_history_updates: nil, send_partial_results: nil, transcription: nil, user_response_timeout_ms: nil, voice: nil, voice_settings: nil, request_options: {})
+        # @!method initialize(call_control_id:, parameters:, assistant: nil, client_state: nil, command_id: nil, gather_ended_speech: nil, greeting: nil, interruption_settings: nil, language: nil, message_history: nil, pronunciation_dict_id: nil, send_message_history_updates: nil, send_partial_results: nil, timeout_millis: nil, transcription: nil, user_response_timeout_ms: nil, voice: nil, voice_settings: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Calls::ActionGatherUsingAIParams} for more details.
         #
@@ -185,9 +197,13 @@ module Telnyx
         #
         #   @param message_history [Array<Telnyx::Models::Calls::ActionGatherUsingAIParams::MessageHistory>] The message history you want the voice assistant to be aware of, this can be use
         #
+        #   @param pronunciation_dict_id [String] The ID of a pronunciation dictionary to use for this gather.
+        #
         #   @param send_message_history_updates [Boolean] Default is `false`. If set to `true`, the voice assistant will send updates to t
         #
         #   @param send_partial_results [Boolean] Default is `false`. If set to `true`, the voice assistant will send partial resu
+        #
+        #   @param timeout_millis [Integer] Override the time to wait for the user response (in milliseconds).
         #
         #   @param transcription [Telnyx::Models::Calls::TranscriptionConfig] The settings associated with speech to text for the voice assistant. This is onl
         #

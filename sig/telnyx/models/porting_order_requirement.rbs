@@ -3,8 +3,11 @@ module Telnyx
     type porting_order_requirement =
       {
         field_type: Telnyx::Models::PortingOrderRequirement::field_type,
-        field_value: String,
+        field_value: String?,
+        missing: bool,
         record_type: String,
+        required: bool,
+        requirement_status: Telnyx::Models::PortingOrderRequirement::requirement_status,
         requirement_type_id: String
       }
 
@@ -15,13 +18,25 @@ module Telnyx
         Telnyx::Models::PortingOrderRequirement::field_type
       ) -> Telnyx::Models::PortingOrderRequirement::field_type
 
-      attr_reader field_value: String?
+      attr_accessor field_value: String?
 
-      def field_value=: (String) -> String
+      attr_reader missing: bool?
+
+      def missing=: (bool) -> bool
 
       attr_reader record_type: String?
 
       def record_type=: (String) -> String
+
+      attr_reader required: bool?
+
+      def required=: (bool) -> bool
+
+      attr_reader requirement_status: Telnyx::Models::PortingOrderRequirement::requirement_status?
+
+      def requirement_status=: (
+        Telnyx::Models::PortingOrderRequirement::requirement_status
+      ) -> Telnyx::Models::PortingOrderRequirement::requirement_status
 
       attr_reader requirement_type_id: String?
 
@@ -29,26 +44,51 @@ module Telnyx
 
       def initialize: (
         ?field_type: Telnyx::Models::PortingOrderRequirement::field_type,
-        ?field_value: String,
+        ?field_value: String?,
+        ?missing: bool,
         ?record_type: String,
+        ?required: bool,
+        ?requirement_status: Telnyx::Models::PortingOrderRequirement::requirement_status,
         ?requirement_type_id: String
       ) -> void
 
       def to_hash: -> {
         field_type: Telnyx::Models::PortingOrderRequirement::field_type,
-        field_value: String,
+        field_value: String?,
+        missing: bool,
         record_type: String,
+        required: bool,
+        requirement_status: Telnyx::Models::PortingOrderRequirement::requirement_status,
         requirement_type_id: String
       }
 
-      type field_type = :document
+      type field_type = :document | :textual | :action
 
       module FieldType
         extend Telnyx::Internal::Type::Enum
 
         DOCUMENT: :document
+        TEXTUAL: :textual
+        ACTION: :action
 
         def self?.values: -> ::Array[Telnyx::Models::PortingOrderRequirement::field_type]
+      end
+
+      type requirement_status =
+        :"requirement-info-pending"
+        | :"requirement-info-under-review"
+        | :"requirement-info-exception"
+        | :approved
+
+      module RequirementStatus
+        extend Telnyx::Internal::Type::Enum
+
+        REQUIREMENT_INFO_PENDING: :"requirement-info-pending"
+        REQUIREMENT_INFO_UNDER_REVIEW: :"requirement-info-under-review"
+        REQUIREMENT_INFO_EXCEPTION: :"requirement-info-exception"
+        APPROVED: :approved
+
+        def self?.values: -> ::Array[Telnyx::Models::PortingOrderRequirement::requirement_status]
       end
     end
   end

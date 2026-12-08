@@ -79,19 +79,25 @@ module Telnyx
 
             # Retrieves all CDR report requests for the authenticated user
             #
-            # @overload list(request_options: {})
+            # @overload list(page_number: nil, page_size: nil, request_options: {})
             #
+            # @param page_number [Integer]
+            # @param page_size [Integer]
             # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
             #
-            # @return [Telnyx::Models::Legacy::Reporting::BatchDetailRecords::VoiceListResponse]
+            # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Legacy::Reporting::BatchDetailRecords::CdrDetailedReqResponse>]
             #
             # @see Telnyx::Models::Legacy::Reporting::BatchDetailRecords::VoiceListParams
             def list(params = {})
+              parsed, options = Telnyx::Legacy::Reporting::BatchDetailRecords::VoiceListParams.dump_request(params)
+              query = Telnyx::Internal::Util.encode_query_params(parsed)
               @client.request(
                 method: :get,
                 path: "legacy/reporting/batch_detail_records/voice",
-                model: Telnyx::Models::Legacy::Reporting::BatchDetailRecords::VoiceListResponse,
-                options: params[:request_options]
+                query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
+                page: Telnyx::Internal::DefaultFlatPagination,
+                model: Telnyx::Legacy::Reporting::BatchDetailRecords::CdrDetailedReqResponse,
+                options: options
               )
             end
 

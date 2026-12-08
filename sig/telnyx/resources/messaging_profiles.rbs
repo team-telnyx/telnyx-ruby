@@ -20,6 +20,8 @@ module Telnyx
         ?mms_transcoding: bool,
         ?mobile_only: bool,
         ?number_pool_settings: Telnyx::NumberPoolSettings?,
+        ?redaction_enabled: bool,
+        ?redaction_level: Integer,
         ?resource_group_id: String?,
         ?smart_encoding: bool,
         ?url_shortener_settings: Telnyx::URLShortenerSettings?,
@@ -67,7 +69,7 @@ module Telnyx
         ?page_number: Integer,
         ?page_size: Integer,
         ?request_options: Telnyx::request_opts
-      ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::MessagingMessagingProfile]
+      ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::MessagingProfile]
 
       def delete: (
         String messaging_profile_id,
