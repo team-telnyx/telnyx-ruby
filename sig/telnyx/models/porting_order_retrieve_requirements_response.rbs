@@ -2,117 +2,193 @@ module Telnyx
   module Models
     type porting_order_retrieve_requirements_response =
       {
-        field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type,
-        field_value: String,
-        record_type: String,
-        requirement_status: String,
-        requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType
+        data: ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data],
+        meta: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta
       }
 
     class PortingOrderRetrieveRequirementsResponse < Telnyx::Internal::Type::BaseModel
-      attr_reader field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type?
+      attr_reader data: ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data]?
 
-      def field_type=: (
-        Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type
-      ) -> Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type
+      def data=: (
+        ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data]
+      ) -> ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data]
 
-      attr_reader field_value: String?
+      attr_reader meta: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta?
 
-      def field_value=: (String) -> String
-
-      attr_reader record_type: String?
-
-      def record_type=: (String) -> String
-
-      attr_reader requirement_status: String?
-
-      def requirement_status=: (String) -> String
-
-      attr_reader requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType?
-
-      def requirement_type=: (
-        Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType
-      ) -> Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType
+      def meta=: (
+        Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta
+      ) -> Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta
 
       def initialize: (
-        ?field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type,
-        ?field_value: String,
-        ?record_type: String,
-        ?requirement_status: String,
-        ?requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType
+        ?data: ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data],
+        ?meta: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta
       ) -> void
 
       def to_hash: -> {
-        field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type,
-        field_value: String,
-        record_type: String,
-        requirement_status: String,
-        requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::RequirementType
+        data: ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data],
+        meta: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Meta
       }
 
-      type field_type = :document | :textual
-
-      module FieldType
-        extend Telnyx::Internal::Type::Enum
-
-        DOCUMENT: :document
-        TEXTUAL: :textual
-
-        def self?.values: -> ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::field_type]
-      end
-
-      type requirement_type =
+      type data =
         {
-          id: String,
-          acceptance_criteria: ::Hash[Symbol, top],
-          description: String,
-          example: String,
-          name: String,
-          type: String
+          field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type,
+          field_value: String?,
+          missing: bool,
+          record_type: String,
+          required: bool,
+          requirement_status: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status,
+          requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::RequirementType
         }
 
-      class RequirementType < Telnyx::Internal::Type::BaseModel
-        attr_reader id: String?
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_reader field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type?
 
-        def id=: (String) -> String
+        def field_type=: (
+          Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type
+        ) -> Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type
 
-        attr_reader acceptance_criteria: ::Hash[Symbol, top]?
+        attr_accessor field_value: String?
 
-        def acceptance_criteria=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+        attr_reader missing: bool?
 
-        attr_reader description: String?
+        def missing=: (bool) -> bool
 
-        def description=: (String) -> String
+        attr_reader record_type: String?
 
-        attr_reader example: String?
+        def record_type=: (String) -> String
 
-        def example=: (String) -> String
+        attr_reader required: bool?
 
-        attr_reader name: String?
+        def required=: (bool) -> bool
 
-        def name=: (String) -> String
+        attr_reader requirement_status: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status?
 
-        attr_reader type: String?
+        def requirement_status=: (
+          Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status
+        ) -> Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status
 
-        def type=: (String) -> String
+        attr_reader requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::RequirementType?
+
+        def requirement_type=: (
+          Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::RequirementType
+        ) -> Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::RequirementType
 
         def initialize: (
-          ?id: String,
-          ?acceptance_criteria: ::Hash[Symbol, top],
-          ?description: String,
-          ?example: String,
-          ?name: String,
-          ?type: String
+          ?field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type,
+          ?field_value: String?,
+          ?missing: bool,
+          ?record_type: String,
+          ?required: bool,
+          ?requirement_status: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status,
+          ?requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::RequirementType
         ) -> void
 
         def to_hash: -> {
-          id: String,
-          acceptance_criteria: ::Hash[Symbol, top],
-          description: String,
-          example: String,
-          name: String,
-          type: String
+          field_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type,
+          field_value: String?,
+          missing: bool,
+          record_type: String,
+          required: bool,
+          requirement_status: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status,
+          requirement_type: Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::RequirementType
         }
+
+        type field_type = :document | :textual | :action
+
+        module FieldType
+          extend Telnyx::Internal::Type::Enum
+
+          DOCUMENT: :document
+          TEXTUAL: :textual
+          ACTION: :action
+
+          def self?.values: -> ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::field_type]
+        end
+
+        type requirement_status =
+          :"requirement-info-pending"
+          | :"requirement-info-under-review"
+          | :"requirement-info-exception"
+          | :approved
+
+        module RequirementStatus
+          extend Telnyx::Internal::Type::Enum
+
+          REQUIREMENT_INFO_PENDING: :"requirement-info-pending"
+          REQUIREMENT_INFO_UNDER_REVIEW: :"requirement-info-under-review"
+          REQUIREMENT_INFO_EXCEPTION: :"requirement-info-exception"
+          APPROVED: :approved
+
+          def self?.values: -> ::Array[Telnyx::Models::PortingOrderRetrieveRequirementsResponse::Data::requirement_status]
+        end
+
+        type requirement_type =
+          {
+            id: String,
+            acceptance_criteria: ::Hash[Symbol, top],
+            description: String,
+            example: String,
+            name: String,
+            type: String
+          }
+
+        class RequirementType < Telnyx::Internal::Type::BaseModel
+          attr_reader id: String?
+
+          def id=: (String) -> String
+
+          attr_reader acceptance_criteria: ::Hash[Symbol, top]?
+
+          def acceptance_criteria=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+          attr_reader description: String?
+
+          def description=: (String) -> String
+
+          attr_reader example: String?
+
+          def example=: (String) -> String
+
+          attr_reader name: String?
+
+          def name=: (String) -> String
+
+          attr_reader type: String?
+
+          def type=: (String) -> String
+
+          def initialize: (
+            ?id: String,
+            ?acceptance_criteria: ::Hash[Symbol, top],
+            ?description: String,
+            ?example: String,
+            ?name: String,
+            ?type: String
+          ) -> void
+
+          def to_hash: -> {
+            id: String,
+            acceptance_criteria: ::Hash[Symbol, top],
+            description: String,
+            example: String,
+            name: String,
+            type: String
+          }
+        end
+      end
+
+      type meta = { missing_requirement_type_ids: ::Array[String] }
+
+      class Meta < Telnyx::Models::PaginationMeta
+        def missing_requirement_type_ids: -> ::Array[String]?
+
+        def missing_requirement_type_ids=: (
+          ::Array[String] _
+        ) -> ::Array[String]
+
+        def initialize: (?missing_requirement_type_ids: ::Array[String]) -> void
+
+        def to_hash: -> { missing_requirement_type_ids: ::Array[String] }
       end
     end
   end

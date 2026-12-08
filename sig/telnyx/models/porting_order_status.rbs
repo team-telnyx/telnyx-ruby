@@ -206,14 +206,13 @@ module Telnyx
             def self?.values: -> ::Array[Telnyx::Models::PortingOrderStatus::Detail::Remediation::action]
           end
 
-          type required_document = :loa | :invoice | :null
+          type required_document = :loa | :invoice
 
           module RequiredDocument
             extend Telnyx::Internal::Type::Enum
 
             LOA: :loa
             INVOICE: :invoice
-            NULL: :null
 
             def self?.values: -> ::Array[Telnyx::Models::PortingOrderStatus::Detail::Remediation::required_document]
           end
@@ -226,6 +225,7 @@ module Telnyx
         | :submitted
         | :exception
         | :"foc-date-confirmed"
+        | :"activation-in-progress"
         | :ported
         | :cancelled
         | :"cancel-pending"
@@ -238,6 +238,7 @@ module Telnyx
         SUBMITTED: :submitted
         EXCEPTION: :exception
         FOC_DATE_CONFIRMED: :"foc-date-confirmed"
+        ACTIVATION_IN_PROGRESS: :"activation-in-progress"
         PORTED: :ported
         CANCELLED: :cancelled
         CANCEL_PENDING: :"cancel-pending"

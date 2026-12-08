@@ -167,14 +167,13 @@ module Telnyx
           def self?.values: -> ::Array[Telnyx::Models::PortingOrdersExceptionType::Remediation::action]
         end
 
-        type required_document = :loa | :invoice | :null
+        type required_document = :loa | :invoice
 
         module RequiredDocument
           extend Telnyx::Internal::Type::Enum
 
           LOA: :loa
           INVOICE: :invoice
-          NULL: :null
 
           def self?.values: -> ::Array[Telnyx::Models::PortingOrdersExceptionType::Remediation::required_document]
         end
