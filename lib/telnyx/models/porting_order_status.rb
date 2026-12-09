@@ -173,7 +173,6 @@ module Telnyx
 
             LOA = :loa
             INVOICE = :invoice
-            NULL = :null
 
             # @!method self.values
             #   @return [Array<Symbol>]
@@ -192,6 +191,7 @@ module Telnyx
         SUBMITTED = :submitted
         EXCEPTION = :exception
         FOC_DATE_CONFIRMED = :"foc-date-confirmed"
+        ACTIVATION_IN_PROGRESS = :"activation-in-progress"
         PORTED = :ported
         CANCELLED = :cancelled
         CANCEL_PENDING = :"cancel-pending"

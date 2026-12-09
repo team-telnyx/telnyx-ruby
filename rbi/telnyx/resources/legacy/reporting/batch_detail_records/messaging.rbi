@@ -76,11 +76,17 @@ module Telnyx
 
             # Retrieves all MDR detailed report requests for the authenticated user
             sig do
-              params(request_options: Telnyx::RequestOptions::OrHash).returns(
-                Telnyx::Models::Legacy::Reporting::BatchDetailRecords::MessagingListResponse
+              params(
+                page_number: Integer,
+                page_size: Integer,
+                request_options: Telnyx::RequestOptions::OrHash
+              ).returns(
+                Telnyx::Internal::DefaultFlatPagination[
+                  Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse
+                ]
               )
             end
-            def list(request_options: {})
+            def list(page_number: nil, page_size: nil, request_options: {})
             end
 
             # Deletes a specific MDR detailed report request by ID

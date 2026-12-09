@@ -38,10 +38,11 @@ module Telnyx
         end
         attr_writer :transcription_engine
 
-        # The model to use for transcription. `assemblyai/universal-3-6-pro` is the
-        # AssemblyAI Universal-3.6 Pro model. `assemblyai/universal-3-5-pro` (the default)
-        # and `assemblyai/universal-streaming` are legacy aliases that run the same
-        # Universal-3.6 Pro model.
+        # The model to use for transcription. `assemblyai/stt-3-7-realtime-agent` is the
+        # AssemblyAI STT-3.7 Realtime Agent model. `assemblyai/universal-3-6-pro`,
+        # `assemblyai/universal-3-5-pro` (the default), and
+        # `assemblyai/universal-streaming` are legacy aliases that run the same STT-3.7
+        # Realtime Agent model.
         sig do
           returns(
             T.nilable(
@@ -74,10 +75,11 @@ module Telnyx
           interim_results: nil,
           # Engine identifier for AssemblyAI transcription service
           transcription_engine: nil,
-          # The model to use for transcription. `assemblyai/universal-3-6-pro` is the
-          # AssemblyAI Universal-3.6 Pro model. `assemblyai/universal-3-5-pro` (the default)
-          # and `assemblyai/universal-streaming` are legacy aliases that run the same
-          # Universal-3.6 Pro model.
+          # The model to use for transcription. `assemblyai/stt-3-7-realtime-agent` is the
+          # AssemblyAI STT-3.7 Realtime Agent model. `assemblyai/universal-3-6-pro`,
+          # `assemblyai/universal-3-5-pro` (the default), and
+          # `assemblyai/universal-streaming` are legacy aliases that run the same STT-3.7
+          # Realtime Agent model.
           transcription_model: nil
         )
         end
@@ -126,10 +128,11 @@ module Telnyx
           end
         end
 
-        # The model to use for transcription. `assemblyai/universal-3-6-pro` is the
-        # AssemblyAI Universal-3.6 Pro model. `assemblyai/universal-3-5-pro` (the default)
-        # and `assemblyai/universal-streaming` are legacy aliases that run the same
-        # Universal-3.6 Pro model.
+        # The model to use for transcription. `assemblyai/stt-3-7-realtime-agent` is the
+        # AssemblyAI STT-3.7 Realtime Agent model. `assemblyai/universal-3-6-pro`,
+        # `assemblyai/universal-3-5-pro` (the default), and
+        # `assemblyai/universal-streaming` are legacy aliases that run the same STT-3.7
+        # Realtime Agent model.
         module TranscriptionModel
           extend Telnyx::Internal::Type::Enum
 
@@ -142,6 +145,11 @@ module Telnyx
             end
           OrSymbol = T.type_alias { T.any(Symbol, String) }
 
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT =
+            T.let(
+              :"assemblyai/stt-3-7-realtime-agent",
+              Telnyx::Calls::TranscriptionEngineAssemblyaiConfig::TranscriptionModel::TaggedSymbol
+            )
           ASSEMBLYAI_UNIVERSAL_3_6_PRO =
             T.let(
               :"assemblyai/universal-3-6-pro",

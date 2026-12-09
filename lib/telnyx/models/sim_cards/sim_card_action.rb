@@ -3,6 +3,7 @@
 module Telnyx
   module Models
     module SimCards
+      # @see Telnyx::Resources::SimCards::Actions#list
       class SimCardAction < Telnyx::Internal::Type::BaseModel
         # @!attribute status
         #
@@ -24,6 +25,8 @@ module Telnyx
           #    <li><code>enable_standby_sim_card</code> - move a SIM card previously on the <code>standby</code> status to the <code>enabled</code> status after it consumes data.</li>
           #    <li><code>disable</code> - move the SIM card to the <code>disabled</code> status</li>
           #    <li><code>set_standby</code> - move the SIM card to the <code>standby</code> status</li>
+          #    <li><code>enable_voice</code> - enable voice calling on the SIM card</li>
+          #    <li><code>disable_voice</code> - disable voice calling on the SIM card</li>
           #    </ul>
           #
           #   @return [Symbol, Telnyx::Models::SimCards::SimCardAction::ActionType, nil]
@@ -89,6 +92,8 @@ module Telnyx
         #  <li><code>enable_standby_sim_card</code> - move a SIM card previously on the <code>standby</code> status to the <code>enabled</code> status after it consumes data.</li>
         #  <li><code>disable</code> - move the SIM card to the <code>disabled</code> status</li>
         #  <li><code>set_standby</code> - move the SIM card to the <code>standby</code> status</li>
+        #  <li><code>enable_voice</code> - enable voice calling on the SIM card</li>
+        #  <li><code>disable_voice</code> - disable voice calling on the SIM card</li>
         #  </ul>
         #
         # @see Telnyx::Models::SimCards::SimCardAction#action_type
@@ -99,6 +104,8 @@ module Telnyx
           ENABLE_STANDBY_SIM_CARD = :enable_standby_sim_card
           DISABLE = :disable
           SET_STANDBY = :set_standby
+          ENABLE_VOICE = :enable_voice
+          DISABLE_VOICE = :disable_voice
 
           # @!method self.values
           #   @return [Array<Symbol>]

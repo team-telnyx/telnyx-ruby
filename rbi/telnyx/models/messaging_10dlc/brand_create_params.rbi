@@ -15,6 +15,10 @@ module Telnyx
             )
           end
 
+        # City name
+        sig { returns(String) }
+        attr_accessor :city
+
         # ISO2 2 characters country code. Example: US - United States
         sig { returns(String) }
         attr_accessor :country
@@ -31,6 +35,22 @@ module Telnyx
         sig { returns(Telnyx::Messaging10dlc::EntityType::OrSymbol) }
         attr_accessor :entity_type
 
+        # Valid phone number in e.164 international format.
+        sig { returns(String) }
+        attr_accessor :phone
+
+        # Postal codes. Use 5 digit zipcode for United States
+        sig { returns(String) }
+        attr_accessor :postal_code
+
+        # State. Must be 2 letters code for United States.
+        sig { returns(String) }
+        attr_accessor :state
+
+        # Street number and name.
+        sig { returns(String) }
+        attr_accessor :street
+
         # Vertical or industry segment of the brand or campaign.
         sig { returns(Telnyx::Messaging10dlc::Vertical::OrSymbol) }
         attr_accessor :vertical
@@ -44,13 +64,6 @@ module Telnyx
 
         sig { params(business_contact_email: String).void }
         attr_writer :business_contact_email
-
-        # City name
-        sig { returns(T.nilable(String)) }
-        attr_reader :city
-
-        sig { params(city: String).void }
-        attr_writer :city
 
         # (Required for Non-profit/private/public) Legal company name.
         sig { returns(T.nilable(String)) }
@@ -108,27 +121,6 @@ module Telnyx
         sig { params(mock: T::Boolean).void }
         attr_writer :mock
 
-        # Valid phone number in e.164 international format.
-        sig { returns(T.nilable(String)) }
-        attr_reader :phone
-
-        sig { params(phone: String).void }
-        attr_writer :phone
-
-        # Postal codes. Use 5 digit zipcode for United States
-        sig { returns(T.nilable(String)) }
-        attr_reader :postal_code
-
-        sig { params(postal_code: String).void }
-        attr_writer :postal_code
-
-        # State. Must be 2 letters code for United States.
-        sig { returns(T.nilable(String)) }
-        attr_reader :state
-
-        sig { params(state: String).void }
-        attr_writer :state
-
         # (Required for public company) stock exchange.
         sig do
           returns(T.nilable(Telnyx::Messaging10dlc::StockExchange::OrSymbol))
@@ -149,13 +141,6 @@ module Telnyx
         sig { params(stock_symbol: String).void }
         attr_writer :stock_symbol
 
-        # Street number and name.
-        sig { returns(T.nilable(String)) }
-        attr_reader :street
-
-        sig { params(street: String).void }
-        attr_writer :street
-
         # Webhook failover URL for brand status updates.
         sig { returns(T.nilable(String)) }
         attr_reader :webhook_failover_url
@@ -170,7 +155,7 @@ module Telnyx
         sig { params(webhook_url: String).void }
         attr_writer :webhook_url
 
-        # Brand website URL.
+        # Brand website HTTP(S) URL.
         sig { returns(T.nilable(String)) }
         attr_reader :website
 
@@ -179,13 +164,17 @@ module Telnyx
 
         sig do
           params(
+            city: String,
             country: String,
             display_name: String,
             email: String,
             entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
+            phone: String,
+            postal_code: String,
+            state: String,
+            street: String,
             vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
             business_contact_email: String,
-            city: String,
             company_name: String,
             ein: String,
             first_name: String,
@@ -194,12 +183,8 @@ module Telnyx
             last_name: String,
             mobile_phone: String,
             mock: T::Boolean,
-            phone: String,
-            postal_code: String,
-            state: String,
             stock_exchange: Telnyx::Messaging10dlc::StockExchange::OrSymbol,
             stock_symbol: String,
-            street: String,
             webhook_failover_url: String,
             webhook_url: String,
             website: String,
@@ -207,6 +192,8 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
+          # City name
+          city:,
           # ISO2 2 characters country code. Example: US - United States
           country:,
           # Display name, marketing name, or DBA name of the brand.
@@ -215,6 +202,14 @@ module Telnyx
           email:,
           # Entity type behind the brand. This is the form of business establishment.
           entity_type:,
+          # Valid phone number in e.164 international format.
+          phone:,
+          # Postal codes. Use 5 digit zipcode for United States
+          postal_code:,
+          # State. Must be 2 letters code for United States.
+          state:,
+          # Street number and name.
+          street:,
           # Vertical or industry segment of the brand or campaign.
           vertical:,
           # Business contact email.
@@ -222,8 +217,6 @@ module Telnyx
           # Required if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to
           # either omit this field or set it to `null`.
           business_contact_email: nil,
-          # City name
-          city: nil,
           # (Required for Non-profit/private/public) Legal company name.
           company_name: nil,
           # (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
@@ -240,23 +233,15 @@ module Telnyx
           mobile_phone: nil,
           # Mock brand for testing purposes. Defaults to false.
           mock: nil,
-          # Valid phone number in e.164 international format.
-          phone: nil,
-          # Postal codes. Use 5 digit zipcode for United States
-          postal_code: nil,
-          # State. Must be 2 letters code for United States.
-          state: nil,
           # (Required for public company) stock exchange.
           stock_exchange: nil,
           # (Required for public company) stock symbol.
           stock_symbol: nil,
-          # Street number and name.
-          street: nil,
           # Webhook failover URL for brand status updates.
           webhook_failover_url: nil,
           # Webhook URL for brand status updates.
           webhook_url: nil,
-          # Brand website URL.
+          # Brand website HTTP(S) URL.
           website: nil,
           request_options: {}
         )
@@ -265,13 +250,17 @@ module Telnyx
         sig do
           override.returns(
             {
+              city: String,
               country: String,
               display_name: String,
               email: String,
               entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
+              phone: String,
+              postal_code: String,
+              state: String,
+              street: String,
               vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
               business_contact_email: String,
-              city: String,
               company_name: String,
               ein: String,
               first_name: String,
@@ -280,12 +269,8 @@ module Telnyx
               last_name: String,
               mobile_phone: String,
               mock: T::Boolean,
-              phone: String,
-              postal_code: String,
-              state: String,
               stock_exchange: Telnyx::Messaging10dlc::StockExchange::OrSymbol,
               stock_symbol: String,
-              street: String,
               webhook_failover_url: String,
               webhook_url: String,
               website: String,

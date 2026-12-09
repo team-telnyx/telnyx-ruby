@@ -5,7 +5,7 @@ module Telnyx
     module MessagingTollfree
       module Verification
         # @see Telnyx::Resources::MessagingTollfree::Verification::Requests#create
-        class RequestCreateParams < Telnyx::Models::MessagingTollfree::Verification::MessagingTollFreeVerificationTfVerificationRequest
+        class RequestCreateParams < Telnyx::Models::MessagingTollfree::Verification::TfVerificationRequest
           extend Telnyx::Internal::Type::RequestParameters::Converter
           include Telnyx::Internal::Type::RequestParameters
 

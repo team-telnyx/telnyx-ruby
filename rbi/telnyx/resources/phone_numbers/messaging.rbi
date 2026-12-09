@@ -28,6 +28,7 @@ module Telnyx
             messaging_product: String,
             messaging_profile_id: String,
             tags: T::Array[String],
+            test_mode: T::Boolean,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::PhoneNumbers::MessagingUpdateResponse)
         end
@@ -48,6 +49,9 @@ module Telnyx
           messaging_profile_id: nil,
           # Tags to set on this phone number.
           tags: nil,
+          # If true, one can send test messages from this number to the verified phone
+          # number.
+          test_mode: nil,
           request_options: {}
         )
         end

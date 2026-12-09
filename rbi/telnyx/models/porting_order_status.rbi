@@ -511,11 +511,6 @@ module Telnyx
                 :invoice,
                 Telnyx::PortingOrderStatus::Detail::Remediation::RequiredDocument::TaggedSymbol
               )
-            NULL =
-              T.let(
-                :null,
-                Telnyx::PortingOrderStatus::Detail::Remediation::RequiredDocument::TaggedSymbol
-              )
 
             sig do
               override.returns(
@@ -548,6 +543,11 @@ module Telnyx
         FOC_DATE_CONFIRMED =
           T.let(
             :"foc-date-confirmed",
+            Telnyx::PortingOrderStatus::Value::TaggedSymbol
+          )
+        ACTIVATION_IN_PROGRESS =
+          T.let(
+            :"activation-in-progress",
             Telnyx::PortingOrderStatus::Value::TaggedSymbol
           )
         PORTED = T.let(:ported, Telnyx::PortingOrderStatus::Value::TaggedSymbol)

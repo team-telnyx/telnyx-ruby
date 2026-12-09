@@ -148,7 +148,6 @@ module Telnyx
 
           LOA = :loa
           INVOICE = :invoice
-          NULL = :null
 
           # @!method self.values
           #   @return [Array<Symbol>]

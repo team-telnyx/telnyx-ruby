@@ -4,6 +4,7 @@ module Telnyx
       {
         domain: String,
         prefix: String,
+        prevent_additional_segments: bool,
         replace_blacklist_only: bool,
         send_webhooks: bool
       }
@@ -14,6 +15,10 @@ module Telnyx
       attr_reader prefix: String?
 
       def prefix=: (String) -> String
+
+      attr_reader prevent_additional_segments: bool?
+
+      def prevent_additional_segments=: (bool) -> bool
 
       attr_reader replace_blacklist_only: bool?
 
@@ -26,6 +31,7 @@ module Telnyx
       def initialize: (
         domain: String,
         ?prefix: String,
+        ?prevent_additional_segments: bool,
         ?replace_blacklist_only: bool,
         ?send_webhooks: bool
       ) -> void
@@ -33,6 +39,7 @@ module Telnyx
       def to_hash: -> {
         domain: String,
         prefix: String,
+        prevent_additional_segments: bool,
         replace_blacklist_only: bool,
         send_webhooks: bool
       }

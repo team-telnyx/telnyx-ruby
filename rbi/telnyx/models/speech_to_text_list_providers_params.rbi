@@ -177,6 +177,11 @@ module Telnyx
             :reson8,
             Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol
           )
+        FISH =
+          T.let(
+            :fish,
+            Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol
+          )
         COHERE =
           T.let(
             :cohere,

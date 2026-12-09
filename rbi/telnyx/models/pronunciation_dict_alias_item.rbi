@@ -8,12 +8,17 @@ module Telnyx
           T.any(Telnyx::PronunciationDictAliasItem, Telnyx::Internal::AnyHash)
         end
 
-      # The replacement text that will be spoken instead.
+      # The replacement text that will be spoken instead: 1-500 characters and at most
+      # 4,000 bytes (UTF-8).
       sig { returns(String) }
       attr_accessor :alias_
 
-      # The text to match in the input. Case-insensitive matching is used during
-      # synthesis.
+      # The text to match in the input: 1-200 characters and at most 1,600 bytes
+      # (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter,
+      # digit or underscore matches whole words only; other text matches anywhere,
+      # including inside a word, and only its ASCII letters match case-insensitively.
+      # When items overlap, the leftmost match wins, and the longest match wins at the
+      # same position.
       sig { returns(String) }
       attr_accessor :text
 
@@ -31,10 +36,15 @@ module Telnyx
         ).returns(T.attached_class)
       end
       def self.new(
-        # The replacement text that will be spoken instead.
+        # The replacement text that will be spoken instead: 1-500 characters and at most
+        # 4,000 bytes (UTF-8).
         alias_:,
-        # The text to match in the input. Case-insensitive matching is used during
-        # synthesis.
+        # The text to match in the input: 1-200 characters and at most 1,600 bytes
+        # (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter,
+        # digit or underscore matches whole words only; other text matches anywhere,
+        # including inside a word, and only its ASCII letters match case-insensitively.
+        # When items overlap, the leftmost match wins, and the longest match wins at the
+        # same position.
         text:,
         # The item type.
         type:

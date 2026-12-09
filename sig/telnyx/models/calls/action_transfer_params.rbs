@@ -18,7 +18,7 @@ module Telnyx
           media_encryption: Telnyx::Models::Calls::ActionTransferParams::media_encryption,
           media_name: String,
           mute_dtmf: Telnyx::Models::Calls::ActionTransferParams::mute_dtmf,
-          park_after_unbridge: String,
+          park_after_unbridge: Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge,
           preferred_codecs: String,
           privacy: Telnyx::Models::Calls::ActionTransferParams::privacy,
           record: Telnyx::Models::Calls::ActionTransferParams::record,
@@ -30,7 +30,6 @@ module Telnyx
           record_timeout_secs: Integer,
           record_track: Telnyx::Models::Calls::ActionTransferParams::record_track,
           record_trim: Telnyx::Models::Calls::ActionTransferParams::record_trim,
-          route_to_mobile: bool,
           send_digits_on_answer: String,
           sip_auth_password: String,
           sip_auth_username: String,
@@ -119,9 +118,11 @@ module Telnyx
           Telnyx::Models::Calls::ActionTransferParams::mute_dtmf
         ) -> Telnyx::Models::Calls::ActionTransferParams::mute_dtmf
 
-        attr_reader park_after_unbridge: String?
+        attr_reader park_after_unbridge: Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge?
 
-        def park_after_unbridge=: (String) -> String
+        def park_after_unbridge=: (
+          Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge
+        ) -> Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge
 
         attr_reader preferred_codecs: String?
 
@@ -180,10 +181,6 @@ module Telnyx
         def record_trim=: (
           Telnyx::Models::Calls::ActionTransferParams::record_trim
         ) -> Telnyx::Models::Calls::ActionTransferParams::record_trim
-
-        attr_reader route_to_mobile: bool?
-
-        def route_to_mobile=: (bool) -> bool
 
         attr_reader send_digits_on_answer: String?
 
@@ -277,7 +274,7 @@ module Telnyx
           ?media_encryption: Telnyx::Models::Calls::ActionTransferParams::media_encryption,
           ?media_name: String,
           ?mute_dtmf: Telnyx::Models::Calls::ActionTransferParams::mute_dtmf,
-          ?park_after_unbridge: String,
+          ?park_after_unbridge: Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge,
           ?preferred_codecs: String,
           ?privacy: Telnyx::Models::Calls::ActionTransferParams::privacy,
           ?record: Telnyx::Models::Calls::ActionTransferParams::record,
@@ -289,7 +286,6 @@ module Telnyx
           ?record_timeout_secs: Integer,
           ?record_track: Telnyx::Models::Calls::ActionTransferParams::record_track,
           ?record_trim: Telnyx::Models::Calls::ActionTransferParams::record_trim,
-          ?route_to_mobile: bool,
           ?send_digits_on_answer: String,
           ?sip_auth_password: String,
           ?sip_auth_username: String,
@@ -324,7 +320,7 @@ module Telnyx
           media_encryption: Telnyx::Models::Calls::ActionTransferParams::media_encryption,
           media_name: String,
           mute_dtmf: Telnyx::Models::Calls::ActionTransferParams::mute_dtmf,
-          park_after_unbridge: String,
+          park_after_unbridge: Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge,
           preferred_codecs: String,
           privacy: Telnyx::Models::Calls::ActionTransferParams::privacy,
           record: Telnyx::Models::Calls::ActionTransferParams::record,
@@ -336,7 +332,6 @@ module Telnyx
           record_timeout_secs: Integer,
           record_track: Telnyx::Models::Calls::ActionTransferParams::record_track,
           record_trim: Telnyx::Models::Calls::ActionTransferParams::record_trim,
-          route_to_mobile: bool,
           send_digits_on_answer: String,
           sip_auth_password: String,
           sip_auth_username: String,
@@ -559,6 +554,16 @@ module Telnyx
           OPPOSITE: :opposite
 
           def self?.values: -> ::Array[Telnyx::Models::Calls::ActionTransferParams::mute_dtmf]
+        end
+
+        type park_after_unbridge = :self
+
+        module ParkAfterUnbridge
+          extend Telnyx::Internal::Type::Enum
+
+          SELF: :self
+
+          def self?.values: -> ::Array[Telnyx::Models::Calls::ActionTransferParams::park_after_unbridge]
         end
 
         type privacy = :id | :none

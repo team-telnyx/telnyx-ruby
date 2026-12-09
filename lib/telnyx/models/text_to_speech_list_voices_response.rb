@@ -16,6 +16,18 @@ module Telnyx
       #   @param voices [Array<Telnyx::Models::TextToSpeechListVoicesResponse::Voice>]
 
       class Voice < Telnyx::Internal::Type::BaseModel
+        # @!attribute id
+        #   Voice identifier.
+        #
+        #   @return [String, nil]
+        optional :id, String
+
+        # @!attribute accent
+        #   Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown.
+        #
+        #   @return [String, nil]
+        optional :accent, String
+
         # @!attribute gender
         #   Voice gender.
         #
@@ -30,7 +42,7 @@ module Telnyx
         optional :hosted, Telnyx::Internal::Type::Boolean
 
         # @!attribute language
-        #   Language code.
+        #   Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`.
         #
         #   @return [String, nil]
         optional :language, String
@@ -47,29 +59,25 @@ module Telnyx
         #   @return [String, nil]
         optional :provider, String
 
-        # @!attribute voice_id
-        #   Voice identifier.
-        #
-        #   @return [String, nil]
-        optional :voice_id, String
-
-        # @!method initialize(gender: nil, hosted: nil, language: nil, name: nil, provider: nil, voice_id: nil)
+        # @!method initialize(id: nil, accent: nil, gender: nil, hosted: nil, language: nil, name: nil, provider: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::TextToSpeechListVoicesResponse::Voice} for more details.
         #
         #   A voice available for text-to-speech synthesis.
         #
+        #   @param id [String] Voice identifier.
+        #
+        #   @param accent [String] Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown.
+        #
         #   @param gender [String] Voice gender.
         #
         #   @param hosted [Boolean] Whether this voice runs on Telnyx-hosted infrastructure (`true`) or is provided
         #
-        #   @param language [String] Language code.
+        #   @param language [String] Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`.
         #
         #   @param name [String] Voice name.
         #
         #   @param provider [String] The TTS provider.
-        #
-        #   @param voice_id [String] Voice identifier.
       end
     end
   end

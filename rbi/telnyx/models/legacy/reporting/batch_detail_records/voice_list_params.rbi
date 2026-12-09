@@ -17,16 +17,36 @@ module Telnyx
                 )
               end
 
+            sig { returns(T.nilable(Integer)) }
+            attr_reader :page_number
+
+            sig { params(page_number: Integer).void }
+            attr_writer :page_number
+
+            sig { returns(T.nilable(Integer)) }
+            attr_reader :page_size
+
+            sig { params(page_size: Integer).void }
+            attr_writer :page_size
+
             sig do
-              params(request_options: Telnyx::RequestOptions::OrHash).returns(
-                T.attached_class
-              )
+              params(
+                page_number: Integer,
+                page_size: Integer,
+                request_options: Telnyx::RequestOptions::OrHash
+              ).returns(T.attached_class)
             end
-            def self.new(request_options: {})
+            def self.new(page_number: nil, page_size: nil, request_options: {})
             end
 
             sig do
-              override.returns({ request_options: Telnyx::RequestOptions })
+              override.returns(
+                {
+                  page_number: Integer,
+                  page_size: Integer,
+                  request_options: Telnyx::RequestOptions
+                }
+              )
             end
             def to_hash
             end

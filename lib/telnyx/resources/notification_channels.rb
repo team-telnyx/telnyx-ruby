@@ -51,34 +51,6 @@ module Telnyx
         )
       end
 
-      # Updates the specified notification channel and returns the updated channel.
-      #
-      # @overload update(notification_channel_id, channel_destination: nil, channel_type_id: nil, notification_profile_id: nil, request_options: {})
-      #
-      # @param notification_channel_id [String] The id of the resource.
-      #
-      # @param channel_destination [String] The destination associated with the channel type.
-      #
-      # @param channel_type_id [Symbol, Telnyx::Models::NotificationChannel::ChannelTypeID] A Channel Type ID
-      #
-      # @param notification_profile_id [String] A UUID reference to the associated Notification Profile.
-      #
-      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-      #
-      # @return [Telnyx::Models::NotificationChannelUpdateResponse]
-      #
-      # @see Telnyx::Models::NotificationChannelUpdateParams
-      def update(notification_channel_id, params = {})
-        parsed, options = Telnyx::NotificationChannelUpdateParams.dump_request(params)
-        @client.request(
-          method: :patch,
-          path: ["notification_channels/%1$s", notification_channel_id],
-          body: parsed,
-          model: Telnyx::Models::NotificationChannelUpdateResponse,
-          options: options
-        )
-      end
-
       # Some parameter documentations has been truncated, see
       # {Telnyx::Models::NotificationChannelListParams} for more details.
       #

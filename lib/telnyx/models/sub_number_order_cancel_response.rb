@@ -6,11 +6,11 @@ module Telnyx
     class SubNumberOrderCancelResponse < Telnyx::Internal::Type::BaseModel
       # @!attribute data
       #
-      #   @return [Telnyx::Models::NumbersSubNumberOrder, nil]
-      optional :data, -> { Telnyx::NumbersSubNumberOrder }
+      #   @return [Telnyx::Models::SubNumberOrder, nil]
+      optional :data, -> { Telnyx::SubNumberOrder }
 
       # @!method initialize(data: nil)
-      #   @param data [Telnyx::Models::NumbersSubNumberOrder]
+      #   @param data [Telnyx::Models::SubNumberOrder]
     end
   end
 end

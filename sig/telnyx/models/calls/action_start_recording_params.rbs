@@ -201,14 +201,25 @@ module Telnyx
           def self?.values: -> ::Array[Telnyx::Models::Calls::ActionStartRecordingParams::redaction]
         end
 
-        type transcription_engine = :A | :B | :"deepgram/nova-3"
+        type transcription_engine =
+          :A
+          | :B
+          | :deepgram
+          | :Deepgram
+          | :"deepgram/nova-2"
+          | :"deepgram/nova-3"
+          | :"speechmatics/standard"
 
         module TranscriptionEngine
           extend Telnyx::Internal::Type::Enum
 
           A: :A
           B: :B
+          DEEPGRAM_LOWERCASE: :deepgram
+          DEEPGRAM_CAPITALIZED: :Deepgram
+          DEEPGRAM_NOVA_2: :"deepgram/nova-2"
           DEEPGRAM_NOVA_3: :"deepgram/nova-3"
+          SPEECHMATICS_STANDARD: :"speechmatics/standard"
 
           def self?.values: -> ::Array[Telnyx::Models::Calls::ActionStartRecordingParams::transcription_engine]
         end
@@ -459,6 +470,7 @@ module Telnyx
           | :zh
           | :"zh-TW"
           | :"zu-ZA"
+          | :multi
 
         module TranscriptionLanguage
           extend Telnyx::Internal::Type::Enum
@@ -708,6 +720,7 @@ module Telnyx
           ZH: :zh
           ZH_TW: :"zh-TW"
           ZU_ZA: :"zu-ZA"
+          MULTI: :multi
 
           def self?.values: -> ::Array[Telnyx::Models::Calls::ActionStartRecordingParams::transcription_language]
         end

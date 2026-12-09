@@ -95,6 +95,8 @@ module Telnyx
 
   class Attempt = Telnyx::Models::Attempt
 
+  class AudioWatermarkDetectionCreateParams = Telnyx::Models::AudioWatermarkDetectionCreateParams
+
   class AuditEventListParams = Telnyx::Models::AuditEventListParams
 
   class AuthenticationProvider = Telnyx::Models::AuthenticationProvider
@@ -146,8 +148,6 @@ module Telnyx
   class BotSessionListParams = Telnyx::Models::BotSessionListParams
 
   class BotSignupCreateParams = Telnyx::Models::BotSignupCreateParams
-
-  class BotSignupResendMagicLinkParams = Telnyx::Models::BotSignupResendMagicLinkParams
 
   class BpoAuthorizationInput = Telnyx::Models::BpoAuthorizationInput
 
@@ -745,8 +745,6 @@ module Telnyx
 
   class EmailDomainRetrieveParams = Telnyx::Models::EmailDomainRetrieveParams
 
-  class EmailDomainRotateDkimParams = Telnyx::Models::EmailDomainRotateDkimParams
-
   module EmailDomains = Telnyx::Models::EmailDomains
 
   module EmailDomainStatus = Telnyx::Models::EmailDomainStatus
@@ -967,8 +965,6 @@ module Telnyx
 
   class GlobalIPAssignmentDeleteParams = Telnyx::Models::GlobalIPAssignmentDeleteParams
 
-  class GlobalIPAssignmentHealthRetrieveParams = Telnyx::Models::GlobalIPAssignmentHealthRetrieveParams
-
   class GlobalIPAssignmentListParams = Telnyx::Models::GlobalIPAssignmentListParams
 
   class GlobalIPAssignmentRetrieveParams = Telnyx::Models::GlobalIPAssignmentRetrieveParams
@@ -1001,8 +997,6 @@ module Telnyx
 
   class GlobalIPRetrieveParams = Telnyx::Models::GlobalIPRetrieveParams
 
-  class GlobalIPUsageRetrieveParams = Telnyx::Models::GlobalIPUsageRetrieveParams
-
   class GroupListMeta = Telnyx::Models::GroupListMeta
 
   class HostedNumber = Telnyx::Models::HostedNumber
@@ -1030,8 +1024,6 @@ module Telnyx
   class InboundIP = Telnyx::Models::InboundIP
 
   class InboundMessage = Telnyx::Models::InboundMessage
-
-  class InboundMessagePayload = Telnyx::Models::InboundMessagePayload
 
   class InboundMessageWebhookEvent = Telnyx::Models::InboundMessageWebhookEvent
 
@@ -1193,8 +1185,6 @@ module Telnyx
 
   module Messages = Telnyx::Models::Messages
 
-  class MessageScheduleParams = Telnyx::Models::MessageScheduleParams
-
   class MessageSendGroupMmsParams = Telnyx::Models::MessageSendGroupMmsParams
 
   class MessageSendLongCodeParams = Telnyx::Models::MessageSendLongCodeParams
@@ -1252,8 +1242,6 @@ module Telnyx
   class MessagingInboundMessage = Telnyx::Models::MessagingInboundMessage
 
   class MessagingInboundMessagePayload = Telnyx::Models::MessagingInboundMessagePayload
-
-  class MessagingMessagingProfile = Telnyx::Models::MessagingMessagingProfile
 
   module MessagingMetricsTimeFrame = Telnyx::Models::MessagingMetricsTimeFrame
 
@@ -1393,8 +1381,6 @@ module Telnyx
 
   class NotificationChannelRetrieveParams = Telnyx::Models::NotificationChannelRetrieveParams
 
-  class NotificationChannelUpdateParams = Telnyx::Models::NotificationChannelUpdateParams
-
   class NotificationEventConditionListParams = Telnyx::Models::NotificationEventConditionListParams
 
   class NotificationEventListParams = Telnyx::Models::NotificationEventListParams
@@ -1451,8 +1437,6 @@ module Telnyx
 
   class NumberOrderStatusUpdate = Telnyx::Models::NumberOrderStatusUpdate
 
-  class NumberOrderStatusUpdateWebhookEvent = Telnyx::Models::NumberOrderStatusUpdateWebhookEvent
-
   class NumberOrderUpdateParams = Telnyx::Models::NumberOrderUpdateParams
 
   class NumberOrderWithPhoneNumbers = Telnyx::Models::NumberOrderWithPhoneNumbers
@@ -1483,8 +1467,6 @@ module Telnyx
 
   class NumbersPhoneNumberDetailed = Telnyx::Models::NumbersPhoneNumberDetailed
 
-  class NumbersSubNumberOrder = Telnyx::Models::NumbersSubNumberOrder
-
   class OAuthClient = Telnyx::Models::OAuthClient
 
   class OAuthClientCreateParams = Telnyx::Models::OAuthClientCreateParams
@@ -1508,8 +1490,6 @@ module Telnyx
   class OAuthGrantsParams = Telnyx::Models::OAuthGrantsParams
 
   class OAuthIntrospectParams = Telnyx::Models::OAuthIntrospectParams
-
-  class OAuthOAuthPaginationMeta = Telnyx::Models::OAuthOAuthPaginationMeta
 
   class OAuthRegisterParams = Telnyx::Models::OAuthRegisterParams
 
@@ -1803,10 +1783,6 @@ module Telnyx
 
   class ReplacedLinkClickWebhookEvent = Telnyx::Models::ReplacedLinkClickWebhookEvent
 
-  class ReportListMdrsParams = Telnyx::Models::ReportListMdrsParams
-
-  class ReportListWdrsParams = Telnyx::Models::ReportListWdrsParams
-
   module Reports = Telnyx::Models::Reports
 
   module Reputation = Telnyx::Models::Reputation
@@ -1983,8 +1959,6 @@ module Telnyx
 
   class SiprecConnectorRetrieveParams = Telnyx::Models::SiprecConnectorRetrieveParams
 
-  class SiprecConnectorUpdateParams = Telnyx::Models::SiprecConnectorUpdateParams
-
   class SipRegistrationStatusListParams = Telnyx::Models::SipRegistrationStatusListParams
 
   class SoundModifications = Telnyx::Models::SoundModifications
@@ -2048,6 +2022,8 @@ module Telnyx
   class SubNumberOrderCancelParams = Telnyx::Models::SubNumberOrderCancelParams
 
   class SubNumberOrderListParams = Telnyx::Models::SubNumberOrderListParams
+
+  class SubNumberOrderPhoneNumber = Telnyx::Models::SubNumberOrderPhoneNumber
 
   class SubNumberOrderRegulatoryRequirement = Telnyx::Models::SubNumberOrderRegulatoryRequirement
 
@@ -2223,11 +2199,11 @@ module Telnyx
 
   class UsageReportListParams = Telnyx::Models::UsageReportListParams
 
+  class UsageReportRetrieveSummaryParams = Telnyx::Models::UsageReportRetrieveSummaryParams
+
   class UserAddress = Telnyx::Models::UserAddress
 
   class UserAddressCreateParams = Telnyx::Models::UserAddressCreateParams
-
-  class UserAddressesUserAddress = Telnyx::Models::UserAddressesUserAddress
 
   class UserAddressListParams = Telnyx::Models::UserAddressListParams
 
@@ -2462,8 +2438,6 @@ module Telnyx
   class WirelessPrivateWirelessGateway = Telnyx::Models::WirelessPrivateWirelessGateway
 
   class WirelessRetrieveRegionsParams = Telnyx::Models::WirelessRetrieveRegionsParams
-
-  class WirelessWirelessBlocklist = Telnyx::Models::WirelessWirelessBlocklist
 
   module X402 = Telnyx::Models::X402
 

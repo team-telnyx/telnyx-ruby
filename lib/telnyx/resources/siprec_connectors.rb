@@ -55,39 +55,6 @@ module Telnyx
         )
       end
 
-      # Some parameter documentations has been truncated, see
-      # {Telnyx::Models::SiprecConnectorUpdateParams} for more details.
-      #
-      # Updates a stored SIPREC connector configuration.
-      #
-      # @overload update(connector_name, host:, name:, port:, app_subdomain: nil, request_options: {})
-      #
-      # @param connector_name [String] Uniquely identifies a SIPREC connector.
-      #
-      # @param host [String] Hostname/IPv4 address of the SIPREC SRS.
-      #
-      # @param name [String] Name for the SIPREC connector resource.
-      #
-      # @param port [Integer] Port for the SIPREC SRS.
-      #
-      # @param app_subdomain [String] Subdomain to route the call when using Telnyx SRS (optional for non-Telnyx SRS).
-      #
-      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-      #
-      # @return [Telnyx::Models::SiprecConnectorResponse]
-      #
-      # @see Telnyx::Models::SiprecConnectorUpdateParams
-      def update(connector_name, params)
-        parsed, options = Telnyx::SiprecConnectorUpdateParams.dump_request(params)
-        @client.request(
-          method: :put,
-          path: ["siprec_connectors/%1$s", connector_name],
-          body: parsed,
-          model: Telnyx::SiprecConnectorResponse,
-          options: options
-        )
-      end
-
       # Deletes the stored SIPREC connector with the specified connector name.
       #
       # @overload delete(connector_name, request_options: {})

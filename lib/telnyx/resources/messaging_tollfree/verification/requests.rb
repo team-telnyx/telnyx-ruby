@@ -64,7 +64,7 @@ module Telnyx
           #
           # @param doing_business_as [String, nil] Doing Business As (DBA) name if different from legal name
           #
-          # @param entity_type [Symbol, Telnyx::Models::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType, nil] Business entity classification
+          # @param entity_type [Symbol, Telnyx::Models::MessagingTollfree::Verification::TollFreeVerificationEntityType, nil] Business entity classification
           #
           # @param help_message_response [String, nil] The message returned when users text 'HELP'
           #
@@ -82,7 +82,7 @@ module Telnyx
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @return [Telnyx::Models::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress]
+          # @return [Telnyx::Models::MessagingTollfree::Verification::VerificationRequestEgress]
           #
           # @see Telnyx::Models::MessagingTollfree::Verification::RequestCreateParams
           def create(params)
@@ -91,7 +91,7 @@ module Telnyx
               method: :post,
               path: "messaging_tollfree/verification/requests",
               body: parsed,
-              model: Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress,
+              model: Telnyx::MessagingTollfree::Verification::VerificationRequestEgress,
               options: options
             )
           end
@@ -104,14 +104,14 @@ module Telnyx
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @return [Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveResponse]
+          # @return [Telnyx::Models::MessagingTollfree::Verification::VerificationRequestStatus]
           #
           # @see Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveParams
           def retrieve(id, params = {})
             @client.request(
               method: :get,
               path: ["messaging_tollfree/verification/requests/%1$s", id],
-              model: Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveResponse,
+              model: Telnyx::MessagingTollfree::Verification::VerificationRequestStatus,
               options: params[:request_options]
             )
           end
@@ -177,7 +177,7 @@ module Telnyx
           #
           # @param doing_business_as [String, nil] Doing Business As (DBA) name if different from legal name
           #
-          # @param entity_type [Symbol, Telnyx::Models::MessagingTollfree::Verification::MessagingTollFreeVerificationEntityType, nil] Business entity classification
+          # @param entity_type [Symbol, Telnyx::Models::MessagingTollfree::Verification::TollFreeVerificationEntityType, nil] Business entity classification
           #
           # @param help_message_response [String, nil] The message returned when users text 'HELP'
           #
@@ -195,7 +195,7 @@ module Telnyx
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @return [Telnyx::Models::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress]
+          # @return [Telnyx::Models::MessagingTollfree::Verification::VerificationRequestEgress]
           #
           # @see Telnyx::Models::MessagingTollfree::Verification::RequestUpdateParams
           def update(id, params)
@@ -204,7 +204,7 @@ module Telnyx
               method: :patch,
               path: ["messaging_tollfree/verification/requests/%1$s", id],
               body: parsed,
-              model: Telnyx::MessagingTollfree::Verification::MessagingTollFreeVerificationVerificationRequestEgress,
+              model: Telnyx::MessagingTollfree::Verification::VerificationRequestEgress,
               options: options
             )
           end
@@ -272,37 +272,6 @@ module Telnyx
               path: ["messaging_tollfree/verification/requests/%1$s", id],
               model: NilClass,
               options: params[:request_options]
-            )
-          end
-
-          # Get the history of status changes for a verification request.
-          #
-          # Returns a paginated list of historical status changes including the reason for
-          # each change and when it occurred.
-          #
-          # @overload retrieve_status_history(id, page_number:, page_size:, request_options: {})
-          #
-          # @param id [String] Unique identifier of the resource.
-          #
-          # @param page_number [Integer] Page number to retrieve (1-based).
-          #
-          # @param page_size [Integer] Number of items to return per page.
-          #
-          # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
-          #
-          # @return [Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse]
-          #
-          # @see Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryParams
-          def retrieve_status_history(id, params)
-            parsed, options =
-              Telnyx::MessagingTollfree::Verification::RequestRetrieveStatusHistoryParams.dump_request(params)
-            query = Telnyx::Internal::Util.encode_query_params(parsed)
-            @client.request(
-              method: :get,
-              path: ["messaging_tollfree/verification/requests/%1$s/status_history", id],
-              query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
-              model: Telnyx::Models::MessagingTollfree::Verification::RequestRetrieveStatusHistoryResponse,
-              options: options
             )
           end
 

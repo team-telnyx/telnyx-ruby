@@ -62,6 +62,20 @@ module Telnyx
             )
           end
 
+        # Voice identifier.
+        sig { returns(T.nilable(String)) }
+        attr_reader :id
+
+        sig { params(id: String).void }
+        attr_writer :id
+
+        # Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown.
+        sig { returns(T.nilable(String)) }
+        attr_reader :accent
+
+        sig { params(accent: String).void }
+        attr_writer :accent
+
         # Voice gender.
         sig { returns(T.nilable(String)) }
         attr_reader :gender
@@ -77,7 +91,7 @@ module Telnyx
         sig { params(hosted: T::Boolean).void }
         attr_writer :hosted
 
-        # Language code.
+        # Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`.
         sig { returns(T.nilable(String)) }
         attr_reader :language
 
@@ -98,50 +112,47 @@ module Telnyx
         sig { params(provider: String).void }
         attr_writer :provider
 
-        # Voice identifier.
-        sig { returns(T.nilable(String)) }
-        attr_reader :voice_id
-
-        sig { params(voice_id: String).void }
-        attr_writer :voice_id
-
         # A voice available for text-to-speech synthesis.
         sig do
           params(
+            id: String,
+            accent: String,
             gender: String,
             hosted: T::Boolean,
             language: String,
             name: String,
-            provider: String,
-            voice_id: String
+            provider: String
           ).returns(T.attached_class)
         end
         def self.new(
+          # Voice identifier.
+          id: nil,
+          # Accent label, e.g. `New Zealand`, `American`, `British`. Omitted when unknown.
+          accent: nil,
           # Voice gender.
           gender: nil,
           # Whether this voice runs on Telnyx-hosted infrastructure (`true`) or is provided
           # by a third-party vendor (`false`).
           hosted: nil,
-          # Language code.
+          # Language or locale code, e.g. `en`, `en-US`, `en-NZ`, `hi-IN`.
           language: nil,
           # Voice name.
           name: nil,
           # The TTS provider.
-          provider: nil,
-          # Voice identifier.
-          voice_id: nil
+          provider: nil
         )
         end
 
         sig do
           override.returns(
             {
+              id: String,
+              accent: String,
               gender: String,
               hosted: T::Boolean,
               language: String,
               name: String,
-              provider: String,
-              voice_id: String
+              provider: String
             }
           )
         end

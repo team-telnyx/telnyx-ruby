@@ -16,8 +16,8 @@ module Telnyx
               )
             end
 
-          # The target destination for the test conversation. Format depends on the channel:
-          # phone number for SMS/voice, webhook URL for web chat, etc.
+          # The target destination for the test conversation. Use the assistant ID for
+          # `web_chat` (the default channel), or an E.164 phone number for `phone_call`.
           sig { returns(String) }
           attr_accessor :destination
 
@@ -106,8 +106,8 @@ module Telnyx
             ).returns(T.attached_class)
           end
           def self.new(
-            # The target destination for the test conversation. Format depends on the channel:
-            # phone number for SMS/voice, webhook URL for web chat, etc.
+            # The target destination for the test conversation. Use the assistant ID for
+            # `web_chat` (the default channel), or an E.164 phone number for `phone_call`.
             destination:,
             # Detailed instructions that define the test scenario and what the assistant
             # should accomplish. This guides the test execution and evaluation.

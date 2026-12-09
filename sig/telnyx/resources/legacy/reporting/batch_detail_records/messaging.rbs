@@ -26,8 +26,10 @@ module Telnyx
             ) -> Telnyx::Models::Legacy::Reporting::BatchDetailRecords::MessagingRetrieveResponse
 
             def list: (
+              ?page_number: Integer,
+              ?page_size: Integer,
               ?request_options: Telnyx::request_opts
-            ) -> Telnyx::Models::Legacy::Reporting::BatchDetailRecords::MessagingListResponse
+            ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::Legacy::Reporting::BatchDetailRecords::MdrDetailReportResponse]
 
             def delete: (
               String id,

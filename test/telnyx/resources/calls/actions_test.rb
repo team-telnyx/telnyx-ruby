@@ -35,14 +35,10 @@ class Telnyx::Test::Resources::Calls::ActionsTest < Telnyx::Test::ResourceTest
     end
   end
 
-  def test_bridge_required_params
+  def test_bridge
     skip("Mock server tests are disabled")
 
-    response =
-      @telnyx.calls.actions.bridge(
-        "call_control_id",
-        call_control_id_to_bridge_with: "v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg"
-      )
+    response = @telnyx.calls.actions.bridge("call_control_id")
 
     assert_pattern do
       response => Telnyx::Models::Calls::ActionBridgeResponse

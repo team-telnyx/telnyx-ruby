@@ -5,6 +5,7 @@ module Telnyx
     module Legacy
       module Reporting
         module BatchDetailRecords
+          # @see Telnyx::Resources::Legacy::Reporting::BatchDetailRecords::Voice#list
           class CdrDetailedReqResponse < Telnyx::Internal::Type::BaseModel
             # @!attribute id
             #   Unique identifier for the report

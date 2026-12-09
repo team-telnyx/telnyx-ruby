@@ -61,6 +61,14 @@ module Telnyx
         end
         attr_writer :type
 
+        # The failover URL where webhooks related to this message will be sent if the
+        # primary `webhook_url` is unreachable.
+        sig { returns(T.nilable(String)) }
+        attr_reader :webhook_failover_url
+
+        sig { params(webhook_failover_url: String).void }
+        attr_writer :webhook_failover_url
+
         # The URL where webhooks related to this message will be sent.
         sig { returns(T.nilable(String)) }
         attr_reader :webhook_url
@@ -83,6 +91,7 @@ module Telnyx
             mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback::OrHash,
             sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback::OrHash,
             type: Telnyx::Messages::RcSendParams::Type::OrSymbol,
+            webhook_failover_url: String,
             webhook_url: String,
             idempotency_key: String,
             request_options: Telnyx::RequestOptions::OrHash
@@ -100,6 +109,9 @@ module Telnyx
           sms_fallback: nil,
           # Message type - must be set to "RCS"
           type: nil,
+          # The failover URL where webhooks related to this message will be sent if the
+          # primary `webhook_url` is unreachable.
+          webhook_failover_url: nil,
           # The URL where webhooks related to this message will be sent.
           webhook_url: nil,
           idempotency_key: nil,
@@ -117,6 +129,7 @@ module Telnyx
               mms_fallback: Telnyx::Messages::RcSendParams::MmsFallback,
               sms_fallback: Telnyx::Messages::RcSendParams::SMSFallback,
               type: Telnyx::Messages::RcSendParams::Type::OrSymbol,
+              webhook_failover_url: String,
               webhook_url: String,
               idempotency_key: String,
               request_options: Telnyx::RequestOptions

@@ -50,7 +50,7 @@ module Telnyx
 
         # @!attribute max_length
         #   Defines the maximum length for the recording in seconds. The minimum value is 0.
-        #   The maximum value is 14400. The default value is 0 (infinite)
+        #   The maximum value is 43,200. The default value is 0 (infinite)
         #
         #   @return [Integer, nil]
         optional :max_length, Integer
@@ -75,6 +75,9 @@ module Telnyx
         #   numbers, addresses and other identifying numbers) and `phi` (health details such
         #   as medications, doses and conditions). Redaction works on English speech only.
         #   Redacted recordings are charged at the Deepgram speech-to-text rate.
+        #
+        #   Note: when redaction is enabled, transcription is forced on and requires a
+        #   Deepgram transcription engine with an English transcription language.
         #
         #   @return [Array<Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::Redaction>, nil]
         optional :redaction,
@@ -249,7 +252,11 @@ module Telnyx
 
           A = :A
           B = :B
+          DEEPGRAM_LOWERCASE = :deepgram
+          DEEPGRAM_CAPITALIZED = :Deepgram
+          DEEPGRAM_NOVA_2 = :"deepgram/nova-2"
           DEEPGRAM_NOVA_3 = :"deepgram/nova-3"
+          SPEECHMATICS_STANDARD = :"speechmatics/standard"
 
           # @!method self.values
           #   @return [Array<Symbol>]
@@ -506,6 +513,7 @@ module Telnyx
           ZH = :zh
           ZH_TW = :"zh-TW"
           ZU_ZA = :"zu-ZA"
+          MULTI = :multi
 
           # @!method self.values
           #   @return [Array<Symbol>]

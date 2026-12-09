@@ -63,14 +63,14 @@ module Telnyx
       # `Authorization: Bearer <API_KEY>` header.
       #
       # Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`,
-      # `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`.
+      # `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.
       #
       # **Connection flow:**
       #
       # 1. Open WebSocket with query parameters specifying engine, input format, and
       #    language.
-      # 2. Send binary audio frames (mp3, wav, linear16, or linear32 format, per
-      #    `input_format`).
+      # 2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw
+      #    format, per `input_format`).
       # 3. Receive JSON transcript frames with `transcript`, `is_final`, and
       #    `confidence` fields.
       # 4. Close connection when done.
@@ -93,7 +93,9 @@ module Telnyx
         ).void
       end
       def retrieve_transcription(
-        # The format of input audio stream.
+        # The format of input audio stream. Supported formats vary by engine and model;
+        # `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See
+        # [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).
         input_format:,
         # The transcription engine to use for processing the audio stream.
         transcription_engine:,

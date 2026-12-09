@@ -32,7 +32,7 @@ module Telnyx
       #
       # Update the settings of a specific mobile phone number.
       #
-      # @overload update(id, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, connection_id: nil, customer_reference: nil, inbound: nil, inbound_call_screening: nil, noise_suppression: nil, outbound: nil, tags: nil, request_options: {})
+      # @overload update(id, call_forwarding: nil, call_recording: nil, caller_id_name_enabled: nil, cnam_listing: nil, connection_id: nil, customer_reference: nil, hd_voice_enabled: nil, inbound: nil, inbound_call_screening: nil, noise_suppression: nil, outbound: nil, tags: nil, request_options: {})
       #
       # @param id [String] The ID of the mobile phone number
       #
@@ -47,6 +47,8 @@ module Telnyx
       # @param connection_id [String, nil]
       #
       # @param customer_reference [String, nil]
+      #
+      # @param hd_voice_enabled [Boolean] Enable or disable HD voice for the phone number.
       #
       # @param inbound [Telnyx::Models::MobilePhoneNumberUpdateParams::Inbound]
       #

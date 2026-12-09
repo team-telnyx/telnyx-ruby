@@ -42,13 +42,14 @@ module Telnyx
         # outbound voice profile in a day before disallowing new calls.
         daily_spend_limit: nil,
         # Specifies whether to enforce the daily_spend_limit on this outbound voice
-        # profile.
+        # profile. Supported emergency calls can still be placed after the daily spend
+        # limit has been reached.
         daily_spend_limit_enabled: nil,
         # Specifies whether the outbound voice profile can be used. Disabled profiles will
         # result in outbound calls being blocked for the associated Connections.
         enabled: nil,
         # Maximum rate (price per minute) for a Destination to be allowed when making
-        # outbound calls.
+        # outbound calls. Supported emergency calls are exempt from this restriction.
         max_destination_rate: nil,
         # Indicates the coverage of the termination regions.
         service_plan: nil,
@@ -58,7 +59,8 @@ module Telnyx
         # Setting for how costs for outbound profile are calculated.
         usage_payment_method: nil,
         # The list of destinations you want to be able to call using this outbound voice
-        # profile formatted in alpha2.
+        # profile formatted in alpha2. Supported emergency calls are exempt from this
+        # restriction.
         whitelisted_destinations: nil,
         request_options: {}
       )
@@ -118,13 +120,14 @@ module Telnyx
         # outbound voice profile in a day before disallowing new calls.
         daily_spend_limit: nil,
         # Specifies whether to enforce the daily_spend_limit on this outbound voice
-        # profile.
+        # profile. Supported emergency calls can still be placed after the daily spend
+        # limit has been reached.
         daily_spend_limit_enabled: nil,
         # Specifies whether the outbound voice profile can be used. Disabled profiles will
         # result in outbound calls being blocked for the associated Connections.
         enabled: nil,
         # Maximum rate (price per minute) for a Destination to be allowed when making
-        # outbound calls.
+        # outbound calls. Supported emergency calls are exempt from this restriction.
         max_destination_rate: nil,
         # Indicates the coverage of the termination regions.
         service_plan: nil,
@@ -134,7 +137,8 @@ module Telnyx
         # Setting for how costs for outbound profile are calculated.
         usage_payment_method: nil,
         # The list of destinations you want to be able to call using this outbound voice
-        # profile formatted in alpha2.
+        # profile formatted in alpha2. Supported emergency calls are exempt from this
+        # restriction.
         whitelisted_destinations: nil,
         request_options: {}
       )

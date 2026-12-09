@@ -36,28 +36,6 @@ class Telnyx::Test::Resources::SiprecConnectorsTest < Telnyx::Test::ResourceTest
     end
   end
 
-  def test_update_required_params
-    skip("Mock server tests are disabled")
-
-    response =
-      @telnyx.siprec_connectors.update(
-        "connector_name",
-        host: "siprec.telnyx.com",
-        name: "my-siprec-connector",
-        port: 5060
-      )
-
-    assert_pattern do
-      response => Telnyx::SiprecConnectorResponse
-    end
-
-    assert_pattern do
-      response => {
-        data: Telnyx::SiprecConnectorResponse::Data
-      }
-    end
-  end
-
   def test_delete
     skip("Mock server tests are disabled")
 

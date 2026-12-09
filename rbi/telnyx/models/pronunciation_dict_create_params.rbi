@@ -14,8 +14,8 @@ module Telnyx
           )
         end
 
-      # List of pronunciation items (alias or phoneme type). At least one item is
-      # required.
+      # List of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text`
+      # must be unique, ignoring case.
       sig do
         returns(
           T::Array[
@@ -46,8 +46,8 @@ module Telnyx
         ).returns(T.attached_class)
       end
       def self.new(
-        # List of pronunciation items (alias or phoneme type). At least one item is
-        # required.
+        # List of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text`
+        # must be unique, ignoring case.
         items:,
         # Human-readable name. Must be unique within the organization.
         name:,

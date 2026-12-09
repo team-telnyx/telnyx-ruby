@@ -14,6 +14,8 @@ module Telnyx
       # include a `call_leg_id` which can be used to correlate the command with
       # subsequent webhooks.
       #
+      # Emergency calls are not supported.
+      #
       # To place the call with an AI assistant from the start, include `assistant.id`
       # and any per-call overrides in the `assistant` object; Telnyx attempts to warm up
       # the assistant before placing the call and starts it automatically when the
@@ -96,7 +98,7 @@ module Telnyx
       #
       # @param media_name [String] The media_name of a file to be played back to the callee when the call is answer
       #
-      # @param park_after_unbridge [String] If supplied with the value `self`, the current leg will be parked after unbridge
+      # @param park_after_unbridge [Symbol, Telnyx::Models::CallDialParams::ParkAfterUnbridge] If supplied with the value `self`, the current leg will be parked after unbridge
       #
       # @param preferred_codecs [String] The list of comma-separated codecs in a preferred order for the forked media to
       #

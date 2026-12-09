@@ -8,8 +8,8 @@ module Telnyx
       include Telnyx::Internal::Type::RequestParameters
 
       # @!attribute items
-      #   List of pronunciation items (alias or phoneme type). At least one item is
-      #   required.
+      #   List of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text`
+      #   must be unique, ignoring case.
       #
       #   @return [Array<Telnyx::Models::PronunciationDictAliasItem, Telnyx::Models::PronunciationDictPhonemeItem>]
       required :items, -> { Telnyx::Internal::Type::ArrayOf[union: Telnyx::PronunciationDictItem] }
@@ -24,7 +24,7 @@ module Telnyx
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::PronunciationDictCreateParams} for more details.
       #
-      #   @param items [Array<Telnyx::Models::PronunciationDictAliasItem, Telnyx::Models::PronunciationDictPhonemeItem>] List of pronunciation items (alias or phoneme type). At least one item is requir
+      #   @param items [Array<Telnyx::Models::PronunciationDictAliasItem, Telnyx::Models::PronunciationDictPhonemeItem>] List of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text`
       #
       #   @param name [String] Human-readable name. Must be unique within the organization.
       #

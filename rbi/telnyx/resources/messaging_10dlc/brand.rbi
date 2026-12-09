@@ -17,13 +17,17 @@ module Telnyx
         # will entail an upfront, non-refundable $4 expense.
         sig do
           params(
+            city: String,
             country: String,
             display_name: String,
             email: String,
             entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
+            phone: String,
+            postal_code: String,
+            state: String,
+            street: String,
             vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
             business_contact_email: String,
-            city: String,
             company_name: String,
             ein: String,
             first_name: String,
@@ -32,12 +36,8 @@ module Telnyx
             last_name: String,
             mobile_phone: String,
             mock: T::Boolean,
-            phone: String,
-            postal_code: String,
-            state: String,
             stock_exchange: Telnyx::Messaging10dlc::StockExchange::OrSymbol,
             stock_symbol: String,
-            street: String,
             webhook_failover_url: String,
             webhook_url: String,
             website: String,
@@ -45,6 +45,8 @@ module Telnyx
           ).returns(Telnyx::Messaging10dlc::TelnyxBrand)
         end
         def create(
+          # City name
+          city:,
           # ISO2 2 characters country code. Example: US - United States
           country:,
           # Display name, marketing name, or DBA name of the brand.
@@ -53,6 +55,14 @@ module Telnyx
           email:,
           # Entity type behind the brand. This is the form of business establishment.
           entity_type:,
+          # Valid phone number in e.164 international format.
+          phone:,
+          # Postal codes. Use 5 digit zipcode for United States
+          postal_code:,
+          # State. Must be 2 letters code for United States.
+          state:,
+          # Street number and name.
+          street:,
           # Vertical or industry segment of the brand or campaign.
           vertical:,
           # Business contact email.
@@ -60,8 +70,6 @@ module Telnyx
           # Required if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to
           # either omit this field or set it to `null`.
           business_contact_email: nil,
-          # City name
-          city: nil,
           # (Required for Non-profit/private/public) Legal company name.
           company_name: nil,
           # (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
@@ -78,23 +86,15 @@ module Telnyx
           mobile_phone: nil,
           # Mock brand for testing purposes. Defaults to false.
           mock: nil,
-          # Valid phone number in e.164 international format.
-          phone: nil,
-          # Postal codes. Use 5 digit zipcode for United States
-          postal_code: nil,
-          # State. Must be 2 letters code for United States.
-          state: nil,
           # (Required for public company) stock exchange.
           stock_exchange: nil,
           # (Required for public company) stock symbol.
           stock_symbol: nil,
-          # Street number and name.
-          street: nil,
           # Webhook failover URL for brand status updates.
           webhook_failover_url: nil,
           # Webhook URL for brand status updates.
           webhook_url: nil,
-          # Brand website URL.
+          # Brand website HTTP(S) URL.
           website: nil,
           request_options: {}
         )
@@ -119,18 +119,17 @@ module Telnyx
         sig do
           params(
             brand_id: String,
-            country: String,
-            display_name: String,
-            email: String,
-            entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
-            vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
             alt_business_id: String,
             alt_business_id_type:
               Telnyx::Messaging10dlc::AltBusinessIDType::OrSymbol,
             business_contact_email: String,
             city: String,
             company_name: String,
+            country: String,
+            display_name: String,
             ein: String,
+            email: String,
+            entity_type: Telnyx::Messaging10dlc::EntityType::OrSymbol,
             first_name: String,
             identity_status:
               Telnyx::Messaging10dlc::BrandIdentityStatus::OrSymbol,
@@ -143,6 +142,7 @@ module Telnyx
             stock_exchange: Telnyx::Messaging10dlc::StockExchange::OrSymbol,
             stock_symbol: String,
             street: String,
+            vertical: Telnyx::Messaging10dlc::Vertical::OrSymbol,
             webhook_failover_url: String,
             webhook_url: String,
             website: String,
@@ -152,16 +152,6 @@ module Telnyx
         def update(
           # Unique identifier of the brand.
           brand_id,
-          # ISO2 2 characters country code. Example: US - United States
-          country:,
-          # Display or marketing name of the brand.
-          display_name:,
-          # Valid email address of brand support contact.
-          email:,
-          # Entity type behind the brand. This is the form of business establishment.
-          entity_type:,
-          # Vertical or industry segment of the brand or campaign.
-          vertical:,
           # Alternate business identifier such as DUNS, LEI, or GIIN
           alt_business_id: nil,
           # An enumeration.
@@ -175,9 +165,17 @@ module Telnyx
           city: nil,
           # (Required for Non-profit/private/public) Legal company name.
           company_name: nil,
+          # ISO2 2 characters country code. Example: US - United States
+          country: nil,
+          # Display or marketing name of the brand.
+          display_name: nil,
           # (Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits
           # in U.S.
           ein: nil,
+          # Valid email address of brand support contact.
+          email: nil,
+          # Entity type behind the brand. This is the form of business establishment.
+          entity_type: nil,
           # First name of business contact.
           first_name: nil,
           # The verification status of an active brand
@@ -199,6 +197,8 @@ module Telnyx
           stock_symbol: nil,
           # Street number and name.
           street: nil,
+          # Vertical or industry segment of the brand or campaign.
+          vertical: nil,
           # Webhook failover URL for brand status updates.
           webhook_failover_url: nil,
           # Webhook URL for brand status updates.
@@ -318,22 +318,6 @@ module Telnyx
           reference_id,
           # Filter by Brand ID for easier lookup in portal applications
           brand_id: nil,
-          request_options: {}
-        )
-        end
-
-        # Requests a new two-factor authentication email for the specified 10DLC brand.
-        # Complete verification through the link delivered to the brand contact before
-        # continuing registration.
-        sig do
-          params(
-            brand_id: String,
-            request_options: Telnyx::RequestOptions::OrHash
-          ).void
-        end
-        def resend_2fa_email(
-          # Unique identifier of the brand.
-          brand_id,
           request_options: {}
         )
         end

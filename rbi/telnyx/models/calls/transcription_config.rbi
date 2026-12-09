@@ -26,25 +26,30 @@ module Telnyx
         # hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For
         # `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and
         # lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward
-        # that language. For `assemblyai/universal-3-6-pro` (and its legacy aliases
-        # `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`), `auto` (or
-        # unset) enables native multilingual code-switching; language codes (`en`, `es`,
-        # `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`,
-        # `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`,
-        # `mr`, `zu`, `xh`, `nn`) bias the session to that language. For
-        # `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English
-        # code-switching), and `auto` (resolves server-side to code-switching). Unlike
-        # other models, `humain/realtime` does not fall back to `auto` when `language` is
-        # omitted — omitting it applies `en` instead. For `reson8/turns`, supported values
-        # are `auto` (or unset) for automatic language detection, and the language codes
-        # `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the
-        # transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`;
-        # unlike other models, this model does not auto-detect and defaults to `ar` when
-        # `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set
-        # a code from Speechmatics' Realtime language list (see
-        # `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit
-        # `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`,
-        # which defaults to `en`).
+        # that language. For `assemblyai/stt-3-7-realtime-agent` (and its legacy aliases
+        # `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        # `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual
+        # code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`,
+        # `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`,
+        # `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the
+        # session to that language. For `humain/realtime`, supported values are `ar`,
+        # `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves
+        # server-side to code-switching). Unlike other models, `humain/realtime` does not
+        # fall back to `auto` when `language` is omitted — omitting it applies `en`
+        # instead. For `reson8/turns`, supported values are `auto` (or unset) for
+        # automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`,
+        # `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For
+        # `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this
+        # model does not auto-detect and defaults to `ar` when `language` is omitted. For
+        # `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics'
+        # Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults
+        # to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike
+        # `speechmatics/standard`, which defaults to `en`). For
+        # `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`,
+        # `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`,
+        # `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`,
+        # `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated
+        # but does not change recognition.
         sig { returns(T.nilable(String)) }
         attr_reader :language
 
@@ -61,10 +66,11 @@ module Telnyx
         # - `speechmatics/linden-1` (preview, vendor-hosted) for live streaming
         #   transcription; no auto-detect, so set `language` from Speechmatics' Realtime
         #   language list (defaults to `en`).
-        # - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) for live
-        #   streaming transcription. The legacy aliases `assemblyai/universal-3-5-pro` and
-        #   `assemblyai/universal-streaming` are still accepted and run the same
-        #   Universal-3.6 Pro model.
+        # - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) for
+        #   live streaming transcription. The legacy aliases
+        #   `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        #   `assemblyai/universal-streaming` are still accepted and run the same STT-3.7
+        #   Realtime Agent model.
         # - `xai/grok-stt` for live streaming transcription.
         # - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual
         #   transcription with automatic language detection.
@@ -76,6 +82,8 @@ module Telnyx
         #   Arabic/English code-switching support.
         # - `reson8/turns` for live streaming turn-based transcription of 10 European
         #   languages with automatic language detection.
+        # - `fish/transcribe-stream-2` for live streaming turn-based transcription with
+        #   automatic language detection across 29 languages.
         # - `cohere/ar-stt` for non-streaming Arabic and English transcription.
         # - `azure/fast` and `azure/realtime`; Azure models require `region`, and
         #   unsupported regions require `api_key_ref`.
@@ -131,25 +139,30 @@ module Telnyx
           # hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For
           # `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and
           # lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward
-          # that language. For `assemblyai/universal-3-6-pro` (and its legacy aliases
-          # `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`), `auto` (or
-          # unset) enables native multilingual code-switching; language codes (`en`, `es`,
-          # `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`,
-          # `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`,
-          # `mr`, `zu`, `xh`, `nn`) bias the session to that language. For
-          # `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English
-          # code-switching), and `auto` (resolves server-side to code-switching). Unlike
-          # other models, `humain/realtime` does not fall back to `auto` when `language` is
-          # omitted — omitting it applies `en` instead. For `reson8/turns`, supported values
-          # are `auto` (or unset) for automatic language detection, and the language codes
-          # `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the
-          # transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`;
-          # unlike other models, this model does not auto-detect and defaults to `ar` when
-          # `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set
-          # a code from Speechmatics' Realtime language list (see
-          # `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit
-          # `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`,
-          # which defaults to `en`).
+          # that language. For `assemblyai/stt-3-7-realtime-agent` (and its legacy aliases
+          # `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+          # `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual
+          # code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`,
+          # `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`,
+          # `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the
+          # session to that language. For `humain/realtime`, supported values are `ar`,
+          # `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves
+          # server-side to code-switching). Unlike other models, `humain/realtime` does not
+          # fall back to `auto` when `language` is omitted — omitting it applies `en`
+          # instead. For `reson8/turns`, supported values are `auto` (or unset) for
+          # automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`,
+          # `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For
+          # `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this
+          # model does not auto-detect and defaults to `ar` when `language` is omitted. For
+          # `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics'
+          # Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults
+          # to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike
+          # `speechmatics/standard`, which defaults to `en`). For
+          # `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`,
+          # `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`,
+          # `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`,
+          # `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated
+          # but does not change recognition.
           language: nil,
           # The speech to text model to be used by the voice assistant. Supported models
           # include:
@@ -161,10 +174,11 @@ module Telnyx
           # - `speechmatics/linden-1` (preview, vendor-hosted) for live streaming
           #   transcription; no auto-detect, so set `language` from Speechmatics' Realtime
           #   language list (defaults to `en`).
-          # - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) for live
-          #   streaming transcription. The legacy aliases `assemblyai/universal-3-5-pro` and
-          #   `assemblyai/universal-streaming` are still accepted and run the same
-          #   Universal-3.6 Pro model.
+          # - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) for
+          #   live streaming transcription. The legacy aliases
+          #   `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+          #   `assemblyai/universal-streaming` are still accepted and run the same STT-3.7
+          #   Realtime Agent model.
           # - `xai/grok-stt` for live streaming transcription.
           # - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual
           #   transcription with automatic language detection.
@@ -176,6 +190,8 @@ module Telnyx
           #   Arabic/English code-switching support.
           # - `reson8/turns` for live streaming turn-based transcription of 10 European
           #   languages with automatic language detection.
+          # - `fish/transcribe-stream-2` for live streaming turn-based transcription with
+          #   automatic language detection across 29 languages.
           # - `cohere/ar-stt` for non-streaming Arabic and English transcription.
           # - `azure/fast` and `azure/realtime`; Azure models require `region`, and
           #   unsupported regions require `api_key_ref`.
@@ -219,10 +235,11 @@ module Telnyx
         # - `speechmatics/linden-1` (preview, vendor-hosted) for live streaming
         #   transcription; no auto-detect, so set `language` from Speechmatics' Realtime
         #   language list (defaults to `en`).
-        # - `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) for live
-        #   streaming transcription. The legacy aliases `assemblyai/universal-3-5-pro` and
-        #   `assemblyai/universal-streaming` are still accepted and run the same
-        #   Universal-3.6 Pro model.
+        # - `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) for
+        #   live streaming transcription. The legacy aliases
+        #   `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and
+        #   `assemblyai/universal-streaming` are still accepted and run the same STT-3.7
+        #   Realtime Agent model.
         # - `xai/grok-stt` for live streaming transcription.
         # - `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual
         #   transcription with automatic language detection.
@@ -234,6 +251,8 @@ module Telnyx
         #   Arabic/English code-switching support.
         # - `reson8/turns` for live streaming turn-based transcription of 10 European
         #   languages with automatic language detection.
+        # - `fish/transcribe-stream-2` for live streaming turn-based transcription with
+        #   automatic language detection across 29 languages.
         # - `cohere/ar-stt` for non-streaming Arabic and English transcription.
         # - `azure/fast` and `azure/realtime`; Azure models require `region`, and
         #   unsupported regions require `api_key_ref`.
@@ -307,6 +326,11 @@ module Telnyx
               :"speechmatics/linden-1",
               Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol
             )
+          ASSEMBLYAI_STT_3_7_REALTIME_AGENT =
+            T.let(
+              :"assemblyai/stt-3-7-realtime-agent",
+              Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol
+            )
           ASSEMBLYAI_UNIVERSAL_3_6_PRO =
             T.let(
               :"assemblyai/universal-3-6-pro",
@@ -355,6 +379,11 @@ module Telnyx
           RESON8_TURNS =
             T.let(
               :"reson8/turns",
+              Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol
+            )
+          FISH_TRANSCRIBE_STREAM_2 =
+            T.let(
+              :"fish/transcribe-stream-2",
               Telnyx::Calls::TranscriptionConfig::Model::TaggedSymbol
             )
           COHERE_AR_STT =

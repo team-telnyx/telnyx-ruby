@@ -26,7 +26,7 @@ module Telnyx
         link_to: String,
         media_encryption: Telnyx::Models::CallDialParams::media_encryption,
         media_name: String,
-        park_after_unbridge: String,
+        park_after_unbridge: Telnyx::Models::CallDialParams::park_after_unbridge,
         preferred_codecs: String,
         prevent_double_bridge: bool,
         privacy: Telnyx::Models::CallDialParams::privacy,
@@ -184,9 +184,11 @@ module Telnyx
 
       def media_name=: (String) -> String
 
-      attr_reader park_after_unbridge: String?
+      attr_reader park_after_unbridge: Telnyx::Models::CallDialParams::park_after_unbridge?
 
-      def park_after_unbridge=: (String) -> String
+      def park_after_unbridge=: (
+        Telnyx::Models::CallDialParams::park_after_unbridge
+      ) -> Telnyx::Models::CallDialParams::park_after_unbridge
 
       attr_reader preferred_codecs: String?
 
@@ -427,7 +429,7 @@ module Telnyx
         ?link_to: String,
         ?media_encryption: Telnyx::Models::CallDialParams::media_encryption,
         ?media_name: String,
-        ?park_after_unbridge: String,
+        ?park_after_unbridge: Telnyx::Models::CallDialParams::park_after_unbridge,
         ?preferred_codecs: String,
         ?prevent_double_bridge: bool,
         ?privacy: Telnyx::Models::CallDialParams::privacy,
@@ -498,7 +500,7 @@ module Telnyx
         link_to: String,
         media_encryption: Telnyx::Models::CallDialParams::media_encryption,
         media_name: String,
-        park_after_unbridge: String,
+        park_after_unbridge: Telnyx::Models::CallDialParams::park_after_unbridge,
         preferred_codecs: String,
         prevent_double_bridge: bool,
         privacy: Telnyx::Models::CallDialParams::privacy,
@@ -912,6 +914,16 @@ module Telnyx
         DTLS: :DTLS
 
         def self?.values: -> ::Array[Telnyx::Models::CallDialParams::media_encryption]
+      end
+
+      type park_after_unbridge = :self
+
+      module ParkAfterUnbridge
+        extend Telnyx::Internal::Type::Enum
+
+        SELF: :self
+
+        def self?.values: -> ::Array[Telnyx::Models::CallDialParams::park_after_unbridge]
       end
 
       type privacy = :id | :none

@@ -49,13 +49,33 @@ module Telnyx
       sig { params(record_type: String).void }
       attr_writer :record_type
 
+      # The status of the regulatory requirement for this phone number.
+      sig do
+        returns(
+          T.nilable(
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
+          )
+        )
+      end
+      attr_reader :status
+
+      sig do
+        params(
+          status:
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::OrSymbol
+        ).void
+      end
+      attr_writer :status
+
       sig do
         params(
           field_type:
             Telnyx::SubNumberOrderRegulatoryRequirementWithValue::FieldType::OrSymbol,
           field_value: String,
           record_type: String,
-          requirement_id: String
+          requirement_id: String,
+          status:
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::OrSymbol
         ).returns(T.attached_class)
       end
       def self.new(
@@ -65,7 +85,9 @@ module Telnyx
         field_value: nil,
         record_type: nil,
         # Unique id for a requirement.
-        requirement_id: nil
+        requirement_id: nil,
+        # The status of the regulatory requirement for this phone number.
+        status: nil
       )
       end
 
@@ -76,7 +98,9 @@ module Telnyx
               Telnyx::SubNumberOrderRegulatoryRequirementWithValue::FieldType::TaggedSymbol,
             field_value: String,
             record_type: String,
-            requirement_id: String
+            requirement_id: String,
+            status:
+              Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
           }
         )
       end
@@ -120,6 +144,51 @@ module Telnyx
           override.returns(
             T::Array[
               Telnyx::SubNumberOrderRegulatoryRequirementWithValue::FieldType::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # The status of the regulatory requirement for this phone number.
+      module Status
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(
+              Symbol,
+              Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status
+            )
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        APPROVED =
+          T.let(
+            :approved,
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
+          )
+        DECLINED =
+          T.let(
+            :declined,
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
+          )
+        AWAITING_VALUE =
+          T.let(
+            :"awaiting-value",
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
+          )
+        PENDING_APPROVAL =
+          T.let(
+            :"pending-approval",
+            Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::SubNumberOrderRegulatoryRequirementWithValue::Status::TaggedSymbol
             ]
           )
         end

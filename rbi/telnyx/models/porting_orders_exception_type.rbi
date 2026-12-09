@@ -431,11 +431,6 @@ module Telnyx
               :invoice,
               Telnyx::PortingOrdersExceptionType::Remediation::RequiredDocument::TaggedSymbol
             )
-          NULL =
-            T.let(
-              :null,
-              Telnyx::PortingOrdersExceptionType::Remediation::RequiredDocument::TaggedSymbol
-            )
 
           sig do
             override.returns(

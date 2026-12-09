@@ -199,10 +199,6 @@ module Telnyx
     attr_reader :global_ip_allowed_ports
 
     # Global IPs
-    sig { returns(Telnyx::Resources::GlobalIPAssignmentHealth) }
-    attr_reader :global_ip_assignment_health
-
-    # Global IPs
     sig { returns(Telnyx::Resources::GlobalIPAssignments) }
     attr_reader :global_ip_assignments
 
@@ -225,10 +221,6 @@ module Telnyx
     # Global IPs
     sig { returns(Telnyx::Resources::GlobalIPProtocols) }
     attr_reader :global_ip_protocols
-
-    # Global IPs
-    sig { returns(Telnyx::Resources::GlobalIPUsage) }
-    attr_reader :global_ip_usage
 
     # Global IPs
     sig { returns(Telnyx::Resources::GlobalIPs) }
@@ -870,6 +862,10 @@ module Telnyx
     # it, instead of a Telnyx-integrated vendor.
     sig { returns(Telnyx::Resources::SttIntegrations) }
     attr_reader :stt_integrations
+
+    # Detect the Telnyx text-to-speech watermark in audio.
+    sig { returns(Telnyx::Resources::AudioWatermarkDetections) }
+    attr_reader :audio_watermark_detections
 
     # @api private
     sig { override.returns(T::Hash[String, String]) }

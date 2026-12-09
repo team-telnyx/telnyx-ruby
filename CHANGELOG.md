@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.178.0](https://github.com/team-telnyx/telnyx-ruby/compare/v5.177.0...v5.178.0) (2026-12-08)
+
+
+### Features
+
+* promote from staging 8b61cf7 ([51c2ffd](https://github.com/team-telnyx/telnyx-ruby/commit/51c2ffd7b4247706c4931d409aaa82f9493cb988))
+
 ## [5.177.0](https://github.com/team-telnyx/telnyx-ruby/compare/v5.176.0...v5.177.0) (2026-12-02)
 
 

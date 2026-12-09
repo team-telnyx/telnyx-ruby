@@ -44,7 +44,8 @@ module Telnyx
       optional :from, String
 
       # @!attribute media_urls
-      #   A list of media URLs. The total media size must be less than 1 MB.
+      #   A list of media URLs. The sum of the sizes of all `media_url`s must be no more
+      #   than 5 MiB.
       #
       #   **Required for MMS**
       #
@@ -63,6 +64,9 @@ module Telnyx
       #   ISO 8601 formatted date indicating when to send the message - accurate up till a
       #   minute.
       #
+      #   The `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least
+      #   5 minutes and no more than 5 days in the future.
+      #
       #   @return [Time, nil]
       optional :send_at, Time, nil?: true
 
@@ -71,6 +75,12 @@ module Telnyx
       #
       #   @return [String, nil]
       optional :subject, String
+
+      # @!attribute tags
+      #   A list of user-defined tags to help organize and report on messages.
+      #
+      #   @return [Array<String>, nil]
+      optional :tags, Telnyx::Internal::Type::ArrayOf[String]
 
       # @!attribute text
       #   Message body (i.e., content) as a non-empty string.
@@ -94,6 +104,14 @@ module Telnyx
       #   @return [Boolean, nil]
       optional :use_profile_webhooks, Telnyx::Internal::Type::Boolean
 
+      # @!attribute validity_period_secs
+      #   The number of milliseconds for which the message is valid for delivery. Note:
+      #   despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1
+      #   hour).
+      #
+      #   @return [Float, nil]
+      optional :validity_period_secs, Float
+
       # @!attribute webhook_failover_url
       #   The failover URL where webhooks related to this message will be sent if sending
       #   to the primary URL fails.
@@ -112,7 +130,7 @@ module Telnyx
       #   @return [String, nil]
       optional :idempotency_key, String
 
-      # @!method initialize(to:, auto_detect: nil, encoding: nil, from: nil, media_urls: nil, messaging_profile_id: nil, send_at: nil, subject: nil, text: nil, type: nil, use_profile_webhooks: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
+      # @!method initialize(to:, auto_detect: nil, encoding: nil, from: nil, media_urls: nil, messaging_profile_id: nil, send_at: nil, subject: nil, tags: nil, text: nil, type: nil, use_profile_webhooks: nil, validity_period_secs: nil, webhook_failover_url: nil, webhook_url: nil, idempotency_key: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::MessageSendParams} for more details.
       #
@@ -124,7 +142,7 @@ module Telnyx
       #
       #   @param from [String] Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short
       #
-      #   @param media_urls [Array<String>] A list of media URLs. The total media size must be less than 1 MB.
+      #   @param media_urls [Array<String>] A list of media URLs. The sum of the sizes of all `media_url`s must be no more t
       #
       #   @param messaging_profile_id [String] Unique identifier for a messaging profile.
       #
@@ -132,11 +150,15 @@ module Telnyx
       #
       #   @param subject [String] Subject of multimedia message
       #
+      #   @param tags [Array<String>] A list of user-defined tags to help organize and report on messages.
+      #
       #   @param text [String] Message body (i.e., content) as a non-empty string.
       #
       #   @param type [Symbol, Telnyx::Models::MessageSendParams::Type] The protocol for sending the message, either SMS or MMS.
       #
       #   @param use_profile_webhooks [Boolean] If the profile this number is associated with has webhooks, use them for deliver
+      #
+      #   @param validity_period_secs [Float] The number of milliseconds for which the message is valid for delivery. Note: de
       #
       #   @param webhook_failover_url [String] The failover URL where webhooks related to this message will be sent if sending
       #

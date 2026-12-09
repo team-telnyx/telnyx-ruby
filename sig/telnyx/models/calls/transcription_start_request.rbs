@@ -64,6 +64,7 @@ module Telnyx
           | :Humain
           | :Reson8
           | :Cohere
+          | :FishAudio
           | :A
           | :B
           | String
@@ -85,6 +86,7 @@ module Telnyx
           HUMAIN: :Humain
           RESON8: :Reson8
           COHERE: :Cohere
+          FISH_AUDIO: :FishAudio
           A: :A
           B: :B
         end
@@ -106,6 +108,7 @@ module Telnyx
           | Telnyx::Calls::TranscriptionEngineParakeetConfig
           | Telnyx::Calls::TranscriptionEngineHumainConfig
           | Telnyx::Calls::TranscriptionEngineReson8Config
+          | Telnyx::Calls::TranscriptionEngineFishAudioConfig
           | Telnyx::Calls::TranscriptionEngineCohereConfig
           | Telnyx::Calls::TranscriptionEngineAConfig
           | Telnyx::Calls::TranscriptionEngineBConfig

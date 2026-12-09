@@ -240,8 +240,8 @@ module Telnyx
       #   unbridge. If not set, the default behavior is to hang up the leg. When
       #   park_after_unbridge is set, link_to becomes required.
       #
-      #   @return [String, nil]
-      optional :park_after_unbridge, String
+      #   @return [Symbol, Telnyx::Models::CallDialParams::ParkAfterUnbridge, nil]
+      optional :park_after_unbridge, enum: -> { Telnyx::CallDialParams::ParkAfterUnbridge }
 
       # @!attribute preferred_codecs
       #   The list of comma-separated codecs in a preferred order for the forked media to
@@ -491,8 +491,8 @@ module Telnyx
       #   reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause`
       #   of `time_limit` will be sent. For example, by setting a time limit of 120
       #   seconds, a Call Leg will be automatically terminated two minutes after being
-      #   answered. The default time limit is 14400 seconds or 4 hours and this is also
-      #   the maximum allowed call length.
+      #   answered. The default time limit is 14,400 seconds (4 hours). The maximum
+      #   allowed call length is 43,200 seconds (12 hours).
       #
       #   @return [Integer, nil]
       optional :time_limit_secs, Integer
@@ -607,7 +607,7 @@ module Telnyx
       #
       #   @param media_name [String] The media_name of a file to be played back to the callee when the call is answer
       #
-      #   @param park_after_unbridge [String] If supplied with the value `self`, the current leg will be parked after unbridge
+      #   @param park_after_unbridge [Symbol, Telnyx::Models::CallDialParams::ParkAfterUnbridge] If supplied with the value `self`, the current leg will be parked after unbridge
       #
       #   @param preferred_codecs [String] The list of comma-separated codecs in a preferred order for the forked media to
       #
@@ -1191,6 +1191,18 @@ module Telnyx
         DISABLED = :disabled
         SRTP = :SRTP
         DTLS = :DTLS
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
+
+      # If supplied with the value `self`, the current leg will be parked after
+      # unbridge. If not set, the default behavior is to hang up the leg. When
+      # park_after_unbridge is set, link_to becomes required.
+      module ParkAfterUnbridge
+        extend Telnyx::Internal::Type::Enum
+
+        SELF = :self
 
         # @!method self.values
         #   @return [Array<Symbol>]

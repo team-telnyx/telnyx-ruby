@@ -2,6 +2,7 @@
 
 module Telnyx
   module Models
+    # @see Telnyx::Resources::WirelessBlocklists#list
     class WirelessBlocklist < Telnyx::Internal::Type::BaseModel
       # @!attribute name
       #   The wireless blocklist name.
@@ -34,11 +35,6 @@ module Telnyx
         #   @return [String, nil]
         optional :created_at, String
 
-        # @!attribute record_type
-        #
-        #   @return [String, nil]
-        optional :record_type, String
-
         # @!attribute updated_at
         #   ISO 8601 formatted date-time indicating when the resource was updated.
         #
@@ -46,14 +42,12 @@ module Telnyx
         optional :updated_at, String
       end
 
-      # @!method initialize(id: nil, created_at: nil, name: nil, record_type: nil, type: nil, updated_at: nil, values: nil)
+      # @!method initialize(id: nil, created_at: nil, name: nil, type: nil, updated_at: nil, values: nil)
       #   @param id [String] Identifies the resource.
       #
       #   @param created_at [String] ISO 8601 formatted date-time indicating when the resource was created.
       #
       #   @param name [String] The wireless blocklist name.
-      #
-      #   @param record_type [String]
       #
       #   @param type [Symbol, Telnyx::Models::WirelessBlocklist::Type] The type of the wireless blocklist.
       #

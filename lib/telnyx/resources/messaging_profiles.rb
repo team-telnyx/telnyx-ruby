@@ -16,7 +16,7 @@ module Telnyx
       # Creates a messaging profile that controls outbound sender selection, webhook
       # delivery, and inbound message handling for associated numbers and short codes.
       #
-      # @overload create(name:, whitelisted_destinations:, ai_assistant_id: nil, alpha_sender: nil, daily_spend_limit: nil, daily_spend_limit_enabled: nil, enabled: nil, features: nil, health_webhook_url: nil, mm7_metadata: nil, mms_fall_back_to_sms: nil, mms_transcoding: nil, mobile_only: nil, number_pool_settings: nil, resource_group_id: nil, smart_encoding: nil, url_shortener_settings: nil, webhook_api_version: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
+      # @overload create(name:, whitelisted_destinations:, ai_assistant_id: nil, alpha_sender: nil, daily_spend_limit: nil, daily_spend_limit_enabled: nil, enabled: nil, features: nil, health_webhook_url: nil, mm7_metadata: nil, mms_fall_back_to_sms: nil, mms_transcoding: nil, mobile_only: nil, number_pool_settings: nil, redaction_enabled: nil, redaction_level: nil, resource_group_id: nil, smart_encoding: nil, url_shortener_settings: nil, webhook_api_version: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
       #
       # @param name [String] A user friendly name for the messaging profile.
       #
@@ -45,6 +45,10 @@ module Telnyx
       # @param mobile_only [Boolean] Send messages only to mobile phone numbers.
       #
       # @param number_pool_settings [Telnyx::Models::NumberPoolSettings, nil] Number Pool allows you to send messages from a pool of numbers of different type
+      #
+      # @param redaction_enabled [Boolean] Enables message content redaction for allowlisted organizations. Contact support
+      #
+      # @param redaction_level [Integer] Applies when redaction_enabled is true. Level 1 redacts message records and repo
       #
       # @param resource_group_id [String, nil] The resource group ID to associate with this messaging profile.
       #
@@ -129,9 +133,9 @@ module Telnyx
       #
       # @param number_pool_settings [Telnyx::Models::NumberPoolSettings, nil] Number Pool allows you to send messages from a pool of numbers of different type
       #
-      # @param redaction_enabled [Boolean] Set to true to enable message content redaction on this profile, or false to dis
+      # @param redaction_enabled [Boolean] Enables message content redaction for allowlisted organizations. Contact support
       #
-      # @param redaction_level [Integer] The redaction level to apply when redaction is enabled. 1: redact message record
+      # @param redaction_level [Integer] Applies when redaction_enabled is true. Level 1 redacts message records and repo
       #
       # @param smart_encoding [Boolean] Enables automatic character encoding optimization for SMS messages. When enabled
       #
@@ -180,7 +184,7 @@ module Telnyx
       #
       # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::MessagingMessagingProfile>]
+      # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::MessagingProfile>]
       #
       # @see Telnyx::Models::MessagingProfileListParams
       def list(params = {})
@@ -196,7 +200,7 @@ module Telnyx
             page_size: "page[size]"
           ),
           page: Telnyx::Internal::DefaultFlatPagination,
-          model: Telnyx::MessagingMessagingProfile,
+          model: Telnyx::MessagingProfile,
           options: options
         )
       end

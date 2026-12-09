@@ -10,8 +10,8 @@ module Telnyx
     #   end
     #
     # @example
-    #   default_flat_pagination.auto_paging_each do |oauth_client|
-    #     puts(oauth_client)
+    #   default_flat_pagination.auto_paging_each do |messaging|
+    #     puts(messaging)
     #   end
     class DefaultFlatPagination
       include Telnyx::Internal::Type::BasePage

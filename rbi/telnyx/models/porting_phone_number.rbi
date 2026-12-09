@@ -319,6 +319,11 @@ module Telnyx
             :"foc-date-confirmed",
             Telnyx::PortingPhoneNumber::PortingOrderStatus::TaggedSymbol
           )
+        ACTIVATION_IN_PROGRESS =
+          T.let(
+            :"activation-in-progress",
+            Telnyx::PortingPhoneNumber::PortingOrderStatus::TaggedSymbol
+          )
         CANCEL_PENDING =
           T.let(
             :"cancel-pending",

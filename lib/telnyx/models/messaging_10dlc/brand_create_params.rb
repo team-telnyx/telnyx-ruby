@@ -8,6 +8,12 @@ module Telnyx
         extend Telnyx::Internal::Type::RequestParameters::Converter
         include Telnyx::Internal::Type::RequestParameters
 
+        # @!attribute city
+        #   City name
+        #
+        #   @return [String]
+        required :city, String
+
         # @!attribute country
         #   ISO2 2 characters country code. Example: US - United States
         #
@@ -32,6 +38,30 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::Messaging10dlc::EntityType]
         required :entity_type, enum: -> { Telnyx::Messaging10dlc::EntityType }, api_name: :entityType
 
+        # @!attribute phone
+        #   Valid phone number in e.164 international format.
+        #
+        #   @return [String]
+        required :phone, String
+
+        # @!attribute postal_code
+        #   Postal codes. Use 5 digit zipcode for United States
+        #
+        #   @return [String]
+        required :postal_code, String, api_name: :postalCode
+
+        # @!attribute state
+        #   State. Must be 2 letters code for United States.
+        #
+        #   @return [String]
+        required :state, String
+
+        # @!attribute street
+        #   Street number and name.
+        #
+        #   @return [String]
+        required :street, String
+
         # @!attribute vertical
         #   Vertical or industry segment of the brand or campaign.
         #
@@ -46,12 +76,6 @@ module Telnyx
         #
         #   @return [String, nil]
         optional :business_contact_email, String, api_name: :businessContactEmail
-
-        # @!attribute city
-        #   City name
-        #
-        #   @return [String, nil]
-        optional :city, String
 
         # @!attribute company_name
         #   (Required for Non-profit/private/public) Legal company name.
@@ -101,24 +125,6 @@ module Telnyx
         #   @return [Boolean, nil]
         optional :mock, Telnyx::Internal::Type::Boolean
 
-        # @!attribute phone
-        #   Valid phone number in e.164 international format.
-        #
-        #   @return [String, nil]
-        optional :phone, String
-
-        # @!attribute postal_code
-        #   Postal codes. Use 5 digit zipcode for United States
-        #
-        #   @return [String, nil]
-        optional :postal_code, String, api_name: :postalCode
-
-        # @!attribute state
-        #   State. Must be 2 letters code for United States.
-        #
-        #   @return [String, nil]
-        optional :state, String
-
         # @!attribute stock_exchange
         #   (Required for public company) stock exchange.
         #
@@ -130,12 +136,6 @@ module Telnyx
         #
         #   @return [String, nil]
         optional :stock_symbol, String, api_name: :stockSymbol
-
-        # @!attribute street
-        #   Street number and name.
-        #
-        #   @return [String, nil]
-        optional :street, String
 
         # @!attribute webhook_failover_url
         #   Webhook failover URL for brand status updates.
@@ -150,14 +150,16 @@ module Telnyx
         optional :webhook_url, String, api_name: :webhookURL
 
         # @!attribute website
-        #   Brand website URL.
+        #   Brand website HTTP(S) URL.
         #
         #   @return [String, nil]
         optional :website, String
 
-        # @!method initialize(country:, display_name:, email:, entity_type:, vertical:, business_contact_email: nil, city: nil, company_name: nil, ein: nil, first_name: nil, ip_address: nil, is_reseller: nil, last_name: nil, mobile_phone: nil, mock: nil, phone: nil, postal_code: nil, state: nil, stock_exchange: nil, stock_symbol: nil, street: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
+        # @!method initialize(city:, country:, display_name:, email:, entity_type:, phone:, postal_code:, state:, street:, vertical:, business_contact_email: nil, company_name: nil, ein: nil, first_name: nil, ip_address: nil, is_reseller: nil, last_name: nil, mobile_phone: nil, mock: nil, stock_exchange: nil, stock_symbol: nil, webhook_failover_url: nil, webhook_url: nil, website: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Messaging10dlc::BrandCreateParams} for more details.
+        #
+        #   @param city [String] City name
         #
         #   @param country [String] ISO2 2 characters country code. Example: US - United States
         #
@@ -167,11 +169,17 @@ module Telnyx
         #
         #   @param entity_type [Symbol, Telnyx::Models::Messaging10dlc::EntityType] Entity type behind the brand. This is the form of business establishment.
         #
+        #   @param phone [String] Valid phone number in e.164 international format.
+        #
+        #   @param postal_code [String] Postal codes. Use 5 digit zipcode for United States
+        #
+        #   @param state [String] State. Must be 2 letters code for United States.
+        #
+        #   @param street [String] Street number and name.
+        #
         #   @param vertical [Symbol, Telnyx::Models::Messaging10dlc::Vertical] Vertical or industry segment of the brand or campaign.
         #
         #   @param business_contact_email [String] Business contact email.
-        #
-        #   @param city [String] City name
         #
         #   @param company_name [String] (Required for Non-profit/private/public) Legal company name.
         #
@@ -189,23 +197,15 @@ module Telnyx
         #
         #   @param mock [Boolean] Mock brand for testing purposes. Defaults to false.
         #
-        #   @param phone [String] Valid phone number in e.164 international format.
-        #
-        #   @param postal_code [String] Postal codes. Use 5 digit zipcode for United States
-        #
-        #   @param state [String] State. Must be 2 letters code for United States.
-        #
         #   @param stock_exchange [Symbol, Telnyx::Models::Messaging10dlc::StockExchange] (Required for public company) stock exchange.
         #
         #   @param stock_symbol [String] (Required for public company) stock symbol.
-        #
-        #   @param street [String] Street number and name.
         #
         #   @param webhook_failover_url [String] Webhook failover URL for brand status updates.
         #
         #   @param webhook_url [String] Webhook URL for brand status updates.
         #
-        #   @param website [String] Brand website URL.
+        #   @param website [String] Brand website HTTP(S) URL.
         #
         #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
       end

@@ -13,11 +13,6 @@ module Telnyx
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::SuccessResponse
 
-      def resend_magic_link: (
-        email: String,
-        ?request_options: Telnyx::request_opts
-      ) -> Telnyx::SuccessResponse
-
       def initialize: (client: Telnyx::Client) -> void
     end
   end
