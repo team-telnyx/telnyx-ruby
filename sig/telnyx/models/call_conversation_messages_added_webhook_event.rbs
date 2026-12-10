@@ -1,0 +1,298 @@
+module Telnyx
+  module Models
+    type call_conversation_messages_added_webhook_event =
+      { data: Telnyx::CallConversationMessagesAddedWebhookEvent::Data }
+
+    class CallConversationMessagesAddedWebhookEvent < Telnyx::Internal::Type::BaseModel
+      attr_reader data: Telnyx::CallConversationMessagesAddedWebhookEvent::Data?
+
+      def data=: (
+        Telnyx::CallConversationMessagesAddedWebhookEvent::Data
+      ) -> Telnyx::CallConversationMessagesAddedWebhookEvent::Data
+
+      def initialize: (
+        ?data: Telnyx::CallConversationMessagesAddedWebhookEvent::Data
+      ) -> void
+
+      def to_hash: -> {
+        data: Telnyx::CallConversationMessagesAddedWebhookEvent::Data
+      }
+
+      type data =
+        {
+          id: String,
+          event_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type,
+          occurred_at: Time,
+          payload: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload,
+          record_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_reader id: String?
+
+        def id=: (String) -> String
+
+        attr_reader event_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type?
+
+        def event_type=: (
+          Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type
+        ) -> Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type
+
+        attr_reader occurred_at: Time?
+
+        def occurred_at=: (Time) -> Time
+
+        attr_reader payload: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload?
+
+        def payload=: (
+          Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload
+        ) -> Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload
+
+        attr_reader record_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type?
+
+        def record_type=: (
+          Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type
+        ) -> Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type
+
+        def initialize: (
+          ?id: String,
+          ?event_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type,
+          ?occurred_at: Time,
+          ?payload: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload,
+          ?record_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          event_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type,
+          occurred_at: Time,
+          payload: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload,
+          record_type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type
+        }
+
+        type event_type = :"call.conversation.messages_added"
+
+        module EventType
+          extend Telnyx::Internal::Type::Enum
+
+          CALL_CONVERSATION_MESSAGES_ADDED: :"call.conversation.messages_added"
+
+          def self?.values: -> ::Array[Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::event_type]
+        end
+
+        type payload =
+          {
+            call_control_id: String,
+            call_leg_id: String,
+            call_session_id: String,
+            client_state: String,
+            connection_id: String,
+            conversation_id: String,
+            from: String,
+            messages: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message],
+            to: String
+          }
+
+        class Payload < Telnyx::Internal::Type::BaseModel
+          attr_reader call_control_id: String?
+
+          def call_control_id=: (String) -> String
+
+          attr_reader call_leg_id: String?
+
+          def call_leg_id=: (String) -> String
+
+          attr_reader call_session_id: String?
+
+          def call_session_id=: (String) -> String
+
+          attr_reader client_state: String?
+
+          def client_state=: (String) -> String
+
+          attr_reader connection_id: String?
+
+          def connection_id=: (String) -> String
+
+          attr_reader conversation_id: String?
+
+          def conversation_id=: (String) -> String
+
+          attr_reader from: String?
+
+          def from=: (String) -> String
+
+          attr_reader messages: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message]?
+
+          def messages=: (
+            ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message]
+          ) -> ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message]
+
+          attr_reader to: String?
+
+          def to=: (String) -> String
+
+          def initialize: (
+            ?call_control_id: String,
+            ?call_leg_id: String,
+            ?call_session_id: String,
+            ?client_state: String,
+            ?connection_id: String,
+            ?conversation_id: String,
+            ?from: String,
+            ?messages: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message],
+            ?to: String
+          ) -> void
+
+          def to_hash: -> {
+            call_control_id: String,
+            call_leg_id: String,
+            call_session_id: String,
+            client_state: String,
+            connection_id: String,
+            conversation_id: String,
+            from: String,
+            messages: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message],
+            to: String
+          }
+
+          type message =
+            {
+              content: String,
+              metadata: ::Hash[Symbol, top],
+              role: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role,
+              tool_call_id: String,
+              tool_calls: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall]
+            }
+
+          class Message < Telnyx::Internal::Type::BaseModel
+            attr_reader content: String?
+
+            def content=: (String) -> String
+
+            attr_reader metadata: ::Hash[Symbol, top]?
+
+            def metadata=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
+            attr_reader role: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role?
+
+            def role=: (
+              Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role
+            ) -> Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role
+
+            attr_reader tool_call_id: String?
+
+            def tool_call_id=: (String) -> String
+
+            attr_reader tool_calls: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall]?
+
+            def tool_calls=: (
+              ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall]
+            ) -> ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall]
+
+            def initialize: (
+              ?content: String,
+              ?metadata: ::Hash[Symbol, top],
+              ?role: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role,
+              ?tool_call_id: String,
+              ?tool_calls: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall]
+            ) -> void
+
+            def to_hash: -> {
+              content: String,
+              metadata: ::Hash[Symbol, top],
+              role: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role,
+              tool_call_id: String,
+              tool_calls: ::Array[Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall]
+            }
+
+            type role = :user | :assistant | :tool
+
+            module Role
+              extend Telnyx::Internal::Type::Enum
+
+              USER: :user
+              ASSISTANT: :assistant
+              TOOL: :tool
+
+              def self?.values: -> ::Array[Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::role]
+            end
+
+            type tool_call =
+              {
+                id: String,
+                function: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::Function,
+                type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_
+              }
+
+            class ToolCall < Telnyx::Internal::Type::BaseModel
+              attr_reader id: String?
+
+              def id=: (String) -> String
+
+              attr_reader function: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::Function?
+
+              def function=: (
+                Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::Function
+              ) -> Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::Function
+
+              attr_reader type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_?
+
+              def type=: (
+                Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_
+              ) -> Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_
+
+              def initialize: (
+                ?id: String,
+                ?function: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::Function,
+                ?type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_
+              ) -> void
+
+              def to_hash: -> {
+                id: String,
+                function: Telnyx::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::Function,
+                type: Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_
+              }
+
+              type function = { arguments: String, name: String }
+
+              class Function < Telnyx::Internal::Type::BaseModel
+                attr_reader arguments: String?
+
+                def arguments=: (String) -> String
+
+                attr_reader name: String?
+
+                def name=: (String) -> String
+
+                def initialize: (?arguments: String, ?name: String) -> void
+
+                def to_hash: -> { arguments: String, name: String }
+              end
+
+              type type_ = :function
+
+              module Type
+                extend Telnyx::Internal::Type::Enum
+
+                FUNCTION: :function
+
+                def self?.values: -> ::Array[Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::Payload::Message::ToolCall::type_]
+              end
+            end
+          end
+        end
+
+        type record_type = :event
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          EVENT: :event
+
+          def self?.values: -> ::Array[Telnyx::Models::CallConversationMessagesAddedWebhookEvent::Data::record_type]
+        end
+      end
+    end
+  end
+end

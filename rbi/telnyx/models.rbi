@@ -285,6 +285,9 @@ module Telnyx
   CallConversationInsightsGeneratedWebhookEvent =
     Telnyx::Models::CallConversationInsightsGeneratedWebhookEvent
 
+  CallConversationMessagesAddedWebhookEvent =
+    Telnyx::Models::CallConversationMessagesAddedWebhookEvent
+
   CallConversationStartFailedWebhookEvent =
     Telnyx::Models::CallConversationStartFailedWebhookEvent
 

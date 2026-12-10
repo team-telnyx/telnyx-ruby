@@ -86,23 +86,77 @@ module Telnyx
         sig { params(expressive_mode: T::Boolean).void }
         attr_writer :expressive_mode
 
-        # Two-letter ISO 639-1 code of the language the voice speaks, for example `es`.
-        # Only applicable to Soniox voices, which speak every language of their model.
-        # When unset, the voice speaks English.
+        # Two-letter ISO 639-1 code of the language the voice synthesizes, for example
+        # `es`. Applies to Soniox and AssemblyAI voices, which speak every language of
+        # their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When
+        # unset, the voice synthesizes English.
         sig { returns(T.nilable(String)) }
         attr_accessor :language
 
-        # Enhances recognition for specific languages and dialects during MiniMax TTS
-        # synthesis. Default is null (no boost). Set to 'auto' for automatic language
-        # detection. Only applicable when using MiniMax voices.
+        # Language hint for speech synthesis. Default is null (no hint). Set to `auto` for
+        # automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx
+        # Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted
+        # values depend on the voice, and a value the voice does not support is rejected
+        # with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`,
+        # `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`;
+        # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
+        # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
+        # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
+        # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
+        # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
+        # other voice, the API accepts every listed value except the four that are Telnyx
+        # Ultra only; whether the hint has an effect depends on the voice provider.
+        # Supports dynamic variable templates like `{{caller_language}}`, resolved from
+        # the assistant's dynamic variables at fetch time.
         sig do
           returns(
             T.nilable(
-              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol
+              T.any(
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol,
+                String
+              )
             )
           )
         end
-        attr_accessor :language_boost
+        attr_reader :language_boost
+
+        sig do
+          params(
+            language_boost:
+              T.nilable(
+                T.any(
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol,
+                  String
+                )
+              )
+          ).void
+        end
+        attr_writer :language_boost
+
+        # Per-language voice settings for AI Assistants: when the caller's language is
+        # detected, the assistant switches to the matching entry for the rest of the call.
+        # Each entry is a voice settings object plus the two-letter ISO 639-1 `language`
+        # it applies to; fields the entry leaves unset are inherited from these voice
+        # settings, and a detected language with no entry keeps these voice settings. Set
+        # `language_voices` only on the assistant's `voice_settings`, not on a
+        # conversation-flow node. Voice switching runs only while the transcription
+        # language is `auto`, `auto_beta`, or `multi`, and only detections at or above the
+        # runtime confidence gate (default 0.7) switch the voice. Entries cannot use
+        # OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same
+        # restriction applies to the assistant's own voice: setting `language_voices` is
+        # rejected when the assistant's voice is one of these. An entry's `language` must
+        # be a language its voice speaks, and for Soniox and AssemblyAI voices it is also
+        # the synthesis language. At most 10 entries.
+        sig do
+          returns(
+            T.nilable(
+              T::Array[
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice
+              ]
+            )
+          )
+        end
+        attr_accessor :language_voices
 
         # Determines how closely the AI should adhere to the original voice when
         # attempting to replicate it. Only applicable when using ElevenLabs.
@@ -182,7 +236,16 @@ module Telnyx
             language: T.nilable(String),
             language_boost:
               T.nilable(
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol
+                T.any(
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol,
+                  String
+                )
+              ),
+            language_voices:
+              T.nilable(
+                T::Array[
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::OrHash
+                ]
               ),
             similarity_boost: Float,
             style: Float,
@@ -237,14 +300,42 @@ module Telnyx
           # assistant uses audio tags like angry, excited, content, and sad to add emotional
           # nuance. Only supported for Telnyx Ultra voices.
           expressive_mode: nil,
-          # Two-letter ISO 639-1 code of the language the voice speaks, for example `es`.
-          # Only applicable to Soniox voices, which speak every language of their model.
-          # When unset, the voice speaks English.
+          # Two-letter ISO 639-1 code of the language the voice synthesizes, for example
+          # `es`. Applies to Soniox and AssemblyAI voices, which speak every language of
+          # their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When
+          # unset, the voice synthesizes English.
           language: nil,
-          # Enhances recognition for specific languages and dialects during MiniMax TTS
-          # synthesis. Default is null (no boost). Set to 'auto' for automatic language
-          # detection. Only applicable when using MiniMax voices.
+          # Language hint for speech synthesis. Default is null (no hint). Set to `auto` for
+          # automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx
+          # Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted
+          # values depend on the voice, and a value the voice does not support is rejected
+          # with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`,
+          # `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`;
+          # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
+          # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
+          # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
+          # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
+          # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
+          # other voice, the API accepts every listed value except the four that are Telnyx
+          # Ultra only; whether the hint has an effect depends on the voice provider.
+          # Supports dynamic variable templates like `{{caller_language}}`, resolved from
+          # the assistant's dynamic variables at fetch time.
           language_boost: nil,
+          # Per-language voice settings for AI Assistants: when the caller's language is
+          # detected, the assistant switches to the matching entry for the rest of the call.
+          # Each entry is a voice settings object plus the two-letter ISO 639-1 `language`
+          # it applies to; fields the entry leaves unset are inherited from these voice
+          # settings, and a detected language with no entry keeps these voice settings. Set
+          # `language_voices` only on the assistant's `voice_settings`, not on a
+          # conversation-flow node. Voice switching runs only while the transcription
+          # language is `auto`, `auto_beta`, or `multi`, and only detections at or above the
+          # runtime confidence gate (default 0.7) switch the voice. Entries cannot use
+          # OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same
+          # restriction applies to the assistant's own voice: setting `language_voices` is
+          # rejected when the assistant's voice is one of these. An entry's `language` must
+          # be a language its voice speaks, and for Soniox and AssemblyAI voices it is also
+          # the synthesis language. At most 10 entries.
+          language_voices: nil,
           # Determines how closely the AI should adhere to the original voice when
           # attempting to replicate it. Only applicable when using ElevenLabs.
           similarity_boost: nil,
@@ -291,7 +382,16 @@ module Telnyx
               language: T.nilable(String),
               language_boost:
                 T.nilable(
-                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol
+                  T.any(
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OrSymbol,
+                    String
+                  )
+                ),
+              language_voices:
+                T.nilable(
+                  T::Array[
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice
+                  ]
                 ),
               similarity_boost: Float,
               style: Float,
@@ -632,11 +732,43 @@ module Telnyx
           end
         end
 
-        # Enhances recognition for specific languages and dialects during MiniMax TTS
-        # synthesis. Default is null (no boost). Set to 'auto' for automatic language
-        # detection. Only applicable when using MiniMax voices.
+        # Language hint for speech synthesis. Default is null (no hint). Set to `auto` for
+        # automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx
+        # Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted
+        # values depend on the voice, and a value the voice does not support is rejected
+        # with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`,
+        # `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`;
+        # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
+        # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
+        # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
+        # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
+        # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
+        # other voice, the API accepts every listed value except the four that are Telnyx
+        # Ultra only; whether the hint has an effect depends on the voice provider.
+        # Supports dynamic variable templates like `{{caller_language}}`, resolved from
+        # the assistant's dynamic variables at fetch time.
         module LanguageBoost
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          Variants =
+            T.type_alias do
+              T.nilable(
+                T.any(
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol,
+                  String
+                )
+              )
+            end
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::Variants
+              ]
+            )
+          end
+          def self.variants
+          end
 
           TaggedSymbol =
             T.type_alias do
@@ -852,15 +984,588 @@ module Telnyx
               :Afrikaans,
               Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
             )
+          BENGALI =
+            T.let(
+              :Bengali,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          GEORGIAN =
+            T.let(
+              :Georgian,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          GUJARATI =
+            T.let(
+              :Gujarati,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          KANNADA =
+            T.let(
+              :Kannada,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          MALAYALAM =
+            T.let(
+              :Malayalam,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          MARATHI =
+            T.let(
+              :Marathi,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          M_ORI =
+            T.let(
+              :Māori,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          PUNJABI =
+            T.let(
+              :Punjabi,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TAGALOG =
+            T.let(
+              :Tagalog,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TELUGU =
+            T.let(
+              :Telugu,
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+        end
+
+        class LanguageVoice < Telnyx::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Two-letter ISO 639-1 code of the detected language this entry applies to (e.g.
+          # `es`). Also the synthesis language for Soniox and AssemblyAI voices.
+          sig { returns(String) }
+          attr_accessor :language
+
+          # Voice to speak with, in the same format as voice_settings.voice. Cannot use
+          # OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices.
+          sig { returns(String) }
+          attr_accessor :voice
+
+          # The `identifier` for an integration secret that refers to this entry's voice
+          # provider API key, when the entry uses a different provider key than the parent
+          # voice settings. Blank or null inherits the parent key.
+          sig { returns(T.nilable(String)) }
+          attr_accessor :api_key_ref
+
+          # Expressive Mode for the entry's voice, as in voice_settings.expressive_mode.
+          # Only supported for Telnyx Ultra and xAI voices.
+          sig { returns(T.nilable(T::Boolean)) }
+          attr_accessor :expressive_mode
+
+          # Language boost for the entry's voice. The accepted values depend on the entry's
+          # voice (the common set below is the superset; the API rejects a value the entry's
+          # voice does not accept). Set to `auto` for automatic language detection. Dynamic
+          # variable templates are only supported on the assistant-level
+          # `voice_settings.language_boost`, not on an entry.
+          sig do
+            returns(
+              T.nilable(
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::OrSymbol
+              )
+            )
+          end
+          attr_accessor :language_boost
+
+          # ElevenLabs data residency stack that this entry's `api_key_ref` belongs to:
+          # `global` or a two-letter region code (e.g. `eu`). Requires the entry's own
+          # `api_key_ref`.
+          sig do
+            returns(
+              T.nilable(
+                T.any(
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::OrSymbol,
+                  String
+                )
+              )
+            )
+          end
+          attr_reader :region
+
+          sig do
+            params(
+              region:
+                T.nilable(
+                  T.any(
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::OrSymbol,
+                    String
+                  )
+                )
+            ).void
+          end
+          attr_writer :region
+
+          # Repetition penalty for the entry's voice; values must be at least 1.0 and at
+          # most 2.0.
+          sig { returns(T.nilable(Float)) }
+          attr_accessor :repetition_penalty
+
+          # Similarity boost for the entry's voice, as in voice_settings.similarity_boost.
+          sig { returns(T.nilable(Float)) }
+          attr_accessor :similarity_boost
+
+          # Style exaggeration for the entry's voice, as in voice_settings.style.
+          sig { returns(T.nilable(Float)) }
+          attr_accessor :style
+
+          # Stability of the entry's voice, as in voice_settings.temperature.
+          sig { returns(T.nilable(Float)) }
+          attr_accessor :temperature
+
+          # Top-p sampling for the entry's voice; values must be greater than 0 and at most
+          # 1.0.
+          sig { returns(T.nilable(Float)) }
+          attr_accessor :top_p
+
+          # Speaker boost for the entry's voice, as in voice_settings.use_speaker_boost.
+          sig { returns(T.nilable(T::Boolean)) }
+          attr_accessor :use_speaker_boost
+
+          # The speed of the voice; unset entries inherit the parent voice_speed. Values
+          # must be greater than 0 and at most 2.0.
+          sig { returns(T.nilable(Float)) }
+          attr_accessor :voice_speed
+
+          # Voice settings the assistant switches to when the caller's language is detected.
+          # Fields left unset are inherited from the parent voice_settings.
+          sig do
+            params(
+              language: String,
+              voice: String,
+              api_key_ref: T.nilable(String),
+              expressive_mode: T.nilable(T::Boolean),
+              language_boost:
+                T.nilable(
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::OrSymbol
+                ),
+              region:
+                T.nilable(
+                  T.any(
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::OrSymbol,
+                    String
+                  )
+                ),
+              repetition_penalty: T.nilable(Float),
+              similarity_boost: T.nilable(Float),
+              style: T.nilable(Float),
+              temperature: T.nilable(Float),
+              top_p: T.nilable(Float),
+              use_speaker_boost: T.nilable(T::Boolean),
+              voice_speed: T.nilable(Float)
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # Two-letter ISO 639-1 code of the detected language this entry applies to (e.g.
+            # `es`). Also the synthesis language for Soniox and AssemblyAI voices.
+            language:,
+            # Voice to speak with, in the same format as voice_settings.voice. Cannot use
+            # OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices.
+            voice:,
+            # The `identifier` for an integration secret that refers to this entry's voice
+            # provider API key, when the entry uses a different provider key than the parent
+            # voice settings. Blank or null inherits the parent key.
+            api_key_ref: nil,
+            # Expressive Mode for the entry's voice, as in voice_settings.expressive_mode.
+            # Only supported for Telnyx Ultra and xAI voices.
+            expressive_mode: nil,
+            # Language boost for the entry's voice. The accepted values depend on the entry's
+            # voice (the common set below is the superset; the API rejects a value the entry's
+            # voice does not accept). Set to `auto` for automatic language detection. Dynamic
+            # variable templates are only supported on the assistant-level
+            # `voice_settings.language_boost`, not on an entry.
+            language_boost: nil,
+            # ElevenLabs data residency stack that this entry's `api_key_ref` belongs to:
+            # `global` or a two-letter region code (e.g. `eu`). Requires the entry's own
+            # `api_key_ref`.
+            region: nil,
+            # Repetition penalty for the entry's voice; values must be at least 1.0 and at
+            # most 2.0.
+            repetition_penalty: nil,
+            # Similarity boost for the entry's voice, as in voice_settings.similarity_boost.
+            similarity_boost: nil,
+            # Style exaggeration for the entry's voice, as in voice_settings.style.
+            style: nil,
+            # Stability of the entry's voice, as in voice_settings.temperature.
+            temperature: nil,
+            # Top-p sampling for the entry's voice; values must be greater than 0 and at most
+            # 1.0.
+            top_p: nil,
+            # Speaker boost for the entry's voice, as in voice_settings.use_speaker_boost.
+            use_speaker_boost: nil,
+            # The speed of the voice; unset entries inherit the parent voice_speed. Values
+            # must be greater than 0 and at most 2.0.
+            voice_speed: nil
+          )
+          end
 
           sig do
             override.returns(
-              T::Array[
-                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
-              ]
+              {
+                language: String,
+                voice: String,
+                api_key_ref: T.nilable(String),
+                expressive_mode: T.nilable(T::Boolean),
+                language_boost:
+                  T.nilable(
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::OrSymbol
+                  ),
+                region:
+                  T.nilable(
+                    T.any(
+                      Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::OrSymbol,
+                      String
+                    )
+                  ),
+                repetition_penalty: T.nilable(Float),
+                similarity_boost: T.nilable(Float),
+                style: T.nilable(Float),
+                temperature: T.nilable(Float),
+                top_p: T.nilable(Float),
+                use_speaker_boost: T.nilable(T::Boolean),
+                voice_speed: T.nilable(Float)
+              }
             )
           end
-          def self.values
+          def to_hash
+          end
+
+          # Language boost for the entry's voice. The accepted values depend on the entry's
+          # voice (the common set below is the superset; the API rejects a value the entry's
+          # voice does not accept). Set to `auto` for automatic language detection. Dynamic
+          # variable templates are only supported on the assistant-level
+          # `voice_settings.language_boost`, not on an entry.
+          module LanguageBoost
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            AUTO =
+              T.let(
+                :auto,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            AFRIKAANS =
+              T.let(
+                :Afrikaans,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ARABIC =
+              T.let(
+                :Arabic,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            BENGALI =
+              T.let(
+                :Bengali,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            BULGARIAN =
+              T.let(
+                :Bulgarian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            CATALAN =
+              T.let(
+                :Catalan,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            CHINESE =
+              T.let(
+                :Chinese,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            CHINESE_YUE =
+              T.let(
+                :"Chinese,Yue",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            CROATIAN =
+              T.let(
+                :Croatian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            CZECH =
+              T.let(
+                :Czech,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            DANISH =
+              T.let(
+                :Danish,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            DUTCH =
+              T.let(
+                :Dutch,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ENGLISH =
+              T.let(
+                :English,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            FILIPINO =
+              T.let(
+                :Filipino,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            FINNISH =
+              T.let(
+                :Finnish,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            FRENCH =
+              T.let(
+                :French,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            GEORGIAN =
+              T.let(
+                :Georgian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            GERMAN =
+              T.let(
+                :German,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            GREEK =
+              T.let(
+                :Greek,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            GUJARATI =
+              T.let(
+                :Gujarati,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HEBREW =
+              T.let(
+                :Hebrew,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HINDI =
+              T.let(
+                :Hindi,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HUNGARIAN =
+              T.let(
+                :Hungarian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            INDONESIAN =
+              T.let(
+                :Indonesian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ITALIAN =
+              T.let(
+                :Italian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            JAPANESE =
+              T.let(
+                :Japanese,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            KANNADA =
+              T.let(
+                :Kannada,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            KOREAN =
+              T.let(
+                :Korean,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            MALAY =
+              T.let(
+                :Malay,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            MALAYALAM =
+              T.let(
+                :Malayalam,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            MARATHI =
+              T.let(
+                :Marathi,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            M_ORI =
+              T.let(
+                :Māori,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            NORWEGIAN =
+              T.let(
+                :Norwegian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            NYNORSK =
+              T.let(
+                :Nynorsk,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PERSIAN =
+              T.let(
+                :Persian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            POLISH =
+              T.let(
+                :Polish,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PORTUGUESE =
+              T.let(
+                :Portuguese,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PUNJABI =
+              T.let(
+                :Punjabi,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ROMANIAN =
+              T.let(
+                :Romanian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            RUSSIAN =
+              T.let(
+                :Russian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            SLOVAK =
+              T.let(
+                :Slovak,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            SLOVENIAN =
+              T.let(
+                :Slovenian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            SPANISH =
+              T.let(
+                :Spanish,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            SWEDISH =
+              T.let(
+                :Swedish,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TAGALOG =
+              T.let(
+                :Tagalog,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TAMIL =
+              T.let(
+                :Tamil,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TELUGU =
+              T.let(
+                :Telugu,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            THAI =
+              T.let(
+                :Thai,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TURKISH =
+              T.let(
+                :Turkish,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            UKRAINIAN =
+              T.let(
+                :Ukrainian,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            VIETNAMESE =
+              T.let(
+                :Vietnamese,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
+          end
+
+          # ElevenLabs data residency stack that this entry's `api_key_ref` belongs to:
+          # `global` or a two-letter region code (e.g. `eu`). Requires the entry's own
+          # `api_key_ref`.
+          module Region
+            extend Telnyx::Internal::Type::Union
+
+            Variants =
+              T.type_alias do
+                T.nilable(
+                  T.any(
+                    Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::TaggedSymbol,
+                    String
+                  )
+                )
+              end
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::Variants
+                ]
+              )
+            end
+            def self.variants
+            end
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(
+                  Symbol,
+                  Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region
+                )
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            GLOBAL =
+              T.let(
+                :global,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::Region::TaggedSymbol
+              )
           end
         end
 

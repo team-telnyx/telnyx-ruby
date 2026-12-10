@@ -209,6 +209,7 @@ module Telnyx
           | :"deepgram/nova-2"
           | :"deepgram/nova-3"
           | :"speechmatics/standard"
+          | :"nvidia/parakeet-v3"
 
         module TranscriptionEngine
           extend Telnyx::Internal::Type::Enum
@@ -220,6 +221,7 @@ module Telnyx
           DEEPGRAM_NOVA_2: :"deepgram/nova-2"
           DEEPGRAM_NOVA_3: :"deepgram/nova-3"
           SPEECHMATICS_STANDARD: :"speechmatics/standard"
+          NVIDIA_PARAKEET_V3: :"nvidia/parakeet-v3"
 
           def self?.values: -> ::Array[Telnyx::Models::Calls::ActionStartRecordingParams::transcription_engine]
         end

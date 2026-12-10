@@ -1021,6 +1021,12 @@ module Telnyx
         #   includes `conversation_id` during startup
         # - `call.conversation.ended`
         # - `call.conversation_insights.generated`
+        # - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+        #   (if the assistant has `telephony_settings.send_conversation_message_events`
+        #   enabled)
+        # - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is
+        #   set to `true`, or the assistant has
+        #   `telephony_settings.send_message_history_updates` enabled)
         #
         # @overload start_ai_assistant(call_control_id, assistant: nil, client_state: nil, command_id: nil, greeting: nil, interruption_settings: nil, message_history: nil, participants: nil, send_message_history_updates: nil, transcription: nil, request_options: {})
         #
@@ -1323,13 +1329,13 @@ module Telnyx
         #
         # @param transcription_language [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::TranscriptionLanguage] Language code for transcription. Note: Not all languages are supported by all tr
         #
-        # @param transcription_max_speaker_count [Integer] Defines maximum number of speakers in the conversation. Applies to `google` engi
+        # @param transcription_max_speaker_count [Integer] Defines maximum number of speakers in the conversation. Applies to `google` and
         #
         # @param transcription_min_speaker_count [Integer] Defines minimum number of speakers in the conversation. Applies to `google` engi
         #
         # @param transcription_profanity_filter [Boolean] Enables profanity_filter. Applies to `google` engine only.
         #
-        # @param transcription_speaker_diarization [Boolean] Enables speaker diarization. Applies to `google` engine only.
+        # @param transcription_speaker_diarization [Boolean] Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engine
         #
         # @param trim [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::Trim] When set to `trim-silence`, silence will be removed from the beginning and end o
         #
