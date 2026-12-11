@@ -9,6 +9,7 @@ module Telnyx
           expressive_mode: bool,
           language: String?,
           language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?,
+          language_voices: ::Array[Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice]?,
           similarity_boost: Float,
           style: Float,
           temperature: Float,
@@ -36,7 +37,13 @@ module Telnyx
 
         attr_accessor language: String?
 
-        attr_accessor language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?
+        attr_reader language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?
+
+        def language_boost=: (
+          Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?
+        ) -> Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?
+
+        attr_accessor language_voices: ::Array[Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice]?
 
         attr_reader similarity_boost: Float?
 
@@ -67,6 +74,7 @@ module Telnyx
           ?expressive_mode: bool,
           ?language: String?,
           ?language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?,
+          ?language_voices: ::Array[Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice]?,
           ?similarity_boost: Float,
           ?style: Float,
           ?temperature: Float,
@@ -82,6 +90,7 @@ module Telnyx
           expressive_mode: bool,
           language: String?,
           language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost?,
+          language_voices: ::Array[Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice]?,
           similarity_boost: Float,
           style: Float,
           temperature: Float,
@@ -216,7 +225,7 @@ module Telnyx
         end
 
         type language_boost =
-          :auto
+          (:auto
           | :Chinese
           | :"Chinese,Yue"
           | :English
@@ -257,9 +266,22 @@ module Telnyx
           | :Nynorsk
           | :Tamil
           | :Afrikaans
+          | :Bengali
+          | :Georgian
+          | :Gujarati
+          | :Kannada
+          | :Malayalam
+          | :Marathi
+          | :"Māori"
+          | :Punjabi
+          | :Tagalog
+          | :Telugu
+          | String)?
 
         module LanguageBoost
-          extend Telnyx::Internal::Type::Enum
+          extend Telnyx::Internal::Type::Union
+
+          def self?.variants: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost]
 
           AUTO: :auto
           CHINESE: :Chinese
@@ -302,8 +324,218 @@ module Telnyx
           NYNORSK: :Nynorsk
           TAMIL: :Tamil
           AFRIKAANS: :Afrikaans
+          BENGALI: :Bengali
+          GEORGIAN: :Georgian
+          GUJARATI: :Gujarati
+          KANNADA: :Kannada
+          MALAYALAM: :Malayalam
+          MARATHI: :Marathi
+          M_ORI: :"Māori"
+          PUNJABI: :Punjabi
+          TAGALOG: :Tagalog
+          TELUGU: :Telugu
+        end
 
-          def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::language_boost]
+        type language_voice =
+          {
+            language: String,
+            voice: String,
+            api_key_ref: String?,
+            expressive_mode: bool?,
+            language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::language_boost?,
+            region: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region?,
+            repetition_penalty: Float?,
+            similarity_boost: Float?,
+            style: Float?,
+            temperature: Float?,
+            top_p: Float?,
+            use_speaker_boost: bool?,
+            voice_speed: Float?
+          }
+
+        class LanguageVoice < Telnyx::Internal::Type::BaseModel
+          attr_accessor language: String
+
+          attr_accessor voice: String
+
+          attr_accessor api_key_ref: String?
+
+          attr_accessor expressive_mode: bool?
+
+          attr_accessor language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::language_boost?
+
+          attr_reader region: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region?
+
+          def region=: (
+            Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region?
+          ) -> Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region?
+
+          attr_accessor repetition_penalty: Float?
+
+          attr_accessor similarity_boost: Float?
+
+          attr_accessor style: Float?
+
+          attr_accessor temperature: Float?
+
+          attr_accessor top_p: Float?
+
+          attr_accessor use_speaker_boost: bool?
+
+          attr_accessor voice_speed: Float?
+
+          def initialize: (
+            language: String,
+            voice: String,
+            ?api_key_ref: String?,
+            ?expressive_mode: bool?,
+            ?language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::language_boost?,
+            ?region: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region?,
+            ?repetition_penalty: Float?,
+            ?similarity_boost: Float?,
+            ?style: Float?,
+            ?temperature: Float?,
+            ?top_p: Float?,
+            ?use_speaker_boost: bool?,
+            ?voice_speed: Float?
+          ) -> void
+
+          def to_hash: -> {
+            language: String,
+            voice: String,
+            api_key_ref: String?,
+            expressive_mode: bool?,
+            language_boost: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::language_boost?,
+            region: Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region?,
+            repetition_penalty: Float?,
+            similarity_boost: Float?,
+            style: Float?,
+            temperature: Float?,
+            top_p: Float?,
+            use_speaker_boost: bool?,
+            voice_speed: Float?
+          }
+
+          type language_boost =
+            :auto
+            | :Afrikaans
+            | :Arabic
+            | :Bengali
+            | :Bulgarian
+            | :Catalan
+            | :Chinese
+            | :"Chinese,Yue"
+            | :Croatian
+            | :Czech
+            | :Danish
+            | :Dutch
+            | :English
+            | :Filipino
+            | :Finnish
+            | :French
+            | :Georgian
+            | :German
+            | :Greek
+            | :Gujarati
+            | :Hebrew
+            | :Hindi
+            | :Hungarian
+            | :Indonesian
+            | :Italian
+            | :Japanese
+            | :Kannada
+            | :Korean
+            | :Malay
+            | :Malayalam
+            | :Marathi
+            | :"Māori"
+            | :Norwegian
+            | :Nynorsk
+            | :Persian
+            | :Polish
+            | :Portuguese
+            | :Punjabi
+            | :Romanian
+            | :Russian
+            | :Slovak
+            | :Slovenian
+            | :Spanish
+            | :Swedish
+            | :Tagalog
+            | :Tamil
+            | :Telugu
+            | :Thai
+            | :Turkish
+            | :Ukrainian
+            | :Vietnamese
+
+          module LanguageBoost
+            extend Telnyx::Internal::Type::Enum
+
+            AUTO: :auto
+            AFRIKAANS: :Afrikaans
+            ARABIC: :Arabic
+            BENGALI: :Bengali
+            BULGARIAN: :Bulgarian
+            CATALAN: :Catalan
+            CHINESE: :Chinese
+            CHINESE_YUE: :"Chinese,Yue"
+            CROATIAN: :Croatian
+            CZECH: :Czech
+            DANISH: :Danish
+            DUTCH: :Dutch
+            ENGLISH: :English
+            FILIPINO: :Filipino
+            FINNISH: :Finnish
+            FRENCH: :French
+            GEORGIAN: :Georgian
+            GERMAN: :German
+            GREEK: :Greek
+            GUJARATI: :Gujarati
+            HEBREW: :Hebrew
+            HINDI: :Hindi
+            HUNGARIAN: :Hungarian
+            INDONESIAN: :Indonesian
+            ITALIAN: :Italian
+            JAPANESE: :Japanese
+            KANNADA: :Kannada
+            KOREAN: :Korean
+            MALAY: :Malay
+            MALAYALAM: :Malayalam
+            MARATHI: :Marathi
+            M_ORI: :"Māori"
+            NORWEGIAN: :Norwegian
+            NYNORSK: :Nynorsk
+            PERSIAN: :Persian
+            POLISH: :Polish
+            PORTUGUESE: :Portuguese
+            PUNJABI: :Punjabi
+            ROMANIAN: :Romanian
+            RUSSIAN: :Russian
+            SLOVAK: :Slovak
+            SLOVENIAN: :Slovenian
+            SPANISH: :Spanish
+            SWEDISH: :Swedish
+            TAGALOG: :Tagalog
+            TAMIL: :Tamil
+            TELUGU: :Telugu
+            THAI: :Thai
+            TURKISH: :Turkish
+            UKRAINIAN: :Ukrainian
+            VIETNAMESE: :Vietnamese
+
+            def self?.values: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::language_boost]
+          end
+
+          type region = (:global | String)?
+
+          module Region
+            extend Telnyx::Internal::Type::Union
+
+            def self?.variants: -> ::Array[Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::region]
+
+            GLOBAL: :global
+          end
         end
 
         type tool_call_audio =

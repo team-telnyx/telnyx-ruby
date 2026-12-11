@@ -193,7 +193,7 @@ module Telnyx
         sig { params(from: String).void }
         attr_writer :from
 
-        # The history of the messages exchanged during the AI gather
+        # The history of the messages exchanged during the conversation so far.
         sig do
           returns(
             T.nilable(
@@ -252,7 +252,7 @@ module Telnyx
           connection_id: nil,
           # Number or SIP URI placing the call.
           from: nil,
-          # The history of the messages exchanged during the AI gather
+          # The history of the messages exchanged during the conversation so far.
           message_history: nil,
           # Destination number or SIP URI of the call.
           to: nil
@@ -288,14 +288,24 @@ module Telnyx
               )
             end
 
-          # The content of the message
+          # The content of the message. Absent on an assistant message that only calls
+          # tools.
           sig { returns(T.nilable(String)) }
           attr_reader :content
 
           sig { params(content: String).void }
           attr_writer :content
 
-          # The role of the message sender
+          # Per-message details such as the speech-to-text model or latency measurements.
+          # Informational: its keys are not a stable contract.
+          sig { returns(T.nilable(T::Hash[Symbol, T.anything])) }
+          attr_reader :metadata
+
+          sig { params(metadata: T::Hash[Symbol, T.anything]).void }
+          attr_writer :metadata
+
+          # The role of the message sender. `tool` entries are the results of tools the
+          # assistant called.
           sig do
             returns(
               T.nilable(
@@ -313,18 +323,64 @@ module Telnyx
           end
           attr_writer :role
 
+          # The `id` of the tool call this message answers. Only present on `tool` messages.
+          sig { returns(T.nilable(String)) }
+          attr_reader :tool_call_id
+
+          sig { params(tool_call_id: String).void }
+          attr_writer :tool_call_id
+
+          # Tools the assistant called. Only present on `assistant` messages that call
+          # tools.
+          sig do
+            returns(
+              T.nilable(
+                T::Array[
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall
+                ]
+              )
+            )
+          end
+          attr_reader :tool_calls
+
+          sig do
+            params(
+              tool_calls:
+                T::Array[
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::OrHash
+                ]
+            ).void
+          end
+          attr_writer :tool_calls
+
           sig do
             params(
               content: String,
+              metadata: T::Hash[Symbol, T.anything],
               role:
-                Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::Role::OrSymbol
+                Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::Role::OrSymbol,
+              tool_call_id: String,
+              tool_calls:
+                T::Array[
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::OrHash
+                ]
             ).returns(T.attached_class)
           end
           def self.new(
-            # The content of the message
+            # The content of the message. Absent on an assistant message that only calls
+            # tools.
             content: nil,
-            # The role of the message sender
-            role: nil
+            # Per-message details such as the speech-to-text model or latency measurements.
+            # Informational: its keys are not a stable contract.
+            metadata: nil,
+            # The role of the message sender. `tool` entries are the results of tools the
+            # assistant called.
+            role: nil,
+            # The `id` of the tool call this message answers. Only present on `tool` messages.
+            tool_call_id: nil,
+            # Tools the assistant called. Only present on `assistant` messages that call
+            # tools.
+            tool_calls: nil
           )
           end
 
@@ -332,15 +388,22 @@ module Telnyx
             override.returns(
               {
                 content: String,
+                metadata: T::Hash[Symbol, T.anything],
                 role:
-                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::Role::TaggedSymbol
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::Role::TaggedSymbol,
+                tool_call_id: String,
+                tool_calls:
+                  T::Array[
+                    Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall
+                  ]
               }
             )
           end
           def to_hash
           end
 
-          # The role of the message sender
+          # The role of the message sender. `tool` entries are the results of tools the
+          # assistant called.
           module Role
             extend Telnyx::Internal::Type::Enum
 
@@ -363,6 +426,11 @@ module Telnyx
                 :user,
                 Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::Role::TaggedSymbol
               )
+            TOOL =
+              T.let(
+                :tool,
+                Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::Role::TaggedSymbol
+              )
 
             sig do
               override.returns(
@@ -372,6 +440,163 @@ module Telnyx
               )
             end
             def self.values
+            end
+          end
+
+          class ToolCall < Telnyx::Internal::Type::BaseModel
+            OrHash =
+              T.type_alias do
+                T.any(
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall,
+                  Telnyx::Internal::AnyHash
+                )
+              end
+
+            # Identifier of the tool call, referenced by the matching tool result's
+            # `tool_call_id`.
+            sig { returns(T.nilable(String)) }
+            attr_reader :id
+
+            sig { params(id: String).void }
+            attr_writer :id
+
+            sig do
+              returns(
+                T.nilable(
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function
+                )
+              )
+            end
+            attr_reader :function
+
+            sig do
+              params(
+                function:
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function::OrHash
+              ).void
+            end
+            attr_writer :function
+
+            # The type of tool call.
+            sig do
+              returns(
+                T.nilable(
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type::TaggedSymbol
+                )
+              )
+            end
+            attr_reader :type
+
+            sig do
+              params(
+                type:
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type::OrSymbol
+              ).void
+            end
+            attr_writer :type
+
+            sig do
+              params(
+                id: String,
+                function:
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function::OrHash,
+                type:
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type::OrSymbol
+              ).returns(T.attached_class)
+            end
+            def self.new(
+              # Identifier of the tool call, referenced by the matching tool result's
+              # `tool_call_id`.
+              id: nil,
+              function: nil,
+              # The type of tool call.
+              type: nil
+            )
+            end
+
+            sig do
+              override.returns(
+                {
+                  id: String,
+                  function:
+                    Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function,
+                  type:
+                    Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type::TaggedSymbol
+                }
+              )
+            end
+            def to_hash
+            end
+
+            class Function < Telnyx::Internal::Type::BaseModel
+              OrHash =
+                T.type_alias do
+                  T.any(
+                    Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function,
+                    Telnyx::Internal::AnyHash
+                  )
+                end
+
+              # The arguments passed to the tool, as a JSON-encoded string.
+              sig { returns(T.nilable(String)) }
+              attr_reader :arguments
+
+              sig { params(arguments: String).void }
+              attr_writer :arguments
+
+              # The name of the tool that was called.
+              sig { returns(T.nilable(String)) }
+              attr_reader :name
+
+              sig { params(name: String).void }
+              attr_writer :name
+
+              sig do
+                params(arguments: String, name: String).returns(
+                  T.attached_class
+                )
+              end
+              def self.new(
+                # The arguments passed to the tool, as a JSON-encoded string.
+                arguments: nil,
+                # The name of the tool that was called.
+                name: nil
+              )
+              end
+
+              sig { override.returns({ arguments: String, name: String }) }
+              def to_hash
+              end
+            end
+
+            # The type of tool call.
+            module Type
+              extend Telnyx::Internal::Type::Enum
+
+              TaggedSymbol =
+                T.type_alias do
+                  T.all(
+                    Symbol,
+                    Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type
+                  )
+                end
+              OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+              FUNCTION =
+                T.let(
+                  :function,
+                  Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type::TaggedSymbol
+                )
+
+              sig do
+                override.returns(
+                  T::Array[
+                    Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Type::TaggedSymbol
+                  ]
+                )
+              end
+              def self.values
+              end
             end
           end
         end

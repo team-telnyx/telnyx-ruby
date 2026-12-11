@@ -1459,6 +1459,12 @@ module Telnyx
         #   includes `conversation_id` during startup
         # - `call.conversation.ended`
         # - `call.conversation_insights.generated`
+        # - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+        #   (if the assistant has `telephony_settings.send_conversation_message_events`
+        #   enabled)
+        # - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is
+        #   set to `true`, or the assistant has
+        #   `telephony_settings.send_message_history_updates` enabled)
         sig do
           params(
             call_control_id: String,
@@ -1960,23 +1966,25 @@ module Telnyx
           # Enable post recording transcription. The default value is false.
           transcription: nil,
           # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-          # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-          # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-          # a Deepgram engine.
+          # `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+          # Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+          # `redaction` is set, leave this out or set a Deepgram engine.
           transcription_engine: nil,
           # Language code for transcription. Note: Not all languages are supported by all
           # transcription engines (google, telnyx, deepgram). See engine-specific
           # documentation for supported values.
           transcription_language: nil,
-          # Defines maximum number of speakers in the conversation. Applies to `google`
-          # engine only.
+          # Defines maximum number of speakers in the conversation. Applies to `google` and
+          # `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+          # to 8.
           transcription_max_speaker_count: nil,
           # Defines minimum number of speakers in the conversation. Applies to `google`
           # engine only.
           transcription_min_speaker_count: nil,
           # Enables profanity_filter. Applies to `google` engine only.
           transcription_profanity_filter: nil,
-          # Enables speaker diarization. Applies to `google` engine only.
+          # Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+          # engines only.
           transcription_speaker_diarization: nil,
           # When set to `trim-silence`, silence will be removed from the beginning and end
           # of the recording.

@@ -60,7 +60,10 @@ module Telnyx
         attr_writer :eot_threshold
 
         # Available only for deepgram/flux. Maximum milliseconds of silence before forcing
-        # an end of turn, regardless of confidence.
+        # an end of turn, regardless of confidence. Telnyx passes this value to Deepgram
+        # Flux, which applies it only after it has detected the start of a turn: it caps
+        # the silence that follows speech inside that turn. It does not bound silence when
+        # no turn was detected, for example when the caller has not spoken.
         sig { returns(T.nilable(Integer)) }
         attr_reader :eot_timeout_ms
 
@@ -211,7 +214,10 @@ module Telnyx
           # Higher values = more reliable turn detection but slightly increased latency.
           eot_threshold: nil,
           # Available only for deepgram/flux. Maximum milliseconds of silence before forcing
-          # an end of turn, regardless of confidence.
+          # an end of turn, regardless of confidence. Telnyx passes this value to Deepgram
+          # Flux, which applies it only after it has detected the start of a turn: it caps
+          # the silence that follows speech inside that turn. It does not bound silence when
+          # no turn was detected, for example when the caller has not spoken.
           eot_timeout_ms: nil,
           # Available only for soniox/stt-rt-v4, soniox/stt-rt-v5, and soniox/stt-rt-v6.
           # When true, Soniox streams interim (non-final) results in addition to finalized
