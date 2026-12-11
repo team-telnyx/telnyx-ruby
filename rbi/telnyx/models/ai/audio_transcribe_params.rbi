@@ -14,7 +14,7 @@ module Telnyx
 
         # ID of the model to use. `distil-whisper/distil-large-v2` is lower latency but
         # English-only. `openai/whisper-large-v3-turbo` is multi-lingual but slightly
-        # higher latency. The `deepgram/*` models only accept mp3/wav files:
+        # higher latency. The `deepgram/*` models only accept mp3, wav, and webm files:
         # `deepgram/nova-3` covers ~49 languages plus `multi` and `deepgram/nova-2` covers
         # ~33, while the `-medical` variants are tuned for clinical vocabulary and accept
         # English only (`en` and its regional variants, e.g. `en-US`, `en-GB`).
@@ -31,7 +31,7 @@ module Telnyx
         # The audio file object to transcribe, in one of these formats: flac, mp3, mp4,
         # mpeg, mpga, m4a, oga, ogg, wav, or webm. File uploads are limited to 100 MB.
         # Cannot be used together with `file_url`. Note: the `deepgram/*` models only
-        # support mp3 and wav formats.
+        # support mp3, wav, and webm formats.
         sig { returns(T.nilable(Telnyx::Internal::FileInput)) }
         attr_reader :file
 
@@ -40,8 +40,8 @@ module Telnyx
 
         # Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
         # oga, ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be
-        # used together with `file`. Note: the `deepgram/*` models only support mp3 and
-        # wav formats.
+        # used together with `file`. Note: the `deepgram/*` models only support mp3, wav,
+        # and webm formats.
         sig { returns(T.nilable(String)) }
         attr_reader :file_url
 
@@ -146,7 +146,7 @@ module Telnyx
         def self.new(
           # ID of the model to use. `distil-whisper/distil-large-v2` is lower latency but
           # English-only. `openai/whisper-large-v3-turbo` is multi-lingual but slightly
-          # higher latency. The `deepgram/*` models only accept mp3/wav files:
+          # higher latency. The `deepgram/*` models only accept mp3, wav, and webm files:
           # `deepgram/nova-3` covers ~49 languages plus `multi` and `deepgram/nova-2` covers
           # ~33, while the `-medical` variants are tuned for clinical vocabulary and accept
           # English only (`en` and its regional variants, e.g. `en-US`, `en-GB`).
@@ -161,12 +161,12 @@ module Telnyx
           # The audio file object to transcribe, in one of these formats: flac, mp3, mp4,
           # mpeg, mpga, m4a, oga, ogg, wav, or webm. File uploads are limited to 100 MB.
           # Cannot be used together with `file_url`. Note: the `deepgram/*` models only
-          # support mp3 and wav formats.
+          # support mp3, wav, and webm formats.
           file: nil,
           # Link to audio file in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a,
           # oga, ogg, wav, or webm. Support for hosted files is limited to 100MB. Cannot be
-          # used together with `file`. Note: the `deepgram/*` models only support mp3 and
-          # wav formats.
+          # used together with `file`. Note: the `deepgram/*` models only support mp3, wav,
+          # and webm formats.
           file_url: nil,
           # The language of the audio to be transcribed. `deepgram/nova-3` supports ~49
           # languages plus `multi`, and `deepgram/nova-2` supports ~33 plus `multi`; the
@@ -232,7 +232,7 @@ module Telnyx
 
         # ID of the model to use. `distil-whisper/distil-large-v2` is lower latency but
         # English-only. `openai/whisper-large-v3-turbo` is multi-lingual but slightly
-        # higher latency. The `deepgram/*` models only accept mp3/wav files:
+        # higher latency. The `deepgram/*` models only accept mp3, wav, and webm files:
         # `deepgram/nova-3` covers ~49 languages plus `multi` and `deepgram/nova-2` covers
         # ~33, while the `-medical` variants are tuned for clinical vocabulary and accept
         # English only (`en` and its regional variants, e.g. `en-US`, `en-GB`).
