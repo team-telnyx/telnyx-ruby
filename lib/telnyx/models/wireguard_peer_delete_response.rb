@@ -6,11 +6,11 @@ module Telnyx
     class WireguardPeerDeleteResponse < Telnyx::Internal::Type::BaseModel
       # @!attribute data
       #
-      #   @return [Telnyx::Models::WireguardPeer, nil]
-      optional :data, -> { Telnyx::WireguardPeer }
+      #   @return [Telnyx::Models::NetappsWireguardPeer, nil]
+      optional :data, -> { Telnyx::NetappsWireguardPeer }
 
       # @!method initialize(data: nil)
-      #   @param data [Telnyx::Models::WireguardPeer]
+      #   @param data [Telnyx::Models::NetappsWireguardPeer]
     end
   end
 end

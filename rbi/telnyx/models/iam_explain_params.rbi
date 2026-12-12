@@ -15,6 +15,11 @@ module Telnyx
       sig { returns(String) }
       attr_accessor :action
 
+      # Authentication method of the hypothetical request. Actual API-key scopes are not
+      # evaluated.
+      sig { returns(Telnyx::IamExplainParams::AuthMethod::OrSymbol) }
+      attr_accessor :auth_method
+
       # The ID of the user or service account to decide for.
       sig { returns(String) }
       attr_accessor :principal_id
@@ -31,6 +36,7 @@ module Telnyx
       sig do
         params(
           action: String,
+          auth_method: Telnyx::IamExplainParams::AuthMethod::OrSymbol,
           principal_id: String,
           principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
           ip: T.nilable(String),
@@ -40,6 +46,9 @@ module Telnyx
       def self.new(
         # An exact action ID from the catalog. A wildcard is refused.
         action:,
+        # Authentication method of the hypothetical request. Actual API-key scopes are not
+        # evaluated.
+        auth_method:,
         # The ID of the user or service account to decide for.
         principal_id:,
         # Whether the principal is a user or a service account.
@@ -55,6 +64,7 @@ module Telnyx
         override.returns(
           {
             action: String,
+            auth_method: Telnyx::IamExplainParams::AuthMethod::OrSymbol,
             principal_id: String,
             principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
             ip: T.nilable(String),
@@ -63,6 +73,39 @@ module Telnyx
         )
       end
       def to_hash
+      end
+
+      # Authentication method of the hypothetical request. Actual API-key scopes are not
+      # evaluated.
+      module AuthMethod
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias { T.all(Symbol, Telnyx::IamExplainParams::AuthMethod) }
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        V2_API_KEY =
+          T.let(:v2_api_key, Telnyx::IamExplainParams::AuthMethod::TaggedSymbol)
+        OAUTH2 =
+          T.let(:oauth2, Telnyx::IamExplainParams::AuthMethod::TaggedSymbol)
+        SERVICE_ACCOUNT_TOKEN =
+          T.let(
+            :service_account_token,
+            Telnyx::IamExplainParams::AuthMethod::TaggedSymbol
+          )
+        WORKLOAD_IDENTITY_TOKEN =
+          T.let(
+            :workload_identity_token,
+            Telnyx::IamExplainParams::AuthMethod::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[Telnyx::IamExplainParams::AuthMethod::TaggedSymbol]
+          )
+        end
+        def self.values
+        end
       end
 
       # Whether the principal is a user or a service account.

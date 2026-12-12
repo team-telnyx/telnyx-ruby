@@ -409,6 +409,16 @@ module Telnyx
             #   @return [String, nil]
             optional :description, String
 
+            # @!attribute dial_timeout_secs
+            #   How long, in seconds, the dialled destination may keep ringing before the
+            #   transfer leg is hung up. Mirrors the Call Control dial command's `timeout_secs`
+            #   (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds
+            #   applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer
+            #   consult timer.
+            #
+            #   @return [Integer, nil]
+            optional :dial_timeout_secs, Integer
+
             # @!attribute diversion
             #   The number the inbound call was received on, forwarded so an unverified
             #   non-Telnyx `from` can be used as the caller id -- typically to transfer out as
@@ -419,6 +429,14 @@ module Telnyx
             #
             #   @return [String, nil]
             optional :diversion, String
+
+            # @!attribute sip_region
+            #   SIP edge region the transfer leg egresses from (the Call Control dial command's
+            #   `sip_region`). When omitted, the default `US` region is used; the platform
+            #   validates the value.
+            #
+            #   @return [Symbol, Telnyx::Models::AI::Assistants::SipRegion, nil]
+            optional :sip_region, enum: -> { Telnyx::AI::Assistants::SipRegion }
 
             # @!attribute voicemail_detection
             #   Configuration for voicemail detection (AMD - Answering Machine Detection) on the
@@ -461,7 +479,7 @@ module Telnyx
             #   @return [String, nil]
             optional :warm_transfer_instructions, String
 
-            # @!method initialize(from:, targets:, bridge_beep: nil, custom_headers: nil, description: nil, diversion: nil, voicemail_detection: nil, warm_message_delay_ms: nil, warm_transfer_acceptance: nil, warm_transfer_instructions: nil)
+            # @!method initialize(from:, targets:, bridge_beep: nil, custom_headers: nil, description: nil, dial_timeout_secs: nil, diversion: nil, sip_region: nil, voicemail_detection: nil, warm_message_delay_ms: nil, warm_transfer_acceptance: nil, warm_transfer_instructions: nil)
             #   Some parameter documentations has been truncated, see
             #   {Telnyx::Models::AI::AssistantTool::Transfer::Transfer} for more details.
             #
@@ -475,7 +493,11 @@ module Telnyx
             #
             #   @param description [String] A description of the transfer tool. By default, Telnyx generates this automatica
             #
+            #   @param dial_timeout_secs [Integer] How long, in seconds, the dialled destination may keep ringing before the transf
+            #
             #   @param diversion [String] The number the inbound call was received on, forwarded so an unverified non-Teln
+            #
+            #   @param sip_region [Symbol, Telnyx::Models::AI::Assistants::SipRegion] SIP edge region the transfer leg egresses from (the Call Control dial command's
             #
             #   @param voicemail_detection [Telnyx::Models::AI::AssistantTool::Transfer::Transfer::VoicemailDetection] Configuration for voicemail detection (AMD - Answering Machine Detection) on the
             #

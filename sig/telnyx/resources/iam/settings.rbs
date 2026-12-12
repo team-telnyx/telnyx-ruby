@@ -2,12 +2,16 @@ module Telnyx
   module Resources
     class Iam
       class Settings
+        attr_reader actions: Telnyx::Resources::Iam::Settings::Actions
+
         def list: (
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Iam::IamSettingsResponse
 
         def patch_all: (
           ?enabled: bool,
+          ?service_account_token_rules: Telnyx::Iam::IamServiceAccountTokenRules,
+          ?v2_api_key_rules: Telnyx::Iam::IamV2APIKeyRules,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Iam::IamSettingsResponse
 

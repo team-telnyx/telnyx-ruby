@@ -102,27 +102,92 @@ module Telnyx
         sig { returns(String) }
         attr_accessor :action
 
+        # Authentication method of the hypothetical request. Actual API-key scopes are not
+        # evaluated.
+        sig do
+          returns(Telnyx::IamSimulateParams::Request::AuthMethod::OrSymbol)
+        end
+        attr_accessor :auth_method
+
         # The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
         # it, a matching statement with an IP condition counts as a deny.
         sig { returns(T.nilable(String)) }
         attr_accessor :ip
 
         sig do
-          params(action: String, ip: T.nilable(String)).returns(
-            T.attached_class
-          )
+          params(
+            action: String,
+            auth_method:
+              Telnyx::IamSimulateParams::Request::AuthMethod::OrSymbol,
+            ip: T.nilable(String)
+          ).returns(T.attached_class)
         end
         def self.new(
           # An exact action ID from the catalog. A wildcard is refused.
           action:,
+          # Authentication method of the hypothetical request. Actual API-key scopes are not
+          # evaluated.
+          auth_method:,
           # The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
           # it, a matching statement with an IP condition counts as a deny.
           ip: nil
         )
         end
 
-        sig { override.returns({ action: String, ip: T.nilable(String) }) }
+        sig do
+          override.returns(
+            {
+              action: String,
+              auth_method:
+                Telnyx::IamSimulateParams::Request::AuthMethod::OrSymbol,
+              ip: T.nilable(String)
+            }
+          )
+        end
         def to_hash
+        end
+
+        # Authentication method of the hypothetical request. Actual API-key scopes are not
+        # evaluated.
+        module AuthMethod
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Telnyx::IamSimulateParams::Request::AuthMethod)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          V2_API_KEY =
+            T.let(
+              :v2_api_key,
+              Telnyx::IamSimulateParams::Request::AuthMethod::TaggedSymbol
+            )
+          OAUTH2 =
+            T.let(
+              :oauth2,
+              Telnyx::IamSimulateParams::Request::AuthMethod::TaggedSymbol
+            )
+          SERVICE_ACCOUNT_TOKEN =
+            T.let(
+              :service_account_token,
+              Telnyx::IamSimulateParams::Request::AuthMethod::TaggedSymbol
+            )
+          WORKLOAD_IDENTITY_TOKEN =
+            T.let(
+              :workload_identity_token,
+              Telnyx::IamSimulateParams::Request::AuthMethod::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::IamSimulateParams::Request::AuthMethod::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
     end

@@ -1339,6 +1339,8 @@ module Telnyx
 
   class NetappsLocation17904fcfbc = Telnyx::Models::NetappsLocation17904fcfbc
 
+  class NetappsWireguardPeer = Telnyx::Models::NetappsWireguardPeer
+
   class Network = Telnyx::Models::Network
 
   class NetworkCoverageListParams = Telnyx::Models::NetworkCoverageListParams

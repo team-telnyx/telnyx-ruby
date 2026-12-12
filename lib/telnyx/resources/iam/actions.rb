@@ -7,8 +7,9 @@ module Telnyx
       class Actions
         # Returns one action of the catalog and the operations it covers.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `actions.read`. Other users and service account tokens get `403`.
+        # Its action is `actions.read`. The organization owner can always call this
+        # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        # the action. Service account tokens get `403`.
         #
         # @overload retrieve(id, request_options: {})
         #
@@ -33,8 +34,9 @@ module Telnyx
         # Search it by action ID, description, or path, or filter it by product or by the
         # path of an operation.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `actions.read`. Other users and service account tokens get `403`.
+        # Its action is `actions.read`. The organization owner can always call this
+        # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        # the action. Service account tokens get `403`.
         #
         # @overload list(filter_path: nil, filter_path_contains: nil, filter_product_id: nil, filter_search: nil, page_number: nil, page_size: nil, request_options: {})
         #

@@ -3780,12 +3780,26 @@ Methods:
 - <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/activate">client.iam.service_accounts.tokens.actions.<a href="./lib/telnyx/resources/iam/service_accounts/tokens/actions.rb">activate</a>(\*\*params)</code>
 - <code title="post /iam/service_accounts/{id}/tokens/{token_id}/actions/deactivate">client.iam.service_accounts.tokens.actions.<a href="./lib/telnyx/resources/iam/service_accounts/tokens/actions.rb">deactivate</a>(\*\*params)</code>
 
+### FederatedCredentials
+
+Methods:
+
+- <code title="post /iam/service_accounts/{id}/federated_credentials">client.iam.service_accounts.federated_credentials.<a href="./lib/telnyx/resources/iam/service_accounts/federated_credentials.rb">create</a>(\*\*params)</code>
+- <code title="get /iam/service_accounts/{id}/federated_credentials">client.iam.service_accounts.federated_credentials.<a href="./lib/telnyx/resources/iam/service_accounts/federated_credentials.rb">list</a>(\*\*params)</code>
+- <code title="delete /iam/service_accounts/{id}/federated_credentials/{credential_id}">client.iam.service_accounts.federated_credentials.<a href="./lib/telnyx/resources/iam/service_accounts/federated_credentials.rb">delete</a>(\*\*params)</code>
+
 ## Settings
 
 Methods:
 
 - <code title="get /iam/settings">client.iam.settings.<a href="./lib/telnyx/resources/iam/settings.rb">list</a>()</code>
 - <code title="patch /iam/settings">client.iam.settings.<a href="./lib/telnyx/resources/iam/settings.rb">patch_all</a>(\*\*params)</code>
+
+### Actions
+
+Methods:
+
+- <code title="post /iam/settings/actions/apply_template">client.iam.settings.actions.<a href="./lib/telnyx/resources/iam/settings/actions.rb">apply_template</a>(\*\*params)</code>
 
 ## Guardrail
 

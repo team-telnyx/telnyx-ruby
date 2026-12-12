@@ -3,6 +3,7 @@ module Telnyx
     type iam_explain_params =
       {
         action: String,
+        auth_method: Telnyx::Models::IamExplainParams::auth_method,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
         ip: String?
@@ -15,6 +16,8 @@ module Telnyx
 
       attr_accessor action: String
 
+      attr_accessor auth_method: Telnyx::Models::IamExplainParams::auth_method
+
       attr_accessor principal_id: String
 
       attr_accessor principal_type: Telnyx::Models::IamExplainParams::principal_type
@@ -23,6 +26,7 @@ module Telnyx
 
       def initialize: (
         action: String,
+        auth_method: Telnyx::Models::IamExplainParams::auth_method,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
         ?ip: String?,
@@ -31,11 +35,29 @@ module Telnyx
 
       def to_hash: -> {
         action: String,
+        auth_method: Telnyx::Models::IamExplainParams::auth_method,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
         ip: String?,
         request_options: Telnyx::RequestOptions
       }
+
+      type auth_method =
+        :v2_api_key
+        | :oauth2
+        | :service_account_token
+        | :workload_identity_token
+
+      module AuthMethod
+        extend Telnyx::Internal::Type::Enum
+
+        V2_API_KEY: :v2_api_key
+        OAUTH2: :oauth2
+        SERVICE_ACCOUNT_TOKEN: :service_account_token
+        WORKLOAD_IDENTITY_TOKEN: :workload_identity_token
+
+        def self?.values: -> ::Array[Telnyx::Models::IamExplainParams::auth_method]
+      end
 
       type principal_type = :user | :service_account
 

@@ -249,6 +249,9 @@ module Telnyx
           module Tokens
           end
         end
+
+        module Settings
+        end
       end
 
       module InsightGroups
@@ -445,6 +448,9 @@ module Telnyx
       end
 
       module Sessions
+      end
+
+      module Settings
       end
 
       module SimCardGroups

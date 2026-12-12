@@ -63,6 +63,22 @@ module Telnyx
         #   @param name [String] The interface name to filter on.
         #
         #   @param type [String] The interface type to filter on.
+
+        # The interface status to filter on.
+        #
+        # @see Telnyx::Models::NetworkListInterfacesParams::Filter#status
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          CREATED = :created
+          PROVISIONING = :provisioning
+          PROVISIONED = :provisioned
+          DELETING = :deleting
+          FAILED = :failed
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end
