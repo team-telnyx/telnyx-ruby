@@ -12,6 +12,50 @@ on:
       - 'stl-preview-base/**'
 
 jobs:
+  benchmark-yjit:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 392 && github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Validate immutable worker inputs
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
+          SHARD_INDEX: ${{ matrix.shard }}
+          CORRELATION_ID: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.event.pull_request.head.sha }}
+        run: |-
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SHARD_INDEX" =~ ^[0-3]$ ]]
+          [[ "$CORRELATION_ID" =~ ^[0-9]+-[0-9]+-[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact checkout
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@c4e5b1316158f92e3d49443a9d58b31d25ac0f8f # v1.306.0
+        with:
+          bundler-cache: false
+      - run: bundle install
+      - name: Run Steep shard
+        env:
+          RUBYOPT: --yjit
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: |-
+          bundle exec ruby -e 'abort "YJIT disabled" unless RubyVM::YJIT.enabled?'
+          python3 .github/scripts/run_steep_shard.py \
+            --shard-index "$SHARD_INDEX" \
+            --shard-count 4 \
+            --jobs 2
+
   classify-production-ci:
     name: classify production CI
     runs-on: ubuntu-latest

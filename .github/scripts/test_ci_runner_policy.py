@@ -29,7 +29,7 @@ class CiRunnerPolicyTest(unittest.TestCase):
                 ruby_jobs += 1
                 with self.subTest(job=name):
                     self.assertRegex(body, r"(?m)^    runs-on: ubuntu-24\.04$")
-        self.assertEqual(ruby_jobs, 4)
+        self.assertEqual(ruby_jobs, 5)  # Four regular jobs plus the temporary YJIT matrix.
 
     def test_publish_uses_the_supported_hosted_ruby_image(self) -> None:
         publish = WORKFLOW.with_name("publish-gem.yml").read_text()
