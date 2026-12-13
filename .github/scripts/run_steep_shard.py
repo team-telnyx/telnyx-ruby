@@ -32,11 +32,20 @@ def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
 
     shards: List[List[Path]] = [[] for _ in range(shard_count)]
     totals = [0] * shard_count
-    ordered = sorted(files, key=lambda path: (-path.stat().st_size, path.as_posix()))
-    for path in ordered:
-        index = min(range(shard_count), key=lambda item: (totals[item], item))
+    # Equal total bytes can hide very different mixes of Steep work.
+    # Balance each family independently, breaking ties by overall load.
+    family_totals = {}
+    sizes = {path: path.stat().st_size for path in files}
+    for path in sorted(files, key=lambda p: (-sizes[p], p.as_posix())):
+        parts = path.relative_to(root).parts
+        family = parts[:3] if parts[:3] in (
+            ("lib", "telnyx", "models"), ("lib", "telnyx", "resources")
+        ) else parts[:1]
+        load = family_totals.setdefault(family, [0] * shard_count)
+        index = min(range(shard_count), key=lambda i: (load[i], totals[i], len(shards[i]), i))
         shards[index].append(path)
-        totals[index] += path.stat().st_size
+        load[index] += sizes[path]
+        totals[index] += sizes[path]
 
     for shard in shards:
         shard.sort(key=lambda path: path.as_posix())
