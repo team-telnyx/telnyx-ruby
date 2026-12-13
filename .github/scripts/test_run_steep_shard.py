@@ -41,6 +41,20 @@ class RunSteepShardTest(unittest.TestCase):
             self.assertCountEqual(flattened, [path.resolve() for path in files])
             self.assertEqual(len(flattened), len(set(flattened)))
 
+    def test_balances_each_kind_even_when_total_bytes_are_equal(self) -> None:
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            for folder, suffix in [("lib/telnyx/resources", "rb"), ("lib/telnyx/models", "rb"), ("sig", "rbs")]:
+                parent = root / folder
+                parent.mkdir(parents=True)
+                for i, size in enumerate([100, 80, 60, 40]):
+                    (parent / f"{i}.{suffix}").write_bytes(b"x" * size)
+
+            for shard in module.partition_steep_files(root, shard_count=2):
+                for kind in ("resources", "models", "sig"):
+                    self.assertEqual(sum(p.stat().st_size for p in shard if p.parent.name == kind), 140)
+
     def test_greedy_partition_balances_input_bytes(self) -> None:
         module = load_module()
         with tempfile.TemporaryDirectory() as directory:
