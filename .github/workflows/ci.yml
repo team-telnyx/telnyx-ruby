@@ -99,7 +99,7 @@ jobs:
         if: github.repository == 'team-telnyx/telnyx-ruby' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         run: |-
           bundle install
-          bundle exec steep check --jobs=2
+          RUBYOPT=--yjit bundle exec steep check --jobs=2
 
   lint-sorbet:
     needs: classify-production-ci
