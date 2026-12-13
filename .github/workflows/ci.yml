@@ -78,6 +78,7 @@ jobs:
       - run: bundle install
       - name: Run Steep shard
         env:
+          RUBYOPT: --yjit
           SHARD_INDEX: ${{ inputs.shard_index }}
         run: |-
           python3 .github/scripts/run_steep_shard.py \
