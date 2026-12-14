@@ -77,12 +77,22 @@ module Telnyx
         #   `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
         #   Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
         #   `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
-        #   accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
-        #   `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
-        #   other voice, the API accepts every listed value except the four that are Telnyx
-        #   Ultra only; whether the hint has an effect depends on the voice provider.
-        #   Supports dynamic variable templates like `{{caller_language}}`, resolved from
-        #   the assistant's dynamic variables at fetch time.
+        #   accepts the plain language names except `Bengali`, `Georgian`, `Gujarati`,
+        #   `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`.
+        #   For any other voice, the API accepts every plain language name except the four
+        #   that are Telnyx Ultra only; whether the hint has an effect depends on the voice
+        #   provider. The regional locales in this list are accepted only by Telnyx Ultra
+        #   voices; other voices reject them with a `400`. Supports dynamic variable
+        #   templates like `{{caller_language}}`, resolved from the assistant's dynamic
+        #   variables at fetch time.
+        #
+        #   Only Telnyx Ultra voices additionally accept regional locales in
+        #   `<base>-<REGION>` form (`es-MX`, `en-GB`, `pt-BR`, …) — the regional locales
+        #   Cartesia's Sonic 3 synthesis supports, used to select an accent where the voice
+        #   offers one. A regional value is matched case-insensitively and with underscores
+        #   normalized (`ES-mx` and `es_mx` both save as `es-MX`); a value that is not a
+        #   supported locale is rejected with a `400`. This list mirrors the accepted
+        #   regional locales; the plain names above stay accepted.
         #
         #   @return [Symbol, String, Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost, nil]
         optional :language_boost, union: -> { Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost }
@@ -348,12 +358,22 @@ module Telnyx
         # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
         # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
         # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
-        # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
-        # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
-        # other voice, the API accepts every listed value except the four that are Telnyx
-        # Ultra only; whether the hint has an effect depends on the voice provider.
-        # Supports dynamic variable templates like `{{caller_language}}`, resolved from
-        # the assistant's dynamic variables at fetch time.
+        # accepts the plain language names except `Bengali`, `Georgian`, `Gujarati`,
+        # `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`.
+        # For any other voice, the API accepts every plain language name except the four
+        # that are Telnyx Ultra only; whether the hint has an effect depends on the voice
+        # provider. The regional locales in this list are accepted only by Telnyx Ultra
+        # voices; other voices reject them with a `400`. Supports dynamic variable
+        # templates like `{{caller_language}}`, resolved from the assistant's dynamic
+        # variables at fetch time.
+        #
+        # Only Telnyx Ultra voices additionally accept regional locales in
+        # `<base>-<REGION>` form (`es-MX`, `en-GB`, `pt-BR`, …) — the regional locales
+        # Cartesia's Sonic 3 synthesis supports, used to select an accent where the voice
+        # offers one. A regional value is matched case-insensitively and with underscores
+        # normalized (`ES-mx` and `es_mx` both save as `es-MX`); a value that is not a
+        # supported locale is rejected with a `400`. This list mirrors the accepted
+        # regional locales; the plain names above stay accepted.
         #
         # @see Telnyx::Models::AI::InferenceEmbeddingVoiceSettings#language_boost
         module LanguageBoost
@@ -461,6 +481,118 @@ module Telnyx
 
           variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TELUGU }
 
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::BG_BG }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::BN_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::CS_CZ }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::DA_DK }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::DE_DE }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EL_GR }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_AU }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_CA }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_GB }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_IE }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_NZ }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_SG }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_US }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::EN_ZA }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::ES_ES }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::ES_MX }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::ES_US }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::FI_FI }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::FR_CA }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::FR_FR }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::GU_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::HE_IL }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::HI_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::HR_HR }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::HU_HU }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::ID_ID }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::IT_IT }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::JA_JP }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::KA_GE }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::KN_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::KO_KR }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::ML_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::MR_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::MS_MY }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::NL_BE }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::NL_NL }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::NO_NO }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::OR_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::PA_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::PL_PL }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::PT_BR }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::PT_PT }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::RO_RO }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::RU_RU }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::SK_SK }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::SV_SE }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TA_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TE_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TH_TH }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TL_PH }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TR_TR }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::UK_UA }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::UR_IN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::VI_VN }
+
+          variant const: -> { Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::ZH_CN }
+
           # A dynamic variable template containing at least one well-formed `{{placeholder}}` (e.g. `{{caller_language}}`), resolved from the assistant's dynamic variables at fetch time.
           variant String
 
@@ -524,6 +656,62 @@ module Telnyx
           PUNJABI = :Punjabi
           TAGALOG = :Tagalog
           TELUGU = :Telugu
+          BG_BG = :"bg-BG"
+          BN_IN = :"bn-IN"
+          CS_CZ = :"cs-CZ"
+          DA_DK = :"da-DK"
+          DE_DE = :"de-DE"
+          EL_GR = :"el-GR"
+          EN_AU = :"en-AU"
+          EN_CA = :"en-CA"
+          EN_GB = :"en-GB"
+          EN_IE = :"en-IE"
+          EN_IN = :"en-IN"
+          EN_NZ = :"en-NZ"
+          EN_SG = :"en-SG"
+          EN_US = :"en-US"
+          EN_ZA = :"en-ZA"
+          ES_ES = :"es-ES"
+          ES_MX = :"es-MX"
+          ES_US = :"es-US"
+          FI_FI = :"fi-FI"
+          FR_CA = :"fr-CA"
+          FR_FR = :"fr-FR"
+          GU_IN = :"gu-IN"
+          HE_IL = :"he-IL"
+          HI_IN = :"hi-IN"
+          HR_HR = :"hr-HR"
+          HU_HU = :"hu-HU"
+          ID_ID = :"id-ID"
+          IT_IT = :"it-IT"
+          JA_JP = :"ja-JP"
+          KA_GE = :"ka-GE"
+          KN_IN = :"kn-IN"
+          KO_KR = :"ko-KR"
+          ML_IN = :"ml-IN"
+          MR_IN = :"mr-IN"
+          MS_MY = :"ms-MY"
+          NL_BE = :"nl-BE"
+          NL_NL = :"nl-NL"
+          NO_NO = :"no-NO"
+          OR_IN = :"or-IN"
+          PA_IN = :"pa-IN"
+          PL_PL = :"pl-PL"
+          PT_BR = :"pt-BR"
+          PT_PT = :"pt-PT"
+          RO_RO = :"ro-RO"
+          RU_RU = :"ru-RU"
+          SK_SK = :"sk-SK"
+          SV_SE = :"sv-SE"
+          TA_IN = :"ta-IN"
+          TE_IN = :"te-IN"
+          TH_TH = :"th-TH"
+          TL_PH = :"tl-PH"
+          TR_TR = :"tr-TR"
+          UK_UA = :"uk-UA"
+          UR_IN = :"ur-IN"
+          VI_VN = :"vi-VN"
+          ZH_CN = :"zh-CN"
 
           # @!endgroup
         end
@@ -564,6 +752,12 @@ module Telnyx
           #   voice does not accept). Set to `auto` for automatic language detection. Dynamic
           #   variable templates are only supported on the assistant-level
           #   `voice_settings.language_boost`, not on an entry.
+          #
+          #   The plain language names here are the common superset; the regional locales in
+          #   this list are accepted only when the entry's voice is a Telnyx Ultra voice
+          #   (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`,
+          #   `en-GB`, …), canonicalized the same way as the parent
+          #   `voice_settings.language_boost`.
           #
           #   @return [Symbol, Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost, nil]
           optional :language_boost,
@@ -663,6 +857,12 @@ module Telnyx
           # variable templates are only supported on the assistant-level
           # `voice_settings.language_boost`, not on an entry.
           #
+          # The plain language names here are the common superset; the regional locales in
+          # this list are accepted only when the entry's voice is a Telnyx Ultra voice
+          # (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`,
+          # `en-GB`, …), canonicalized the same way as the parent
+          # `voice_settings.language_boost`.
+          #
           # @see Telnyx::Models::AI::InferenceEmbeddingVoiceSettings::LanguageVoice#language_boost
           module LanguageBoost
             extend Telnyx::Internal::Type::Enum
@@ -718,6 +918,62 @@ module Telnyx
             TURKISH = :Turkish
             UKRAINIAN = :Ukrainian
             VIETNAMESE = :Vietnamese
+            BG_BG = :"bg-BG"
+            BN_IN = :"bn-IN"
+            CS_CZ = :"cs-CZ"
+            DA_DK = :"da-DK"
+            DE_DE = :"de-DE"
+            EL_GR = :"el-GR"
+            EN_AU = :"en-AU"
+            EN_CA = :"en-CA"
+            EN_GB = :"en-GB"
+            EN_IE = :"en-IE"
+            EN_IN = :"en-IN"
+            EN_NZ = :"en-NZ"
+            EN_SG = :"en-SG"
+            EN_US = :"en-US"
+            EN_ZA = :"en-ZA"
+            ES_ES = :"es-ES"
+            ES_MX = :"es-MX"
+            ES_US = :"es-US"
+            FI_FI = :"fi-FI"
+            FR_CA = :"fr-CA"
+            FR_FR = :"fr-FR"
+            GU_IN = :"gu-IN"
+            HE_IL = :"he-IL"
+            HI_IN = :"hi-IN"
+            HR_HR = :"hr-HR"
+            HU_HU = :"hu-HU"
+            ID_ID = :"id-ID"
+            IT_IT = :"it-IT"
+            JA_JP = :"ja-JP"
+            KA_GE = :"ka-GE"
+            KN_IN = :"kn-IN"
+            KO_KR = :"ko-KR"
+            ML_IN = :"ml-IN"
+            MR_IN = :"mr-IN"
+            MS_MY = :"ms-MY"
+            NL_BE = :"nl-BE"
+            NL_NL = :"nl-NL"
+            NO_NO = :"no-NO"
+            OR_IN = :"or-IN"
+            PA_IN = :"pa-IN"
+            PL_PL = :"pl-PL"
+            PT_BR = :"pt-BR"
+            PT_PT = :"pt-PT"
+            RO_RO = :"ro-RO"
+            RU_RU = :"ru-RU"
+            SK_SK = :"sk-SK"
+            SV_SE = :"sv-SE"
+            TA_IN = :"ta-IN"
+            TE_IN = :"te-IN"
+            TH_TH = :"th-TH"
+            TL_PH = :"tl-PH"
+            TR_TR = :"tr-TR"
+            UK_UA = :"uk-UA"
+            UR_IN = :"ur-IN"
+            VI_VN = :"vi-VN"
+            ZH_CN = :"zh-CN"
 
             # @!method self.values
             #   @return [Array<Symbol>]

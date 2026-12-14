@@ -102,12 +102,22 @@ module Telnyx
         # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
         # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
         # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
-        # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
-        # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
-        # other voice, the API accepts every listed value except the four that are Telnyx
-        # Ultra only; whether the hint has an effect depends on the voice provider.
-        # Supports dynamic variable templates like `{{caller_language}}`, resolved from
-        # the assistant's dynamic variables at fetch time.
+        # accepts the plain language names except `Bengali`, `Georgian`, `Gujarati`,
+        # `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`.
+        # For any other voice, the API accepts every plain language name except the four
+        # that are Telnyx Ultra only; whether the hint has an effect depends on the voice
+        # provider. The regional locales in this list are accepted only by Telnyx Ultra
+        # voices; other voices reject them with a `400`. Supports dynamic variable
+        # templates like `{{caller_language}}`, resolved from the assistant's dynamic
+        # variables at fetch time.
+        #
+        # Only Telnyx Ultra voices additionally accept regional locales in
+        # `<base>-<REGION>` form (`es-MX`, `en-GB`, `pt-BR`, …) — the regional locales
+        # Cartesia's Sonic 3 synthesis supports, used to select an accent where the voice
+        # offers one. A regional value is matched case-insensitively and with underscores
+        # normalized (`ES-mx` and `es_mx` both save as `es-MX`); a value that is not a
+        # supported locale is rejected with a `400`. This list mirrors the accepted
+        # regional locales; the plain names above stay accepted.
         sig do
           returns(
             T.nilable(
@@ -314,12 +324,22 @@ module Telnyx
           # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
           # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
           # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
-          # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
-          # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
-          # other voice, the API accepts every listed value except the four that are Telnyx
-          # Ultra only; whether the hint has an effect depends on the voice provider.
-          # Supports dynamic variable templates like `{{caller_language}}`, resolved from
-          # the assistant's dynamic variables at fetch time.
+          # accepts the plain language names except `Bengali`, `Georgian`, `Gujarati`,
+          # `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`.
+          # For any other voice, the API accepts every plain language name except the four
+          # that are Telnyx Ultra only; whether the hint has an effect depends on the voice
+          # provider. The regional locales in this list are accepted only by Telnyx Ultra
+          # voices; other voices reject them with a `400`. Supports dynamic variable
+          # templates like `{{caller_language}}`, resolved from the assistant's dynamic
+          # variables at fetch time.
+          #
+          # Only Telnyx Ultra voices additionally accept regional locales in
+          # `<base>-<REGION>` form (`es-MX`, `en-GB`, `pt-BR`, …) — the regional locales
+          # Cartesia's Sonic 3 synthesis supports, used to select an accent where the voice
+          # offers one. A regional value is matched case-insensitively and with underscores
+          # normalized (`ES-mx` and `es_mx` both save as `es-MX`); a value that is not a
+          # supported locale is rejected with a `400`. This list mirrors the accepted
+          # regional locales; the plain names above stay accepted.
           language_boost: nil,
           # Per-language voice settings for AI Assistants: when the caller's language is
           # detected, the assistant switches to the matching entry for the rest of the call.
@@ -741,12 +761,22 @@ module Telnyx
         # `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx
         # Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`,
         # `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax
-        # accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`,
-        # `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any
-        # other voice, the API accepts every listed value except the four that are Telnyx
-        # Ultra only; whether the hint has an effect depends on the voice provider.
-        # Supports dynamic variable templates like `{{caller_language}}`, resolved from
-        # the assistant's dynamic variables at fetch time.
+        # accepts the plain language names except `Bengali`, `Georgian`, `Gujarati`,
+        # `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`.
+        # For any other voice, the API accepts every plain language name except the four
+        # that are Telnyx Ultra only; whether the hint has an effect depends on the voice
+        # provider. The regional locales in this list are accepted only by Telnyx Ultra
+        # voices; other voices reject them with a `400`. Supports dynamic variable
+        # templates like `{{caller_language}}`, resolved from the assistant's dynamic
+        # variables at fetch time.
+        #
+        # Only Telnyx Ultra voices additionally accept regional locales in
+        # `<base>-<REGION>` form (`es-MX`, `en-GB`, `pt-BR`, …) — the regional locales
+        # Cartesia's Sonic 3 synthesis supports, used to select an accent where the voice
+        # offers one. A regional value is matched case-insensitively and with underscores
+        # normalized (`ES-mx` and `es_mx` both save as `es-MX`); a value that is not a
+        # supported locale is rejected with a `400`. This list mirrors the accepted
+        # regional locales; the plain names above stay accepted.
         module LanguageBoost
           extend Telnyx::Internal::Type::Union
 
@@ -1034,6 +1064,286 @@ module Telnyx
               :Telugu,
               Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
             )
+          BG_BG =
+            T.let(
+              :"bg-BG",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          BN_IN =
+            T.let(
+              :"bn-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          CS_CZ =
+            T.let(
+              :"cs-CZ",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          DA_DK =
+            T.let(
+              :"da-DK",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          DE_DE =
+            T.let(
+              :"de-DE",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EL_GR =
+            T.let(
+              :"el-GR",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_AU =
+            T.let(
+              :"en-AU",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_CA =
+            T.let(
+              :"en-CA",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_GB =
+            T.let(
+              :"en-GB",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_IE =
+            T.let(
+              :"en-IE",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_IN =
+            T.let(
+              :"en-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_NZ =
+            T.let(
+              :"en-NZ",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_SG =
+            T.let(
+              :"en-SG",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_US =
+            T.let(
+              :"en-US",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          EN_ZA =
+            T.let(
+              :"en-ZA",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          ES_ES =
+            T.let(
+              :"es-ES",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          ES_MX =
+            T.let(
+              :"es-MX",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          ES_US =
+            T.let(
+              :"es-US",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          FI_FI =
+            T.let(
+              :"fi-FI",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          FR_CA =
+            T.let(
+              :"fr-CA",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          FR_FR =
+            T.let(
+              :"fr-FR",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          GU_IN =
+            T.let(
+              :"gu-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          HE_IL =
+            T.let(
+              :"he-IL",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          HI_IN =
+            T.let(
+              :"hi-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          HR_HR =
+            T.let(
+              :"hr-HR",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          HU_HU =
+            T.let(
+              :"hu-HU",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          ID_ID =
+            T.let(
+              :"id-ID",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          IT_IT =
+            T.let(
+              :"it-IT",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          JA_JP =
+            T.let(
+              :"ja-JP",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          KA_GE =
+            T.let(
+              :"ka-GE",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          KN_IN =
+            T.let(
+              :"kn-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          KO_KR =
+            T.let(
+              :"ko-KR",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          ML_IN =
+            T.let(
+              :"ml-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          MR_IN =
+            T.let(
+              :"mr-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          MS_MY =
+            T.let(
+              :"ms-MY",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          NL_BE =
+            T.let(
+              :"nl-BE",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          NL_NL =
+            T.let(
+              :"nl-NL",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          NO_NO =
+            T.let(
+              :"no-NO",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          OR_IN =
+            T.let(
+              :"or-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          PA_IN =
+            T.let(
+              :"pa-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          PL_PL =
+            T.let(
+              :"pl-PL",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          PT_BR =
+            T.let(
+              :"pt-BR",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          PT_PT =
+            T.let(
+              :"pt-PT",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          RO_RO =
+            T.let(
+              :"ro-RO",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          RU_RU =
+            T.let(
+              :"ru-RU",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          SK_SK =
+            T.let(
+              :"sk-SK",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          SV_SE =
+            T.let(
+              :"sv-SE",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TA_IN =
+            T.let(
+              :"ta-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TE_IN =
+            T.let(
+              :"te-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TH_TH =
+            T.let(
+              :"th-TH",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TL_PH =
+            T.let(
+              :"tl-PH",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          TR_TR =
+            T.let(
+              :"tr-TR",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          UK_UA =
+            T.let(
+              :"uk-UA",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          UR_IN =
+            T.let(
+              :"ur-IN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          VI_VN =
+            T.let(
+              :"vi-VN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
+          ZH_CN =
+            T.let(
+              :"zh-CN",
+              Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageBoost::TaggedSymbol
+            )
         end
 
         class LanguageVoice < Telnyx::Internal::Type::BaseModel
@@ -1071,6 +1381,12 @@ module Telnyx
           # voice does not accept). Set to `auto` for automatic language detection. Dynamic
           # variable templates are only supported on the assistant-level
           # `voice_settings.language_boost`, not on an entry.
+          #
+          # The plain language names here are the common superset; the regional locales in
+          # this list are accepted only when the entry's voice is a Telnyx Ultra voice
+          # (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`,
+          # `en-GB`, …), canonicalized the same way as the parent
+          # `voice_settings.language_boost`.
           sig do
             returns(
               T.nilable(
@@ -1186,6 +1502,12 @@ module Telnyx
             # voice does not accept). Set to `auto` for automatic language detection. Dynamic
             # variable templates are only supported on the assistant-level
             # `voice_settings.language_boost`, not on an entry.
+            #
+            # The plain language names here are the common superset; the regional locales in
+            # this list are accepted only when the entry's voice is a Telnyx Ultra voice
+            # (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`,
+            # `en-GB`, …), canonicalized the same way as the parent
+            # `voice_settings.language_boost`.
             language_boost: nil,
             # ElevenLabs data residency stack that this entry's `api_key_ref` belongs to:
             # `global` or a two-letter region code (e.g. `eu`). Requires the entry's own
@@ -1247,6 +1569,12 @@ module Telnyx
           # voice does not accept). Set to `auto` for automatic language detection. Dynamic
           # variable templates are only supported on the assistant-level
           # `voice_settings.language_boost`, not on an entry.
+          #
+          # The plain language names here are the common superset; the regional locales in
+          # this list are accepted only when the entry's voice is a Telnyx Ultra voice
+          # (`Telnyx.Ultra.*`), which also accepts them in `<base>-<REGION>` form (`es-MX`,
+          # `en-GB`, …), canonicalized the same way as the parent
+          # `voice_settings.language_boost`.
           module LanguageBoost
             extend Telnyx::Internal::Type::Enum
 
@@ -1512,6 +1840,286 @@ module Telnyx
             VIETNAMESE =
               T.let(
                 :Vietnamese,
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            BG_BG =
+              T.let(
+                :"bg-BG",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            BN_IN =
+              T.let(
+                :"bn-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            CS_CZ =
+              T.let(
+                :"cs-CZ",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            DA_DK =
+              T.let(
+                :"da-DK",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            DE_DE =
+              T.let(
+                :"de-DE",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EL_GR =
+              T.let(
+                :"el-GR",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_AU =
+              T.let(
+                :"en-AU",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_CA =
+              T.let(
+                :"en-CA",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_GB =
+              T.let(
+                :"en-GB",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_IE =
+              T.let(
+                :"en-IE",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_IN =
+              T.let(
+                :"en-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_NZ =
+              T.let(
+                :"en-NZ",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_SG =
+              T.let(
+                :"en-SG",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_US =
+              T.let(
+                :"en-US",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            EN_ZA =
+              T.let(
+                :"en-ZA",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ES_ES =
+              T.let(
+                :"es-ES",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ES_MX =
+              T.let(
+                :"es-MX",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ES_US =
+              T.let(
+                :"es-US",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            FI_FI =
+              T.let(
+                :"fi-FI",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            FR_CA =
+              T.let(
+                :"fr-CA",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            FR_FR =
+              T.let(
+                :"fr-FR",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            GU_IN =
+              T.let(
+                :"gu-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HE_IL =
+              T.let(
+                :"he-IL",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HI_IN =
+              T.let(
+                :"hi-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HR_HR =
+              T.let(
+                :"hr-HR",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            HU_HU =
+              T.let(
+                :"hu-HU",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ID_ID =
+              T.let(
+                :"id-ID",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            IT_IT =
+              T.let(
+                :"it-IT",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            JA_JP =
+              T.let(
+                :"ja-JP",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            KA_GE =
+              T.let(
+                :"ka-GE",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            KN_IN =
+              T.let(
+                :"kn-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            KO_KR =
+              T.let(
+                :"ko-KR",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ML_IN =
+              T.let(
+                :"ml-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            MR_IN =
+              T.let(
+                :"mr-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            MS_MY =
+              T.let(
+                :"ms-MY",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            NL_BE =
+              T.let(
+                :"nl-BE",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            NL_NL =
+              T.let(
+                :"nl-NL",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            NO_NO =
+              T.let(
+                :"no-NO",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            OR_IN =
+              T.let(
+                :"or-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PA_IN =
+              T.let(
+                :"pa-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PL_PL =
+              T.let(
+                :"pl-PL",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PT_BR =
+              T.let(
+                :"pt-BR",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            PT_PT =
+              T.let(
+                :"pt-PT",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            RO_RO =
+              T.let(
+                :"ro-RO",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            RU_RU =
+              T.let(
+                :"ru-RU",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            SK_SK =
+              T.let(
+                :"sk-SK",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            SV_SE =
+              T.let(
+                :"sv-SE",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TA_IN =
+              T.let(
+                :"ta-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TE_IN =
+              T.let(
+                :"te-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TH_TH =
+              T.let(
+                :"th-TH",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TL_PH =
+              T.let(
+                :"tl-PH",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            TR_TR =
+              T.let(
+                :"tr-TR",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            UK_UA =
+              T.let(
+                :"uk-UA",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            UR_IN =
+              T.let(
+                :"ur-IN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            VI_VN =
+              T.let(
+                :"vi-VN",
+                Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
+              )
+            ZH_CN =
+              T.let(
+                :"zh-CN",
                 Telnyx::AI::InferenceEmbeddingVoiceSettings::LanguageVoice::LanguageBoost::TaggedSymbol
               )
 
