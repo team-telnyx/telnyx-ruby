@@ -1,0 +1,62 @@
+name: Measure Steep fanout
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event.pull_request.draft && github.head_ref == 'ci/measure-steep-fanout' && github.event.pull_request.head.repo.full_name == github.repository
+    name: probe-${{ matrix.count }}-${{ matrix.index }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {count: 4, index: 0}
+          - {count: 8, index: 0}
+          - {count: 4, index: 1}
+          - {count: 8, index: 1}
+          - {count: 4, index: 2}
+          - {count: 8, index: 2}
+          - {count: 4, index: 3}
+          - {count: 8, index: 3}
+          - {count: 8, index: 4}
+          - {count: 8, index: 5}
+          - {count: 8, index: 6}
+          - {count: 8, index: 7}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact checkout
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha }}
+        run: test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+      - name: Verify identical coverage
+        env:
+          PYTHONPATH: .github/scripts
+        shell: python
+        run: |
+          from pathlib import Path
+          from run_steep_shard import partition_steep_files
+          from collections import Counter
+          root=Path.cwd().resolve()
+          expected=Counter(p for d,g in [('lib','*.rb'),('sig','*.rbs')] for p in (root/d).rglob(g) if p.is_file())
+          for n in (4,8):
+           shards=partition_steep_files(root,n)
+           assert all(shards) and len(shards)==n and Counter(p for s in shards for p in s)==expected
+           print(n,len(expected),[len(s) for s in shards])
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@c4e5b1316158f92e3d49443a9d58b31d25ac0f8f # v1.306.0
+        with:
+          bundler-cache: false
+      - run: bundle install
+      - name: Run Steep shard
+        env:
+          SHARD_INDEX: ${{ matrix.index }}
+        run: |-
+          python3 .github/scripts/run_steep_shard.py \
+            --shard-index "$SHARD_INDEX" \
+            --shard-count ${{ matrix.count }} \
+            --jobs 2
