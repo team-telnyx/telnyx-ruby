@@ -279,6 +279,21 @@ class RunSteepShardsTest(unittest.TestCase):
                 self.assertEqual(api.cancelled, expected)
                 self.assertEqual(len(api.dispatched), min(n, 4))
 
+    def test_truncated_head_read_keeps_all_workers_during_dispatch_and_poll(self):
+        from http.client import IncompleteRead
+
+        module = load_module()
+        for index in (0, 1, 4):
+            with self.subTest(index=index):
+                api = FakeActionsApi()
+                responses = [self.release()] * 5
+                responses[index] = IncompleteRead(b"{", 100)
+                api.get = mock.Mock(side_effect=responses)
+                self.assertEqual(self.run_parent(module, api, self.release()), 0)
+                self.assertEqual(api.get.call_count, 5)
+                self.assertEqual(len(api.dispatched), 4)
+                self.assertFalse(api.cancelled)
+
     def test_inconclusive_or_current_head_keeps_all_checks(self):
         module = load_module()
         for pr, name, response, reads in [

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Dispatch and fail-closed poll four protected Steep worker runs."""
 
+import http.client
 import json
 import os
 import re
@@ -208,7 +209,7 @@ def orchestrate(
     def check_head():
         try:
             stale = event and superseded_release(event, api.get, delay=0)
-        except ApiError:
+        except (ApiError, http.client.HTTPException):
             return  # Unconfirmed: retain full validation. Never swallow cancellation.
         if stale:
             raise RuntimeError("Release PR head superseded")
