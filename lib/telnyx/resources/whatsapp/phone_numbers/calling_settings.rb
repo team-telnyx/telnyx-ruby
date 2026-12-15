@@ -20,7 +20,7 @@ module Telnyx
           def retrieve(phone_number, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
               model: Telnyx::Models::Whatsapp::PhoneNumbers::CallingSettingRetrieveResponse,
               options: params[:request_options]
             )
@@ -43,7 +43,7 @@ module Telnyx
             parsed, options = Telnyx::Whatsapp::PhoneNumbers::CallingSettingUpdateParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
               body: parsed,
               model: Telnyx::Models::Whatsapp::PhoneNumbers::CallingSettingUpdateResponse,
               options: options

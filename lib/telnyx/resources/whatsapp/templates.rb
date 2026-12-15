@@ -32,7 +32,7 @@ module Telnyx
           parsed, options = Telnyx::Whatsapp::TemplateCreateParams.dump_request(params)
           @client.request(
             method: :post,
-            path: "v2/whatsapp/message_templates",
+            path: "whatsapp/message_templates",
             body: parsed,
             model: Telnyx::Models::Whatsapp::TemplateCreateResponse,
             options: options
@@ -66,7 +66,7 @@ module Telnyx
           query = Telnyx::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
-            path: "v2/whatsapp/message_templates",
+            path: "whatsapp/message_templates",
             query: query.transform_keys(
               filter_category: "filter[category]",
               filter_search: "filter[search]",

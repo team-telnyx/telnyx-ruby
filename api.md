@@ -2743,71 +2743,71 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./lib/telnyx/resources/whatsapp/business_accounts.rb">retrieve</a>(\*\*params)</code>
-- <code title="get /v2/whatsapp/business_accounts">client.whatsapp.business_accounts.<a href="./lib/telnyx/resources/whatsapp/business_accounts.rb">list</a>(\*\*params)</code>
-- <code title="delete /v2/whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./lib/telnyx/resources/whatsapp/business_accounts.rb">delete</a>(\*\*params)</code>
+- <code title="get /whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./lib/telnyx/resources/whatsapp/business_accounts.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /whatsapp/business_accounts">client.whatsapp.business_accounts.<a href="./lib/telnyx/resources/whatsapp/business_accounts.rb">list</a>(\*\*params)</code>
+- <code title="delete /whatsapp/business_accounts/{id}">client.whatsapp.business_accounts.<a href="./lib/telnyx/resources/whatsapp/business_accounts.rb">delete</a>(\*\*params)</code>
 
 ### PhoneNumbers
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/business_accounts/phone_numbers.rb">list</a>(\*\*params)</code>
-- <code title="post /v2/whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/business_accounts/phone_numbers.rb">initialize_verification</a>(\*\*params)</code>
+- <code title="get /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/business_accounts/phone_numbers.rb">list</a>(\*\*params)</code>
+- <code title="post /whatsapp/business_accounts/{id}/phone_numbers">client.whatsapp.business_accounts.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/business_accounts/phone_numbers.rb">initialize_verification</a>(\*\*params)</code>
 
 ### Settings
 
 Methods:
 
-- <code title="get /v2/whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./lib/telnyx/resources/whatsapp/business_accounts/settings.rb">retrieve</a>(\*\*params)</code>
-- <code title="patch /v2/whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./lib/telnyx/resources/whatsapp/business_accounts/settings.rb">update</a>(\*\*params)</code>
+- <code title="get /whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./lib/telnyx/resources/whatsapp/business_accounts/settings.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /whatsapp/business_accounts/{id}/settings">client.whatsapp.business_accounts.settings.<a href="./lib/telnyx/resources/whatsapp/business_accounts/settings.rb">update</a>(\*\*params)</code>
 
 ## Templates
 
 Methods:
 
-- <code title="post /v2/whatsapp/message_templates">client.whatsapp.templates.<a href="./lib/telnyx/resources/whatsapp/templates.rb">create</a>(\*\*params)</code>
-- <code title="get /v2/whatsapp/message_templates">client.whatsapp.templates.<a href="./lib/telnyx/resources/whatsapp/templates.rb">list</a>(\*\*params)</code>
+- <code title="post /whatsapp/message_templates">client.whatsapp.templates.<a href="./lib/telnyx/resources/whatsapp/templates.rb">create</a>(\*\*params)</code>
+- <code title="get /whatsapp/message_templates">client.whatsapp.templates.<a href="./lib/telnyx/resources/whatsapp/templates.rb">list</a>(\*\*params)</code>
 
 ## PhoneNumbers
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">list</a>(\*\*params)</code>
-- <code title="delete /v2/whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">delete</a>(\*\*params)</code>
+- <code title="get /whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">list</a>(\*\*params)</code>
+- <code title="delete /whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">delete</a>(\*\*params)</code>
 - <code title="get /whatsapp/phone_numbers">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">get</a>(\*\*params)</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/resend_verification">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">resend_verification</a>(\*\*params)</code>
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/conversation_window">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">retrieve_conversation_window</a>(\*\*params)</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/resend_verification">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">resend_verification</a>(\*\*params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/conversation_window">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">retrieve_conversation_window</a>(\*\*params)</code>
 - <code title="get /whatsapp/phone_numbers/{phone_number}">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">retrieve_phone_number</a>(\*\*params)</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/verify">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">verify</a>(\*\*params)</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/verify">client.whatsapp.phone_numbers.<a href="./lib/telnyx/resources/whatsapp/phone_numbers.rb">verify</a>(\*\*params)</code>
 
 ### CallingSettings
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/calling_settings.rb">retrieve</a>(\*\*params)</code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/calling_settings.rb">update</a>(\*\*params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/calling_settings.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/calling_settings">client.whatsapp.phone_numbers.calling_settings.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/calling_settings.rb">update</a>(\*\*params)</code>
 
 ### Profile
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile.rb">retrieve</a>(\*\*params)</code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile.rb">update</a>(\*\*params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/profile">client.whatsapp.phone_numbers.profile.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile.rb">update</a>(\*\*params)</code>
 
 #### Photo
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile/photo.rb">retrieve</a>(\*\*params)</code>
-- <code title="delete /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile/photo.rb">delete</a>(\*\*params)</code>
-- <code title="post /v2/whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile/photo.rb">upload</a>(\*\*params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile/photo.rb">retrieve</a>(\*\*params)</code>
+- <code title="delete /whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile/photo.rb">delete</a>(\*\*params)</code>
+- <code title="post /whatsapp/phone_numbers/{phone_number}/profile/photo">client.whatsapp.phone_numbers.profile.photo.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/profile/photo.rb">upload</a>(\*\*params)</code>
 
 ### ConversationalComponents
 
 Methods:
 
-- <code title="get /v2/whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/conversational_components.rb">list</a>(\*\*params)</code>
-- <code title="patch /v2/whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/conversational_components.rb">patch_all</a>(\*\*params)</code>
+- <code title="get /whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/conversational_components.rb">list</a>(\*\*params)</code>
+- <code title="patch /whatsapp/phone_numbers/{phone_number}/conversational_components">client.whatsapp.phone_numbers.conversational_components.<a href="./lib/telnyx/resources/whatsapp/phone_numbers/conversational_components.rb">patch_all</a>(\*\*params)</code>
 
 ### CallingRouting
 
@@ -2820,8 +2820,8 @@ Methods:
 
 Methods:
 
-- <code title="get /v2/whatsapp/user_data">client.whatsapp.user_data.<a href="./lib/telnyx/resources/whatsapp/user_data.rb">retrieve</a>()</code>
-- <code title="patch /v2/whatsapp/user_data">client.whatsapp.user_data.<a href="./lib/telnyx/resources/whatsapp/user_data.rb">update</a>(\*\*params)</code>
+- <code title="get /whatsapp/user_data">client.whatsapp.user_data.<a href="./lib/telnyx/resources/whatsapp/user_data.rb">retrieve</a>()</code>
+- <code title="patch /whatsapp/user_data">client.whatsapp.user_data.<a href="./lib/telnyx/resources/whatsapp/user_data.rb">update</a>(\*\*params)</code>
 
 ## Signup
 

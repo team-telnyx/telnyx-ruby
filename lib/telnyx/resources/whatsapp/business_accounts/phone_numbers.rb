@@ -25,7 +25,7 @@ module Telnyx
             query = Telnyx::Internal::Util.encode_query_params(parsed)
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/business_accounts/%1$s/phone_numbers", id],
+              path: ["whatsapp/business_accounts/%1$s/phone_numbers", id],
               query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
               page: Telnyx::Internal::DefaultFlatPagination,
               model: Telnyx::Models::Whatsapp::BusinessAccounts::PhoneNumberListResponse,
@@ -58,7 +58,7 @@ module Telnyx
               Telnyx::Whatsapp::BusinessAccounts::PhoneNumberInitializeVerificationParams.dump_request(params)
             @client.request(
               method: :post,
-              path: ["v2/whatsapp/business_accounts/%1$s/phone_numbers", id],
+              path: ["whatsapp/business_accounts/%1$s/phone_numbers", id],
               body: parsed,
               model: NilClass,
               options: options

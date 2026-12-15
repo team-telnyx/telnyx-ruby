@@ -21,7 +21,7 @@ module Telnyx
         # @return [Telnyx::Resources::Whatsapp::PhoneNumbers::CallingRouting]
         attr_reader :calling_routing
 
-        # Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+        # Retrieve a list of the phone numbers registered for WhatsApp on your account.
         #
         # @overload list(page_number: nil, page_size: nil, request_options: {})
         #
@@ -29,7 +29,7 @@ module Telnyx
         # @param page_size [Integer]
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Whatsapp::PhoneNumberListResponse>]
+        # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Whatsapp::WhatsappPhoneResponse>]
         #
         # @see Telnyx::Models::Whatsapp::PhoneNumberListParams
         def list(params = {})
@@ -37,10 +37,10 @@ module Telnyx
           query = Telnyx::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
-            path: "v2/whatsapp/phone_numbers",
+            path: "whatsapp/phone_numbers",
             query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
             page: Telnyx::Internal::DefaultFlatPagination,
-            model: Telnyx::Models::Whatsapp::PhoneNumberListResponse,
+            model: Telnyx::Whatsapp::WhatsappPhoneResponse,
             options: options
           )
         end
@@ -59,7 +59,7 @@ module Telnyx
         def delete(phone_number, params = {})
           @client.request(
             method: :delete,
-            path: ["v2/whatsapp/phone_numbers/%1$s", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s", phone_number],
             model: NilClass,
             options: params[:request_options]
           )
@@ -105,7 +105,7 @@ module Telnyx
           parsed, options = Telnyx::Whatsapp::PhoneNumberResendVerificationParams.dump_request(params)
           @client.request(
             method: :post,
-            path: ["v2/whatsapp/phone_numbers/%1$s/resend_verification", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s/resend_verification", phone_number],
             body: parsed,
             model: NilClass,
             options: options
@@ -132,7 +132,7 @@ module Telnyx
           query = Telnyx::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
-            path: ["v2/whatsapp/phone_numbers/%1$s/conversation_window", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s/conversation_window", phone_number],
             query: query,
             model: Telnyx::Models::Whatsapp::PhoneNumberRetrieveConversationWindowResponse,
             options: options
@@ -178,7 +178,7 @@ module Telnyx
           parsed, options = Telnyx::Whatsapp::PhoneNumberVerifyParams.dump_request(params)
           @client.request(
             method: :post,
-            path: ["v2/whatsapp/phone_numbers/%1$s/verify", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s/verify", phone_number],
             body: parsed,
             model: NilClass,
             options: options

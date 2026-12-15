@@ -20,7 +20,7 @@ module Telnyx
           def retrieve(id, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/business_accounts/%1$s/settings", id],
+              path: ["whatsapp/business_accounts/%1$s/settings", id],
               model: Telnyx::Models::Whatsapp::BusinessAccounts::SettingRetrieveResponse,
               options: params[:request_options]
             )
@@ -54,7 +54,7 @@ module Telnyx
             parsed, options = Telnyx::Whatsapp::BusinessAccounts::SettingUpdateParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/business_accounts/%1$s/settings", id],
+              path: ["whatsapp/business_accounts/%1$s/settings", id],
               body: parsed,
               model: Telnyx::Models::Whatsapp::BusinessAccounts::SettingUpdateResponse,
               options: options

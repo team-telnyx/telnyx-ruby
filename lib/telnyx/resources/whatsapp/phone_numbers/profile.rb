@@ -24,7 +24,7 @@ module Telnyx
           def retrieve(phone_number, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/phone_numbers/%1$s/profile", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/profile", phone_number],
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ProfileRetrieveResponse,
               options: params[:request_options]
             )
@@ -62,7 +62,7 @@ module Telnyx
             parsed, options = Telnyx::Whatsapp::PhoneNumbers::ProfileUpdateParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/phone_numbers/%1$s/profile", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/profile", phone_number],
               body: parsed,
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ProfileUpdateResponse,
               options: options

@@ -21,7 +21,7 @@ module Telnyx
           def list(phone_number, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ConversationalComponentListResponse,
               options: params[:request_options]
             )
@@ -48,7 +48,7 @@ module Telnyx
               Telnyx::Whatsapp::PhoneNumbers::ConversationalComponentPatchAllParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
               body: parsed,
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ConversationalComponentPatchAllResponse,
               options: options

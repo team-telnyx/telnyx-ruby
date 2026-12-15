@@ -29,7 +29,7 @@ module Telnyx
         end
         attr_reader :calling_routing
 
-        # Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+        # Retrieve a list of the phone numbers registered for WhatsApp on your account.
         sig do
           params(
             page_number: Integer,
@@ -37,7 +37,7 @@ module Telnyx
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(
             Telnyx::Internal::DefaultFlatPagination[
-              Telnyx::Models::Whatsapp::PhoneNumberListResponse
+              Telnyx::Whatsapp::WhatsappPhoneResponse
             ]
           )
         end
