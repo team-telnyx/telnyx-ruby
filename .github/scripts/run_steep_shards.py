@@ -156,7 +156,7 @@ def write_summary(summary_path: Optional[Path], runs: Dict[int, dict]) -> None:
     summary_path.write_text("\n".join(lines) + "\n")
 
 
-def cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds):
+def cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds, duplicates):
     missing = set(attempted.values()) - run_ids.keys()
     handled = set(run_ids.values())
 
@@ -171,6 +171,11 @@ def cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds
     for shard, run_id in run_ids.items():
         if shard not in terminal_runs:
             cancel(run_id)
+
+    for run_id, status in duplicates.items():
+        if run_id not in handled and status != "completed":
+            cancel(run_id)
+        handled.add(run_id)
 
     for attempt in range(5):
         if not attempted or (attempt and not missing):
@@ -215,6 +220,7 @@ def orchestrate(
             raise RuntimeError("Release PR head superseded")
 
     attempted = {}
+    duplicates = {}
     run_ids: Dict[int, int] = {}
     terminal_runs: Dict[int, dict] = {}
     try:
@@ -236,7 +242,10 @@ def orchestrate(
                 if shard is None:
                     continue
                 if run_ids.setdefault(shard, run["id"]) != run["id"]:
-                    raise RuntimeError(f"multiple worker runs found for shard {shard}")
+                    # Retain every matching ID even if cleanup cannot list runs again.
+                    duplicates[run["id"]] = run.get("status")
+            if duplicates:
+                raise RuntimeError("multiple worker runs found for a Steep shard")
 
             for shard, run_id in run_ids.items():
                 run = api.get_run(run_id)
@@ -256,7 +265,7 @@ def orchestrate(
             time.sleep(poll_seconds)
     finally:
         if len(terminal_runs) != SHARD_COUNT:
-            cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds)
+            cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds, duplicates)
 
     missing = sorted(set(range(SHARD_COUNT)) - set(terminal_runs))
     raise TimeoutError(f"Timed out waiting for Steep workers: {missing}")

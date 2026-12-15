@@ -338,6 +338,19 @@ class RunSteepShardsTest(unittest.TestCase):
             self.assertEqual(self.run_parent(module, api, payload=payload), 0)
             self.assertEqual(len(api.dispatched), 4)
 
+    def test_duplicate_workers_remain_owned_when_cleanup_listing_fails(self):
+        module = load_module()
+        api = FakeActionsApi()
+        correlation = "123-1-" + "a" * 40
+        runs = [dict(run, status="queued") for run in api.find_runs(correlation)]
+        runs.insert(1, dict(runs[0], id=104))
+        runs.append(dict(runs[0], id=105, status="completed"))
+        runs.append(dict(runs[0], id=106, display_title="unrelated"))
+        api.find_runs = mock.Mock(side_effect=[runs, OSError("offline")])
+        with self.assertRaisesRegex(RuntimeError, "multiple worker runs"):
+            module.orchestrate(api, "ci/steep-workers", "a" * 40, correlation, None, 0)
+        self.assertCountEqual(api.cancelled, range(100, 105))
+
     def test_duplicate_last_shard_fails_and_cancels_both_workers(self):
         module = load_module()
         api = FakeActionsApi()
