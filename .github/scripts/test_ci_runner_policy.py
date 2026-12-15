@@ -51,7 +51,7 @@ class CiRunnerPolicyTest(unittest.TestCase):
         self.assertIn("name: lint (steep)", steep)
         self.assertIn("runs-on: ubuntu-24.04", steep)
         self.assertIn("needs: classify-production-ci", steep)
-        self.assertIn("if: needs.classify-production-ci.outputs.run_full == 'true'", steep)
+        self.assertIn("if: ${{ !cancelled() && (needs.classify-production-ci.result != 'success' || needs.classify-production-ci.outputs.run_full == 'true') }}", steep)
         self.assertNotIn("lint-steep-staging", steep)
         self.assertNotIn("lint-steep-signatures", steep)
         self.assertIn("actions: write", steep)
