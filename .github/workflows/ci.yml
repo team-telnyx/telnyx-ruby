@@ -21,6 +21,11 @@ on:
         description: Zero-based Steep shard index
         required: true
         type: string
+      shard_count:
+        description: Total Steep shards (4 or 8)
+        required: false
+        type: string
+        default: '4'
       correlation_id:
         description: Unique parent-run correlation identifier
         required: true
@@ -49,6 +54,8 @@ jobs:
   steep-worker:
     if: github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/ci/steep-workers' || github.ref == 'refs/heads/ci/install-steep-workers')
     name: Steep worker
+    env:
+      SHARD_COUNT: ${{ inputs.shard_count }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
@@ -61,7 +68,7 @@ jobs:
           CORRELATION_ID: ${{ inputs.correlation_id }}
         run: |-
           [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$SHARD_INDEX" =~ ^[0-3]$ ]]
+          [[ "$SHARD_COUNT:$SHARD_INDEX" =~ ^(4:[0-3]|8:[0-7])$ ]] || exit 1
           [[ "$CORRELATION_ID" =~ ^[0-9]+-[0-9]+-[0-9a-f]{40}$ ]]
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -82,5 +89,5 @@ jobs:
         run: |-
           python3 .github/scripts/run_steep_shard.py \
             --shard-index "$SHARD_INDEX" \
-            --shard-count 4 \
+            --shard-count "$SHARD_COUNT" \
             --jobs 2
