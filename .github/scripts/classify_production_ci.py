@@ -306,7 +306,7 @@ def watch_command(path: str, command: Sequence[str]) -> int:
     if stale():
         print("Superseded release PR head before command", file=sys.stderr)
         return 1
-    def interrupt(signum: int, frame: Any) -> None:
+    def interrupt(signum: int, _frame: Any) -> None:
         raise SystemExit(128 + signum)
 
     previous = signal.signal(signal.SIGTERM, interrupt)
@@ -332,7 +332,7 @@ def watch_command(path: str, command: Sequence[str]) -> int:
                     pass
                 except PermissionError:
                     # Darwin reports EPERM for an already terminated group.
-                    if sys.platform != "darwin" or process.poll() is None:
+                    if sys.platform != "darwin":
                         raise
                 process.wait(timeout=5)
     finally:

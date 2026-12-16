@@ -253,13 +253,13 @@ class RunningGuard(unittest.TestCase):
                 self.assertEqual(module.main([*args, "raise SystemExit(7)"]), 1)
             started = Path(tmp) / "started"
             child = "import os,sys,time,pathlib; assert 'CI_HEAD_TOKEN' not in os.environ; "
-            child += "pathlib.Path(sys.argv[1]).touch(); time.sleep(2)"
+            child += "pathlib.Path(sys.argv[1]).touch(); time.sleep(6)"
 
-            def live(path: str) -> object:
+            def live(_path: str) -> object:
                 return newer if started.exists() else pr
 
             with patch.dict(os.environ, env, clear=True), patch.object(module, "POLL_SECONDS", 0.05), \
-                    patch.object(module.GitHubAPI, "get", side_effect=live), patch.object(module.time, "sleep"):
+                    patch.object(module.GitHubAPI, "get", side_effect=live):
                 self.assertEqual(module.main([*args, child, str(started)]), 1)
                 self.assertTrue(started.exists())
 
