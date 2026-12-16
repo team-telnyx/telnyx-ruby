@@ -136,6 +136,7 @@ class RunSteepShardsTest(unittest.TestCase):
                 self.assertEqual(inputs["correlation_id"], correlation)
             text = summary.read_text()
             self.assertIn("## Steep shards", text)
+            self.assertIn("8 GitHub-hosted workers", text)
             self.assertEqual(text.count("✅"), 8)
 
     def test_fails_closed_when_any_worker_fails(self):

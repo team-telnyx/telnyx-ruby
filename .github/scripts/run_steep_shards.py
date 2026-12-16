@@ -146,7 +146,7 @@ def duration(run: dict) -> str:
 def write_summary(summary_path: Optional[Path], runs: Dict[int, dict]) -> None:
     if summary_path is None:
         return
-    lines = ["## Steep shards", "", "Four GitHub-hosted workers checked the same immutable commit.", ""]
+    lines = ["## Steep shards", "", f"{SHARD_COUNT} GitHub-hosted workers requested for the same immutable commit.", ""]
     for shard in range(SHARD_COUNT):
         run = runs[shard]
         icon = "✅" if run.get("conclusion") == "success" else "❌"
