@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dispatch and fail-closed poll four protected Steep worker runs."""
+"""Dispatch protected Steep workers and require every shard to succeed."""
 
 import http.client
 import json
@@ -18,7 +18,7 @@ from typing import Dict, List, Optional
 from classify_production_ci import superseded_release
 
 WORKFLOW = "ci.yml"
-SHARD_COUNT = 4
+SHARD_COUNT = 8
 TRANSIENT_HTTP_STATUSES = frozenset({500, 502, 503, 504})
 MAX_API_ATTEMPTS = 4
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -231,6 +231,7 @@ def orchestrate(
             api.dispatch(worker_ref, {
                 "target_sha": target_sha,
                 "shard_index": str(shard),
+                "shard_count": str(SHARD_COUNT),
                 "correlation_id": correlation_id,
             })
 
