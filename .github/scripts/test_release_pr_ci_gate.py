@@ -14,7 +14,7 @@ class RubyReleasePRGateTests(unittest.TestCase):
         self.assertNotIn('>> "$GITHUB_OUTPUT"', ci)
         self.assertEqual(ci.count("needs: classify-production-ci"), 4)
         self.assertEqual(
-            ci.count("if: needs.classify-production-ci.outputs.run_full == 'true'"), 4
+            ci.count("if: ${{ !cancelled() && (needs.classify-production-ci.result != 'success' || needs.classify-production-ci.outputs.run_full == 'true') }}"), 4
         )
         for test in (
             "test_release_pr_auto_merge.py",

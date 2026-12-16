@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Dispatch and fail-closed poll four protected Steep worker runs."""
+"""Dispatch protected Steep workers and require every shard to succeed."""
 
+import http.client
 import json
 import os
 import re
@@ -14,8 +15,10 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from classify_production_ci import superseded_release
+
 WORKFLOW = "ci.yml"
-SHARD_COUNT = 4
+SHARD_COUNT = 8
 TRANSIENT_HTTP_STATUSES = frozenset({500, 502, 503, 504})
 MAX_API_ATTEMPTS = 4
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -46,8 +49,14 @@ class GitHubActionsApi:
     def __init__(self, api_url: str, repository: str, token: str):
         self.base = f"{api_url.rstrip('/')}/repos/{repository}"
         self.token = token
+        self.prefix = f"repos/{repository}/"
 
-    def _request(self, method: str, path: str, payload=None):
+    def get(self, path):
+        if not path.startswith(self.prefix):
+            raise ValueError("unexpected repository")
+        return self._request("GET", "/" + path[len(self.prefix):], quick=True)
+
+    def _request(self, method: str, path: str, payload=None, *, quick=False):
         data = None if payload is None else json.dumps(payload).encode()
         request = urllib.request.Request(
             f"{self.base}{path}",
@@ -60,16 +69,17 @@ class GitHubActionsApi:
                 "X-GitHub-Api-Version": "2022-11-28",
             },
         )
-        for attempt in range(MAX_API_ATTEMPTS):
+        attempts = 1 if quick else MAX_API_ATTEMPTS
+        for attempt in range(attempts):
             try:
-                with urllib.request.urlopen(request, timeout=30) as response:
+                with urllib.request.urlopen(request, timeout=3 if quick else 30) as response:
                     body = response.read()
                     return None if not body else json.loads(body.decode())
             except urllib.error.HTTPError as error:
                 body = error.read().decode(errors="replace")
                 should_retry = (
                     error.code in TRANSIENT_HTTP_STATUSES
-                    and attempt + 1 < MAX_API_ATTEMPTS
+                    and attempt + 1 < attempts
                 )
                 if not should_retry:
                     raise ApiError(error.code, body) from error
@@ -85,11 +95,11 @@ class GitHubActionsApi:
             {"ref": ref, "inputs": inputs},
         )
 
-    def find_runs(self, correlation_id: str) -> List[dict]:
+    def find_runs(self, correlation_id: str, *, quick=False) -> List[dict]:
         # Ref: https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-workflow
         query = urllib.parse.urlencode({"event": "workflow_dispatch", "per_page": 100})
         result = self._request(
-            "GET", f"/actions/workflows/{WORKFLOW}/runs?{query}"
+            "GET", f"/actions/workflows/{WORKFLOW}/runs?{query}", quick=quick
         )
         prefix = f"Steep worker {correlation_id} · shard "
         return [
@@ -103,7 +113,7 @@ class GitHubActionsApi:
 
     def cancel(self, run_id: int) -> None:
         try:
-            self._request("POST", f"/actions/runs/{run_id}/cancel")
+            self._request("POST", f"/actions/runs/{run_id}/cancel", quick=True)
         except ApiError as error:
             if error.status != 409:
                 raise
@@ -116,7 +126,7 @@ def title_for(correlation_id: str, shard: int) -> str:
 def validate_inputs(target_sha: str, correlation_id: str, worker_ref: str) -> None:
     if not SHA_RE.fullmatch(target_sha):
         raise ValueError("TARGET_SHA must be a lowercase 40-character commit SHA")
-    if not CORRELATION_RE.fullmatch(correlation_id):
+    if not CORRELATION_RE.fullmatch(correlation_id) or not correlation_id.endswith(target_sha):
         raise ValueError("CORRELATION_ID has an invalid shape")
     if not worker_ref or any(character.isspace() for character in worker_ref):
         raise ValueError("worker ref must be non-empty and contain no whitespace")
@@ -136,7 +146,7 @@ def duration(run: dict) -> str:
 def write_summary(summary_path: Optional[Path], runs: Dict[int, dict]) -> None:
     if summary_path is None:
         return
-    lines = ["## Steep shards", "", "Four GitHub-hosted workers checked the same immutable commit.", ""]
+    lines = ["## Steep shards", "", f"{SHARD_COUNT} GitHub-hosted workers requested for the same immutable commit.", ""]
     for shard in range(SHARD_COUNT):
         run = runs[shard]
         icon = "✅" if run.get("conclusion") == "success" else "❌"
@@ -144,6 +154,49 @@ def write_summary(summary_path: Optional[Path], runs: Dict[int, dict]) -> None:
             f"- Shard {shard}: {icon} [{duration(run)}]({run.get('html_url', '')})"
         )
     summary_path.write_text("\n".join(lines) + "\n")
+
+
+def cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds, duplicates):
+    missing = set(attempted.values()) - run_ids.keys()
+    handled = set(run_ids.values())
+
+    def cancel(run_id):
+        try:
+            api.cancel(run_id)
+        except CancellationRequested:
+            raise
+        except Exception as error:
+            print(f"Unresolved Steep worker {run_id}: {error}", file=sys.stderr)
+
+    for shard, run_id in run_ids.items():
+        if shard not in terminal_runs:
+            cancel(run_id)
+
+    for run_id, status in duplicates.items():
+        if run_id not in handled and status != "completed":
+            cancel(run_id)
+        handled.add(run_id)
+
+    for attempt in range(5):
+        if not attempted or (attempt and not missing):
+            break
+        if attempt:
+            time.sleep(min(2, poll_seconds))
+        try:
+            for run in api.find_runs(correlation_id, quick=True):
+                shard = attempted.get(run.get("display_title", run.get("name")))
+                if shard is None or run["id"] in handled:
+                    continue
+                missing.discard(shard)
+                handled.add(run["id"])
+                if run.get("status") != "completed":
+                    cancel(run["id"])
+        except CancellationRequested:
+            raise
+        except Exception as error:
+            print(f"Steep cleanup discovery failed: {error}", file=sys.stderr)
+    if missing:
+        print(f"Unresolved Steep shards for {correlation_id}: {sorted(missing)}", file=sys.stderr)
 
 
 def orchestrate(
@@ -154,38 +207,46 @@ def orchestrate(
     summary_path: Optional[Path],
     poll_seconds: float = 5,
     timeout_seconds: float = 3300,
+    event=None,
 ) -> bool:
     validate_inputs(target_sha, correlation_id, worker_ref)
-    inputs = {
-        "target_sha": target_sha,
-        "shard_index": "0",
-        "correlation_id": correlation_id,
-    }
-    api.dispatch(worker_ref, inputs)
 
-    for shard in range(1, SHARD_COUNT):
-        api.dispatch(
-            worker_ref,
-            {
-                "target_sha": target_sha,
-                "shard_index": str(shard),
-                "correlation_id": correlation_id,
-            },
-        )
+    def check_head():
+        try:
+            stale = event and superseded_release(event, api.get, delay=0)
+        except (ApiError, http.client.HTTPException):
+            return  # Unconfirmed: retain full validation. Never swallow cancellation.
+        if stale:
+            raise RuntimeError("Release PR head superseded")
 
-    deadline = time.monotonic() + timeout_seconds
+    attempted = {}
+    duplicates = {}
     run_ids: Dict[int, int] = {}
     terminal_runs: Dict[int, dict] = {}
     try:
+        for shard in range(SHARD_COUNT):
+            check_head()
+            # A timeout or signal can follow acceptance of the dispatch.
+            attempted[title_for(correlation_id, shard)] = shard
+            api.dispatch(worker_ref, {
+                "target_sha": target_sha,
+                "shard_index": str(shard),
+                "shard_count": str(SHARD_COUNT),
+                "correlation_id": correlation_id,
+            })
+
+        deadline = time.monotonic() + timeout_seconds
         while time.monotonic() < deadline:
+            check_head()
             for run in api.find_runs(correlation_id):
-                display_title = run.get("display_title", run.get("name", ""))
-                for shard in range(SHARD_COUNT):
-                    if display_title == title_for(correlation_id, shard):
-                        existing = run_ids.get(shard)
-                        if existing is not None and existing != run["id"]:
-                            raise RuntimeError(f"multiple worker runs found for shard {shard}")
-                        run_ids[shard] = run["id"]
+                shard = attempted.get(run.get("display_title", run.get("name")))
+                if shard is None:
+                    continue
+                if run_ids.setdefault(shard, run["id"]) != run["id"]:
+                    # Retain every matching ID even if cleanup cannot list runs again.
+                    duplicates[run["id"]] = run.get("status")
+            if duplicates:
+                raise RuntimeError("multiple worker runs found for a Steep shard")
 
             for shard, run_id in run_ids.items():
                 run = api.get_run(run_id)
@@ -205,9 +266,7 @@ def orchestrate(
             time.sleep(poll_seconds)
     finally:
         if len(terminal_runs) != SHARD_COUNT:
-            for shard, run_id in run_ids.items():
-                if shard not in terminal_runs:
-                    api.cancel(run_id)
+            cleanup(api, correlation_id, attempted, run_ids, terminal_runs, poll_seconds, duplicates)
 
     missing = sorted(set(range(SHARD_COUNT)) - set(terminal_runs))
     raise TimeoutError(f"Timed out waiting for Steep workers: {missing}")
@@ -232,6 +291,11 @@ def main() -> int:
         os.environ["GITHUB_REPOSITORY"],
         os.environ["GH_TOKEN"],
     )
+    try:
+        event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+        event["event_name"] = os.environ.get("GITHUB_EVENT_NAME")
+    except (OSError, KeyError, ValueError, TypeError):
+        event = None
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     orchestrate(
         api=api,
@@ -239,6 +303,7 @@ def main() -> int:
         target_sha=os.environ["TARGET_SHA"],
         correlation_id=os.environ["CORRELATION_ID"],
         summary_path=Path(summary) if summary else None,
+        event=event,
     )
     return 0
 
