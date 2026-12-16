@@ -44,7 +44,7 @@ module Telnyx
         user_id:,
         # the credential's `sip_username`
         identity:,
-        # `kid`, `tel_token`, `signing_secret`
+        # `kid`, `signing_secret` and, when the account has one, `tel_token`
         token_material:,
         # the credential's `expires_at`, as the API returns it
         expires_at: nil,

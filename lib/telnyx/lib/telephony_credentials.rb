@@ -18,6 +18,9 @@ module Telnyx
       # with {#fetch_token_material}. Pass `token_material:` to mint from values
       # stored earlier, with no request at all.
       #
+      # Some accounts get material without `tel_token`; the token is then minted
+      # without the `tel_token` claim.
+      #
       # @param credential [String, Telnyx::Models::TelephonyCredential, Telnyx::Models::TelephonyCredentialCreateResponse, Telnyx::Models::TelephonyCredentialRetrieveResponse]
       #   the credential id, the credential, or the `create` / `retrieve` response holding it
       #
