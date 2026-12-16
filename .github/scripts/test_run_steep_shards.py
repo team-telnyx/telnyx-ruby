@@ -38,7 +38,7 @@ class FakeActionsApi:
                 "run_started_at": "2026-08-15T00:00:00Z",
                 "updated_at": "2026-08-15T00:01:00Z",
             }
-            for shard in range(4)
+            for shard in range(8)
         ]
 
     def get_run(self, run_id):
@@ -106,7 +106,7 @@ class RunSteepShardsTest(unittest.TestCase):
             module.install_signal_handlers()
         self.assertEqual(install.call_count, 2)
 
-    def test_dispatches_four_workers_and_reports_one_successful_summary(self):
+    def test_dispatches_eight_workers_and_reports_one_successful_summary(self):
         module = load_module()
         api = FakeActionsApi()
         correlation = "123-1-" + "a" * 40
@@ -124,18 +124,20 @@ class RunSteepShardsTest(unittest.TestCase):
 
             self.assertTrue(result)
             self.assertEqual(
-                [ref for ref, _ in api.dispatched], ["ci/steep-workers"] * 4
+                [ref for ref, _ in api.dispatched], ["ci/steep-workers"] * 8
             )
             self.assertEqual(
                 [inputs["shard_index"] for _, inputs in api.dispatched],
-                ["0", "1", "2", "3"],
+                [str(index) for index in range(8)],
             )
             for _, inputs in api.dispatched:
+                self.assertEqual(inputs["shard_count"], "8")
                 self.assertEqual(inputs["target_sha"], "a" * 40)
                 self.assertEqual(inputs["correlation_id"], correlation)
             text = summary.read_text()
             self.assertIn("## Steep shards", text)
-            self.assertEqual(text.count("✅"), 4)
+            self.assertIn("8 GitHub-hosted workers", text)
+            self.assertEqual(text.count("✅"), 8)
 
     def test_fails_closed_when_any_worker_fails(self):
         module = load_module()
@@ -266,7 +268,7 @@ class RunSteepShardsTest(unittest.TestCase):
 
     def test_live_change_during_dispatch_or_poll_cancels_only_outstanding_workers(self):
         module = load_module()
-        for n, expected in [(1, [100]), (5, [101, 102, 103])]:
+        for n, expected in [(1, [100]), (9, list(range(101, 108)))]:
             with self.subTest(current_reads=n):
                 api = FakeActionsApi()
                 api.get = mock.Mock(side_effect=[self.release()] * n + [self.release("b")] * 2)
@@ -277,21 +279,21 @@ class RunSteepShardsTest(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "superseded"):
                     self.run_parent(module, api)
                 self.assertEqual(api.cancelled, expected)
-                self.assertEqual(len(api.dispatched), min(n, 4))
+                self.assertEqual(len(api.dispatched), min(n, 8))
 
     def test_truncated_head_read_keeps_all_workers_during_dispatch_and_poll(self):
         from http.client import IncompleteRead
 
         module = load_module()
-        for index in (0, 1, 4):
+        for index in (0, 1, 8):
             with self.subTest(index=index):
                 api = FakeActionsApi()
-                responses = [self.release()] * 5
+                responses = [self.release()] * 9
                 responses[index] = IncompleteRead(b"{", 100)
                 api.get = mock.Mock(side_effect=responses)
                 self.assertEqual(self.run_parent(module, api, self.release()), 0)
-                self.assertEqual(api.get.call_count, 5)
-                self.assertEqual(len(api.dispatched), 4)
+                self.assertEqual(api.get.call_count, 9)
+                self.assertEqual(len(api.dispatched), 8)
                 self.assertFalse(api.cancelled)
 
     def test_inconclusive_or_current_head_keeps_all_checks(self):
@@ -311,7 +313,7 @@ class RunSteepShardsTest(unittest.TestCase):
                     api.get.side_effect = response
                 self.assertEqual(self.run_parent(module, api, pr, name), 0)
                 self.assertEqual(api.get.called, reads)
-                self.assertEqual(len(api.dispatched), 4)
+                self.assertEqual(len(api.dispatched), 8)
                 self.assertFalse(api.cancelled)
 
     def test_signal_during_live_read_propagates_after_cleanup(self):
@@ -336,30 +338,30 @@ class RunSteepShardsTest(unittest.TestCase):
         for payload in ("[", "null"):
             api = FakeActionsApi()
             self.assertEqual(self.run_parent(module, api, payload=payload), 0)
-            self.assertEqual(len(api.dispatched), 4)
+            self.assertEqual(len(api.dispatched), 8)
 
     def test_duplicate_workers_remain_owned_when_cleanup_listing_fails(self):
         module = load_module()
         api = FakeActionsApi()
         correlation = "123-1-" + "a" * 40
         runs = [dict(run, status="queued") for run in api.find_runs(correlation)]
-        runs.insert(1, dict(runs[0], id=104))
-        runs.append(dict(runs[0], id=105, status="completed"))
-        runs.append(dict(runs[0], id=106, display_title="unrelated"))
+        runs.insert(1, dict(runs[0], id=108))
+        runs.append(dict(runs[0], id=109, status="completed"))
+        runs.append(dict(runs[0], id=110, display_title="unrelated"))
         api.find_runs = mock.Mock(side_effect=[runs, OSError("offline")])
         with self.assertRaisesRegex(RuntimeError, "multiple worker runs"):
             module.orchestrate(api, "ci/steep-workers", "a" * 40, correlation, None, 0)
-        self.assertCountEqual(api.cancelled, range(100, 105))
+        self.assertCountEqual(api.cancelled, range(100, 109))
 
     def test_duplicate_last_shard_fails_and_cancels_both_workers(self):
         module = load_module()
         api = FakeActionsApi()
         correlation = "123-1-" + "a" * 40
         runs = [dict(run, status="queued") for run in api.find_runs(correlation)]
-        api.find_runs = mock.Mock(return_value=runs + [dict(runs[-1], id=104)])
+        api.find_runs = mock.Mock(return_value=runs + [dict(runs[-1], id=108)])
         with self.assertRaisesRegex(RuntimeError, "multiple worker runs"):
             module.orchestrate(api, "ci/steep-workers", "a" * 40, correlation, None, 0)
-        self.assertCountEqual(api.cancelled, range(100, 105))
+        self.assertCountEqual(api.cancelled, range(100, 109))
 
     def test_timeout_cancels_discovered_workers(self):
         module = load_module()
@@ -380,7 +382,7 @@ class RunSteepShardsTest(unittest.TestCase):
                 )
 
         api = HangingWorkerApi()
-        with self.assertRaisesRegex(TimeoutError, r"\[0, 1, 2, 3\]"):
+        with self.assertRaisesRegex(TimeoutError, r"\[0, 1, 2, 3, 4, 5, 6, 7\]"):
             module.orchestrate(
                 api=api,
                 worker_ref="ci/steep-workers",
