@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -33,11 +34,29 @@ class SteepWorkerControlTest(unittest.TestCase):
         self.assertNotIn("secrets.", self.workflow)
         self.assertNotIn("actions: write", self.workflow)
 
-    def test_worker_is_exact_sha_read_only_and_four_way_sharded(self) -> None:
+    def test_worker_validates_shard_pairs_before_checkout(self) -> None:
+        validation = self.workflow.split('Validate immutable worker inputs')[1].split('- uses: actions/checkout')[0]
+        script = validation.split('run: |-')[1]
+        for count, index, valid in [('8', '7', True), ('4', '3', True), ('4', '4', False),
+                                    ('8', '8', False), ('5', '0', False), ('8', '-1', False),
+                                    ('8', '01', False), ('', '0', False), ('4+4', '0', False)]:
+            with self.subTest(count=count, index=index):
+                result = subprocess.run(['bash', '-ec', script], env={
+                    'TARGET_SHA': 'a' * 40, 'CORRELATION_ID': '123-1-' + 'a' * 40,
+                    'SHARD_COUNT': count, 'SHARD_INDEX': index,
+                })
+                self.assertEqual(result.returncode == 0, valid)
+
+    def test_worker_is_exact_sha_read_only_and_defaults_to_four(self) -> None:
         self.assertIn("contents: read", self.workflow)
         self.assertIn("persist-credentials: false", self.workflow)
         self.assertIn('git rev-parse HEAD', self.workflow)
-        self.assertIn("--shard-count 4", self.workflow)
+        count = self.workflow.split('      shard_count:')[-1].split('      correlation_id:')[0]
+        self.assertIn('required: false', count)
+        self.assertIn("default: '4'", count)
+        self.assertIn('type: string', count)
+        self.assertIn('SHARD_COUNT: ${{ inputs.shard_count }}', self.workflow)
+        self.assertIn('--shard-count "$SHARD_COUNT"', self.workflow)
         self.assertIn("run_steep_shard.py", self.workflow)
         self.assertIn("bundler-cache: false", self.workflow)
 
