@@ -26,7 +26,8 @@ module Telnyx
           optional :branch, String
 
           # @!attribute depth
-          #   truncated history depth; full history when absent or zero
+          #   accepted for compatibility; the full history is imported whatever the value.
+          #   Truncated (shallow) imports are not supported yet.
           #
           #   @return [Integer, nil]
           optional :depth, Integer
@@ -60,7 +61,7 @@ module Telnyx
           #
           #   @param branch [String] the branch to import; the default when absent
           #
-          #   @param depth [Integer] truncated history depth; full history when absent or zero
+          #   @param depth [Integer] accepted for compatibility; the full history is imported whatever the value. Tru
           #
           #   @param github [String] a GitHub repository as owner/name, imported from https://github.com/owner/name.g
           #

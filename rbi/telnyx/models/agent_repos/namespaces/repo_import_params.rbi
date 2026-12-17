@@ -29,7 +29,8 @@ module Telnyx
           sig { params(branch: String).void }
           attr_writer :branch
 
-          # truncated history depth; full history when absent or zero
+          # accepted for compatibility; the full history is imported whatever the value.
+          # Truncated (shallow) imports are not supported yet.
           sig { returns(T.nilable(Integer)) }
           attr_reader :depth
 
@@ -75,7 +76,8 @@ module Telnyx
             name:,
             # the branch to import; the default when absent
             branch: nil,
-            # truncated history depth; full history when absent or zero
+            # accepted for compatibility; the full history is imported whatever the value.
+            # Truncated (shallow) imports are not supported yet.
             depth: nil,
             # a GitHub repository as owner/name, imported from
             # https://github.com/owner/name.git. A body names exactly one of url and github.

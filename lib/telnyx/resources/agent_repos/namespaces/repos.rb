@@ -308,7 +308,7 @@ module Telnyx
           #
           # @param branch [String] Body param: the branch to import; the default when absent
           #
-          # @param depth [Integer] Body param: truncated history depth; full history when absent or zero
+          # @param depth [Integer] Body param: accepted for compatibility; the full history is imported whatever th
           #
           # @param github [String] Body param: a GitHub repository as owner/name, imported from https://github.com/
           #

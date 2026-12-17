@@ -268,7 +268,8 @@ module Telnyx
             namespace:,
             # Body param: the branch to import; the default when absent
             branch: nil,
-            # Body param: truncated history depth; full history when absent or zero
+            # Body param: accepted for compatibility; the full history is imported whatever
+            # the value. Truncated (shallow) imports are not supported yet.
             depth: nil,
             # Body param: a GitHub repository as owner/name, imported from
             # https://github.com/owner/name.git. A body names exactly one of url and github.
