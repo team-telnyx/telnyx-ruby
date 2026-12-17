@@ -1613,6 +1613,8 @@ Methods:
 
 - <code title="patch /phone_numbers/{id}/actions/bundle_status_change">client.phone_numbers.actions.<a href="./lib/telnyx/resources/phone_numbers/actions.rb">change_bundle_status</a>(\*\*params)</code>
 - <code title="post /phone_numbers/{id}/actions/enable_emergency">client.phone_numbers.actions.<a href="./lib/telnyx/resources/phone_numbers/actions.rb">enable_emergency</a>(\*\*params)</code>
+- <code title="patch /phone_numbers/{id}/actions/disable_pidflo_mime">client.phone_numbers.actions.<a href="./lib/telnyx/resources/phone_numbers/actions.rb">update_disable_pidflo_mime</a>(\*\*params)</code>
+- <code title="patch /phone_numbers/{id}/actions/enable_pidflo_mime">client.phone_numbers.actions.<a href="./lib/telnyx/resources/phone_numbers/actions.rb">update_enable_pidflo_mime</a>(\*\*params)</code>
 - <code title="post /phone_numbers/actions/verify_ownership">client.phone_numbers.actions.<a href="./lib/telnyx/resources/phone_numbers/actions.rb">verify_ownership</a>(\*\*params)</code>
 
 ## CsvDownloads
@@ -3646,6 +3648,15 @@ Methods:
 - <code title="put /agent_gateways/{instance_id}/teams/{team_id}/tool_permissions">client.agent_gateways.teams.tool_permissions.<a href="./lib/telnyx/resources/agent_gateways/teams/tool_permissions.rb">create</a>(\*\*params)</code>
 - <code title="get /agent_gateways/{instance_id}/teams/{team_id}/tool_permissions">client.agent_gateways.teams.tool_permissions.<a href="./lib/telnyx/resources/agent_gateways/teams/tool_permissions.rb">list</a>(\*\*params)</code>
 
+## CaCertificates
+
+Methods:
+
+- <code title="post /agent_gateways/{instance_id}/ca_certificates">client.agent_gateways.ca_certificates.<a href="./lib/telnyx/resources/agent_gateways/ca_certificates.rb">create</a>(\*\*params)</code>
+- <code title="get /agent_gateways/{instance_id}/ca_certificates/{certificate_id}">client.agent_gateways.ca_certificates.<a href="./lib/telnyx/resources/agent_gateways/ca_certificates.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /agent_gateways/{instance_id}/ca_certificates">client.agent_gateways.ca_certificates.<a href="./lib/telnyx/resources/agent_gateways/ca_certificates.rb">list</a>(\*\*params)</code>
+- <code title="delete /agent_gateways/{instance_id}/ca_certificates/{certificate_id}">client.agent_gateways.ca_certificates.<a href="./lib/telnyx/resources/agent_gateways/ca_certificates.rb">delete</a>(\*\*params)</code>
+
 # CalendarConnections
 
 Methods:
@@ -3835,3 +3846,100 @@ Methods:
 Methods:
 
 - <code title="post /audio_watermark_detections">client.audio_watermark_detections.<a href="./lib/telnyx/resources/audio_watermark_detections.rb">create</a>(\*\*params)</code>
+
+# AgentRepos
+
+Methods:
+
+- <code title="get /agent_repos/events">client.agent_repos.<a href="./lib/telnyx/resources/agent_repos.rb">retrieve_events</a>(\*\*params)</code>
+
+## Maintenance
+
+Methods:
+
+- <code title="post /agent_repos/maintenance/sweep">client.agent_repos.maintenance.<a href="./lib/telnyx/resources/agent_repos/maintenance.rb">sweep</a>()</code>
+
+## Namespaces
+
+Methods:
+
+- <code title="post /agent_repos/namespaces">client.agent_repos.namespaces.<a href="./lib/telnyx/resources/agent_repos/namespaces.rb">create</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}">client.agent_repos.namespaces.<a href="./lib/telnyx/resources/agent_repos/namespaces.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces">client.agent_repos.namespaces.<a href="./lib/telnyx/resources/agent_repos/namespaces.rb">list</a>(\*\*params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}">client.agent_repos.namespaces.<a href="./lib/telnyx/resources/agent_repos/namespaces.rb">delete</a>(\*\*params)</code>
+
+### Repos
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/repos">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">create</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve</a>(\*\*params)</code>
+- <code title="patch /agent_repos/namespaces/{namespace}/repos/{name}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">update</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">list</a>(\*\*params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}/repos/{name}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">delete</a>(\*\*params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/commits">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">commits</a>(\*\*params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/compact">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">compact</a>(\*\*params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/fork">client.agent*repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">fork*</a>(\*\*params)</code>
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/import">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">import</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/blob/{hash}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_blob</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/file">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_file</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/commit/{hash}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_get</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/tree/{hash}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_get_3</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/log">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_log</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_raw</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/refs">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_refs</a>(\*\*params)</code>
+- <code title="get /agent_repos/namespaces/{namespace}/repos/{name}/tokens">client.agent_repos.namespaces.repos.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos.rb">retrieve_tokens</a>(\*\*params)</code>
+
+#### Branches
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/repos/{name}/branches">client.agent_repos.namespaces.repos.branches.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos/branches.rb">create</a>(\*\*params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}/repos/{name}/branches/{branch}">client.agent_repos.namespaces.repos.branches.<a href="./lib/telnyx/resources/agent_repos/namespaces/repos/branches.rb">delete</a>(\*\*params)</code>
+
+### Tokens
+
+Methods:
+
+- <code title="post /agent_repos/namespaces/{namespace}/tokens">client.agent_repos.namespaces.tokens.<a href="./lib/telnyx/resources/agent_repos/namespaces/tokens.rb">create</a>(\*\*params)</code>
+- <code title="delete /agent_repos/namespaces/{namespace}/tokens/{id}">client.agent_repos.namespaces.tokens.<a href="./lib/telnyx/resources/agent_repos/namespaces/tokens.rb">delete</a>(\*\*params)</code>
+
+## Storage
+
+Methods:
+
+- <code title="put /agent_repos/storage">client.agent_repos.storage.<a href="./lib/telnyx/resources/agent_repos/storage.rb">create</a>(\*\*params)</code>
+- <code title="get /agent_repos/storage">client.agent_repos.storage.<a href="./lib/telnyx/resources/agent_repos/storage.rb">list</a>()</code>
+- <code title="delete /agent_repos/storage">client.agent_repos.storage.<a href="./lib/telnyx/resources/agent_repos/storage.rb">delete_all</a>()</code>
+
+## Usage
+
+Methods:
+
+- <code title="get /agent_repos/usage">client.agent_repos.usage.<a href="./lib/telnyx/resources/agent_repos/usage.rb">list</a>()</code>
+- <code title="get /agent_repos/usage/operations">client.agent_repos.usage.<a href="./lib/telnyx/resources/agent_repos/usage.rb">retrieve_operations</a>(\*\*params)</code>
+
+## Webhook
+
+Methods:
+
+- <code title="put /agent_repos/webhook">client.agent_repos.webhook.<a href="./lib/telnyx/resources/agent_repos/webhook.rb">create</a>(\*\*params)</code>
+- <code title="get /agent_repos/webhook">client.agent_repos.webhook.<a href="./lib/telnyx/resources/agent_repos/webhook.rb">list</a>()</code>
+- <code title="delete /agent_repos/webhook">client.agent_repos.webhook.<a href="./lib/telnyx/resources/agent_repos/webhook.rb">delete_all</a>()</code>
+- <code title="post /agent_repos/webhook/deliver">client.agent_repos.webhook.<a href="./lib/telnyx/resources/agent_repos/webhook.rb">deliver</a>()</code>
+
+# MeetingBotLoginGroups
+
+Methods:
+
+- <code title="post /meeting_bot_login_groups">client.meeting_bot_login_groups.<a href="./lib/telnyx/resources/meeting_bot_login_groups.rb">create</a>(\*\*params)</code>
+- <code title="get /meeting_bot_login_groups/{id}">client.meeting_bot_login_groups.<a href="./lib/telnyx/resources/meeting_bot_login_groups.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /meeting_bot_login_groups">client.meeting_bot_login_groups.<a href="./lib/telnyx/resources/meeting_bot_login_groups.rb">list</a>()</code>
+- <code title="delete /meeting_bot_login_groups/{id}">client.meeting_bot_login_groups.<a href="./lib/telnyx/resources/meeting_bot_login_groups.rb">delete</a>(\*\*params)</code>
+
+## Logins
+
+Methods:
+
+- <code title="post /meeting_bot_login_groups/{id}/logins">client.meeting_bot_login_groups.logins.<a href="./lib/telnyx/resources/meeting_bot_login_groups/logins.rb">create</a>(\*\*params)</code>
+- <code title="delete /meeting_bot_login_groups/{id}/logins/{login_id}">client.meeting_bot_login_groups.logins.<a href="./lib/telnyx/resources/meeting_bot_login_groups/logins.rb">delete</a>(\*\*params)</code>

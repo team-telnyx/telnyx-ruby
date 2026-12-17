@@ -12,7 +12,7 @@ module Telnyx
         # @return [Telnyx::Resources::Whatsapp::BusinessAccounts::Settings]
         attr_reader :settings
 
-        # Returns the configuration and status of the specified WhatsApp Business Account.
+        # Retrieve the details of a specific WhatsApp Business Account.
         #
         # @overload retrieve(id, request_options: {})
         #
@@ -32,7 +32,8 @@ module Telnyx
           )
         end
 
-        # Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+        # Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your
+        # Telnyx account.
         #
         # @overload list(page_number: nil, page_size: nil, request_options: {})
         #
@@ -56,8 +57,7 @@ module Telnyx
           )
         end
 
-        # Unlinks and deletes the specified WhatsApp Business Account resource from
-        # Telnyx.
+        # Delete a WhatsApp Business Account connection from your Telnyx account.
         #
         # @overload delete(id, request_options: {})
         #

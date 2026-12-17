@@ -1,0 +1,28 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Namespaces
+        class Repos
+          class Branches
+            def create: (
+              String path_name,
+              namespace: String,
+              body_name: String,
+              ?from: String,
+              ?request_options: Telnyx::request_opts
+            ) -> Telnyx::Models::AgentRepos::Namespaces::Repos::BranchCreateResponse
+
+            def delete: (
+              String branch,
+              namespace: String,
+              name: String,
+              ?request_options: Telnyx::request_opts
+            ) -> nil
+
+            def initialize: (client: Telnyx::Client) -> void
+          end
+        end
+      end
+    end
+  end
+end

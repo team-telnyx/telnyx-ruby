@@ -23,9 +23,9 @@ module Telnyx
 
       class Data < Telnyx::Internal::Type::BaseModel
         # @!attribute allowed_counts
-        #   The GPU counts that can be requested as `gpu.count`. Currently each type lists
-        #   exactly one, its node's GPU count, so a sandbox rents the whole node. Read
-        #   `gpu.count` from this list rather than hard-coding it.
+        #   The GPU counts that can be requested as `gpu.count`, in ascending order. The
+        #   largest is the number of GPUs on a node of this type, so it rents the whole
+        #   node. Read `gpu.count` from this list rather than hard-coding it.
         #
         #   @return [Array<Integer>]
         required :allowed_counts, Telnyx::Internal::Type::ArrayOf[Integer]
@@ -50,7 +50,10 @@ module Telnyx
         required :memory_mib, -> { Telnyx::IntRange }
 
         # @!attribute prices
-        #   Prices, billed per second while running; `null` until published.
+        #   Your organization's current price for this type, billed per second while a
+        #   sandbox runs. A sandbox costs `amount` × `gpu.count` per minute. Prices can
+        #   change, and a change applies to running sandboxes too. `null` when the price
+        #   isn't available right now; it doesn't mean the type is free.
         #
         #   @return [Array<Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price>, nil]
         required :prices,
@@ -75,10 +78,9 @@ module Telnyx
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data} for more details.
         #
-        #   A GPU type you can rent; only types you can rent now are listed. Currently a
-        #   sandbox of this type gets a whole node.
+        #   A GPU type you can rent; only types you can rent now are listed.
         #
-        #   @param allowed_counts [Array<Integer>] The GPU counts that can be requested as `gpu.count`. Currently each type lists e
+        #   @param allowed_counts [Array<Integer>] The GPU counts that can be requested as `gpu.count`, in ascending order. The lar
         #
         #   @param cpu [Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::CPU] CPU cores per GPU: a sandbox of this type gets `default` × its GPU count.
         #
@@ -86,7 +88,7 @@ module Telnyx
         #
         #   @param memory_mib [Telnyx::Models::IntRange] Memory in MiB per GPU: a sandbox of this type gets `default` × its GPU count.
         #
-        #   @param prices [Array<Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price>, nil] Prices, billed per second while running; `null` until published.
+        #   @param prices [Array<Telnyx::Models::AIRetrieveSandboxGPUTypesResponse::Data::Price>, nil] Your organization's current price for this type, billed per second while a sandb
         #
         #   @param root_disk_gib [Integer] Limit in GiB of the root filesystem: the image plus everything written outside `
         #
@@ -128,27 +130,27 @@ module Telnyx
           required :currency, String
 
           # @!attribute sku
-          #   Billing SKU, e.g. `sandbox.node.b300`.
+          #   Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`.
           #
           #   @return [String]
           required :sku, String
 
           # @!attribute unit
-          #   Billing unit, e.g. `node-second`.
+          #   What `amount` pays for: `gpu-minute`, one GPU for one minute.
           #
           #   @return [String]
           required :unit, String
 
           # @!method initialize(amount:, currency:, sku:, unit:)
-          #   One billed unit.
+          #   What one unit of a type costs.
           #
           #   @param amount [String] Price per unit, as a decimal string.
           #
           #   @param currency [String] ISO 4217 currency code, e.g. `USD`.
           #
-          #   @param sku [String] Billing SKU, e.g. `sandbox.node.b300`.
+          #   @param sku [String] Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`.
           #
-          #   @param unit [String] Billing unit, e.g. `node-second`.
+          #   @param unit [String] What `amount` pays for: `gpu-minute`, one GPU for one minute.
         end
       end
     end

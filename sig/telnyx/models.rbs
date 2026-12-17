@@ -61,6 +61,10 @@ module Telnyx
 
   module AgentGateways = Telnyx::Models::AgentGateways
 
+  class AgentRepoRetrieveEventsParams = Telnyx::Models::AgentRepoRetrieveEventsParams
+
+  module AgentRepos = Telnyx::Models::AgentRepos
+
   module AI = Telnyx::Models::AI
 
   class AIRetrieveConversationHistoriesParams = Telnyx::Models::AIRetrieveConversationHistoriesParams
@@ -867,6 +871,8 @@ module Telnyx
 
   class EnterpriseUpdateParams = Telnyx::Models::EnterpriseUpdateParams
 
+  class Envelope = Telnyx::Models::Envelope
+
   class EventNode = Telnyx::Models::EventNode
 
   class ExternalConnection = Telnyx::Models::ExternalConnection
@@ -1140,6 +1146,20 @@ module Telnyx
   class MediaUploadParams = Telnyx::Models::MediaUploadParams
 
   module MeetingBot = Telnyx::Models::MeetingBot
+
+  class MeetingBotLoginGroup = Telnyx::Models::MeetingBotLoginGroup
+
+  class MeetingBotLoginGroupCreateParams = Telnyx::Models::MeetingBotLoginGroupCreateParams
+
+  class MeetingBotLoginGroupDeleteParams = Telnyx::Models::MeetingBotLoginGroupDeleteParams
+
+  class MeetingBotLoginGroupListParams = Telnyx::Models::MeetingBotLoginGroupListParams
+
+  class MeetingBotLoginGroupResponse = Telnyx::Models::MeetingBotLoginGroupResponse
+
+  class MeetingBotLoginGroupRetrieveParams = Telnyx::Models::MeetingBotLoginGroupRetrieveParams
+
+  module MeetingBotLoginGroups = Telnyx::Models::MeetingBotLoginGroups
 
   class MeetingSession = Telnyx::Models::MeetingSession
 

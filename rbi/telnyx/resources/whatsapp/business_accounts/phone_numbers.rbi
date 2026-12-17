@@ -5,7 +5,7 @@ module Telnyx
     class Whatsapp
       class BusinessAccounts
         class PhoneNumbers
-          # Returns phone numbers registered under the specified WhatsApp Business Account.
+          # List the phone numbers associated with a WhatsApp Business Account.
           sig do
             params(
               id: String,
@@ -14,7 +14,7 @@ module Telnyx
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(
               Telnyx::Internal::DefaultFlatPagination[
-                Telnyx::Models::Whatsapp::BusinessAccounts::PhoneNumberListResponse
+                Telnyx::Whatsapp::WhatsappPhoneResponse
               ]
             )
           end
@@ -27,8 +27,8 @@ module Telnyx
           )
           end
 
-          # Starts verification of a phone number for the specified WhatsApp Business
-          # Account using the requested verification method.
+          # Start the verification process to register a phone number with a WhatsApp
+          # Business Account.
           sig do
             params(
               id: String,

@@ -1,0 +1,13 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Maintenance
+        def sweep: (
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::MaintenanceSweepResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

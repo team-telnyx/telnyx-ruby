@@ -52,6 +52,44 @@ module Telnyx
         )
         end
 
+        # Disable dynamic emergency calling with PIDF-LO MIME on this phone number. If
+        # standard emergency calling is active, its registered address and configuration
+        # stay in effect. Send the request without a body.
+        sig do
+          params(
+            id: String,
+            request_options: Telnyx::RequestOptions::OrHash
+          ).returns(
+            Telnyx::Models::PhoneNumbers::ActionUpdateDisablePidfloMimeResponse
+          )
+        end
+        def update_disable_pidflo_mime(
+          # Identifies the resource.
+          id,
+          request_options: {}
+        )
+        end
+
+        # Enable dynamic emergency calling so the caller can supply a location in a
+        # PIDF-LO MIME attachment in the SIP INVITE. The account must have accepted the
+        # emergency calling terms, and the number must be eligible for updates. Numbers
+        # using Operator Connect dynamic emergency calling are ineligible. Standard
+        # emergency calling can remain active. Send the request without a body.
+        sig do
+          params(
+            id: String,
+            request_options: Telnyx::RequestOptions::OrHash
+          ).returns(
+            Telnyx::Models::PhoneNumbers::ActionUpdateEnablePidfloMimeResponse
+          )
+        end
+        def update_enable_pidflo_mime(
+          # Identifies the resource.
+          id,
+          request_options: {}
+        )
+        end
+
         # Verifies ownership of the provided phone numbers and returns a mapping of
         # numbers to their IDs, plus a list of numbers not found in the account.
         sig do

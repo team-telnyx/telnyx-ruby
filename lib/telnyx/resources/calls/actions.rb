@@ -1131,7 +1131,7 @@ module Telnyx
         #
         # @param voice [String] The voice to be used by the voice assistant. Currently we support ElevenLabs, Te
         #
-        # @param voice_settings [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings] The settings associated with the voice selected
+        # @param voice_settings [Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings] The settings associated with the voice selected. `background_audio` sets audio t
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #

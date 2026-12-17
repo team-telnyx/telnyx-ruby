@@ -6,7 +6,7 @@ module Telnyx
       class BusinessAccounts
         # Manage Whatsapp business accounts
         class Settings
-          # Returns account-level settings for the specified WhatsApp Business Account.
+          # Retrieve the settings of a WhatsApp Business Account.
           #
           # @overload retrieve(id, request_options: {})
           #
@@ -26,8 +26,7 @@ module Telnyx
             )
           end
 
-          # Updates the supplied account-level settings for the specified WhatsApp Business
-          # Account.
+          # Update the settings of a WhatsApp Business Account.
           #
           # @overload update(id, name: nil, timezone: nil, webhook_enabled: nil, webhook_events: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
           #

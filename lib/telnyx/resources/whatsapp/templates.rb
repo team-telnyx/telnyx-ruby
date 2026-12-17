@@ -8,8 +8,8 @@ module Telnyx
         # Some parameter documentations has been truncated, see
         # {Telnyx::Models::Whatsapp::TemplateCreateParams} for more details.
         #
-        # Creates a WhatsApp message template for review and subsequent use in template
-        # messages.
+        # Create a new WhatsApp message template. Templates must be approved by WhatsApp
+        # before they can be used in messages.
         #
         # @overload create(category:, components:, language:, name:, waba_id:, request_options: {})
         #
@@ -39,8 +39,7 @@ module Telnyx
           )
         end
 
-        # Returns WhatsApp message templates owned by the authenticated account, including
-        # their current review state.
+        # Retrieve the WhatsApp message templates for your WhatsApp Business Accounts.
         #
         # @overload list(filter_category: nil, filter_search: nil, filter_status: nil, filter_waba_id: nil, page_number: nil, page_size: nil, request_options: {})
         #

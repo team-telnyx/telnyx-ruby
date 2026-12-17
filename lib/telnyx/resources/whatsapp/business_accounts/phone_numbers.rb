@@ -5,7 +5,7 @@ module Telnyx
     class Whatsapp
       class BusinessAccounts
         class PhoneNumbers
-          # Returns phone numbers registered under the specified WhatsApp Business Account.
+          # List the phone numbers associated with a WhatsApp Business Account.
           #
           # @overload list(id, page_number: nil, page_size: nil, request_options: {})
           #
@@ -17,7 +17,7 @@ module Telnyx
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #
-          # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Whatsapp::BusinessAccounts::PhoneNumberListResponse>]
+          # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Whatsapp::WhatsappPhoneResponse>]
           #
           # @see Telnyx::Models::Whatsapp::BusinessAccounts::PhoneNumberListParams
           def list(id, params = {})
@@ -28,13 +28,13 @@ module Telnyx
               path: ["whatsapp/business_accounts/%1$s/phone_numbers", id],
               query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
               page: Telnyx::Internal::DefaultFlatPagination,
-              model: Telnyx::Models::Whatsapp::BusinessAccounts::PhoneNumberListResponse,
+              model: Telnyx::Whatsapp::WhatsappPhoneResponse,
               options: options
             )
           end
 
-          # Starts verification of a phone number for the specified WhatsApp Business
-          # Account using the requested verification method.
+          # Start the verification process to register a phone number with a WhatsApp
+          # Business Account.
           #
           # @overload initialize_verification(id, display_name:, phone_number:, language: nil, verification_method: nil, request_options: {})
           #

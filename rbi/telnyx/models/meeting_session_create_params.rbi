@@ -227,6 +227,20 @@ module Telnyx
       end
       attr_writer :recording_view
 
+      # Join as one of the accounts in a login group owned by the authenticated account,
+      # instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+      # account's own display name and picture; `bot_name` is not shown. A signed-in bot
+      # never falls back to joining as a guest: when its sign-in fails, the session
+      # fails with `failure_reason` `join_failed`. See
+      # [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+      sig { returns(T.nilable(Telnyx::MeetingSessionCreateParams::SignIn)) }
+      attr_reader :sign_in
+
+      sig do
+        params(sign_in: Telnyx::MeetingSessionCreateParams::SignIn::OrHash).void
+      end
+      attr_writer :sign_in
+
       # Text the bot speaks after joining. Available for sessions without a digital
       # avatar. With an AI Assistant, the greeting waits until the assistant is
       # connected. Rejected with 400 invalid_request when assistant.avatar is true.
@@ -290,6 +304,7 @@ module Telnyx
             Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol,
           recording_view:
             Telnyx::MeetingSessionCreateParams::RecordingView::OrSymbol,
+          sign_in: Telnyx::MeetingSessionCreateParams::SignIn::OrHash,
           speak_on_enter: String,
           summarize_on_end: T::Boolean,
           voice: String,
@@ -376,6 +391,13 @@ module Telnyx
         # applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
         # only; does not enable recording by itself.
         recording_view: nil,
+        # Join as one of the accounts in a login group owned by the authenticated account,
+        # instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+        # account's own display name and picture; `bot_name` is not shown. A signed-in bot
+        # never falls back to joining as a guest: when its sign-in fails, the session
+        # fails with `failure_reason` `join_failed`. See
+        # [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+        sign_in: nil,
         # Text the bot speaks after joining. Available for sessions without a digital
         # avatar. With an AI Assistant, the greeting waits until the assistant is
         # connected. Rejected with 400 invalid_request when assistant.avatar is true.
@@ -424,6 +446,7 @@ module Telnyx
               Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol,
             recording_view:
               Telnyx::MeetingSessionCreateParams::RecordingView::OrSymbol,
+            sign_in: Telnyx::MeetingSessionCreateParams::SignIn,
             speak_on_enter: String,
             summarize_on_end: T::Boolean,
             voice: String,
@@ -924,6 +947,106 @@ module Telnyx
           )
         end
         def self.values
+        end
+      end
+
+      class SignIn < Telnyx::Internal::Type::BaseModel
+        OrHash =
+          T.type_alias do
+            T.any(
+              Telnyx::MeetingSessionCreateParams::SignIn,
+              Telnyx::Internal::AnyHash
+            )
+          end
+
+        # Login group ID: `blg_` followed by 16 letters or digits.
+        sig { returns(String) }
+        attr_accessor :login_group_id
+
+        # `only_if_required` joins as a guest first and signs in only when the meeting
+        # requires an account. `always` signs in before the first join attempt, which adds
+        # join time.
+        sig do
+          returns(
+            T.nilable(
+              Telnyx::MeetingSessionCreateParams::SignIn::Mode::OrSymbol
+            )
+          )
+        end
+        attr_reader :mode
+
+        sig do
+          params(
+            mode: Telnyx::MeetingSessionCreateParams::SignIn::Mode::OrSymbol
+          ).void
+        end
+        attr_writer :mode
+
+        # Join as one of the accounts in a login group owned by the authenticated account,
+        # instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+        # account's own display name and picture; `bot_name` is not shown. A signed-in bot
+        # never falls back to joining as a guest: when its sign-in fails, the session
+        # fails with `failure_reason` `join_failed`. See
+        # [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+        sig do
+          params(
+            login_group_id: String,
+            mode: Telnyx::MeetingSessionCreateParams::SignIn::Mode::OrSymbol
+          ).returns(T.attached_class)
+        end
+        def self.new(
+          # Login group ID: `blg_` followed by 16 letters or digits.
+          login_group_id:,
+          # `only_if_required` joins as a guest first and signs in only when the meeting
+          # requires an account. `always` signs in before the first join attempt, which adds
+          # join time.
+          mode: nil
+        )
+        end
+
+        sig do
+          override.returns(
+            {
+              login_group_id: String,
+              mode: Telnyx::MeetingSessionCreateParams::SignIn::Mode::OrSymbol
+            }
+          )
+        end
+        def to_hash
+        end
+
+        # `only_if_required` joins as a guest first and signs in only when the meeting
+        # requires an account. `always` signs in before the first join attempt, which adds
+        # join time.
+        module Mode
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Telnyx::MeetingSessionCreateParams::SignIn::Mode)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          ONLY_IF_REQUIRED =
+            T.let(
+              :only_if_required,
+              Telnyx::MeetingSessionCreateParams::SignIn::Mode::TaggedSymbol
+            )
+          ALWAYS =
+            T.let(
+              :always,
+              Telnyx::MeetingSessionCreateParams::SignIn::Mode::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::MeetingSessionCreateParams::SignIn::Mode::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
     end

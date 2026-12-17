@@ -426,6 +426,10 @@ module Telnyx
 
     attr_reader audio_watermark_detections: Telnyx::Resources::AudioWatermarkDetections
 
+    attr_reader agent_repos: Telnyx::Resources::AgentRepos
+
+    attr_reader meeting_bot_login_groups: Telnyx::Resources::MeetingBotLoginGroups
+
     private def auth_headers: -> ::Hash[String, String]
 
     private def bearer_auth: -> ::Hash[String, String]

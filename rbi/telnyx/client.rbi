@@ -867,6 +867,15 @@ module Telnyx
     sig { returns(Telnyx::Resources::AudioWatermarkDetections) }
     attr_reader :audio_watermark_detections
 
+    # Push and import events, and their signed webhook delivery.
+    sig { returns(Telnyx::Resources::AgentRepos) }
+    attr_reader :agent_repos
+
+    # Manage the customer-owned Google Meet and Teams accounts that signed-in bots
+    # join as.
+    sig { returns(Telnyx::Resources::MeetingBotLoginGroups) }
+    attr_reader :meeting_bot_login_groups
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers

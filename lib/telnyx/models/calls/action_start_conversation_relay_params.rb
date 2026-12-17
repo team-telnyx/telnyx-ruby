@@ -232,9 +232,10 @@ module Telnyx
         optional :voice, String
 
         # @!attribute voice_settings
-        #   The settings associated with the voice selected
+        #   The settings associated with the voice selected. `background_audio` sets audio
+        #   that loops under the relay session for its whole duration.
         #
-        #   @return [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings, nil]
+        #   @return [Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings, nil]
         optional :voice_settings, union: -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings }
 
         # @!method initialize(call_control_id:, assistant: nil, client_state: nil, command_id: nil, conversation_relay_dtmf_detection: nil, conversation_relay_settings: nil, conversation_relay_url: nil, custom_parameters: nil, dtmf_detection: nil, events: nil, greeting: nil, interruptible: nil, interruptible_greeting: nil, interruption_settings: nil, language: nil, languages: nil, provider: nil, structured_provider: nil, transcription: nil, transcription_engine: nil, transcription_engine_config: nil, tts_provider: nil, url: nil, voice: nil, voice_settings: nil, request_options: {})
@@ -289,7 +290,7 @@ module Telnyx
         #
         #   @param voice [String] The voice to be used by the voice assistant. Currently we support ElevenLabs, Te
         #
-        #   @param voice_settings [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings] The settings associated with the voice selected
+        #   @param voice_settings [Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings] The settings associated with the voice selected. `background_audio` sets audio t
         #
         #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 
@@ -432,32 +433,231 @@ module Telnyx
           # @!endgroup
         end
 
-        # The settings associated with the voice selected
+        # The settings associated with the voice selected. `background_audio` sets audio
+        # that loops under the relay session for its whole duration.
         module VoiceSettings
           extend Telnyx::Internal::Type::Union
 
           discriminator :type
 
-          variant :elevenlabs, -> { Telnyx::Calls::ElevenLabsVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings }
 
-          variant :telnyx, -> { Telnyx::Calls::TelnyxVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings }
 
-          variant :aws, -> { Telnyx::Calls::AwsVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings }
 
-          variant :minimax, -> { Telnyx::MinimaxVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings }
 
-          variant :azure, -> { Telnyx::AzureVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings }
 
-          variant :resemble, -> { Telnyx::ResembleVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings }
 
-          variant :inworld, -> { Telnyx::InworldVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings }
 
-          variant :xai, -> { Telnyx::XaiVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings }
 
-          variant :soniox, -> { Telnyx::Calls::SonioxVoiceSettings }
+          variant -> { Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings }
+
+          class ElevenLabsVoiceSettings < Telnyx::Models::Calls::ElevenLabsVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class TelnyxVoiceSettings < Telnyx::Models::Calls::TelnyxVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class AwsVoiceSettings < Telnyx::Models::Calls::AwsVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class MinimaxVoiceSettings < Telnyx::Models::MinimaxVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class AzureVoiceSettings < Telnyx::Models::AzureVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class ResembleVoiceSettings < Telnyx::Models::ResembleVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class InworldVoiceSettings < Telnyx::Models::InworldVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class XAIVoiceSettings < Telnyx::Models::XaiVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
+
+          class SonioxVoiceSettings < Telnyx::Models::Calls::SonioxVoiceSettings
+            # @!attribute background_audio
+            #   Background audio that Conversation Relay loops under the relay session. It
+            #   starts with the session and stops when the session ends, so no `playback_stop`
+            #   command is needed. `volume` applies to `predefined_media` only. An unrecognized
+            #   `type` or `predefined_media` name, or a `media_url` value that isn't an absolute
+            #   URL, plays silence without returning an error. This is the same setting as the
+            #   TeXML `<ConversationRelay>` `backgroundAudioType` and `backgroundAudioValue`
+            #   attributes; see
+            #   [Background audio](/docs/voice/programmable-voice/texml-verbs/conversationrelay#background-audio).
+            #
+            #   @return [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName, nil]
+            optional :background_audio, union: -> { Telnyx::Calls::ConversationRelayBackgroundAudio }
+
+            # @!method initialize(background_audio: nil)
+            #   Some parameter documentations has been truncated, see
+            #   {Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings}
+            #   for more details.
+            #
+            #   @param background_audio [Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL, Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName] Background audio that Conversation Relay loops under the relay session. It start
+          end
 
           # @!method self.variants
-          #   @return [Array(Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings)]
+          #   @return [Array(Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings)]
         end
       end
     end

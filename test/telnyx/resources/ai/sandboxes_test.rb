@@ -95,6 +95,7 @@ class Telnyx::Test::Resources::AI::SandboxesTest < Telnyx::Test::ResourceTest
         readiness_probe: Telnyx::AI::ReadinessProbe | nil,
         ready: Telnyx::Internal::Type::Boolean,
         resolved: Telnyx::AI::Sandbox::Resolved | nil,
+        secrets: ^(Telnyx::Internal::Type::ArrayOf[String]),
         started_at: Time | nil,
         state: Telnyx::AI::SandboxState,
         tags: ^(Telnyx::Internal::Type::HashOf[String]),

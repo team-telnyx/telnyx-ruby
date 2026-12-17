@@ -1,0 +1,14 @@
+module Telnyx
+  module Models
+    type meeting_bot_login_group_list_response =
+      { data: ::Array[Telnyx::MeetingBotLoginGroup] }
+
+    class MeetingBotLoginGroupListResponse < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: ::Array[Telnyx::MeetingBotLoginGroup]
+
+      def initialize: (data: ::Array[Telnyx::MeetingBotLoginGroup]) -> void
+
+      def to_hash: -> { data: ::Array[Telnyx::MeetingBotLoginGroup] }
+    end
+  end
+end

@@ -1,0 +1,152 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Namespaces
+        class Repos
+          attr_reader branches: Telnyx::Resources::AgentRepos::Namespaces::Repos::Branches
+
+          def create: (
+            String namespace,
+            name: String,
+            ?default_branch: String,
+            ?description: String,
+            ?read_only: bool,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoCreateResponse
+
+          def retrieve: (
+            String name,
+            namespace: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveResponse
+
+          def update: (
+            String name,
+            namespace: String,
+            ?default_branch: String,
+            ?description: String,
+            ?read_only: bool,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoUpdateResponse
+
+          def list: (
+            String namespace,
+            ?cursor: String,
+            ?direction: Telnyx::Models::AgentRepos::Namespaces::RepoListParams::direction,
+            ?limit: Integer,
+            ?search: String,
+            ?sort: Telnyx::Models::AgentRepos::Namespaces::RepoListParams::sort,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoListResponse
+
+          def delete: (
+            String name,
+            namespace: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoDeleteResponse
+
+          def commits: (
+            String name,
+            namespace: String,
+            author: Telnyx::AgentRepos::Namespaces::RepoCommitsParams::Author,
+            branch: String,
+            changes: ::Array[Telnyx::AgentRepos::Namespaces::RepoCommitsParams::Change],
+            message: String,
+            ?expected_head: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoCommitsResponse
+
+          def compact: (
+            String name,
+            namespace: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoCompactResponse
+
+          def fork_: (
+            String path_name,
+            namespace: String,
+            body_name: String,
+            ?default_branch_only: bool,
+            ?description: String,
+            ?read_only: bool,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoForkResponse
+
+          def import: (
+            String name,
+            namespace: String,
+            ?branch: String,
+            ?depth: Integer,
+            ?github: String,
+            ?read_only: bool,
+            ?url: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoImportResponse
+
+          def retrieve_blob: (
+            String hash_,
+            namespace: String,
+            name: String,
+            ?request_options: Telnyx::request_opts
+          ) -> StringIO
+
+          def retrieve_file: (
+            String name,
+            namespace: String,
+            path: String,
+            ?ref: String,
+            ?request_options: Telnyx::request_opts
+          ) -> StringIO
+
+          def retrieve_get: (
+            String hash_,
+            namespace: String,
+            name: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveGetResponse
+
+          def retrieve_get_3: (
+            String hash_,
+            namespace: String,
+            name: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveGet3Response
+
+          def retrieve_log: (
+            String name,
+            namespace: String,
+            ?limit: Integer,
+            ?offset: Integer,
+            ?ref: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveLogResponse
+
+          def retrieve_raw: (
+            String name,
+            namespace: String,
+            ref: String,
+            path: String,
+            ?request_options: Telnyx::request_opts
+          ) -> StringIO
+
+          def retrieve_refs: (
+            String name,
+            namespace: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveRefsResponse
+
+          def retrieve_tokens: (
+            String name,
+            namespace: String,
+            ?page_number: Integer,
+            ?page_size: Integer,
+            ?state: Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensParams::state,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end
