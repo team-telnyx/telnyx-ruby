@@ -2936,6 +2936,7 @@ Methods:
 Methods:
 
 - <code title="patch /enterprises/{enterprise_id}/reputation/loa">client.enterprises.reputation.loa.<a href="./lib/telnyx/resources/enterprises/reputation/loa.rb">update</a>(\*\*params)</code>
+- <code title="get /enterprises/{enterprise_id}/reputation/loa">client.enterprises.reputation.loa.<a href="./lib/telnyx/resources/enterprises/reputation/loa.rb">list</a>(\*\*params)</code>
 - <code title="post /enterprises/{enterprise_id}/reputation/loa">client.enterprises.reputation.loa.<a href="./lib/telnyx/resources/enterprises/reputation/loa.rb">render</a>(\*\*params)</code>
 
 ### Remediation

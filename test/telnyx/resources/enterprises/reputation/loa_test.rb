@@ -23,6 +23,22 @@ class Telnyx::Test::Resources::Enterprises::Reputation::LoaTest < Telnyx::Test::
     end
   end
 
+  def test_list
+    skip("Mock server tests are disabled")
+
+    response = @telnyx.enterprises.reputation.loa.list("4a6192a4-573d-446d-b3ce-aff9117272a6")
+
+    assert_pattern do
+      response => Telnyx::Models::Enterprises::Reputation::LoaListResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: Telnyx::Models::Enterprises::Reputation::LoaListResponse::Data
+      }
+    end
+  end
+
   def test_render
     skip("Mock server tests are disabled")
 

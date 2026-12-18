@@ -1609,6 +1609,8 @@ require_relative "telnyx/models/enterprises/reputation/external_verification_cre
 require_relative "telnyx/models/enterprises/reputation/external_verification_list_params"
 require_relative "telnyx/models/enterprises/reputation/external_verification_status"
 require_relative "telnyx/models/enterprises/reputation/external_verification_wrapped"
+require_relative "telnyx/models/enterprises/reputation/loa_list_params"
+require_relative "telnyx/models/enterprises/reputation/loa_list_response"
 require_relative "telnyx/models/enterprises/reputation/loa_render_params"
 require_relative "telnyx/models/enterprises/reputation/loa_update_params"
 require_relative "telnyx/models/enterprises/reputation/number_associate_params"
