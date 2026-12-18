@@ -422,7 +422,14 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::MeetingSession::Config::RecordingView, nil]
         optional :recording_view, enum: -> { Telnyx::MeetingSession::Config::RecordingView }
 
-        # @!method initialize(barge_in:, chat_on_enter:, deepfake_detection:, speak_on_enter:, summarize_on_end:, voice:, leave_policy: nil, recording: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil)
+        # @!attribute sign_in
+        #   The sign-in settings frozen at creation: the login group reference and the
+        #   applied mode. Account addresses and secrets are never returned.
+        #
+        #   @return [Telnyx::Models::MeetingSession::Config::SignIn, nil]
+        optional :sign_in, -> { Telnyx::MeetingSession::Config::SignIn }
+
+        # @!method initialize(barge_in:, chat_on_enter:, deepfake_detection:, speak_on_enter:, summarize_on_end:, voice:, leave_policy: nil, recording: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil, sign_in: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::MeetingSession::Config} for more details.
         #
@@ -447,6 +454,8 @@ module Telnyx
         #   @param recording_screenshare_participants [Symbol, Telnyx::Models::MeetingSession::Config::RecordingScreenshareParticipants] Non-default placement of participant video while a screen is shared. Omitted for
         #
         #   @param recording_view [Symbol, Telnyx::Models::MeetingSession::Config::RecordingView] Non-default recording layout. Omitted for the default speaker_view layout.
+        #
+        #   @param sign_in [Telnyx::Models::MeetingSession::Config::SignIn] The sign-in settings frozen at creation: the login group reference and the appli
 
         # @see Telnyx::Models::MeetingSession::Config#deepfake_detection
         class DeepfakeDetection < Telnyx::Internal::Type::BaseModel
@@ -531,6 +540,39 @@ module Telnyx
 
           # @!method self.values
           #   @return [Array<Symbol>]
+        end
+
+        # @see Telnyx::Models::MeetingSession::Config#sign_in
+        class SignIn < Telnyx::Internal::Type::BaseModel
+          # @!attribute login_group_id
+          #   Login group ID: `blg_` followed by 16 letters or digits.
+          #
+          #   @return [String]
+          required :login_group_id, String
+
+          # @!attribute mode
+          #
+          #   @return [Symbol, Telnyx::Models::MeetingSession::Config::SignIn::Mode]
+          required :mode, enum: -> { Telnyx::MeetingSession::Config::SignIn::Mode }
+
+          # @!method initialize(login_group_id:, mode:)
+          #   The sign-in settings frozen at creation: the login group reference and the
+          #   applied mode. Account addresses and secrets are never returned.
+          #
+          #   @param login_group_id [String] Login group ID: `blg_` followed by 16 letters or digits.
+          #
+          #   @param mode [Symbol, Telnyx::Models::MeetingSession::Config::SignIn::Mode]
+
+          # @see Telnyx::Models::MeetingSession::Config::SignIn#mode
+          module Mode
+            extend Telnyx::Internal::Type::Enum
+
+            ONLY_IF_REQUIRED = :only_if_required
+            ALWAYS = :always
+
+            # @!method self.values
+            #   @return [Array<Symbol>]
+          end
         end
       end
 

@@ -18,8 +18,9 @@ module Telnyx
           # then applies only to requests from those addresses. A change applies to new
           # requests within five seconds.
           #
-          # Only the organization owner can call this endpoint. Its action is
-          # `iam_roles.update`. Other users and service account tokens get `403`.
+          # Its action is `iam_roles.update`. The organization owner can always call this
+          # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+          # the action. Service account tokens get `403`.
           #
           # @overload create(role_id, actions:, conditions: nil, effect: nil, request_options: {})
           #
@@ -54,8 +55,9 @@ module Telnyx
           # are required, and leaving out `conditions` clears them. A change applies to new
           # requests within five seconds.
           #
-          # Only the organization owner can call this endpoint. Its action is
-          # `iam_roles.update`. Other users and service account tokens get `403`.
+          # Its action is `iam_roles.update`. The organization owner can always call this
+          # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+          # the action. Service account tokens get `403`.
           #
           # @overload update(statement_id, role_id:, actions:, effect:, conditions: nil, request_options: {})
           #
@@ -91,8 +93,9 @@ module Telnyx
 
           # Lists a role's statements, oldest first.
           #
-          # Only the organization owner can call this endpoint. Its action is
-          # `iam_roles.read`. Other users and service account tokens get `403`.
+          # Its action is `iam_roles.read`. The organization owner can always call this
+          # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+          # the action. Service account tokens get `403`.
           #
           # @overload list(role_id, page_number: nil, page_size: nil, request_options: {})
           #
@@ -122,8 +125,9 @@ module Telnyx
 
           # Deletes one statement from a role. A role without statements allows nothing.
           #
-          # Only the organization owner can call this endpoint. Its action is
-          # `iam_roles.update`. Other users and service account tokens get `403`.
+          # Its action is `iam_roles.update`. The organization owner can always call this
+          # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+          # the action. Service account tokens get `403`.
           #
           # @overload delete(statement_id, role_id:, request_options: {})
           #

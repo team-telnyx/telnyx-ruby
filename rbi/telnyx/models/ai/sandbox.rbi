@@ -121,6 +121,11 @@ module Telnyx
         end
         attr_writer :resolved
 
+        # The identifiers of the integration secrets given to the sandbox as environment
+        # variables. Values are never shown.
+        sig { returns(T::Array[String]) }
+        attr_accessor :secrets
+
         # When it entered `running`.
         sig { returns(T.nilable(Time)) }
         attr_accessor :started_at
@@ -140,12 +145,12 @@ module Telnyx
         attr_accessor :terminated_at
 
         # Why the sandbox ended, when there's more to say than `termination_reason`. Set
-        # in two cases only. With `image_pull_failed`, before the sandbox ran: the
+        # in three cases only. With `image_pull_failed`, before the sandbox ran: the
         # registry's own message, or what Telnyx's checks of the image found (the
         # reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from
         # your registry is shown as received, cleaned of control characters. With
         # `internal_error`: a short reason from Telnyx, such as the sandbox's disk not
-        # being ready.
+        # being ready. With `secret_not_found`: which secret couldn't be read, and why.
         sig { returns(T.nilable(String)) }
         attr_accessor :termination_message
 
@@ -154,8 +159,10 @@ module Telnyx
         # - Before running: `queue_timeout`, `terminated_by_user` (cancelled while
         #   queued), `image_pull_failed` (the image can't be used; `termination_message`
         #   says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD
-        #   and no `command` was given), `account_suspended`, `killed_by_operator`,
-        #   `spend_limit_reached`, `internal_error`.
+        #   and no `command` was given), `secret_not_found` (a secret named in `secrets`
+        #   couldn't be read when the sandbox started; `termination_message` says which),
+        #   `account_suspended`, `killed_by_operator`, `spend_limit_reached`,
+        #   `internal_error`.
         # - From running: `exit` (see `exit_code`), `timeout`, `idle_timeout`,
         #   `terminated_by_user`, `oom_killed`, `disk_limit_exceeded`,
         #   `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `node_lost`,
@@ -211,6 +218,7 @@ module Telnyx
               ),
             ready: T::Boolean,
             resolved: T.nilable(Telnyx::AI::Sandbox::Resolved::OrHash),
+            secrets: T::Array[String],
             started_at: T.nilable(Time),
             state: Telnyx::AI::SandboxState::OrSymbol,
             tags: T::Hash[Symbol, String],
@@ -278,6 +286,9 @@ module Telnyx
           # What actually runs, resolved before the sandbox is placed. Set once the image is
           # resolved.
           resolved:,
+          # The identifiers of the integration secrets given to the sandbox as environment
+          # variables. Values are never shown.
+          secrets:,
           # When it entered `running`.
           started_at:,
           # Lifecycle state: `queued` → `preparing` (GPU preparation, when needed) →
@@ -289,20 +300,22 @@ module Telnyx
           # When it entered `terminated`.
           terminated_at:,
           # Why the sandbox ended, when there's more to say than `termination_reason`. Set
-          # in two cases only. With `image_pull_failed`, before the sandbox ran: the
+          # in three cases only. With `image_pull_failed`, before the sandbox ran: the
           # registry's own message, or what Telnyx's checks of the image found (the
           # reference, the image's platform, ENTRYPOINT/CMD, WorkingDir or User). Text from
           # your registry is shown as received, cleaned of control characters. With
           # `internal_error`: a short reason from Telnyx, such as the sandbox's disk not
-          # being ready.
+          # being ready. With `secret_not_found`: which secret couldn't be read, and why.
           termination_message:,
           # Why the sandbox ended. Always set once `state` is `terminated`.
           #
           # - Before running: `queue_timeout`, `terminated_by_user` (cancelled while
           #   queued), `image_pull_failed` (the image can't be used; `termination_message`
           #   says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD
-          #   and no `command` was given), `account_suspended`, `killed_by_operator`,
-          #   `spend_limit_reached`, `internal_error`.
+          #   and no `command` was given), `secret_not_found` (a secret named in `secrets`
+          #   couldn't be read when the sandbox started; `termination_message` says which),
+          #   `account_suspended`, `killed_by_operator`, `spend_limit_reached`,
+          #   `internal_error`.
           # - From running: `exit` (see `exit_code`), `timeout`, `idle_timeout`,
           #   `terminated_by_user`, `oom_killed`, `disk_limit_exceeded`,
           #   `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `node_lost`,
@@ -346,6 +359,7 @@ module Telnyx
               readiness_probe: T.nilable(Telnyx::AI::ReadinessProbe::Variants),
               ready: T::Boolean,
               resolved: T.nilable(Telnyx::AI::Sandbox::Resolved),
+              secrets: T::Array[String],
               started_at: T.nilable(Time),
               state: Telnyx::AI::SandboxState::TaggedSymbol,
               tags: T::Hash[Symbol, String],
@@ -486,8 +500,10 @@ module Telnyx
         # - Before running: `queue_timeout`, `terminated_by_user` (cancelled while
         #   queued), `image_pull_failed` (the image can't be used; `termination_message`
         #   says why when it's known), `no_command` (the image has no ENTRYPOINT or CMD
-        #   and no `command` was given), `account_suspended`, `killed_by_operator`,
-        #   `spend_limit_reached`, `internal_error`.
+        #   and no `command` was given), `secret_not_found` (a secret named in `secrets`
+        #   couldn't be read when the sandbox started; `termination_message` says which),
+        #   `account_suspended`, `killed_by_operator`, `spend_limit_reached`,
+        #   `internal_error`.
         # - From running: `exit` (see `exit_code`), `timeout`, `idle_timeout`,
         #   `terminated_by_user`, `oom_killed`, `disk_limit_exceeded`,
         #   `account_suspended`, `killed_by_operator`, `spend_limit_reached`, `node_lost`,
@@ -535,6 +551,11 @@ module Telnyx
           NO_COMMAND =
             T.let(
               :no_command,
+              Telnyx::AI::Sandbox::TerminationReason::TaggedSymbol
+            )
+          SECRET_NOT_FOUND =
+            T.let(
+              :secret_not_found,
               Telnyx::AI::Sandbox::TerminationReason::TaggedSymbol
             )
           OOM_KILLED =

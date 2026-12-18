@@ -24,16 +24,38 @@ module Telnyx
         sig { returns(Telnyx::Iam::IamSettings::RecordType::TaggedSymbol) }
         attr_accessor :record_type
 
+        sig { returns(Telnyx::Iam::IamServiceAccountTokenRules) }
+        attr_reader :service_account_token_rules
+
+        sig do
+          params(
+            service_account_token_rules:
+              Telnyx::Iam::IamServiceAccountTokenRules::OrHash
+          ).void
+        end
+        attr_writer :service_account_token_rules
+
         # When the settings were last changed. `null` until they are first changed.
         sig { returns(T.nilable(Time)) }
         attr_accessor :updated_at
+
+        sig { returns(Telnyx::Iam::IamV2APIKeyRules) }
+        attr_reader :v2_api_key_rules
+
+        sig do
+          params(v2_api_key_rules: Telnyx::Iam::IamV2APIKeyRules::OrHash).void
+        end
+        attr_writer :v2_api_key_rules
 
         sig do
           params(
             enabled: T::Boolean,
             organization_id: String,
             record_type: Telnyx::Iam::IamSettings::RecordType::OrSymbol,
-            updated_at: T.nilable(Time)
+            service_account_token_rules:
+              Telnyx::Iam::IamServiceAccountTokenRules::OrHash,
+            updated_at: T.nilable(Time),
+            v2_api_key_rules: Telnyx::Iam::IamV2APIKeyRules::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
@@ -44,8 +66,10 @@ module Telnyx
           organization_id:,
           # Identifies the type of the resource.
           record_type:,
+          service_account_token_rules:,
           # When the settings were last changed. `null` until they are first changed.
-          updated_at:
+          updated_at:,
+          v2_api_key_rules:
         )
         end
 
@@ -55,7 +79,10 @@ module Telnyx
               enabled: T::Boolean,
               organization_id: String,
               record_type: Telnyx::Iam::IamSettings::RecordType::TaggedSymbol,
-              updated_at: T.nilable(Time)
+              service_account_token_rules:
+                Telnyx::Iam::IamServiceAccountTokenRules,
+              updated_at: T.nilable(Time),
+              v2_api_key_rules: Telnyx::Iam::IamV2APIKeyRules
             }
           )
         end

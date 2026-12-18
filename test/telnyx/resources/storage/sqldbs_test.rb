@@ -57,7 +57,9 @@ class Telnyx::Test::Resources::Storage::SqldbsTest < Telnyx::Test::ResourceTest
         created_at: Time | nil,
         name: String | nil,
         record_type: String | nil,
+        region: String | nil,
         status: Telnyx::Storage::SqlDatabase::Status | nil,
+        storage_region: String | nil,
         updated_at: Time | nil
       }
     end

@@ -46,7 +46,8 @@ module Telnyx
 
         # @!attribute cred_type
         #   The kind of credential the request used: `apikey`, `tmptok` for a Mission
-        #   Control Portal session, `oauth2`, or `sat` for a service account token.
+        #   Control Portal session, `oauth2`, `sat` for a service account token, or `wit`
+        #   for the token of a workload a service account trusts.
         #
         #   @return [String]
         required :cred_type, String
@@ -59,8 +60,8 @@ module Telnyx
 
         # @!attribute decision_reason
         #   Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-        #   `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
-        #   or `guardrail_not_allowed`.
+        #   `credential_scope_required`, `credential_scope_denied`,
+        #   `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
         #
         #   @return [String]
         required :decision_reason, String

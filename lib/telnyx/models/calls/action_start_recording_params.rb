@@ -100,9 +100,9 @@ module Telnyx
 
         # @!attribute transcription_engine
         #   Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-        #   `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-        #   `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-        #   a Deepgram engine.
+        #   `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+        #   Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+        #   `redaction` is set, leave this out or set a Deepgram engine.
         #
         #   @return [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::TranscriptionEngine, nil]
         optional :transcription_engine,
@@ -118,8 +118,9 @@ module Telnyx
                  enum: -> { Telnyx::Calls::ActionStartRecordingParams::TranscriptionLanguage }
 
         # @!attribute transcription_max_speaker_count
-        #   Defines maximum number of speakers in the conversation. Applies to `google`
-        #   engine only.
+        #   Defines maximum number of speakers in the conversation. Applies to `google` and
+        #   `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+        #   to 8.
         #
         #   @return [Integer, nil]
         optional :transcription_max_speaker_count, Integer
@@ -138,7 +139,8 @@ module Telnyx
         optional :transcription_profanity_filter, Telnyx::Internal::Type::Boolean
 
         # @!attribute transcription_speaker_diarization
-        #   Enables speaker diarization. Applies to `google` engine only.
+        #   Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+        #   engines only.
         #
         #   @return [Boolean, nil]
         optional :transcription_speaker_diarization, Telnyx::Internal::Type::Boolean
@@ -182,13 +184,13 @@ module Telnyx
         #
         #   @param transcription_language [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::TranscriptionLanguage] Language code for transcription. Note: Not all languages are supported by all tr
         #
-        #   @param transcription_max_speaker_count [Integer] Defines maximum number of speakers in the conversation. Applies to `google` engi
+        #   @param transcription_max_speaker_count [Integer] Defines maximum number of speakers in the conversation. Applies to `google` and
         #
         #   @param transcription_min_speaker_count [Integer] Defines minimum number of speakers in the conversation. Applies to `google` engi
         #
         #   @param transcription_profanity_filter [Boolean] Enables profanity_filter. Applies to `google` engine only.
         #
-        #   @param transcription_speaker_diarization [Boolean] Enables speaker diarization. Applies to `google` engine only.
+        #   @param transcription_speaker_diarization [Boolean] Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engine
         #
         #   @param trim [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::Trim] When set to `trim-silence`, silence will be removed from the beginning and end o
         #
@@ -244,9 +246,9 @@ module Telnyx
         end
 
         # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-        # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-        # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-        # a Deepgram engine.
+        # `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+        # Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+        # `redaction` is set, leave this out or set a Deepgram engine.
         module TranscriptionEngine
           extend Telnyx::Internal::Type::Enum
 
@@ -257,6 +259,7 @@ module Telnyx
           DEEPGRAM_NOVA_2 = :"deepgram/nova-2"
           DEEPGRAM_NOVA_3 = :"deepgram/nova-3"
           SPEECHMATICS_STANDARD = :"speechmatics/standard"
+          NVIDIA_PARAKEET_V3 = :"nvidia/parakeet-v3"
 
           # @!method self.values
           #   @return [Array<Symbol>]

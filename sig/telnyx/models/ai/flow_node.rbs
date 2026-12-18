@@ -16,7 +16,7 @@ module Telnyx
           tools_mode: Telnyx::Models::AI::FlowNode::tools_mode,
           transcription: Telnyx::AI::TranscriptionSettings,
           type: Telnyx::Models::AI::FlowNode::type_,
-          voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings
+          voice_settings: Telnyx::AI::FlowNode::VoiceSettings
         }
 
       class FlowNode < Telnyx::Internal::Type::BaseModel
@@ -78,11 +78,11 @@ module Telnyx
           Telnyx::Models::AI::FlowNode::type_
         ) -> Telnyx::Models::AI::FlowNode::type_
 
-        attr_reader voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings?
+        attr_reader voice_settings: Telnyx::AI::FlowNode::VoiceSettings?
 
         def voice_settings=: (
-          Telnyx::AI::InferenceEmbeddingVoiceSettings
-        ) -> Telnyx::AI::InferenceEmbeddingVoiceSettings
+          Telnyx::AI::FlowNode::VoiceSettings
+        ) -> Telnyx::AI::FlowNode::VoiceSettings
 
         def initialize: (
           id: String,
@@ -98,7 +98,7 @@ module Telnyx
           ?tools_mode: Telnyx::Models::AI::FlowNode::tools_mode,
           ?transcription: Telnyx::AI::TranscriptionSettings,
           ?type: Telnyx::Models::AI::FlowNode::type_,
-          ?voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings
+          ?voice_settings: Telnyx::AI::FlowNode::VoiceSettings
         ) -> void
 
         def to_hash: -> {
@@ -115,7 +115,7 @@ module Telnyx
           tools_mode: Telnyx::Models::AI::FlowNode::tools_mode,
           transcription: Telnyx::AI::TranscriptionSettings,
           type: Telnyx::Models::AI::FlowNode::type_,
-          voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings
+          voice_settings: Telnyx::AI::FlowNode::VoiceSettings
         }
 
         type instructions_mode = :replace | :append
@@ -148,6 +148,14 @@ module Telnyx
           PROMPT: :prompt
 
           def self?.values: -> ::Array[Telnyx::Models::AI::FlowNode::type_]
+        end
+
+        type voice_settings = {  }
+
+        class VoiceSettings < Telnyx::Models::AI::InferenceEmbeddingVoiceSettings
+          def initialize: -> void
+
+          def to_hash: -> {  }
         end
       end
     end

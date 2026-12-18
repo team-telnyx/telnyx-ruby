@@ -31,6 +31,10 @@ module Telnyx
       # @return [Telnyx::Resources::AgentGateways::Teams]
       attr_reader :teams
 
+      # Custom CA certificates an instance trusts for outbound HTTPS calls.
+      # @return [Telnyx::Resources::AgentGateways::CaCertificates]
+      attr_reader :ca_certificates
+
       # Some parameter documentations has been truncated, see
       # {Telnyx::Models::AgentGatewayCreateParams} for more details.
       #
@@ -203,6 +207,7 @@ module Telnyx
         @policies = Telnyx::Resources::AgentGateways::Policies.new(client: client)
         @policy_attachments = Telnyx::Resources::AgentGateways::PolicyAttachments.new(client: client)
         @teams = Telnyx::Resources::AgentGateways::Teams.new(client: client)
+        @ca_certificates = Telnyx::Resources::AgentGateways::CaCertificates.new(client: client)
       end
     end
   end

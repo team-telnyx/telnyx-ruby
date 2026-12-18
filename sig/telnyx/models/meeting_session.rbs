@@ -230,7 +230,8 @@ module Telnyx
           recording: bool,
           recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention,
           recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants,
-          recording_view: Telnyx::Models::MeetingSession::Config::recording_view
+          recording_view: Telnyx::Models::MeetingSession::Config::recording_view,
+          sign_in: Telnyx::MeetingSession::Config::SignIn
         }
 
       class Config < Telnyx::Internal::Type::BaseModel
@@ -274,6 +275,12 @@ module Telnyx
           Telnyx::Models::MeetingSession::Config::recording_view
         ) -> Telnyx::Models::MeetingSession::Config::recording_view
 
+        attr_reader sign_in: Telnyx::MeetingSession::Config::SignIn?
+
+        def sign_in=: (
+          Telnyx::MeetingSession::Config::SignIn
+        ) -> Telnyx::MeetingSession::Config::SignIn
+
         def initialize: (
           barge_in: bool,
           chat_on_enter: String?,
@@ -285,7 +292,8 @@ module Telnyx
           ?recording: bool,
           ?recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention,
           ?recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants,
-          ?recording_view: Telnyx::Models::MeetingSession::Config::recording_view
+          ?recording_view: Telnyx::Models::MeetingSession::Config::recording_view,
+          ?sign_in: Telnyx::MeetingSession::Config::SignIn
         ) -> void
 
         def to_hash: -> {
@@ -299,7 +307,8 @@ module Telnyx
           recording: bool,
           recording_retention: Telnyx::Models::MeetingSession::Config::recording_retention,
           recording_screenshare_participants: Telnyx::Models::MeetingSession::Config::recording_screenshare_participants,
-          recording_view: Telnyx::Models::MeetingSession::Config::recording_view
+          recording_view: Telnyx::Models::MeetingSession::Config::recording_view,
+          sign_in: Telnyx::MeetingSession::Config::SignIn
         }
 
         type deepfake_detection = { audio: bool, video: bool }
@@ -370,6 +379,39 @@ module Telnyx
           SPEAKER_VIEW_NO_SIDEBAR: :speaker_view_no_sidebar
 
           def self?.values: -> ::Array[Telnyx::Models::MeetingSession::Config::recording_view]
+        end
+
+        type sign_in =
+          {
+            login_group_id: String,
+            mode: Telnyx::Models::MeetingSession::Config::SignIn::mode
+          }
+
+        class SignIn < Telnyx::Internal::Type::BaseModel
+          attr_accessor login_group_id: String
+
+          attr_accessor mode: Telnyx::Models::MeetingSession::Config::SignIn::mode
+
+          def initialize: (
+            login_group_id: String,
+            mode: Telnyx::Models::MeetingSession::Config::SignIn::mode
+          ) -> void
+
+          def to_hash: -> {
+            login_group_id: String,
+            mode: Telnyx::Models::MeetingSession::Config::SignIn::mode
+          }
+
+          type mode = :only_if_required | :always
+
+          module Mode
+            extend Telnyx::Internal::Type::Enum
+
+            ONLY_IF_REQUIRED: :only_if_required
+            ALWAYS: :always
+
+            def self?.values: -> ::Array[Telnyx::Models::MeetingSession::Config::SignIn::mode]
+          end
         end
       end
 

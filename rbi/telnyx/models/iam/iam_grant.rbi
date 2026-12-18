@@ -23,11 +23,12 @@ module Telnyx
         sig { returns(String) }
         attr_accessor :organization_id
 
-        # The ID of the user or service account that holds the role.
+        # The ID of the user, service account, or Mission Control organization group (UUID
+        # from `GET /v2/organizations/groups`), in lower case as the API returns it.
         sig { returns(String) }
         attr_accessor :principal_id
 
-        # Whether the principal is a user or a service account.
+        # Whether the principal is a user, a service account, or a group.
         sig { returns(Telnyx::Iam::IamGrant::PrincipalType::TaggedSymbol) }
         attr_accessor :principal_type
 
@@ -62,9 +63,10 @@ module Telnyx
           created_at:,
           # The organization the grant belongs to.
           organization_id:,
-          # The ID of the user or service account that holds the role.
+          # The ID of the user, service account, or Mission Control organization group (UUID
+          # from `GET /v2/organizations/groups`), in lower case as the API returns it.
           principal_id:,
-          # Whether the principal is a user or a service account.
+          # Whether the principal is a user, a service account, or a group.
           principal_type:,
           # Identifies the type of the resource.
           record_type:,
@@ -93,7 +95,7 @@ module Telnyx
         def to_hash
         end
 
-        # Whether the principal is a user or a service account.
+        # Whether the principal is a user, a service account, or a group.
         module PrincipalType
           extend Telnyx::Internal::Type::Enum
 
@@ -108,6 +110,8 @@ module Telnyx
               :service_account,
               Telnyx::Iam::IamGrant::PrincipalType::TaggedSymbol
             )
+          GROUP =
+            T.let(:group, Telnyx::Iam::IamGrant::PrincipalType::TaggedSymbol)
 
           sig do
             override.returns(

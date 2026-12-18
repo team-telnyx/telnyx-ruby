@@ -78,8 +78,8 @@ module Telnyx
       sig { params(record_type: String).void }
       attr_writer :record_type
 
-      # Unique location reference string to be used in SIP INVITE from / p-asserted
-      # headers.
+      # Unique location reference for the dynamic emergency address. Include this value
+      # in the `Geolocation` header of the SIP INVITE.
       sig { returns(T.nilable(String)) }
       attr_reader :sip_geolocation_id
 
@@ -141,8 +141,8 @@ module Telnyx
         house_suffix: nil,
         # Identifies the type of the resource.
         record_type: nil,
-        # Unique location reference string to be used in SIP INVITE from / p-asserted
-        # headers.
+        # Unique location reference for the dynamic emergency address. Include this value
+        # in the `Geolocation` header of the SIP INVITE.
         sip_geolocation_id: nil,
         # Status of dynamic emergency address
         status: nil,

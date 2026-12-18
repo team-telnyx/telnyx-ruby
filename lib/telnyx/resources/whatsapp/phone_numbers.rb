@@ -21,7 +21,7 @@ module Telnyx
         # @return [Telnyx::Resources::Whatsapp::PhoneNumbers::CallingRouting]
         attr_reader :calling_routing
 
-        # Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+        # Retrieve a list of the phone numbers registered for WhatsApp on your account.
         #
         # @overload list(page_number: nil, page_size: nil, request_options: {})
         #
@@ -29,7 +29,7 @@ module Telnyx
         # @param page_size [Integer]
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
-        # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Whatsapp::PhoneNumberListResponse>]
+        # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::Whatsapp::WhatsappPhoneResponse>]
         #
         # @see Telnyx::Models::Whatsapp::PhoneNumberListParams
         def list(params = {})
@@ -37,15 +37,15 @@ module Telnyx
           query = Telnyx::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
-            path: "v2/whatsapp/phone_numbers",
+            path: "whatsapp/phone_numbers",
             query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
             page: Telnyx::Internal::DefaultFlatPagination,
-            model: Telnyx::Models::Whatsapp::PhoneNumberListResponse,
+            model: Telnyx::Whatsapp::WhatsappPhoneResponse,
             options: options
           )
         end
 
-        # Removes the specified phone number from Telnyx WhatsApp management.
+        # Delete a phone number's WhatsApp registration from your account.
         #
         # @overload delete(phone_number, request_options: {})
         #
@@ -59,7 +59,7 @@ module Telnyx
         def delete(phone_number, params = {})
           @client.request(
             method: :delete,
-            path: ["v2/whatsapp/phone_numbers/%1$s", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s", phone_number],
             model: NilClass,
             options: params[:request_options]
           )
@@ -88,7 +88,8 @@ module Telnyx
           )
         end
 
-        # Requests a new verification code for the specified WhatsApp phone number.
+        # Resend the verification code for a phone number that is being registered with
+        # WhatsApp.
         #
         # @overload resend_verification(phone_number, verification_method: nil, request_options: {})
         #
@@ -105,7 +106,7 @@ module Telnyx
           parsed, options = Telnyx::Whatsapp::PhoneNumberResendVerificationParams.dump_request(params)
           @client.request(
             method: :post,
-            path: ["v2/whatsapp/phone_numbers/%1$s/resend_verification", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s/resend_verification", phone_number],
             body: parsed,
             model: NilClass,
             options: options
@@ -132,7 +133,7 @@ module Telnyx
           query = Telnyx::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
-            path: ["v2/whatsapp/phone_numbers/%1$s/conversation_window", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s/conversation_window", phone_number],
             query: query,
             model: Telnyx::Models::Whatsapp::PhoneNumberRetrieveConversationWindowResponse,
             options: options
@@ -161,7 +162,8 @@ module Telnyx
           )
         end
 
-        # Submits the verification code received for the specified WhatsApp phone number.
+        # Submit the verification code to complete WhatsApp registration of a phone
+        # number.
         #
         # @overload verify(phone_number, code:, request_options: {})
         #
@@ -178,7 +180,7 @@ module Telnyx
           parsed, options = Telnyx::Whatsapp::PhoneNumberVerifyParams.dump_request(params)
           @client.request(
             method: :post,
-            path: ["v2/whatsapp/phone_numbers/%1$s/verify", phone_number],
+            path: ["whatsapp/phone_numbers/%1$s/verify", phone_number],
             body: parsed,
             model: NilClass,
             options: options

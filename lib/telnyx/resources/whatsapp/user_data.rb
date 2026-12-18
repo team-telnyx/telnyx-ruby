@@ -18,7 +18,7 @@ module Telnyx
         def retrieve(params = {})
           @client.request(
             method: :get,
-            path: "v2/whatsapp/user_data",
+            path: "whatsapp/user_data",
             model: Telnyx::Models::Whatsapp::UserDataRetrieveResponse,
             options: params[:request_options]
           )
@@ -42,7 +42,7 @@ module Telnyx
           parsed, options = Telnyx::Whatsapp::UserDataUpdateParams.dump_request(params)
           @client.request(
             method: :patch,
-            path: "v2/whatsapp/user_data",
+            path: "whatsapp/user_data",
             body: parsed,
             model: Telnyx::Models::Whatsapp::UserDataUpdateResponse,
             options: options

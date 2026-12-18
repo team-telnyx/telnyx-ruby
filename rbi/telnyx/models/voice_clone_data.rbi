@@ -80,11 +80,13 @@ module Telnyx
       end
       attr_writer :record_type
 
-      # UUID of the source voice design. `null` for upload-based clones.
+      # UUID of the source voice design. `null` for clones created from an upload or a
+      # voice sample.
       sig { returns(T.nilable(String)) }
       attr_accessor :source_voice_design_id
 
-      # Version of the source voice design used. `null` for upload-based clones.
+      # Version of the source voice design used. `null` for clones created from an
+      # upload or a voice sample.
       sig { returns(T.nilable(Integer)) }
       attr_accessor :source_voice_design_version
 
@@ -103,6 +105,11 @@ module Telnyx
       sig { params(updated_at: Time).void }
       attr_writer :updated_at
 
+      # UUID of the voice sample this clone was created from or backs, if any. Becomes
+      # `null` when that voice sample is deleted.
+      sig { returns(T.nilable(String)) }
+      attr_accessor :voice_sample_id
+
       # A voice clone object.
       sig do
         params(
@@ -120,7 +127,8 @@ module Telnyx
           source_voice_design_id: T.nilable(String),
           source_voice_design_version: T.nilable(Integer),
           status: Telnyx::VoiceCloneData::Status::OrSymbol,
-          updated_at: Time
+          updated_at: Time,
+          voice_sample_id: T.nilable(String)
         ).returns(T.attached_class)
       end
       def self.new(
@@ -149,15 +157,20 @@ module Telnyx
         provider_voice_id: nil,
         # Identifies the resource type.
         record_type: nil,
-        # UUID of the source voice design. `null` for upload-based clones.
+        # UUID of the source voice design. `null` for clones created from an upload or a
+        # voice sample.
         source_voice_design_id: nil,
-        # Version of the source voice design used. `null` for upload-based clones.
+        # Version of the source voice design used. `null` for clones created from an
+        # upload or a voice sample.
         source_voice_design_version: nil,
         # Clone status. pending for Ultra clones while on-prem import is in progress,
         # active once ready, failed if verification timed out, expired if not kept alive.
         status: nil,
         # Timestamp when the voice clone was last updated.
-        updated_at: nil
+        updated_at: nil,
+        # UUID of the voice sample this clone was created from or backs, if any. Becomes
+        # `null` when that voice sample is deleted.
+        voice_sample_id: nil
       )
       end
 
@@ -178,7 +191,8 @@ module Telnyx
             source_voice_design_id: T.nilable(String),
             source_voice_design_version: T.nilable(Integer),
             status: Telnyx::VoiceCloneData::Status::TaggedSymbol,
-            updated_at: Time
+            updated_at: Time,
+            voice_sample_id: T.nilable(String)
           }
         )
       end

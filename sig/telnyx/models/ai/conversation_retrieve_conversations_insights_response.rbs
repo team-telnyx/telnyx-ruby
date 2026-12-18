@@ -4,22 +4,22 @@ module Telnyx
       type conversation_retrieve_conversations_insights_response =
         {
           data: ::Array[Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data],
-          meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
         }
 
       class ConversationRetrieveConversationsInsightsResponse < Telnyx::Internal::Type::BaseModel
         attr_accessor data: ::Array[Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data]
 
-        attr_accessor meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+        attr_accessor meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
 
         def initialize: (
           data: ::Array[Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data],
-          meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
         ) -> void
 
         def to_hash: -> {
           data: ::Array[Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data],
-          meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
         }
 
         type data =

@@ -9,6 +9,7 @@ class Telnyx::Test::Resources::IamTest < Telnyx::Test::ResourceTest
     response =
       @telnyx.iam.explain(
         action: "number_order.create",
+        auth_method: :oauth2,
         principal_id: "e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
         principal_type: :service_account
       )
@@ -48,7 +49,10 @@ class Telnyx::Test::Resources::IamTest < Telnyx::Test::ResourceTest
       @telnyx.iam.simulate(
         principal_id: "b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
         principal_type: :user,
-        requests: [{action: "number_order.create"}, {action: "number.delete"}],
+        requests: [
+          {action: "number_order.create", auth_method: :oauth2},
+          {action: "number.delete", auth_method: :oauth2}
+        ],
         with_role_ids: ["8c4a9715-0246-4c6f-9eca-390e13bd8af0"]
       )
 

@@ -6,6 +6,7 @@ module Telnyx
         country_code: String,
         phone_number_type: Telnyx::Models::RequirementGroupCreateParams::phone_number_type,
         customer_reference: String,
+        end_user_type: Telnyx::Models::RequirementGroupCreateParams::end_user_type,
         regulatory_requirements: ::Array[Telnyx::RequirementGroupCreateParams::RegulatoryRequirement]
       }
       & Telnyx::Internal::Type::request_parameters
@@ -24,6 +25,12 @@ module Telnyx
 
       def customer_reference=: (String) -> String
 
+      attr_reader end_user_type: Telnyx::Models::RequirementGroupCreateParams::end_user_type?
+
+      def end_user_type=: (
+        Telnyx::Models::RequirementGroupCreateParams::end_user_type
+      ) -> Telnyx::Models::RequirementGroupCreateParams::end_user_type
+
       attr_reader regulatory_requirements: ::Array[Telnyx::RequirementGroupCreateParams::RegulatoryRequirement]?
 
       def regulatory_requirements=: (
@@ -35,6 +42,7 @@ module Telnyx
         country_code: String,
         phone_number_type: Telnyx::Models::RequirementGroupCreateParams::phone_number_type,
         ?customer_reference: String,
+        ?end_user_type: Telnyx::Models::RequirementGroupCreateParams::end_user_type,
         ?regulatory_requirements: ::Array[Telnyx::RequirementGroupCreateParams::RegulatoryRequirement],
         ?request_options: Telnyx::request_opts
       ) -> void
@@ -44,6 +52,7 @@ module Telnyx
         country_code: String,
         phone_number_type: Telnyx::Models::RequirementGroupCreateParams::phone_number_type,
         customer_reference: String,
+        end_user_type: Telnyx::Models::RequirementGroupCreateParams::end_user_type,
         regulatory_requirements: ::Array[Telnyx::RequirementGroupCreateParams::RegulatoryRequirement],
         request_options: Telnyx::RequestOptions
       }
@@ -72,6 +81,17 @@ module Telnyx
         SHARED_COST: :shared_cost
 
         def self?.values: -> ::Array[Telnyx::Models::RequirementGroupCreateParams::phone_number_type]
+      end
+
+      type end_user_type = :company | :individual
+
+      module EndUserType
+        extend Telnyx::Internal::Type::Enum
+
+        COMPANY: :company
+        INDIVIDUAL: :individual
+
+        def self?.values: -> ::Array[Telnyx::Models::RequirementGroupCreateParams::end_user_type]
       end
 
       type regulatory_requirement =

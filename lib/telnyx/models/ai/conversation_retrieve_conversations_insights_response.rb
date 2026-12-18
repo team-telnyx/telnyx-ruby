@@ -13,12 +13,12 @@ module Telnyx
 
         # @!attribute meta
         #
-        #   @return [Telnyx::Models::AI::Assistants::Tests::TestSuites::Meta]
-        required :meta, -> { Telnyx::AI::Assistants::Tests::TestSuites::Meta }
+        #   @return [Telnyx::Models::AI::Assistants::InferenceEmbeddingMeta]
+        required :meta, -> { Telnyx::AI::Assistants::InferenceEmbeddingMeta }
 
         # @!method initialize(data:, meta:)
         #   @param data [Array<Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data>]
-        #   @param meta [Telnyx::Models::AI::Assistants::Tests::TestSuites::Meta]
+        #   @param meta [Telnyx::Models::AI::Assistants::InferenceEmbeddingMeta]
 
         class Data < Telnyx::Internal::Type::BaseModel
           # @!attribute id

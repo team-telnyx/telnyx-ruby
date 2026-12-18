@@ -33,6 +33,14 @@ module Telnyx
         sig { params(record_type: String).void }
         attr_writer :record_type
 
+        # Region hosting the database, set at creation. Absent for databases hosted in the
+        # platform's default region.
+        sig { returns(T.nilable(String)) }
+        attr_reader :region
+
+        sig { params(region: String).void }
+        attr_writer :region
+
         # Provisioning status. A database is usable once `status` is `provision_ok`. Once
         # deletion completes, the database no longer appears in the API.
         sig do
@@ -44,6 +52,14 @@ module Telnyx
           params(status: Telnyx::Storage::SqlDatabase::Status::OrSymbol).void
         end
         attr_writer :status
+
+        # Region holding the database's artifacts (export dumps and import upload slots),
+        # mapped from `region` at create. Present only when `region` is set.
+        sig { returns(T.nilable(String)) }
+        attr_reader :storage_region
+
+        sig { params(storage_region: String).void }
+        attr_writer :storage_region
 
         sig { returns(T.nilable(Time)) }
         attr_reader :updated_at
@@ -57,7 +73,9 @@ module Telnyx
             created_at: Time,
             name: String,
             record_type: String,
+            region: String,
             status: Telnyx::Storage::SqlDatabase::Status::OrSymbol,
+            storage_region: String,
             updated_at: Time
           ).returns(T.attached_class)
         end
@@ -66,9 +84,15 @@ module Telnyx
           created_at: nil,
           name: nil,
           record_type: nil,
+          # Region hosting the database, set at creation. Absent for databases hosted in the
+          # platform's default region.
+          region: nil,
           # Provisioning status. A database is usable once `status` is `provision_ok`. Once
           # deletion completes, the database no longer appears in the API.
           status: nil,
+          # Region holding the database's artifacts (export dumps and import upload slots),
+          # mapped from `region` at create. Present only when `region` is set.
+          storage_region: nil,
           updated_at: nil
         )
         end
@@ -80,7 +104,9 @@ module Telnyx
               created_at: Time,
               name: String,
               record_type: String,
+              region: String,
               status: Telnyx::Storage::SqlDatabase::Status::TaggedSymbol,
+              storage_region: String,
               updated_at: Time
             }
           )
