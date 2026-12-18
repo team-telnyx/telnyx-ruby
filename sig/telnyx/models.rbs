@@ -2325,6 +2325,8 @@ module Telnyx
 
   class VoiceCloneDownloadSampleParams = Telnyx::Models::VoiceCloneDownloadSampleParams
 
+  class VoiceCloneFromSampleParams = Telnyx::Models::VoiceCloneFromSampleParams
+
   class VoiceCloneListParams = Telnyx::Models::VoiceCloneListParams
 
   class VoiceCloneResponse = Telnyx::Models::VoiceCloneResponse
@@ -2352,6 +2354,24 @@ module Telnyx
   class VoiceDesignsPaginationMeta = Telnyx::Models::VoiceDesignsPaginationMeta
 
   class VoiceDesignSummaryData = Telnyx::Models::VoiceDesignSummaryData
+
+  class VoiceSampleCreateParams = Telnyx::Models::VoiceSampleCreateParams
+
+  class VoiceSampleData = Telnyx::Models::VoiceSampleData
+
+  class VoiceSampleDeleteParams = Telnyx::Models::VoiceSampleDeleteParams
+
+  class VoiceSampleFromCloneParams = Telnyx::Models::VoiceSampleFromCloneParams
+
+  class VoiceSampleListParams = Telnyx::Models::VoiceSampleListParams
+
+  class VoiceSampleResponse = Telnyx::Models::VoiceSampleResponse
+
+  class VoiceSampleRetrieveAudioParams = Telnyx::Models::VoiceSampleRetrieveAudioParams
+
+  class VoiceSampleRetrieveParams = Telnyx::Models::VoiceSampleRetrieveParams
+
+  class VoiceSampleRetrieveReferenceParams = Telnyx::Models::VoiceSampleRetrieveReferenceParams
 
   class VoiceSDKCallReport = Telnyx::Models::VoiceSDKCallReport
 

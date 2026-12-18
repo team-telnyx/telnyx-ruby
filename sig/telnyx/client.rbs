@@ -430,6 +430,8 @@ module Telnyx
 
     attr_reader meeting_bot_login_groups: Telnyx::Resources::MeetingBotLoginGroups
 
+    attr_reader voice_samples: Telnyx::Resources::VoiceSamples
+
     private def auth_headers: -> ::Hash[String, String]
 
     private def bearer_auth: -> ::Hash[String, String]

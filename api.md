@@ -2874,6 +2874,7 @@ Methods:
 - <code title="delete /voice_clones/{id}">client.voice_clones.<a href="./lib/telnyx/resources/voice_clones.rb">delete</a>(\*\*params)</code>
 - <code title="post /voice_clones/from_upload">client.voice_clones.<a href="./lib/telnyx/resources/voice_clones.rb">create_from_upload</a>(\*\*params)</code>
 - <code title="get /voice_clones/{id}/sample">client.voice_clones.<a href="./lib/telnyx/resources/voice_clones.rb">download_sample</a>(\*\*params)</code>
+- <code title="post /voice_clones/from_sample">client.voice_clones.<a href="./lib/telnyx/resources/voice_clones.rb">from_sample</a>(\*\*params)</code>
 
 # VoiceDesigns
 
@@ -3944,3 +3945,15 @@ Methods:
 
 - <code title="post /meeting_bot_login_groups/{id}/logins">client.meeting_bot_login_groups.logins.<a href="./lib/telnyx/resources/meeting_bot_login_groups/logins.rb">create</a>(\*\*params)</code>
 - <code title="delete /meeting_bot_login_groups/{id}/logins/{login_id}">client.meeting_bot_login_groups.logins.<a href="./lib/telnyx/resources/meeting_bot_login_groups/logins.rb">delete</a>(\*\*params)</code>
+
+# VoiceSamples
+
+Methods:
+
+- <code title="post /voice_samples">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">create</a>(\*\*params)</code>
+- <code title="get /voice_samples/{id}">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">retrieve</a>(\*\*params)</code>
+- <code title="get /voice_samples">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">list</a>(\*\*params)</code>
+- <code title="delete /voice_samples/{id}">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">delete</a>(\*\*params)</code>
+- <code title="post /voice_samples/from_clone">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">from_clone</a>(\*\*params)</code>
+- <code title="get /voice_samples/{id}/audio">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">retrieve_audio</a>(\*\*params)</code>
+- <code title="get /voice_samples/{id}/reference">client.voice_samples.<a href="./lib/telnyx/resources/voice_samples.rb">retrieve_reference</a>(\*\*params)</code>

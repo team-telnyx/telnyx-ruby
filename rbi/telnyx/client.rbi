@@ -876,6 +876,11 @@ module Telnyx
     sig { returns(Telnyx::Resources::MeetingBotLoginGroups) }
     attr_reader :meeting_bot_login_groups
 
+    # Store reusable reference recordings and clone them with any voice clone provider
+    # and model.
+    sig { returns(Telnyx::Resources::VoiceSamples) }
+    attr_reader :voice_samples
+
     # @api private
     sig { override.returns(T::Hash[String, String]) }
     private def auth_headers

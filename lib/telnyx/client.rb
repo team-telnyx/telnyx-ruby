@@ -881,6 +881,11 @@ module Telnyx
     # @return [Telnyx::Resources::MeetingBotLoginGroups]
     attr_reader :meeting_bot_login_groups
 
+    # Store reusable reference recordings and clone them with any voice clone provider
+    # and model.
+    # @return [Telnyx::Resources::VoiceSamples]
+    attr_reader :voice_samples
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -1197,6 +1202,7 @@ module Telnyx
       @audio_watermark_detections = Telnyx::Resources::AudioWatermarkDetections.new(client: self)
       @agent_repos = Telnyx::Resources::AgentRepos.new(client: self)
       @meeting_bot_login_groups = Telnyx::Resources::MeetingBotLoginGroups.new(client: self)
+      @voice_samples = Telnyx::Resources::VoiceSamples.new(client: self)
     end
   end
 end
