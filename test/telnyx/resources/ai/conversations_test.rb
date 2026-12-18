@@ -113,7 +113,7 @@ class Telnyx::Test::Resources::AI::ConversationsTest < Telnyx::Test::ResourceTes
     assert_pattern do
       response => {
         data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data]),
-        meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+        meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
       }
     end
   end

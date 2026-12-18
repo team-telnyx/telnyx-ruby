@@ -78,6 +78,7 @@ class Telnyx::Test::Resources::FqdnConnectionsTest < Telnyx::Test::ResourceTest
         bridge_generate_comfort_noise_on_cn: Telnyx::Internal::Type::Boolean | nil,
         call_cost_enabled: Telnyx::Internal::Type::Boolean | nil,
         call_cost_in_webhooks: Telnyx::Internal::Type::Boolean | nil,
+        confirm_blind_transfer: Telnyx::Internal::Type::Boolean | nil,
         conversation_persistence: Telnyx::Internal::Type::Boolean | nil,
         created_at: String | nil,
         default_on_hold_comfort_noise_enabled: Telnyx::Internal::Type::Boolean | nil,

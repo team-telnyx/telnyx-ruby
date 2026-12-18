@@ -38,7 +38,7 @@ module Telnyx
       #
       # @param tags [Array<String>] Tags associated with the Texml Application.
       #
-      # @param voice_fallback_url [String] URL to which Telnyx will deliver your XML Translator webhooks if we get an error
+      # @param voice_fallback_url [String] Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks
       #
       # @param voice_method [Symbol, Telnyx::Models::TexmlApplicationCreateParams::VoiceMethod] HTTP request method Telnyx will use to interact with your XML Translator webhook
       #
@@ -113,7 +113,7 @@ module Telnyx
       #
       # @param tags [Array<String>] Tags associated with the Texml Application.
       #
-      # @param voice_fallback_url [String] URL to which Telnyx will deliver your XML Translator webhooks if we get an error
+      # @param voice_fallback_url [String] Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks
       #
       # @param voice_method [Symbol, Telnyx::Models::TexmlApplicationUpdateParams::VoiceMethod] HTTP request method Telnyx will use to interact with your XML Translator webhook
       #

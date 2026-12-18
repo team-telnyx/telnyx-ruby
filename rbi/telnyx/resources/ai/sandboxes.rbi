@@ -24,9 +24,9 @@ module Telnyx
         # `GET /ai/sandboxes/{sandbox_id}/wait`.
         #
         # Set `gpu` to a type and a count from its `allowed_counts`, as listed by
-        # `GET /ai/sandbox-gpu-types`. Currently each type lists one count, its node's GPU
-        # count, so a sandbox rents a whole GPU node. Its CPU, memory and disk come from
-        # the type.
+        # `GET /ai/sandbox-gpu-types`: from one GPU up to the type's largest count, which
+        # is a whole GPU node. The sandbox's CPU, memory and disk are the type's per-GPU
+        # sizes × the count.
         #
         # Defaults: `timeout` 300 s (send `null` for no limit), `queue_timeout` 600 s,
         # network mode `public`.
@@ -35,6 +35,14 @@ module Telnyx
         # `queue_timeout`; queued and preparing time isn't billed. A create that would
         # take your organization over its GPU limit for the type fails at once with
         # `quota_exceeded`; contact support to raise the limit.
+        #
+        # Each identifier in `secrets` names one of your organization's integration
+        # secrets and becomes an environment variable named by the identifier in upper
+        # case (`hf_token` → `HF_TOKEN`), holding the secret's value when the sandbox
+        # starts. Only `bearer` secrets whose identifiers are lowercase letters, digits
+        # and `_` (not starting with a digit) can be named; anything else fails at once
+        # with `invalid_env` or `unknown_secret`. A secret deleted before the sandbox
+        # starts ends it with `secret_not_found`.
         #
         # Send an `Idempotency-Key`: if the response is lost, a retry with the same key
         # returns the same sandbox instead of starting (and billing) a second one.
@@ -57,6 +65,7 @@ module Telnyx
                   Telnyx::AI::ReadinessProbe::ExecProbe::OrHash
                 )
               ),
+            secrets: T::Array[String],
             tags: T::Hash[Symbol, String],
             timeout: T.nilable(Integer),
             workdir: T.nilable(String),
@@ -66,8 +75,8 @@ module Telnyx
         end
         def create(
           # Body param: The GPU type and a count from its `allowed_counts`, as listed by
-          # `GET /ai/sandbox-gpu-types`. Currently that's the node's GPU count, so the
-          # sandbox gets a whole node of that type, with the type's CPU, memory and disk.
+          # `GET /ai/sandbox-gpu-types`. The sandbox gets that many GPUs of the type, with
+          # the type's per-GPU CPU, memory and disk × the count.
           gpu:,
           # Body param: The container image to run. The image must be publicly pullable and
           # have a `linux/amd64` variant.
@@ -86,7 +95,8 @@ module Telnyx
           command: nil,
           # Body param: Environment variables, on top of the image's. Names must be POSIX
           # names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each
-          # and 256 KiB in total (else `invalid_env`).
+          # and 256 KiB in total (else `invalid_env`). A secret wins over a plain variable
+          # of the same name.
           env: nil,
           # Body param: End the sandbox (reason `idle_timeout`) after this many seconds of
           # no activity. Activity is an exec running, starting or finishing, and stdin
@@ -115,6 +125,16 @@ module Telnyx
           # Body param: How to tell the sandbox is ready; drives the `ready` field. Set
           # exactly one of `tcp_port` or `exec`; the other may be omitted or `null`.
           readiness_probe: nil,
+          # Body param: Identifiers of integration secrets, each given to the sandbox as an
+          # environment variable named by the identifier in upper case (`hf_token` →
+          # `HF_TOKEN`), holding the secret's value when the sandbox starts. Identifiers
+          # must be lowercase letters, digits and `_`, not starting with a digit, at most
+          # 253 characters; at most 32 secrets, none twice (else `invalid_env`). Only
+          # `bearer` secrets of your organization can be named (else `unknown_secret`). A
+          # secret wins over an `env` variable of the same name. Values are never stored or
+          # returned. If a secret is deleted before the sandbox starts, the sandbox ends
+          # with `secret_not_found`.
+          secrets: nil,
           # Body param: Your own key/value labels, e.g. `{"project": "llm-ft"}`. At most 20
           # tags; keys 1–63 characters, values up to 255. Filter on them with
           # `GET /ai/sandboxes?tag[<key>]=<value>`.

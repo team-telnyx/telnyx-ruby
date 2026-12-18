@@ -169,6 +169,15 @@ module Telnyx
         sig { params(phone_number: String).void }
         attr_writer :phone_number
 
+        # Number portability data for North American (NANP) numbers. Full portability data
+        # (the complete LRN, ported status and date, and SPID and alternate SPID details)
+        # comes from NPAC and is licensed. It is returned only to accounts approved as
+        # Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn`
+        # is masked after the first six digits (for example, `224570XXXX`),
+        # `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid`
+        # fields are empty strings, and `line_type` and `spid_carrier_name` are derived
+        # from LERG data for the number block rather than from NPAC. Contact support to
+        # request Permitted NPAC User access.
         sig do
           returns(
             T.nilable(
@@ -247,6 +256,15 @@ module Telnyx
           nnid_override: nil,
           # E164-formatted phone number
           phone_number: nil,
+          # Number portability data for North American (NANP) numbers. Full portability data
+          # (the complete LRN, ported status and date, and SPID and alternate SPID details)
+          # comes from NPAC and is licensed. It is returned only to accounts approved as
+          # Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn`
+          # is masked after the first six digits (for example, `224570XXXX`),
+          # `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid`
+          # fields are empty strings, and `line_type` and `spid_carrier_name` are derived
+          # from LERG data for the number block rather than from NPAC. Contact support to
+          # request Permitted NPAC User access.
           portability: nil,
           # Identifies the type of record
           record_type: nil,
@@ -1257,21 +1275,24 @@ module Telnyx
             end
 
           # Alternative SPID (Service Provider ID). Often used when a carrier is using a
-          # number from another carrier
+          # number from another carrier. Empty string unless the account is a Permitted NPAC
+          # User.
           sig { returns(T.nilable(String)) }
           attr_reader :altspid
 
           sig { params(altspid: String).void }
           attr_writer :altspid
 
-          # Alternative service provider name
+          # Alternative service provider name. Empty string unless the account is a
+          # Permitted NPAC User.
           sig { returns(T.nilable(String)) }
           attr_reader :altspid_carrier_name
 
           sig { params(altspid_carrier_name: String).void }
           attr_writer :altspid_carrier_name
 
-          # Alternative service provider type
+          # Alternative service provider type. Empty string unless the account is a
+          # Permitted NPAC User.
           sig { returns(T.nilable(String)) }
           attr_reader :altspid_carrier_type
 
@@ -1287,7 +1308,10 @@ module Telnyx
           attr_writer :city
 
           # The line type of the phone number. Uses the same value set as carrier.type; see
-          # the API reference for the full list.
+          # the API reference for the full list. For Permitted NPAC Users this reflects the
+          # number's current service type in NPAC, including ports between wireless and
+          # wireline; for other accounts it is derived from the LERG type of the number
+          # block and does not reflect ports.
           sig do
             returns(
               T.nilable(
@@ -1305,7 +1329,9 @@ module Telnyx
           end
           attr_writer :line_type
 
-          # Local Routing Number, if assigned to the requested phone number
+          # Local Routing Number, if assigned to the requested phone number. The full
+          # 10-digit LRN is returned only to Permitted NPAC Users; for other accounts it is
+          # masked after the first six digits (for example, `224570XXXX`).
           sig { returns(T.nilable(String)) }
           attr_reader :lrn
 
@@ -1320,14 +1346,16 @@ module Telnyx
           sig { params(ocn: String).void }
           attr_writer :ocn
 
-          # ISO-formatted date when the requested phone number has been ported
+          # ISO-formatted date when the requested phone number has been ported. Empty string
+          # unless the account is a Permitted NPAC User.
           sig { returns(T.nilable(String)) }
           attr_reader :ported_date
 
           sig { params(ported_date: String).void }
           attr_writer :ported_date
 
-          # Indicates whether or not the requested phone number has been ported
+          # Indicates whether or not the requested phone number has been ported. Empty
+          # string unless the account is a Permitted NPAC User.
           sig do
             returns(
               T.nilable(
@@ -1345,21 +1373,23 @@ module Telnyx
           end
           attr_writer :ported_status
 
-          # SPID (Service Provider ID)
+          # SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC
+          # User.
           sig { returns(T.nilable(String)) }
           attr_reader :spid
 
           sig { params(spid: String).void }
           attr_writer :spid
 
-          # Service provider name
+          # Service provider name. For Permitted NPAC Users this is the current service
+          # provider from NPAC; for other accounts it is derived from LERG data.
           sig { returns(T.nilable(String)) }
           attr_reader :spid_carrier_name
 
           sig { params(spid_carrier_name: String).void }
           attr_writer :spid_carrier_name
 
-          # Service provider type
+          # Service provider type. Empty string unless the account is a Permitted NPAC User.
           sig { returns(T.nilable(String)) }
           attr_reader :spid_carrier_type
 
@@ -1372,6 +1402,15 @@ module Telnyx
           sig { params(state: String).void }
           attr_writer :state
 
+          # Number portability data for North American (NANP) numbers. Full portability data
+          # (the complete LRN, ported status and date, and SPID and alternate SPID details)
+          # comes from NPAC and is licensed. It is returned only to accounts approved as
+          # Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn`
+          # is masked after the first six digits (for example, `224570XXXX`),
+          # `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid`
+          # fields are empty strings, and `line_type` and `spid_carrier_name` are derived
+          # from LERG data for the number block rather than from NPAC. Contact support to
+          # request Permitted NPAC User access.
           sig do
             params(
               altspid: String,
@@ -1393,32 +1432,44 @@ module Telnyx
           end
           def self.new(
             # Alternative SPID (Service Provider ID). Often used when a carrier is using a
-            # number from another carrier
+            # number from another carrier. Empty string unless the account is a Permitted NPAC
+            # User.
             altspid: nil,
-            # Alternative service provider name
+            # Alternative service provider name. Empty string unless the account is a
+            # Permitted NPAC User.
             altspid_carrier_name: nil,
-            # Alternative service provider type
+            # Alternative service provider type. Empty string unless the account is a
+            # Permitted NPAC User.
             altspid_carrier_type: nil,
             # City name extracted from the locality in the Local Exchange Routing Guide (LERG)
             # database
             city: nil,
             # The line type of the phone number. Uses the same value set as carrier.type; see
-            # the API reference for the full list.
+            # the API reference for the full list. For Permitted NPAC Users this reflects the
+            # number's current service type in NPAC, including ports between wireless and
+            # wireline; for other accounts it is derived from the LERG type of the number
+            # block and does not reflect ports.
             line_type: nil,
-            # Local Routing Number, if assigned to the requested phone number
+            # Local Routing Number, if assigned to the requested phone number. The full
+            # 10-digit LRN is returned only to Permitted NPAC Users; for other accounts it is
+            # masked after the first six digits (for example, `224570XXXX`).
             lrn: nil,
             # Operating Company Name (OCN) as per the Local Exchange Routing Guide (LERG)
             # database
             ocn: nil,
-            # ISO-formatted date when the requested phone number has been ported
+            # ISO-formatted date when the requested phone number has been ported. Empty string
+            # unless the account is a Permitted NPAC User.
             ported_date: nil,
-            # Indicates whether or not the requested phone number has been ported
+            # Indicates whether or not the requested phone number has been ported. Empty
+            # string unless the account is a Permitted NPAC User.
             ported_status: nil,
-            # SPID (Service Provider ID)
+            # SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC
+            # User.
             spid: nil,
-            # Service provider name
+            # Service provider name. For Permitted NPAC Users this is the current service
+            # provider from NPAC; for other accounts it is derived from LERG data.
             spid_carrier_name: nil,
-            # Service provider type
+            # Service provider type. Empty string unless the account is a Permitted NPAC User.
             spid_carrier_type: nil,
             state: nil
           )
@@ -1449,7 +1500,10 @@ module Telnyx
           end
 
           # The line type of the phone number. Uses the same value set as carrier.type; see
-          # the API reference for the full list.
+          # the API reference for the full list. For Permitted NPAC Users this reflects the
+          # number's current service type in NPAC, including ports between wireless and
+          # wireline; for other accounts it is derived from the LERG type of the number
+          # block and does not reflect ports.
           module LineType
             extend Telnyx::Internal::Type::Enum
 
@@ -1534,7 +1588,8 @@ module Telnyx
             end
           end
 
-          # Indicates whether or not the requested phone number has been ported
+          # Indicates whether or not the requested phone number has been ported. Empty
+          # string unless the account is a Permitted NPAC User.
           module PortedStatus
             extend Telnyx::Internal::Type::Enum
 

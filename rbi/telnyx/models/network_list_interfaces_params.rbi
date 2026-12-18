@@ -108,12 +108,60 @@ module Telnyx
           override.returns(
             {
               name: String,
-              status: Telnyx::InterfaceStatus::OrSymbol,
+              status:
+                Telnyx::NetworkListInterfacesParams::Filter::Status::OrSymbol,
               type: String
             }
           )
         end
         def to_hash
+        end
+
+        # The interface status to filter on.
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          TaggedSymbol =
+            T.type_alias do
+              T.all(Symbol, Telnyx::NetworkListInterfacesParams::Filter::Status)
+            end
+          OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+          CREATED =
+            T.let(
+              :created,
+              Telnyx::NetworkListInterfacesParams::Filter::Status::TaggedSymbol
+            )
+          PROVISIONING =
+            T.let(
+              :provisioning,
+              Telnyx::NetworkListInterfacesParams::Filter::Status::TaggedSymbol
+            )
+          PROVISIONED =
+            T.let(
+              :provisioned,
+              Telnyx::NetworkListInterfacesParams::Filter::Status::TaggedSymbol
+            )
+          DELETING =
+            T.let(
+              :deleting,
+              Telnyx::NetworkListInterfacesParams::Filter::Status::TaggedSymbol
+            )
+          FAILED =
+            T.let(
+              :failed,
+              Telnyx::NetworkListInterfacesParams::Filter::Status::TaggedSymbol
+            )
+
+          sig do
+            override.returns(
+              T::Array[
+                Telnyx::NetworkListInterfacesParams::Filter::Status::TaggedSymbol
+              ]
+            )
+          end
+          def self.values
+          end
         end
       end
     end

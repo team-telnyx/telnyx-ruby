@@ -628,7 +628,7 @@ module Telnyx
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
           #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -829,7 +829,7 @@ module Telnyx
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
           #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1403,7 +1403,7 @@ module Telnyx
           #   `BALANCED`, `CREATIVE`), supported by `TTS2` only.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
           #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1459,6 +1459,12 @@ module Telnyx
         #   includes `conversation_id` during startup
         # - `call.conversation.ended`
         # - `call.conversation_insights.generated`
+        # - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+        #   (if the assistant has `telephony_settings.send_conversation_message_events`
+        #   enabled)
+        # - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is
+        #   set to `true`, or the assistant has
+        #   `telephony_settings.send_message_history_updates` enabled)
         sig do
           params(
             call_control_id: String,
@@ -1573,15 +1579,15 @@ module Telnyx
             voice: String,
             voice_settings:
               T.any(
-                Telnyx::Calls::ElevenLabsVoiceSettings::OrHash,
-                Telnyx::Calls::TelnyxVoiceSettings::OrHash,
-                Telnyx::Calls::AwsVoiceSettings::OrHash,
-                Telnyx::MinimaxVoiceSettings::OrHash,
-                Telnyx::AzureVoiceSettings::OrHash,
-                Telnyx::ResembleVoiceSettings::OrHash,
-                Telnyx::InworldVoiceSettings::OrHash,
-                Telnyx::XaiVoiceSettings::OrHash,
-                Telnyx::Calls::SonioxVoiceSettings::OrHash
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings::OrHash,
+                Telnyx::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings::OrHash
               ),
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Models::Calls::ActionStartConversationRelayResponse)
@@ -1697,7 +1703,7 @@ module Telnyx
           #   `Max`, `TTS2`.
           # - **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g.,
           #   `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`,
-          #   `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.
+          #   `s2-pro`, `drama-3`. `VoiceId` is a Fish Voice-Library reference ID.
           # - **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`).
           #   Supported model: `tts-rt-v2`. Browse the catalog via the
           #   [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices).
@@ -1711,7 +1717,8 @@ module Telnyx
           #   `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no
           #   `ModelId` segment.
           voice: nil,
-          # The settings associated with the voice selected
+          # The settings associated with the voice selected. `background_audio` sets audio
+          # that loops under the relay session for its whole duration.
           voice_settings: nil,
           request_options: {}
         )
@@ -1960,23 +1967,25 @@ module Telnyx
           # Enable post recording transcription. The default value is false.
           transcription: nil,
           # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-          # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-          # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-          # a Deepgram engine.
+          # `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+          # Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+          # `redaction` is set, leave this out or set a Deepgram engine.
           transcription_engine: nil,
           # Language code for transcription. Note: Not all languages are supported by all
           # transcription engines (google, telnyx, deepgram). See engine-specific
           # documentation for supported values.
           transcription_language: nil,
-          # Defines maximum number of speakers in the conversation. Applies to `google`
-          # engine only.
+          # Defines maximum number of speakers in the conversation. Applies to `google` and
+          # `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+          # to 8.
           transcription_max_speaker_count: nil,
           # Defines minimum number of speakers in the conversation. Applies to `google`
           # engine only.
           transcription_min_speaker_count: nil,
           # Enables profanity_filter. Applies to `google` engine only.
           transcription_profanity_filter: nil,
-          # Enables speaker diarization. Applies to `google` engine only.
+          # Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+          # engines only.
           transcription_speaker_diarization: nil,
           # When set to `trim-silence`, silence will be removed from the beginning and end
           # of the recording.

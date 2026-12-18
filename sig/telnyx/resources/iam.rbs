@@ -17,6 +17,7 @@ module Telnyx
 
       def explain: (
         action: String,
+        auth_method: Telnyx::Models::IamExplainParams::auth_method,
         principal_id: String,
         principal_type: Telnyx::Models::IamExplainParams::principal_type,
         ?ip: String?,

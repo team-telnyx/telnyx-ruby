@@ -1,0 +1,22 @@
+module Telnyx
+  module Models
+    class AgentGatewayCaCertificateResponse = AgentGateways::AgentGatewayCaCertificateResponse
+
+    module AgentGateways
+      type agent_gateway_ca_certificate_response =
+        { data: Telnyx::AgentGateways::AgentGatewayCaCertificate }
+
+      class AgentGatewayCaCertificateResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::AgentGateways::AgentGatewayCaCertificate
+
+        def initialize: (
+          data: Telnyx::AgentGateways::AgentGatewayCaCertificate
+        ) -> void
+
+        def to_hash: -> {
+          data: Telnyx::AgentGateways::AgentGatewayCaCertificate
+        }
+      end
+    end
+  end
+end

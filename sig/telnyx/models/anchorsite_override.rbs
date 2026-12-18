@@ -9,7 +9,6 @@ module Telnyx
       | :"Amsterdam, Netherlands"
       | :"London, UK"
       | :"Toronto, Canada"
-      | :"Vancouver, Canada"
       | :"Frankfurt, Germany"
 
     module AnchorsiteOverride
@@ -23,7 +22,6 @@ module Telnyx
       AMSTERDAM_NETHERLANDS: :"Amsterdam, Netherlands"
       LONDON_UK: :"London, UK"
       TORONTO_CANADA: :"Toronto, Canada"
-      VANCOUVER_CANADA: :"Vancouver, Canada"
       FRANKFURT_GERMANY: :"Frankfurt, Germany"
 
       def self?.values: -> ::Array[Telnyx::Models::anchorsite_override]

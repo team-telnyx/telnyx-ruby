@@ -1,0 +1,34 @@
+module Telnyx
+  module Models
+    module Iam
+      module Guardrail
+        type iam_guardrail_statement_conditions =
+          {
+            auth_methods: ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions::auth_method]?
+          }
+
+        class IamGuardrailStatementConditions < Telnyx::Internal::Type::BaseModel
+          attr_accessor auth_methods: ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions::auth_method]?
+
+          def initialize: (
+            ?auth_methods: ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions::auth_method]?
+          ) -> void
+
+          def to_hash: -> {
+            auth_methods: ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions::auth_method]?
+          }
+
+          type auth_method = :v2_api_key
+
+          module AuthMethod
+            extend Telnyx::Internal::Type::Enum
+
+            V2_API_KEY: :v2_api_key
+
+            def self?.values: -> ::Array[Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions::auth_method]
+          end
+        end
+      end
+    end
+  end
+end
