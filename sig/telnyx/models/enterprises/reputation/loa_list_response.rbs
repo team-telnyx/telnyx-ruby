@@ -1,0 +1,43 @@
+module Telnyx
+  module Models
+    module Enterprises
+      module Reputation
+        type loa_list_response =
+          {
+            data: Telnyx::Models::Enterprises::Reputation::LoaListResponse::Data
+          }
+
+        class LoaListResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: Telnyx::Models::Enterprises::Reputation::LoaListResponse::Data
+
+          def initialize: (
+            data: Telnyx::Models::Enterprises::Reputation::LoaListResponse::Data
+          ) -> void
+
+          def to_hash: -> {
+            data: Telnyx::Models::Enterprises::Reputation::LoaListResponse::Data
+          }
+
+          type data =
+            { rnd_caller_agent_appointment: bool, template_version: String }
+
+          class Data < Telnyx::Internal::Type::BaseModel
+            attr_accessor rnd_caller_agent_appointment: bool
+
+            attr_accessor template_version: String
+
+            def initialize: (
+              rnd_caller_agent_appointment: bool,
+              template_version: String
+            ) -> void
+
+            def to_hash: -> {
+              rnd_caller_agent_appointment: bool,
+              template_version: String
+            }
+          end
+        end
+      end
+    end
+  end
+end

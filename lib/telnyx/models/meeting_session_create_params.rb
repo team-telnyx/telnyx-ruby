@@ -146,6 +146,17 @@ module Telnyx
       #   @return [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingView, nil]
       optional :recording_view, enum: -> { Telnyx::MeetingSessionCreateParams::RecordingView }
 
+      # @!attribute sign_in
+      #   Join as one of the accounts in a login group owned by the authenticated account,
+      #   instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+      #   account's own display name and picture; `bot_name` is not shown. A signed-in bot
+      #   never falls back to joining as a guest: when its sign-in fails, the session
+      #   fails with `failure_reason` `join_failed`. See
+      #   [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+      #
+      #   @return [Telnyx::Models::MeetingSessionCreateParams::SignIn, nil]
+      optional :sign_in, -> { Telnyx::MeetingSessionCreateParams::SignIn }
+
       # @!attribute speak_on_enter
       #   Text the bot speaks after joining. Available for sessions without a digital
       #   avatar. With an AI Assistant, the greeting waits until the assistant is
@@ -177,7 +188,7 @@ module Telnyx
       #   @return [String, nil]
       optional :webhook_url, String
 
-      # @!method initialize(meeting_url:, assistant: nil, barge_in: nil, bot_name: nil, camera_image: nil, chat_on_enter: nil, idempotency_key: nil, join_at: nil, leave_policy: nil, metadata: nil, recording: nil, recording_export: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil, speak_on_enter: nil, summarize_on_end: nil, voice: nil, webhook_url: nil, request_options: {})
+      # @!method initialize(meeting_url:, assistant: nil, barge_in: nil, bot_name: nil, camera_image: nil, chat_on_enter: nil, idempotency_key: nil, join_at: nil, leave_policy: nil, metadata: nil, recording: nil, recording_export: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil, sign_in: nil, speak_on_enter: nil, summarize_on_end: nil, voice: nil, webhook_url: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::MeetingSessionCreateParams} for more details.
       #
@@ -210,6 +221,8 @@ module Telnyx
       #   @param recording_screenshare_participants [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingScreenshareParticipants] Where participant video goes in the recording while a screen is shared, on Googl
       #
       #   @param recording_view [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingView] Recording layout while nobody is sharing a screen. Defaults to speaker_view. gal
+      #
+      #   @param sign_in [Telnyx::Models::MeetingSessionCreateParams::SignIn] Join as one of the accounts in a login group owned by the authenticated account,
       #
       #   @param speak_on_enter [String] Text the bot speaks after joining. Available for sessions without a digital avat
       #
@@ -478,6 +491,52 @@ module Telnyx
 
         # @!method self.values
         #   @return [Array<Symbol>]
+      end
+
+      class SignIn < Telnyx::Internal::Type::BaseModel
+        # @!attribute login_group_id
+        #   Login group ID: `blg_` followed by 16 letters or digits.
+        #
+        #   @return [String]
+        required :login_group_id, String
+
+        # @!attribute mode
+        #   `only_if_required` joins as a guest first and signs in only when the meeting
+        #   requires an account. `always` signs in before the first join attempt, which adds
+        #   join time.
+        #
+        #   @return [Symbol, Telnyx::Models::MeetingSessionCreateParams::SignIn::Mode, nil]
+        optional :mode, enum: -> { Telnyx::MeetingSessionCreateParams::SignIn::Mode }
+
+        # @!method initialize(login_group_id:, mode: nil)
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::MeetingSessionCreateParams::SignIn} for more details.
+        #
+        #   Join as one of the accounts in a login group owned by the authenticated account,
+        #   instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+        #   account's own display name and picture; `bot_name` is not shown. A signed-in bot
+        #   never falls back to joining as a guest: when its sign-in fails, the session
+        #   fails with `failure_reason` `join_failed`. See
+        #   [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+        #
+        #   @param login_group_id [String] Login group ID: `blg_` followed by 16 letters or digits.
+        #
+        #   @param mode [Symbol, Telnyx::Models::MeetingSessionCreateParams::SignIn::Mode] `only_if_required` joins as a guest first and signs in only when the meeting req
+
+        # `only_if_required` joins as a guest first and signs in only when the meeting
+        # requires an account. `always` signs in before the first join attempt, which adds
+        # join time.
+        #
+        # @see Telnyx::Models::MeetingSessionCreateParams::SignIn#mode
+        module Mode
+          extend Telnyx::Internal::Type::Enum
+
+          ONLY_IF_REQUIRED = :only_if_required
+          ALWAYS = :always
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end

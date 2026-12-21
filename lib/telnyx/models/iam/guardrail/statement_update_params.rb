@@ -28,7 +28,14 @@ module Telnyx
           #   @return [Symbol, Telnyx::Models::Iam::Guardrail::StatementUpdateParams::Effect]
           required :effect, enum: -> { Telnyx::Iam::Guardrail::StatementUpdateParams::Effect }
 
-          # @!method initialize(statement_id:, actions:, effect:, request_options: {})
+          # @!attribute conditions
+          #   Omitting conditions or auth_methods on replacement clears the existing
+          #   condition. Null conditions are invalid.
+          #
+          #   @return [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions, nil]
+          optional :conditions, -> { Telnyx::Iam::Guardrail::IamGuardrailStatementConditions }
+
+          # @!method initialize(statement_id:, actions:, effect:, conditions: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::Iam::Guardrail::StatementUpdateParams} for more details.
           #
@@ -37,6 +44,8 @@ module Telnyx
           #   @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number.*`, which
           #
           #   @param effect [Symbol, Telnyx::Models::Iam::Guardrail::StatementUpdateParams::Effect] Whether the statement allows or denies its actions.
+          #
+          #   @param conditions [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions] Omitting conditions or auth_methods on replacement clears the existing condition
           #
           #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 

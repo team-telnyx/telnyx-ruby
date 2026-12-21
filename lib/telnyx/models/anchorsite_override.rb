@@ -16,7 +16,6 @@ module Telnyx
       AMSTERDAM_NETHERLANDS = :"Amsterdam, Netherlands"
       LONDON_UK = :"London, UK"
       TORONTO_CANADA = :"Toronto, Canada"
-      VANCOUVER_CANADA = :"Vancouver, Canada"
       FRANKFURT_GERMANY = :"Frankfurt, Germany"
 
       # @!method self.values

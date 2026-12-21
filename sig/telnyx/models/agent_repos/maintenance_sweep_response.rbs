@@ -1,0 +1,13 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      type maintenance_sweep_response = {  }
+
+      class MaintenanceSweepResponse < Telnyx::Models::Envelope
+        def initialize: -> void
+
+        def to_hash: -> {  }
+      end
+    end
+  end
+end

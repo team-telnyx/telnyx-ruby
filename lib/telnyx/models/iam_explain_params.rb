@@ -13,6 +13,13 @@ module Telnyx
       #   @return [String]
       required :action, String
 
+      # @!attribute auth_method
+      #   Authentication method of the hypothetical request. Actual API-key scopes are not
+      #   evaluated.
+      #
+      #   @return [Symbol, Telnyx::Models::IamExplainParams::AuthMethod]
+      required :auth_method, enum: -> { Telnyx::IamExplainParams::AuthMethod }
+
       # @!attribute principal_id
       #   The ID of the user or service account to decide for.
       #
@@ -32,11 +39,13 @@ module Telnyx
       #   @return [String, nil]
       optional :ip, String, nil?: true
 
-      # @!method initialize(action:, principal_id:, principal_type:, ip: nil, request_options: {})
+      # @!method initialize(action:, auth_method:, principal_id:, principal_type:, ip: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::IamExplainParams} for more details.
       #
       #   @param action [String] An exact action ID from the catalog. A wildcard is refused.
+      #
+      #   @param auth_method [Symbol, Telnyx::Models::IamExplainParams::AuthMethod] Authentication method of the hypothetical request. Actual API-key scopes are not
       #
       #   @param principal_id [String] The ID of the user or service account to decide for.
       #
@@ -45,6 +54,20 @@ module Telnyx
       #   @param ip [String, nil] The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it
       #
       #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
+
+      # Authentication method of the hypothetical request. Actual API-key scopes are not
+      # evaluated.
+      module AuthMethod
+        extend Telnyx::Internal::Type::Enum
+
+        V2_API_KEY = :v2_api_key
+        OAUTH2 = :oauth2
+        SERVICE_ACCOUNT_TOKEN = :service_account_token
+        WORKLOAD_IDENTITY_TOKEN = :workload_identity_token
+
+        # @!method self.values
+        #   @return [Array<Symbol>]
+      end
 
       # Whether the principal is a user or a service account.
       module PrincipalType

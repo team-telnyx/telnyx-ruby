@@ -29,6 +29,27 @@ module Telnyx
       sig { params(customer_reference: String).void }
       attr_writer :customer_reference
 
+      # Who will hold the phone numbers ordered with this requirement group: a business
+      # (`company`) or a person (`individual`). Accepted for any country. Required where
+      # the regulatory requirements that apply differ for a company and for an
+      # individual, which is currently India (`IN`); omitting it there returns `422`.
+      # Optional elsewhere. This value is accepted on create, cannot be changed
+      # afterwards, and is not returned in the requirement group response.
+      sig do
+        returns(
+          T.nilable(Telnyx::RequirementGroupCreateParams::EndUserType::OrSymbol)
+        )
+      end
+      attr_reader :end_user_type
+
+      sig do
+        params(
+          end_user_type:
+            Telnyx::RequirementGroupCreateParams::EndUserType::OrSymbol
+        ).void
+      end
+      attr_writer :end_user_type
+
       sig do
         returns(
           T.nilable(
@@ -57,6 +78,8 @@ module Telnyx
           phone_number_type:
             Telnyx::RequirementGroupCreateParams::PhoneNumberType::OrSymbol,
           customer_reference: String,
+          end_user_type:
+            Telnyx::RequirementGroupCreateParams::EndUserType::OrSymbol,
           regulatory_requirements:
             T::Array[
               Telnyx::RequirementGroupCreateParams::RegulatoryRequirement::OrHash
@@ -70,6 +93,13 @@ module Telnyx
         country_code:,
         phone_number_type:,
         customer_reference: nil,
+        # Who will hold the phone numbers ordered with this requirement group: a business
+        # (`company`) or a person (`individual`). Accepted for any country. Required where
+        # the regulatory requirements that apply differ for a company and for an
+        # individual, which is currently India (`IN`); omitting it there returns `422`.
+        # Optional elsewhere. This value is accepted on create, cannot be changed
+        # afterwards, and is not returned in the requirement group response.
+        end_user_type: nil,
         regulatory_requirements: nil,
         request_options: {}
       )
@@ -83,6 +113,8 @@ module Telnyx
             phone_number_type:
               Telnyx::RequirementGroupCreateParams::PhoneNumberType::OrSymbol,
             customer_reference: String,
+            end_user_type:
+              Telnyx::RequirementGroupCreateParams::EndUserType::OrSymbol,
             regulatory_requirements:
               T::Array[
                 Telnyx::RequirementGroupCreateParams::RegulatoryRequirement
@@ -162,6 +194,43 @@ module Telnyx
           override.returns(
             T::Array[
               Telnyx::RequirementGroupCreateParams::PhoneNumberType::TaggedSymbol
+            ]
+          )
+        end
+        def self.values
+        end
+      end
+
+      # Who will hold the phone numbers ordered with this requirement group: a business
+      # (`company`) or a person (`individual`). Accepted for any country. Required where
+      # the regulatory requirements that apply differ for a company and for an
+      # individual, which is currently India (`IN`); omitting it there returns `422`.
+      # Optional elsewhere. This value is accepted on create, cannot be changed
+      # afterwards, and is not returned in the requirement group response.
+      module EndUserType
+        extend Telnyx::Internal::Type::Enum
+
+        TaggedSymbol =
+          T.type_alias do
+            T.all(Symbol, Telnyx::RequirementGroupCreateParams::EndUserType)
+          end
+        OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+        COMPANY =
+          T.let(
+            :company,
+            Telnyx::RequirementGroupCreateParams::EndUserType::TaggedSymbol
+          )
+        INDIVIDUAL =
+          T.let(
+            :individual,
+            Telnyx::RequirementGroupCreateParams::EndUserType::TaggedSymbol
+          )
+
+        sig do
+          override.returns(
+            T::Array[
+              Telnyx::RequirementGroupCreateParams::EndUserType::TaggedSymbol
             ]
           )
         end

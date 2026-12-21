@@ -12,7 +12,7 @@ module Telnyx
         # @return [Telnyx::Resources::Whatsapp::BusinessAccounts::Settings]
         attr_reader :settings
 
-        # Returns the configuration and status of the specified WhatsApp Business Account.
+        # Retrieve the details of a specific WhatsApp Business Account.
         #
         # @overload retrieve(id, request_options: {})
         #
@@ -26,13 +26,14 @@ module Telnyx
         def retrieve(id, params = {})
           @client.request(
             method: :get,
-            path: ["v2/whatsapp/business_accounts/%1$s", id],
+            path: ["whatsapp/business_accounts/%1$s", id],
             model: Telnyx::Models::Whatsapp::BusinessAccountRetrieveResponse,
             options: params[:request_options]
           )
         end
 
-        # Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+        # Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your
+        # Telnyx account.
         #
         # @overload list(page_number: nil, page_size: nil, request_options: {})
         #
@@ -48,7 +49,7 @@ module Telnyx
           query = Telnyx::Internal::Util.encode_query_params(parsed)
           @client.request(
             method: :get,
-            path: "v2/whatsapp/business_accounts",
+            path: "whatsapp/business_accounts",
             query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
             page: Telnyx::Internal::DefaultFlatPagination,
             model: Telnyx::Models::Whatsapp::BusinessAccountListResponse,
@@ -56,8 +57,7 @@ module Telnyx
           )
         end
 
-        # Unlinks and deletes the specified WhatsApp Business Account resource from
-        # Telnyx.
+        # Delete a WhatsApp Business Account connection from your Telnyx account.
         #
         # @overload delete(id, request_options: {})
         #
@@ -71,7 +71,7 @@ module Telnyx
         def delete(id, params = {})
           @client.request(
             method: :delete,
-            path: ["v2/whatsapp/business_accounts/%1$s", id],
+            path: ["whatsapp/business_accounts/%1$s", id],
             model: NilClass,
             options: params[:request_options]
           )

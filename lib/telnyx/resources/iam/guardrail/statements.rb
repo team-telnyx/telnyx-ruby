@@ -32,9 +32,11 @@ module Telnyx
           #
           # Its action is `iam_guardrail.update`.
           #
-          # @overload create(actions:, effect: nil, request_options: {})
+          # @overload create(actions:, conditions: nil, effect: nil, request_options: {})
           #
           # @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number.*`, which
+          #
+          # @param conditions [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions]
           #
           # @param effect [Symbol, Telnyx::Models::Iam::Guardrail::StatementCreateParams::Effect] Whether the statement allows or denies its actions.
           #
@@ -65,13 +67,15 @@ module Telnyx
           #
           # Its action is `iam_guardrail.update`.
           #
-          # @overload update(statement_id, actions:, effect:, request_options: {})
+          # @overload update(statement_id, actions:, effect:, conditions: nil, request_options: {})
           #
           # @param statement_id [String] The guardrail statement's ID.
           #
           # @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number.*`, which
           #
           # @param effect [Symbol, Telnyx::Models::Iam::Guardrail::StatementUpdateParams::Effect] Whether the statement allows or denies its actions.
+          #
+          # @param conditions [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions] Omitting conditions or auth_methods on replacement clears the existing condition
           #
           # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
           #

@@ -76,6 +76,15 @@ module Telnyx
         optional :phone_number, String
 
         # @!attribute portability
+        #   Number portability data for North American (NANP) numbers. Full portability data
+        #   (the complete LRN, ported status and date, and SPID and alternate SPID details)
+        #   comes from NPAC and is licensed. It is returned only to accounts approved as
+        #   Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn`
+        #   is masked after the first six digits (for example, `224570XXXX`),
+        #   `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid`
+        #   fields are empty strings, and `line_type` and `spid_carrier_name` are derived
+        #   from LERG data for the number block rather than from NPAC. Contact support to
+        #   request Permitted NPAC User access.
         #
         #   @return [Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability, nil]
         optional :portability, -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability }
@@ -114,7 +123,7 @@ module Telnyx
         #
         #   @param phone_number [String] E164-formatted phone number
         #
-        #   @param portability [Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability]
+        #   @param portability [Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability] Number portability data for North American (NANP) numbers. Full portability data
         #
         #   @param record_type [String] Identifies the type of record
         #
@@ -672,19 +681,22 @@ module Telnyx
         class Portability < Telnyx::Internal::Type::BaseModel
           # @!attribute altspid
           #   Alternative SPID (Service Provider ID). Often used when a carrier is using a
-          #   number from another carrier
+          #   number from another carrier. Empty string unless the account is a Permitted NPAC
+          #   User.
           #
           #   @return [String, nil]
           optional :altspid, String
 
           # @!attribute altspid_carrier_name
-          #   Alternative service provider name
+          #   Alternative service provider name. Empty string unless the account is a
+          #   Permitted NPAC User.
           #
           #   @return [String, nil]
           optional :altspid_carrier_name, String
 
           # @!attribute altspid_carrier_type
-          #   Alternative service provider type
+          #   Alternative service provider type. Empty string unless the account is a
+          #   Permitted NPAC User.
           #
           #   @return [String, nil]
           optional :altspid_carrier_type, String
@@ -698,14 +710,19 @@ module Telnyx
 
           # @!attribute line_type
           #   The line type of the phone number. Uses the same value set as carrier.type; see
-          #   the API reference for the full list.
+          #   the API reference for the full list. For Permitted NPAC Users this reflects the
+          #   number's current service type in NPAC, including ports between wireless and
+          #   wireline; for other accounts it is derived from the LERG type of the number
+          #   block and does not reflect ports.
           #
           #   @return [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::LineType, nil]
           optional :line_type,
                    enum: -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::LineType }
 
           # @!attribute lrn
-          #   Local Routing Number, if assigned to the requested phone number
+          #   Local Routing Number, if assigned to the requested phone number. The full
+          #   10-digit LRN is returned only to Permitted NPAC Users; for other accounts it is
+          #   masked after the first six digits (for example, `224570XXXX`).
           #
           #   @return [String, nil]
           optional :lrn, String
@@ -718,32 +735,36 @@ module Telnyx
           optional :ocn, String
 
           # @!attribute ported_date
-          #   ISO-formatted date when the requested phone number has been ported
+          #   ISO-formatted date when the requested phone number has been ported. Empty string
+          #   unless the account is a Permitted NPAC User.
           #
           #   @return [String, nil]
           optional :ported_date, String
 
           # @!attribute ported_status
-          #   Indicates whether or not the requested phone number has been ported
+          #   Indicates whether or not the requested phone number has been ported. Empty
+          #   string unless the account is a Permitted NPAC User.
           #
           #   @return [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::PortedStatus, nil]
           optional :ported_status,
                    enum: -> { Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::PortedStatus }
 
           # @!attribute spid
-          #   SPID (Service Provider ID)
+          #   SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC
+          #   User.
           #
           #   @return [String, nil]
           optional :spid, String
 
           # @!attribute spid_carrier_name
-          #   Service provider name
+          #   Service provider name. For Permitted NPAC Users this is the current service
+          #   provider from NPAC; for other accounts it is derived from LERG data.
           #
           #   @return [String, nil]
           optional :spid_carrier_name, String
 
           # @!attribute spid_carrier_type
-          #   Service provider type
+          #   Service provider type. Empty string unless the account is a Permitted NPAC User.
           #
           #   @return [String, nil]
           optional :spid_carrier_type, String
@@ -758,34 +779,47 @@ module Telnyx
           #   {Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability} for more
           #   details.
           #
+          #   Number portability data for North American (NANP) numbers. Full portability data
+          #   (the complete LRN, ported status and date, and SPID and alternate SPID details)
+          #   comes from NPAC and is licensed. It is returned only to accounts approved as
+          #   Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn`
+          #   is masked after the first six digits (for example, `224570XXXX`),
+          #   `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid`
+          #   fields are empty strings, and `line_type` and `spid_carrier_name` are derived
+          #   from LERG data for the number block rather than from NPAC. Contact support to
+          #   request Permitted NPAC User access.
+          #
           #   @param altspid [String] Alternative SPID (Service Provider ID). Often used when a carrier is using a num
           #
-          #   @param altspid_carrier_name [String] Alternative service provider name
+          #   @param altspid_carrier_name [String] Alternative service provider name. Empty string unless the account is a Permitte
           #
-          #   @param altspid_carrier_type [String] Alternative service provider type
+          #   @param altspid_carrier_type [String] Alternative service provider type. Empty string unless the account is a Permitte
           #
           #   @param city [String] City name extracted from the locality in the Local Exchange Routing Guide (LERG)
           #
           #   @param line_type [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::LineType] The line type of the phone number. Uses the same value set as carrier.type; see
           #
-          #   @param lrn [String] Local Routing Number, if assigned to the requested phone number
+          #   @param lrn [String] Local Routing Number, if assigned to the requested phone number. The full 10-dig
           #
           #   @param ocn [String] Operating Company Name (OCN) as per the Local Exchange Routing Guide (LERG) data
           #
-          #   @param ported_date [String] ISO-formatted date when the requested phone number has been ported
+          #   @param ported_date [String] ISO-formatted date when the requested phone number has been ported. Empty string
           #
-          #   @param ported_status [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::PortedStatus] Indicates whether or not the requested phone number has been ported
+          #   @param ported_status [Symbol, Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability::PortedStatus] Indicates whether or not the requested phone number has been ported. Empty strin
           #
-          #   @param spid [String] SPID (Service Provider ID)
+          #   @param spid [String] SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC
           #
-          #   @param spid_carrier_name [String] Service provider name
+          #   @param spid_carrier_name [String] Service provider name. For Permitted NPAC Users this is the current service prov
           #
-          #   @param spid_carrier_type [String] Service provider type
+          #   @param spid_carrier_type [String] Service provider type. Empty string unless the account is a Permitted NPAC User.
           #
           #   @param state [String]
 
           # The line type of the phone number. Uses the same value set as carrier.type; see
-          # the API reference for the full list.
+          # the API reference for the full list. For Permitted NPAC Users this reflects the
+          # number's current service type in NPAC, including ports between wireless and
+          # wireline; for other accounts it is derived from the LERG type of the number
+          # block and does not reflect ports.
           #
           # @see Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability#line_type
           module LineType
@@ -808,7 +842,8 @@ module Telnyx
             #   @return [Array<Symbol>]
           end
 
-          # Indicates whether or not the requested phone number has been ported
+          # Indicates whether or not the requested phone number has been ported. Empty
+          # string unless the account is a Permitted NPAC User.
           #
           # @see Telnyx::Models::NumberLookupRetrieveResponse::Data::Portability#ported_status
           module PortedStatus

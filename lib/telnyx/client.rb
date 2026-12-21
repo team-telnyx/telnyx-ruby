@@ -872,6 +872,20 @@ module Telnyx
     # @return [Telnyx::Resources::AudioWatermarkDetections]
     attr_reader :audio_watermark_detections
 
+    # Push and import events, and their signed webhook delivery.
+    # @return [Telnyx::Resources::AgentRepos]
+    attr_reader :agent_repos
+
+    # Manage the customer-owned Google Meet and Teams accounts that signed-in bots
+    # join as.
+    # @return [Telnyx::Resources::MeetingBotLoginGroups]
+    attr_reader :meeting_bot_login_groups
+
+    # Store reusable reference recordings and clone them with any voice clone provider
+    # and model.
+    # @return [Telnyx::Resources::VoiceSamples]
+    attr_reader :voice_samples
+
     # @api private
     #
     # @return [Hash{String=>String}]
@@ -1186,6 +1200,9 @@ module Telnyx
       @iam = Telnyx::Resources::Iam.new(client: self)
       @stt_integrations = Telnyx::Resources::SttIntegrations.new(client: self)
       @audio_watermark_detections = Telnyx::Resources::AudioWatermarkDetections.new(client: self)
+      @agent_repos = Telnyx::Resources::AgentRepos.new(client: self)
+      @meeting_bot_login_groups = Telnyx::Resources::MeetingBotLoginGroups.new(client: self)
+      @voice_samples = Telnyx::Resources::VoiceSamples.new(client: self)
     end
   end
 end

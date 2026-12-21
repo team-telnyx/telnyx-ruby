@@ -24,7 +24,9 @@ module Telnyx
           attr_accessor :name
 
           # When the token expires, in the future. Leave it out for a token that never
-          # expires.
+          # expires. When IAM lifetime enforcement applies, creation requires an explicit
+          # expiry within service_account_token_rules.max_lifetime_days from creation.
+          # Existing tokens are not rewritten.
           sig { returns(T.nilable(Time)) }
           attr_accessor :expires_at
 
@@ -49,7 +51,9 @@ module Telnyx
             # The token's name, unique among the service account's tokens.
             name:,
             # When the token expires, in the future. Leave it out for a token that never
-            # expires.
+            # expires. When IAM lifetime enforcement applies, creation requires an explicit
+            # expiry within service_account_token_rules.max_lifetime_days from creation.
+            # Existing tokens are not rewritten.
             expires_at: nil,
             # Up to 10 labels for grouping and filtering tokens, each up to 150 characters.
             tags: nil,

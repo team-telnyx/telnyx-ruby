@@ -55,7 +55,7 @@ module Telnyx
           page_size: Integer,
           request_options: Telnyx::RequestOptions::OrHash
         ).returns(
-          Telnyx::Internal::DefaultFlatPagination[Telnyx::WireguardPeer]
+          Telnyx::Internal::DefaultFlatPagination[Telnyx::NetappsWireguardPeer]
         )
       end
       def list(

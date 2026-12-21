@@ -20,6 +20,7 @@ module Telnyx
           ?name: String?,
           ?queue_timeout: Integer,
           ?readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ?secrets: ::Array[String],
           ?tags: ::Hash[Symbol, String],
           ?timeout: Integer?,
           ?workdir: String?,

@@ -31,7 +31,7 @@ module Telnyx
         sig do
           returns(
             T.nilable(
-              Telnyx::PhoneNumbers::EmergencySettings::EmergencyStatus::TaggedSymbol
+              Telnyx::PhoneNumbers::EmergencySettings::EmergencyStatus::OrSymbol
             )
           )
         end
@@ -71,7 +71,7 @@ module Telnyx
               emergency_address_id: String,
               emergency_enabled: T::Boolean,
               emergency_status:
-                Telnyx::PhoneNumbers::EmergencySettings::EmergencyStatus::TaggedSymbol
+                Telnyx::PhoneNumbers::EmergencySettings::EmergencyStatus::OrSymbol
             }
           )
         end

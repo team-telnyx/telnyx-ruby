@@ -1,0 +1,16 @@
+module Telnyx
+  module Resources
+    class Iam
+      class Settings
+        class Actions
+          def apply_template: (
+            template: Telnyx::Models::Iam::Settings::ActionApplyTemplateParams::template,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

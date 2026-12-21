@@ -7,22 +7,22 @@ module Telnyx
         type mission_runs_list_response =
           {
             data: ::Array[Telnyx::AI::Missions::MissionRunData],
-            meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+            meta: Telnyx::AI::InferenceMissionsMeta
           }
 
         class MissionRunsListResponse < Telnyx::Internal::Type::BaseModel
           attr_accessor data: ::Array[Telnyx::AI::Missions::MissionRunData]
 
-          attr_accessor meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          attr_accessor meta: Telnyx::AI::InferenceMissionsMeta
 
           def initialize: (
             data: ::Array[Telnyx::AI::Missions::MissionRunData],
-            meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+            meta: Telnyx::AI::InferenceMissionsMeta
           ) -> void
 
           def to_hash: -> {
             data: ::Array[Telnyx::AI::Missions::MissionRunData],
-            meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+            meta: Telnyx::AI::InferenceMissionsMeta
           }
         end
       end

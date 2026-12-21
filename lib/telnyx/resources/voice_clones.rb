@@ -56,15 +56,22 @@ module Telnyx
         )
       end
 
+      # Some parameter documentations has been truncated, see
+      # {Telnyx::Models::VoiceCloneListParams} for more details.
+      #
       # Returns a paginated list of voice clones belonging to the authenticated account.
       #
-      # @overload list(filter_model_id: nil, filter_name: nil, filter_provider: nil, page_number: nil, page_size: nil, sort: nil, request_options: {})
+      # @overload list(filter_importable: nil, filter_model_id: nil, filter_name: nil, filter_provider: nil, filter_voice_sample_id: nil, page_number: nil, page_size: nil, sort: nil, request_options: {})
+      #
+      # @param filter_importable [Boolean] When `true`, only voice clones that `POST /voice_samples/from_clone` accepts: up
       #
       # @param filter_model_id [Symbol, Telnyx::Models::VoiceCloneListParams::FilterModelID] Filter by TTS model. Case-insensitive.
       #
       # @param filter_name [String] Case-insensitive substring filter on the name field.
       #
       # @param filter_provider [Symbol, Telnyx::Models::VoiceCloneListParams::FilterProvider] Filter by voice synthesis provider. Case-insensitive.
+      #
+      # @param filter_voice_sample_id [String] Only voice clones created from, or turned into, this voice sample. A malformed I
       #
       # @param page_number [Integer] Page number for pagination (1-based).
       #
@@ -84,9 +91,11 @@ module Telnyx
           method: :get,
           path: "voice_clones",
           query: query.transform_keys(
+            filter_importable: "filter[importable]",
             filter_model_id: "filter[model_id]",
             filter_name: "filter[name]",
             filter_provider: "filter[provider]",
+            filter_voice_sample_id: "filter[voice_sample_id]",
             page_number: "page[number]",
             page_size: "page[size]"
           ),
@@ -167,6 +176,52 @@ module Telnyx
           headers: {"accept" => "audio/wav"},
           model: StringIO,
           options: params[:request_options]
+        )
+      end
+
+      # Some parameter documentations has been truncated, see
+      # {Telnyx::Models::VoiceCloneFromSampleParams} for more details.
+      #
+      # Clones a stored voice sample with any provider and model. The sample is cut per
+      # model: 10 seconds, cut at a pause for Qwen3TTS, Bayan, and Resemble; up to 60
+      # seconds for Ultra; as is for Minimax. For models that use a transcript
+      # (Qwen3TTS, Bayan), `ref_text` is transcribed from that exact cut unless given.
+      # Automatic transcription is available only in US data locality; elsewhere, Bayan
+      # clones require `ref_text`. Preview the cut and its transcript with
+      # `GET /voice_samples/{id}/reference`. Ultra clones return `202` with status
+      # `pending`; all other models return `201` with status `active`.
+      #
+      # @overload from_sample(name:, voice_sample_id:, gender: nil, label: nil, language: nil, model_id: nil, provider: nil, ref_text: nil, request_options: {})
+      #
+      # @param name [String] Name for the voice clone. Must not be blank and must be unique per organization
+      #
+      # @param voice_sample_id [String] UUID of the voice sample to clone from.
+      #
+      # @param gender [Symbol, Telnyx::Models::VoiceCloneFromSampleParams::Gender] Gender of the voice clone.
+      #
+      # @param label [String] Optional custom label describing the voice style.
+      #
+      # @param language [String] Clone language. Defaults to the voice sample's language, mapped to the model's l
+      #
+      # @param model_id [Symbol, Telnyx::Models::VoiceCloneFromSampleParams::ModelID] Model to clone with. Valid `provider` and `model_id` pairs: `telnyx` with `Qwen3
+      #
+      # @param provider [Symbol, Telnyx::Models::VoiceCloneFromSampleParams::Provider] Voice clone provider. Defaults to `telnyx`.
+      #
+      # @param ref_text [String] Exact transcript of this model's cut, overriding the automatic one. Preview the
+      #
+      # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+      #
+      # @return [Telnyx::Models::VoiceCloneResponse]
+      #
+      # @see Telnyx::Models::VoiceCloneFromSampleParams
+      def from_sample(params)
+        parsed, options = Telnyx::VoiceCloneFromSampleParams.dump_request(params)
+        @client.request(
+          method: :post,
+          path: "voice_clones/from_sample",
+          body: parsed,
+          model: Telnyx::VoiceCloneResponse,
+          options: options
         )
       end
 

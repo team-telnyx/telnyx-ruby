@@ -1,0 +1,26 @@
+module Telnyx
+  module Models
+    type envelope =
+      { data: top, meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta }
+
+    class Envelope < Telnyx::Internal::Type::BaseModel
+      attr_accessor data: top
+
+      attr_reader meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta?
+
+      def meta=: (
+        Telnyx::AI::Assistants::Tests::TestSuites::Meta
+      ) -> Telnyx::AI::Assistants::Tests::TestSuites::Meta
+
+      def initialize: (
+        data: top,
+        ?meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+      ) -> void
+
+      def to_hash: -> {
+        data: top,
+        meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+      }
+    end
+  end
+end

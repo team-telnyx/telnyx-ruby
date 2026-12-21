@@ -6,6 +6,7 @@ module Telnyx
 
         def create: (
           name: String,
+          ?region: String,
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Storage::SqlDatabaseResponseWrapper
 
