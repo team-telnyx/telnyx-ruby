@@ -177,6 +177,7 @@ module Telnyx
             conversation_id: String,
             role: String,
             content: String,
+            ended_at: T.nilable(Time),
             metadata:
               T::Hash[
                 Symbol,
@@ -199,6 +200,10 @@ module Telnyx
           role:,
           # Body param
           content: nil,
+          # Body param: When the message turn ended. On user messages, the time
+          # end-of-speech was detected; on assistant messages, the time the response
+          # finished. Optional on message create; null while the message has not ended.
+          ended_at: nil,
           # Body param
           metadata: nil,
           # Body param

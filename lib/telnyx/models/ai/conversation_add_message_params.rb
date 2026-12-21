@@ -24,6 +24,14 @@ module Telnyx
         #   @return [String, nil]
         optional :content, String
 
+        # @!attribute ended_at
+        #   When the message turn ended. On user messages, the time end-of-speech was
+        #   detected; on assistant messages, the time the response finished. Optional on
+        #   message create; null while the message has not ended.
+        #
+        #   @return [Time, nil]
+        optional :ended_at, Time, nil?: true
+
         # @!attribute metadata
         #
         #   @return [Hash{Symbol=>String, Integer, Boolean, Array<String, Integer, Boolean>}, nil]
@@ -61,12 +69,17 @@ module Telnyx
         #   @return [String, nil]
         optional :idempotency_key, String
 
-        # @!method initialize(conversation_id:, role:, content: nil, metadata: nil, name: nil, sent_at: nil, tool_call_id: nil, tool_calls: nil, tool_choice: nil, idempotency_key: nil, request_options: {})
+        # @!method initialize(conversation_id:, role:, content: nil, ended_at: nil, metadata: nil, name: nil, sent_at: nil, tool_call_id: nil, tool_calls: nil, tool_choice: nil, idempotency_key: nil, request_options: {})
+        #   Some parameter documentations has been truncated, see
+        #   {Telnyx::Models::AI::ConversationAddMessageParams} for more details.
+        #
         #   @param conversation_id [String] The ID of the conversation
         #
         #   @param role [String]
         #
         #   @param content [String]
+        #
+        #   @param ended_at [Time, nil] When the message turn ended. On user messages, the time end-of-speech was detect
         #
         #   @param metadata [Hash{Symbol=>String, Integer, Boolean, Array<String, Integer, Boolean>}]
         #

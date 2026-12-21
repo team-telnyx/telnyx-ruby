@@ -7,6 +7,7 @@ module Telnyx
             role: Telnyx::Models::AI::Conversations::MessageListResponse::role,
             text: String,
             created_at: Time,
+            ended_at: Time?,
             metadata: ::Hash[Symbol, Telnyx::Models::AI::Conversations::MessageListResponse::metadata],
             sent_at: Time,
             tool_calls: ::Array[Telnyx::Models::AI::Conversations::MessageListResponse::ToolCall]
@@ -20,6 +21,8 @@ module Telnyx
           attr_reader created_at: Time?
 
           def created_at=: (Time) -> Time
+
+          attr_accessor ended_at: Time?
 
           attr_reader metadata: ::Hash[Symbol, Telnyx::Models::AI::Conversations::MessageListResponse::metadata]?
 
@@ -41,6 +44,7 @@ module Telnyx
             role: Telnyx::Models::AI::Conversations::MessageListResponse::role,
             text: String,
             ?created_at: Time,
+            ?ended_at: Time?,
             ?metadata: ::Hash[Symbol, Telnyx::Models::AI::Conversations::MessageListResponse::metadata],
             ?sent_at: Time,
             ?tool_calls: ::Array[Telnyx::Models::AI::Conversations::MessageListResponse::ToolCall]
@@ -50,6 +54,7 @@ module Telnyx
             role: Telnyx::Models::AI::Conversations::MessageListResponse::role,
             text: String,
             created_at: Time,
+            ended_at: Time?,
             metadata: ::Hash[Symbol, Telnyx::Models::AI::Conversations::MessageListResponse::metadata],
             sent_at: Time,
             tool_calls: ::Array[Telnyx::Models::AI::Conversations::MessageListResponse::ToolCall]
