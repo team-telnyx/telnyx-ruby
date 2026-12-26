@@ -10,6 +10,24 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class SteepPairTest(unittest.TestCase):
+    def test_worker_lock_only_aligns_local_version(self):
+        import os
+        import subprocess
+        import tempfile
+        import re
+        steps = yaml.safe_load((ROOT / '.github/workflows/steep-pair.yml').read_text())['jobs']['eight']['steps']
+        install = next(i for i, step in enumerate(steps) if step.get('run') == 'bundle install')
+        self.assertEqual(steps[install]['env']['BUNDLE_FROZEN'], 'true')
+        align = steps[install - 1]
+        self.assertEqual(align.get('name'), 'Align local gem version')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'Gemfile.lock'
+            before = (ROOT / 'Gemfile.lock').read_text()
+            path.write_text(before)
+            subprocess.run(['bash', '-ec', align['run']], cwd=tmp, env={**os.environ, 'RUBYLIB': str(ROOT / 'lib')}, check=True)
+            version = re.search(r'VERSION = "([^"]+)"', (ROOT / 'lib/telnyx/version.rb').read_text())[1]
+            self.assertEqual(path.read_text(), re.sub(r'(?m)^    telnyx \([0-9.]+\)$', f'    telnyx ({version})', before))
+
     def test_isolated_full_matrices(self):
         path = ROOT / ".github/workflows/steep-pair.yml"
         self.assertTrue(path.is_file())

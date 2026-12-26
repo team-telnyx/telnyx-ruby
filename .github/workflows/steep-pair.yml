@@ -29,6 +29,14 @@ jobs:
       - uses: ruby/setup-ruby@c4e5b1316158f92e3d49443a9d58b31d25ac0f8f
         with:
           bundler-cache: false
+      - name: Align local gem version
+        run: |
+          ruby -Ilib -rtelnyx/version -e '
+            lock = File.read("Gemfile.lock")
+            entry = /^    telnyx \([0-9.]+\)$/
+            abort "Expected one local gem" unless lock.scan(entry).size == 1
+            File.write("Gemfile.lock", lock.sub(entry, "    telnyx (#{Telnyx::VERSION})"))
+          '
       - run: bundle install
         env:
           BUNDLE_FROZEN: 'true'
