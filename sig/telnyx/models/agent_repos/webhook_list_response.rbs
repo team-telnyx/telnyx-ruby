@@ -1,0 +1,13 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      type webhook_list_response = {  }
+
+      class WebhookListResponse < Telnyx::Models::Envelope
+        def initialize: -> void
+
+        def to_hash: -> {  }
+      end
+    end
+  end
+end

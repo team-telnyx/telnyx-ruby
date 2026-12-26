@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      module Namespaces
+        type repo_delete_response = {  }
+
+        class RepoDeleteResponse < Telnyx::Models::Envelope
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+      end
+    end
+  end
+end

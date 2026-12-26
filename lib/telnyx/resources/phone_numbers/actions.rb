@@ -62,6 +62,52 @@ module Telnyx
           )
         end
 
+        # Disable dynamic emergency calling with PIDF-LO MIME on this phone number. If
+        # standard emergency calling is active, its registered address and configuration
+        # stay in effect. Send the request without a body.
+        #
+        # @overload update_disable_pidflo_mime(id, request_options: {})
+        #
+        # @param id [String] Identifies the resource.
+        #
+        # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+        #
+        # @return [Telnyx::Models::PhoneNumbers::ActionUpdateDisablePidfloMimeResponse]
+        #
+        # @see Telnyx::Models::PhoneNumbers::ActionUpdateDisablePidfloMimeParams
+        def update_disable_pidflo_mime(id, params = {})
+          @client.request(
+            method: :patch,
+            path: ["phone_numbers/%1$s/actions/disable_pidflo_mime", id],
+            model: Telnyx::Models::PhoneNumbers::ActionUpdateDisablePidfloMimeResponse,
+            options: params[:request_options]
+          )
+        end
+
+        # Enable dynamic emergency calling so the caller can supply a location in a
+        # PIDF-LO MIME attachment in the SIP INVITE. The account must have accepted the
+        # emergency calling terms, and the number must be eligible for updates. Numbers
+        # using Operator Connect dynamic emergency calling are ineligible. Standard
+        # emergency calling can remain active. Send the request without a body.
+        #
+        # @overload update_enable_pidflo_mime(id, request_options: {})
+        #
+        # @param id [String] Identifies the resource.
+        #
+        # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
+        #
+        # @return [Telnyx::Models::PhoneNumbers::ActionUpdateEnablePidfloMimeResponse]
+        #
+        # @see Telnyx::Models::PhoneNumbers::ActionUpdateEnablePidfloMimeParams
+        def update_enable_pidflo_mime(id, params = {})
+          @client.request(
+            method: :patch,
+            path: ["phone_numbers/%1$s/actions/enable_pidflo_mime", id],
+            model: Telnyx::Models::PhoneNumbers::ActionUpdateEnablePidfloMimeResponse,
+            options: params[:request_options]
+          )
+        end
+
         # Verifies ownership of the provided phone numbers and returns a mapping of
         # numbers to their IDs, plus a list of numbers not found in the account.
         #

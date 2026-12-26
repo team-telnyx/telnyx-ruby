@@ -73,6 +73,8 @@ module Telnyx
         # - `403` - Phone Number Reputation Terms of Service not accepted.
         # - `404` - enterprise does not exist or does not belong to your account.
         # - `400` - reputation already enabled for this enterprise.
+        # - `400` - `loa_template_version` is not a known Telnyx reputation LOA template
+        #   name (error code `10015`, `detail` lists the accepted names).
         # - `422` - `loa_document_id` missing or `check_frequency` invalid.
         #
         # **Pricing:** This is a billable action. See https://telnyx.com/pricing/numbers
@@ -83,6 +85,7 @@ module Telnyx
             loa_document_id: String,
             check_frequency:
               Telnyx::Enterprises::ReputationCheckFrequency::OrSymbol,
+            loa_template_version: String,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Enterprises::EnterpriseReputationPublicWrapped)
         end
@@ -96,6 +99,13 @@ module Telnyx
           # How often Telnyx refreshes the stored reputation data for this enterprise's
           # registered numbers.
           check_frequency: nil,
+          # Name of the Telnyx LOA form the document was generated from, as returned in
+          # `template_version` by `GET .../reputation/loa` at the time you rendered it. Copy
+          # that value; do not hard-code a form name. Recorded with the document so Telnyx
+          # knows which form was signed. Omit when uploading a letter that was not generated
+          # by Telnyx. `400` (error code `10015`) when the value is not a known Telnyx
+          # reputation LOA template name.
+          loa_template_version: nil,
           request_options: {}
         )
         end

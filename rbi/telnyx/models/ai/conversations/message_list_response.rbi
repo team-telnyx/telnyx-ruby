@@ -34,6 +34,12 @@ module Telnyx
           sig { params(created_at: Time).void }
           attr_writer :created_at
 
+          # When the message turn ended. On user messages, the time end-of-speech was
+          # detected; on assistant messages, the time the response finished. Optional on
+          # message create; null while the message has not ended.
+          sig { returns(T.nilable(Time)) }
+          attr_accessor :ended_at
+
           sig do
             returns(
               T.nilable(
@@ -92,6 +98,7 @@ module Telnyx
                 Telnyx::Models::AI::Conversations::MessageListResponse::Role::OrSymbol,
               text: String,
               created_at: Time,
+              ended_at: T.nilable(Time),
               metadata:
                 T::Hash[
                   Symbol,
@@ -113,6 +120,10 @@ module Telnyx
             # necesarily correspond to the time the message was sent. The best field to use to
             # determine the time the end user experienced the message is `sent_at`.
             created_at: nil,
+            # When the message turn ended. On user messages, the time end-of-speech was
+            # detected; on assistant messages, the time the response finished. Optional on
+            # message create; null while the message has not ended.
+            ended_at: nil,
             metadata: nil,
             # The datetime the message was sent to the end user.
             sent_at: nil,
@@ -128,6 +139,7 @@ module Telnyx
                   Telnyx::Models::AI::Conversations::MessageListResponse::Role::TaggedSymbol,
                 text: String,
                 created_at: Time,
+                ended_at: T.nilable(Time),
                 metadata:
                   T::Hash[
                     Symbol,

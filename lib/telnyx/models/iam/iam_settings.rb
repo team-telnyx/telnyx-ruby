@@ -23,13 +23,23 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::Iam::IamSettings::RecordType]
         required :record_type, enum: -> { Telnyx::Iam::IamSettings::RecordType }
 
+        # @!attribute service_account_token_rules
+        #
+        #   @return [Telnyx::Models::Iam::IamServiceAccountTokenRules]
+        required :service_account_token_rules, -> { Telnyx::Iam::IamServiceAccountTokenRules }
+
         # @!attribute updated_at
         #   When the settings were last changed. `null` until they are first changed.
         #
         #   @return [Time, nil]
         required :updated_at, Time, nil?: true
 
-        # @!method initialize(enabled:, organization_id:, record_type:, updated_at:)
+        # @!attribute v2_api_key_rules
+        #
+        #   @return [Telnyx::Models::Iam::IamV2APIKeyRules]
+        required :v2_api_key_rules, -> { Telnyx::Iam::IamV2APIKeyRules }
+
+        # @!method initialize(enabled:, organization_id:, record_type:, service_account_token_rules:, updated_at:, v2_api_key_rules:)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Iam::IamSettings} for more details.
         #
@@ -39,7 +49,11 @@ module Telnyx
         #
         #   @param record_type [Symbol, Telnyx::Models::Iam::IamSettings::RecordType] Identifies the type of the resource.
         #
+        #   @param service_account_token_rules [Telnyx::Models::Iam::IamServiceAccountTokenRules]
+        #
         #   @param updated_at [Time, nil] When the settings were last changed. `null` until they are first changed.
+        #
+        #   @param v2_api_key_rules [Telnyx::Models::Iam::IamV2APIKeyRules]
 
         # Identifies the type of the resource.
         #

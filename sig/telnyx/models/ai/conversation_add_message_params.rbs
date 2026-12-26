@@ -6,6 +6,7 @@ module Telnyx
           conversation_id: String,
           role: String,
           content: String,
+          ended_at: Time?,
           metadata: ::Hash[Symbol, Telnyx::Models::AI::ConversationAddMessageParams::metadata],
           name: String,
           sent_at: Time,
@@ -27,6 +28,8 @@ module Telnyx
         attr_reader content: String?
 
         def content=: (String) -> String
+
+        attr_accessor ended_at: Time?
 
         attr_reader metadata: ::Hash[Symbol, Telnyx::Models::AI::ConversationAddMessageParams::metadata]?
 
@@ -66,6 +69,7 @@ module Telnyx
           conversation_id: String,
           role: String,
           ?content: String,
+          ?ended_at: Time?,
           ?metadata: ::Hash[Symbol, Telnyx::Models::AI::ConversationAddMessageParams::metadata],
           ?name: String,
           ?sent_at: Time,
@@ -80,6 +84,7 @@ module Telnyx
           conversation_id: String,
           role: String,
           content: String,
+          ended_at: Time?,
           metadata: ::Hash[Symbol, Telnyx::Models::AI::ConversationAddMessageParams::metadata],
           name: String,
           sent_at: Time,

@@ -11,6 +11,18 @@ module Telnyx
           # ownership, such as a carrier invoice or account statement. The request is
           # reviewed once per enterprise. While it is `pending` or `rejected` you can submit
           # again to replace the documents; once `approved` it cannot be changed.
+          #
+          # Failure modes:
+          #
+          # - `400` - `detail` begins with `loa_resign_required: ` when the LOA on file
+          #   predates the RND Caller Agent appointment. Sign the current LOA form
+          #   (`GET .../reputation/loa`, then `PATCH .../reputation/loa` with the new
+          #   `loa_document_id` and `loa_template_version`), then submit again; the LOA
+          #   itself still has to be approved before numbers can be added.
+          # - `404` - enterprise does not exist, does not belong to your account, or
+          #   reputation is not enabled.
+          # - `503` - ownership could not be verified at that moment; nothing was recorded,
+          #   retry the request.
           sig do
             params(
               enterprise_id: String,

@@ -196,13 +196,15 @@ module Telnyx
         # Add a new message to the conversation. Used to insert a new messages to a
         # conversation manually ( without using chat endpoint )
         #
-        # @overload add_message(conversation_id, role:, content: nil, metadata: nil, name: nil, sent_at: nil, tool_call_id: nil, tool_calls: nil, tool_choice: nil, idempotency_key: nil, request_options: {})
+        # @overload add_message(conversation_id, role:, content: nil, ended_at: nil, metadata: nil, name: nil, sent_at: nil, tool_call_id: nil, tool_calls: nil, tool_choice: nil, idempotency_key: nil, request_options: {})
         #
         # @param conversation_id [String] Path param: The ID of the conversation
         #
         # @param role [String] Body param
         #
         # @param content [String] Body param
+        #
+        # @param ended_at [Time, nil] Body param: When the message turn ended. On user messages, the time end-of-speec
         #
         # @param metadata [Hash{Symbol=>String, Integer, Boolean, Array<String, Integer, Boolean>}] Body param
         #

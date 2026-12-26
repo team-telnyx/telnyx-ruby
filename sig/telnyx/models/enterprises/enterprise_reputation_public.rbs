@@ -10,7 +10,9 @@ module Telnyx
           enterprise_id: String,
           external_verification_status: Telnyx::Models::Enterprises::Reputation::external_verification_status?,
           loa_document_id: String?,
+          loa_resign_required: bool,
           loa_status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::loa_status,
+          loa_template_version: String?,
           rejection_reasons: ::Array[String]?,
           status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::status,
           updated_at: Time,
@@ -32,11 +34,17 @@ module Telnyx
 
         attr_accessor loa_document_id: String?
 
+        attr_reader loa_resign_required: bool?
+
+        def loa_resign_required=: (bool) -> bool
+
         attr_reader loa_status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::loa_status?
 
         def loa_status=: (
           Telnyx::Models::Enterprises::EnterpriseReputationPublic::loa_status
         ) -> Telnyx::Models::Enterprises::EnterpriseReputationPublic::loa_status
+
+        attr_accessor loa_template_version: String?
 
         attr_accessor rejection_reasons: ::Array[String]?
 
@@ -62,7 +70,9 @@ module Telnyx
           ?enterprise_id: String,
           ?external_verification_status: Telnyx::Models::Enterprises::Reputation::external_verification_status?,
           ?loa_document_id: String?,
+          ?loa_resign_required: bool,
           ?loa_status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::loa_status,
+          ?loa_template_version: String?,
           ?rejection_reasons: ::Array[String]?,
           ?status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::status,
           ?updated_at: Time,
@@ -75,7 +85,9 @@ module Telnyx
           enterprise_id: String,
           external_verification_status: Telnyx::Models::Enterprises::Reputation::external_verification_status?,
           loa_document_id: String?,
+          loa_resign_required: bool,
           loa_status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::loa_status,
+          loa_template_version: String?,
           rejection_reasons: ::Array[String]?,
           status: Telnyx::Models::Enterprises::EnterpriseReputationPublic::status,
           updated_at: Time,

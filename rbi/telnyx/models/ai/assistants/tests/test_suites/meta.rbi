@@ -15,43 +15,28 @@ module Telnyx
                   )
                 end
 
-              sig { returns(Integer) }
-              attr_accessor :page_number
+              sig { returns(T.nilable(String)) }
+              attr_reader :next_cursor
 
-              sig { returns(Integer) }
-              attr_accessor :page_size
+              sig { params(next_cursor: String).void }
+              attr_writer :next_cursor
 
-              sig { returns(Integer) }
-              attr_accessor :total_pages
+              sig { returns(T.nilable(Integer)) }
+              attr_reader :page_size
 
-              sig { returns(Integer) }
-              attr_accessor :total_results
-
-              sig do
-                params(
-                  page_number: Integer,
-                  page_size: Integer,
-                  total_pages: Integer,
-                  total_results: Integer
-                ).returns(T.attached_class)
-              end
-              def self.new(
-                page_number:,
-                page_size:,
-                total_pages:,
-                total_results:
-              )
-              end
+              sig { params(page_size: Integer).void }
+              attr_writer :page_size
 
               sig do
-                override.returns(
-                  {
-                    page_number: Integer,
-                    page_size: Integer,
-                    total_pages: Integer,
-                    total_results: Integer
-                  }
+                params(next_cursor: String, page_size: Integer).returns(
+                  T.attached_class
                 )
+              end
+              def self.new(next_cursor: nil, page_size: nil)
+              end
+
+              sig do
+                override.returns({ next_cursor: String, page_size: Integer })
               end
               def to_hash
               end

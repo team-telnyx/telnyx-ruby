@@ -5,14 +5,14 @@ module Telnyx
     class Iam
       # Which users and service accounts hold which roles.
       class Grants
-        # Gives one of the organization's roles to a user or a service account of the
-        # organization. A grant cannot name the organization owner, who holds no roles. A
-        # principal holds at most 10 grants, and a role it already holds cannot be granted
-        # again. Once the organization has enabled IAM, the granted roles decide what the
-        # principal may do. A change applies to new requests within five seconds.
+        # Grants a role to a user, a service account, or a Mission Control organization
+        # group of the organization. A principal can hold at most 10 roles, and the
+        # organization owner cannot hold grants. Groups and their active members sync from
+        # Mission Control every five minutes, keeping their Mission Control UUIDs.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `iam_grants.create`. Other users and service account tokens get `403`.
+        # Its action is `iam_grants.create`. The organization owner can always call this
+        # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        # the action. Service account tokens get `403`.
         sig do
           params(
             principal_id: String,
@@ -23,11 +23,10 @@ module Telnyx
           ).returns(Telnyx::Iam::IamGrantResponse)
         end
         def create(
-          # The ID of a user of the organization other than the owner, as the Organization
-          # Users API returns it, or the ID of a service account of the organization. Send
-          # it in lower case, as the API returns it.
+          # The ID of the user, service account, or Mission Control organization group (UUID
+          # from `GET /v2/organizations/groups`), in lower case as the API returns it.
           principal_id:,
-          # Whether the principal is a user or a service account.
+          # Whether the principal is a user, a service account, or a group.
           principal_type:,
           # The role to grant, one of the organization's roles.
           role_id:,
@@ -38,8 +37,9 @@ module Telnyx
         # Lists the organization's grants, newest first. Filter by role to see who holds
         # it, or by principal to see the roles a user or a service account holds.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `iam_grants.read`. Other users and service account tokens get `403`.
+        # Its action is `iam_grants.read`. The organization owner can always call this
+        # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        # the action. Service account tokens get `403`.
         sig do
           params(
             filter_principal_id: String,
@@ -56,7 +56,7 @@ module Telnyx
         def list(
           # Keeps the grants to this user or service account.
           filter_principal_id: nil,
-          # Keeps the grants to users or to service accounts.
+          # Keep grants for this principal type: `user`, `service_account`, or `group`.
           filter_principal_type: nil,
           # Keeps the grants of this role.
           filter_role_id: nil,
@@ -75,8 +75,9 @@ module Telnyx
         # `organization.read`, `self.read`, `self.update`, `whoami.read`, and
         # `workspace.read`. A change applies to new requests within five seconds.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `iam_grants.delete`. Other users and service account tokens get `403`.
+        # Its action is `iam_grants.delete`. The organization owner can always call this
+        # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+        # the action. Service account tokens get `403`.
         sig do
           params(
             id: String,

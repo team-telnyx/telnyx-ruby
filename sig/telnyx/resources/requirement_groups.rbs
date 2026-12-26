@@ -6,6 +6,7 @@ module Telnyx
         country_code: String,
         phone_number_type: Telnyx::Models::RequirementGroupCreateParams::phone_number_type,
         ?customer_reference: String,
+        ?end_user_type: Telnyx::Models::RequirementGroupCreateParams::end_user_type,
         ?regulatory_requirements: ::Array[Telnyx::RequirementGroupCreateParams::RegulatoryRequirement],
         ?request_options: Telnyx::request_opts
       ) -> Telnyx::RequirementGroup

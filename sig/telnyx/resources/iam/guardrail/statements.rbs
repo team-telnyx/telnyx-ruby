@@ -5,6 +5,7 @@ module Telnyx
         class Statements
           def create: (
             actions: ::Array[String],
+            ?conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             ?effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect,
             ?request_options: Telnyx::request_opts
           ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementResponse
@@ -13,6 +14,7 @@ module Telnyx
             String statement_id,
             actions: ::Array[String],
             effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect,
+            ?conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             ?request_options: Telnyx::request_opts
           ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementResponse
 

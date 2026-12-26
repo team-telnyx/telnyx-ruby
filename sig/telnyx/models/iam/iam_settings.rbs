@@ -8,7 +8,9 @@ module Telnyx
           enabled: bool,
           organization_id: String,
           record_type: Telnyx::Models::Iam::IamSettings::record_type,
-          updated_at: Time?
+          service_account_token_rules: Telnyx::Iam::IamServiceAccountTokenRules,
+          updated_at: Time?,
+          :v2_api_key_rules => Telnyx::Iam::IamV2APIKeyRules
         }
 
       class IamSettings < Telnyx::Internal::Type::BaseModel
@@ -18,20 +20,28 @@ module Telnyx
 
         attr_accessor record_type: Telnyx::Models::Iam::IamSettings::record_type
 
+        attr_accessor service_account_token_rules: Telnyx::Iam::IamServiceAccountTokenRules
+
         attr_accessor updated_at: Time?
+
+        attr_accessor v2_api_key_rules: Telnyx::Iam::IamV2APIKeyRules
 
         def initialize: (
           enabled: bool,
           organization_id: String,
           record_type: Telnyx::Models::Iam::IamSettings::record_type,
-          updated_at: Time?
+          service_account_token_rules: Telnyx::Iam::IamServiceAccountTokenRules,
+          updated_at: Time?,
+          v2_api_key_rules: Telnyx::Iam::IamV2APIKeyRules
         ) -> void
 
         def to_hash: -> {
           enabled: bool,
           organization_id: String,
           record_type: Telnyx::Models::Iam::IamSettings::record_type,
-          updated_at: Time?
+          service_account_token_rules: Telnyx::Iam::IamServiceAccountTokenRules,
+          updated_at: Time?,
+          :v2_api_key_rules => Telnyx::Iam::IamV2APIKeyRules
         }
 
         type record_type = :iam_settings

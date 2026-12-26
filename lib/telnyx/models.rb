@@ -101,6 +101,10 @@ module Telnyx
 
   AgentGateways = Telnyx::Models::AgentGateways
 
+  AgentRepoRetrieveEventsParams = Telnyx::Models::AgentRepoRetrieveEventsParams
+
+  AgentRepos = Telnyx::Models::AgentRepos
+
   AI = Telnyx::Models::AI
 
   AIRetrieveConversationHistoriesParams = Telnyx::Models::AIRetrieveConversationHistoriesParams
@@ -286,6 +290,8 @@ module Telnyx
 
   CallConversationInsightsGeneratedWebhookEvent =
     Telnyx::Models::CallConversationInsightsGeneratedWebhookEvent
+
+  CallConversationMessagesAddedWebhookEvent = Telnyx::Models::CallConversationMessagesAddedWebhookEvent
 
   CallConversationStartFailedWebhookEvent = Telnyx::Models::CallConversationStartFailedWebhookEvent
 
@@ -914,6 +920,8 @@ module Telnyx
 
   EnterpriseUpdateParams = Telnyx::Models::EnterpriseUpdateParams
 
+  Envelope = Telnyx::Models::Envelope
+
   EventNode = Telnyx::Models::EventNode
 
   ExternalConnection = Telnyx::Models::ExternalConnection
@@ -1190,6 +1198,20 @@ module Telnyx
 
   MeetingBot = Telnyx::Models::MeetingBot
 
+  MeetingBotLoginGroup = Telnyx::Models::MeetingBotLoginGroup
+
+  MeetingBotLoginGroupCreateParams = Telnyx::Models::MeetingBotLoginGroupCreateParams
+
+  MeetingBotLoginGroupDeleteParams = Telnyx::Models::MeetingBotLoginGroupDeleteParams
+
+  MeetingBotLoginGroupListParams = Telnyx::Models::MeetingBotLoginGroupListParams
+
+  MeetingBotLoginGroupResponse = Telnyx::Models::MeetingBotLoginGroupResponse
+
+  MeetingBotLoginGroupRetrieveParams = Telnyx::Models::MeetingBotLoginGroupRetrieveParams
+
+  MeetingBotLoginGroups = Telnyx::Models::MeetingBotLoginGroups
+
   MeetingSession = Telnyx::Models::MeetingSession
 
   MeetingSessionAssistant = Telnyx::Models::MeetingSessionAssistant
@@ -1391,6 +1413,8 @@ module Telnyx
   NetappsLocation = Telnyx::Models::NetappsLocation
 
   NetappsLocation17904fcfbc = Telnyx::Models::NetappsLocation17904fcfbc
+
+  NetappsWireguardPeer = Telnyx::Models::NetappsWireguardPeer
 
   Network = Telnyx::Models::Network
 
@@ -2363,6 +2387,8 @@ module Telnyx
 
   VoiceCloneDownloadSampleParams = Telnyx::Models::VoiceCloneDownloadSampleParams
 
+  VoiceCloneFromSampleParams = Telnyx::Models::VoiceCloneFromSampleParams
+
   VoiceCloneListParams = Telnyx::Models::VoiceCloneListParams
 
   VoiceCloneResponse = Telnyx::Models::VoiceCloneResponse
@@ -2390,6 +2416,24 @@ module Telnyx
   VoiceDesignsPaginationMeta = Telnyx::Models::VoiceDesignsPaginationMeta
 
   VoiceDesignSummaryData = Telnyx::Models::VoiceDesignSummaryData
+
+  VoiceSampleCreateParams = Telnyx::Models::VoiceSampleCreateParams
+
+  VoiceSampleData = Telnyx::Models::VoiceSampleData
+
+  VoiceSampleDeleteParams = Telnyx::Models::VoiceSampleDeleteParams
+
+  VoiceSampleFromCloneParams = Telnyx::Models::VoiceSampleFromCloneParams
+
+  VoiceSampleListParams = Telnyx::Models::VoiceSampleListParams
+
+  VoiceSampleResponse = Telnyx::Models::VoiceSampleResponse
+
+  VoiceSampleRetrieveAudioParams = Telnyx::Models::VoiceSampleRetrieveAudioParams
+
+  VoiceSampleRetrieveParams = Telnyx::Models::VoiceSampleRetrieveParams
+
+  VoiceSampleRetrieveReferenceParams = Telnyx::Models::VoiceSampleRetrieveReferenceParams
 
   VoiceSDKCallReport = Telnyx::Models::VoiceSDKCallReport
 

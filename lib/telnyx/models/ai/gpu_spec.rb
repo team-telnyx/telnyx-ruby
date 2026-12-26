@@ -5,8 +5,8 @@ module Telnyx
     module AI
       class GPUSpec < Telnyx::Internal::Type::BaseModel
         # @!attribute count
-        #   A count from the type's `allowed_counts`. Currently that's the node's GPU count,
-        #   so the sandbox rents a whole node.
+        #   A count from the type's `allowed_counts`: from one GPU up to the node's GPU
+        #   count, which rents the whole node.
         #
         #   @return [Integer]
         required :count, Integer
@@ -23,10 +23,9 @@ module Telnyx
         #
         #   The GPU type and count to rent. Only types listed by `GET /ai/sandbox-gpu-types`
         #   are accepted, with a count from their `allowed_counts`; anything else fails with
-        #   `resources_not_allowed`. Currently each type lists one count, so the sandbox
-        #   gets a whole node of that type.
+        #   `resources_not_allowed`. The type's largest count is a whole node of that type.
         #
-        #   @param count [Integer] A count from the type's `allowed_counts`. Currently that's the node's GPU count,
+        #   @param count [Integer] A count from the type's `allowed_counts`: from one GPU up to the node's GPU coun
         #
         #   @param type [String] GPU type, e.g. `B300`.
       end

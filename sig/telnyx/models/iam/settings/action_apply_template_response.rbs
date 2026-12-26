@@ -1,0 +1,144 @@
+module Telnyx
+  module Models
+    module Iam
+      module Settings
+        type action_apply_template_response =
+          {
+            data: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data,
+            errors: ::Array[Telnyx::Iam::Settings::IamError]
+          }
+
+        class ActionApplyTemplateResponse < Telnyx::Internal::Type::BaseModel
+          attr_reader data: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data?
+
+          def data=: (
+            Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data
+          ) -> Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data
+
+          attr_reader errors: ::Array[Telnyx::Iam::Settings::IamError]?
+
+          def errors=: (
+            ::Array[Telnyx::Iam::Settings::IamError]
+          ) -> ::Array[Telnyx::Iam::Settings::IamError]
+
+          def initialize: (
+            ?data: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data,
+            ?errors: ::Array[Telnyx::Iam::Settings::IamError]
+          ) -> void
+
+          def to_hash: -> {
+            data: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data,
+            errors: ::Array[Telnyx::Iam::Settings::IamError]
+          }
+
+          type data =
+            {
+              record_type: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::record_type,
+              steps: ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step],
+              success: bool,
+              template: String
+            }
+
+          class Data < Telnyx::Internal::Type::BaseModel
+            attr_accessor record_type: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::record_type
+
+            attr_accessor steps: ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step]
+
+            attr_accessor success: bool
+
+            attr_accessor template: String
+
+            def initialize: (
+              record_type: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::record_type,
+              steps: ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step],
+              success: bool,
+              template: String
+            ) -> void
+
+            def to_hash: -> {
+              record_type: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::record_type,
+              steps: ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step],
+              success: bool,
+              template: String
+            }
+
+            type record_type = :iam_template_application
+
+            module RecordType
+              extend Telnyx::Internal::Type::Enum
+
+              IAM_TEMPLATE_APPLICATION: :iam_template_application
+
+              def self?.values: -> ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::record_type]
+            end
+
+            type step =
+              {
+                status: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::status,
+                step: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::step,
+                id: String?,
+                errors: ::Array[Telnyx::Iam::Settings::IamError]
+              }
+
+            class Step < Telnyx::Internal::Type::BaseModel
+              attr_accessor status: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::status
+
+              attr_accessor step: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::step
+
+              attr_accessor id: String?
+
+              attr_reader errors: ::Array[Telnyx::Iam::Settings::IamError]?
+
+              def errors=: (
+                ::Array[Telnyx::Iam::Settings::IamError]
+              ) -> ::Array[Telnyx::Iam::Settings::IamError]
+
+              def initialize: (
+                status: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::status,
+                step: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::step,
+                ?id: String?,
+                ?errors: ::Array[Telnyx::Iam::Settings::IamError]
+              ) -> void
+
+              def to_hash: -> {
+                status: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::status,
+                step: Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::step,
+                id: String?,
+                errors: ::Array[Telnyx::Iam::Settings::IamError]
+              }
+
+              type status = :succeeded | :failed | :skipped
+
+              module Status
+                extend Telnyx::Internal::Type::Enum
+
+                SUCCEEDED: :succeeded
+                FAILED: :failed
+                SKIPPED: :skipped
+
+                def self?.values: -> ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::status]
+              end
+
+              type step =
+                :seed_guardrail
+                | :deny_api_key_authentication
+                | :deny_api_key_creation
+                | :set_sat_lifetime
+
+              module Step
+                extend Telnyx::Internal::Type::Enum
+
+                SEED_GUARDRAIL: :seed_guardrail
+                DENY_API_KEY_AUTHENTICATION: :deny_api_key_authentication
+                DENY_API_KEY_CREATION: :deny_api_key_creation
+                SET_SAT_LIFETIME: :set_sat_lifetime
+
+                def self?.values: -> ::Array[Telnyx::Models::Iam::Settings::ActionApplyTemplateResponse::Data::Step::step]
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+end

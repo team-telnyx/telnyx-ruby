@@ -6,7 +6,7 @@ module Telnyx
       class PhoneNumbers
         # Manage Whatsapp phone numbers
         class CallingSettings
-          # Returns the WhatsApp calling configuration for the specified phone number.
+          # Retrieve the WhatsApp calling settings for a phone number.
           #
           # @overload retrieve(phone_number, request_options: {})
           #
@@ -20,13 +20,14 @@ module Telnyx
           def retrieve(phone_number, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
               model: Telnyx::Models::Whatsapp::PhoneNumbers::CallingSettingRetrieveResponse,
               options: params[:request_options]
             )
           end
 
-          # Enables or disables WhatsApp calling for the specified phone number.
+          # Enable or disable WhatsApp calling for a phone number and manage its calling
+          # configuration.
           #
           # @overload update(phone_number, enabled:, request_options: {})
           #
@@ -43,7 +44,7 @@ module Telnyx
             parsed, options = Telnyx::Whatsapp::PhoneNumbers::CallingSettingUpdateParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/calling_settings", phone_number],
               body: parsed,
               model: Telnyx::Models::Whatsapp::PhoneNumbers::CallingSettingUpdateResponse,
               options: options

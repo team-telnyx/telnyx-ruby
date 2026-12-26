@@ -1,0 +1,152 @@
+module Telnyx
+  module Models
+    module Calls
+      type conversation_relay_background_audio =
+        Telnyx::Calls::ConversationRelayBackgroundAudio::PredefinedMedia
+        | Telnyx::Calls::ConversationRelayBackgroundAudio::MediaURL
+        | Telnyx::Calls::ConversationRelayBackgroundAudio::MediaName
+
+      module ConversationRelayBackgroundAudio
+        extend Telnyx::Internal::Type::Union
+
+        type predefined_media =
+          {
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::type_,
+            value: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::value,
+            volume: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume
+          }
+
+        class PredefinedMedia < Telnyx::Internal::Type::BaseModel
+          attr_accessor type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::type_
+
+          attr_accessor value: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::value
+
+          attr_reader volume: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume?
+
+          def volume=: (
+            Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume
+          ) -> Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume
+
+          def initialize: (
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::type_,
+            value: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::value,
+            ?volume: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume
+          ) -> void
+
+          def to_hash: -> {
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::type_,
+            value: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::value,
+            volume: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume
+          }
+
+          type type_ = :predefined_media
+
+          module Type
+            extend Telnyx::Internal::Type::Enum
+
+            PREDEFINED_MEDIA: :predefined_media
+
+            def self?.values: -> ::Array[Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::type_]
+          end
+
+          type value = :office | :silence
+
+          module Value
+            extend Telnyx::Internal::Type::Enum
+
+            OFFICE: :office
+            SILENCE: :silence
+
+            def self?.values: -> ::Array[Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::value]
+          end
+
+          type volume = Float
+
+          module Volume
+            extend Telnyx::Internal::Type::Enum
+
+            VOLUME_0: 0
+            VOLUME_0_1: Float
+            VOLUME_0_2: Float
+            VOLUME_0_3: Float
+            VOLUME_0_4: Float
+            VOLUME_0_5: Float
+            VOLUME_0_6: Float
+            VOLUME_0_7: Float
+            VOLUME_0_8: Float
+            VOLUME_0_9: Float
+            VOLUME_1: 1
+
+            def self?.values: -> ::Array[Telnyx::Models::Calls::ConversationRelayBackgroundAudio::PredefinedMedia::volume]
+          end
+        end
+
+        type media_url =
+          {
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL::type_,
+            value: String
+          }
+
+        class MediaURL < Telnyx::Internal::Type::BaseModel
+          attr_accessor type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL::type_
+
+          attr_accessor value: String
+
+          def initialize: (
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL::type_,
+            value: String
+          ) -> void
+
+          def to_hash: -> {
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL::type_,
+            value: String
+          }
+
+          type type_ = :media_url
+
+          module Type
+            extend Telnyx::Internal::Type::Enum
+
+            MEDIA_URL: :media_url
+
+            def self?.values: -> ::Array[Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaURL::type_]
+          end
+        end
+
+        type media_name =
+          {
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName::type_,
+            value: String
+          }
+
+        class MediaName < Telnyx::Internal::Type::BaseModel
+          attr_accessor type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName::type_
+
+          attr_accessor value: String
+
+          def initialize: (
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName::type_,
+            value: String
+          ) -> void
+
+          def to_hash: -> {
+            type: Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName::type_,
+            value: String
+          }
+
+          type type_ = :media_name
+
+          module Type
+            extend Telnyx::Internal::Type::Enum
+
+            MEDIA_NAME: :media_name
+
+            def self?.values: -> ::Array[Telnyx::Models::Calls::ConversationRelayBackgroundAudio::MediaName::type_]
+          end
+        end
+
+        def self?.variants: -> ::Array[Telnyx::Models::Calls::conversation_relay_background_audio]
+      end
+    end
+  end
+end

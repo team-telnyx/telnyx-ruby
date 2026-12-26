@@ -601,6 +601,16 @@ module Telnyx
         end
         attr_writer :recording_view
 
+        # The sign-in settings frozen at creation: the login group reference and the
+        # applied mode. Account addresses and secrets are never returned.
+        sig { returns(T.nilable(Telnyx::MeetingSession::Config::SignIn)) }
+        attr_reader :sign_in
+
+        sig do
+          params(sign_in: Telnyx::MeetingSession::Config::SignIn::OrHash).void
+        end
+        attr_writer :sign_in
+
         sig do
           params(
             barge_in: T::Boolean,
@@ -620,7 +630,8 @@ module Telnyx
             recording_screenshare_participants:
               Telnyx::MeetingSession::Config::RecordingScreenshareParticipants::OrSymbol,
             recording_view:
-              Telnyx::MeetingSession::Config::RecordingView::OrSymbol
+              Telnyx::MeetingSession::Config::RecordingView::OrSymbol,
+            sign_in: Telnyx::MeetingSession::Config::SignIn::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
@@ -652,7 +663,10 @@ module Telnyx
           # the default overlap behavior.
           recording_screenshare_participants: nil,
           # Non-default recording layout. Omitted for the default speaker_view layout.
-          recording_view: nil
+          recording_view: nil,
+          # The sign-in settings frozen at creation: the login group reference and the
+          # applied mode. Account addresses and secrets are never returned.
+          sign_in: nil
         )
         end
 
@@ -673,7 +687,8 @@ module Telnyx
               recording_screenshare_participants:
                 Telnyx::MeetingSession::Config::RecordingScreenshareParticipants::TaggedSymbol,
               recording_view:
-                Telnyx::MeetingSession::Config::RecordingView::TaggedSymbol
+                Telnyx::MeetingSession::Config::RecordingView::TaggedSymbol,
+              sign_in: Telnyx::MeetingSession::Config::SignIn
             }
           )
         end
@@ -858,6 +873,82 @@ module Telnyx
             )
           end
           def self.values
+          end
+        end
+
+        class SignIn < Telnyx::Internal::Type::BaseModel
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::MeetingSession::Config::SignIn,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Login group ID: `blg_` followed by 16 letters or digits.
+          sig { returns(String) }
+          attr_accessor :login_group_id
+
+          sig do
+            returns(Telnyx::MeetingSession::Config::SignIn::Mode::TaggedSymbol)
+          end
+          attr_accessor :mode
+
+          # The sign-in settings frozen at creation: the login group reference and the
+          # applied mode. Account addresses and secrets are never returned.
+          sig do
+            params(
+              login_group_id: String,
+              mode: Telnyx::MeetingSession::Config::SignIn::Mode::OrSymbol
+            ).returns(T.attached_class)
+          end
+          def self.new(
+            # Login group ID: `blg_` followed by 16 letters or digits.
+            login_group_id:,
+            mode:
+          )
+          end
+
+          sig do
+            override.returns(
+              {
+                login_group_id: String,
+                mode: Telnyx::MeetingSession::Config::SignIn::Mode::TaggedSymbol
+              }
+            )
+          end
+          def to_hash
+          end
+
+          module Mode
+            extend Telnyx::Internal::Type::Enum
+
+            TaggedSymbol =
+              T.type_alias do
+                T.all(Symbol, Telnyx::MeetingSession::Config::SignIn::Mode)
+              end
+            OrSymbol = T.type_alias { T.any(Symbol, String) }
+
+            ONLY_IF_REQUIRED =
+              T.let(
+                :only_if_required,
+                Telnyx::MeetingSession::Config::SignIn::Mode::TaggedSymbol
+              )
+            ALWAYS =
+              T.let(
+                :always,
+                Telnyx::MeetingSession::Config::SignIn::Mode::TaggedSymbol
+              )
+
+            sig do
+              override.returns(
+                T::Array[
+                  Telnyx::MeetingSession::Config::SignIn::Mode::TaggedSymbol
+                ]
+              )
+            end
+            def self.values
+            end
           end
         end
       end

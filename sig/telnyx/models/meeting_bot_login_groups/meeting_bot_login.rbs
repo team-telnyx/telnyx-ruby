@@ -1,0 +1,84 @@
+module Telnyx
+  module Models
+    module MeetingBotLoginGroups
+      type meeting_bot_login =
+        {
+          id: String,
+          consecutive_sign_in_failures: Integer,
+          created_at: Time,
+          email: String,
+          is_active: bool,
+          last_sign_in_failed_at: Time?,
+          last_sign_in_succeeded_at: Time?,
+          last_used_at: Time?,
+          status: Telnyx::Models::MeetingBotLoginGroups::MeetingBotLogin::status,
+          updated_at: Time,
+          workspace_domain: String?
+        }
+
+      class MeetingBotLogin < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor consecutive_sign_in_failures: Integer
+
+        attr_accessor created_at: Time
+
+        attr_accessor email: String
+
+        attr_accessor is_active: bool
+
+        attr_accessor last_sign_in_failed_at: Time?
+
+        attr_accessor last_sign_in_succeeded_at: Time?
+
+        attr_accessor last_used_at: Time?
+
+        attr_accessor status: Telnyx::Models::MeetingBotLoginGroups::MeetingBotLogin::status
+
+        attr_accessor updated_at: Time
+
+        attr_accessor workspace_domain: String?
+
+        def initialize: (
+          id: String,
+          consecutive_sign_in_failures: Integer,
+          created_at: Time,
+          email: String,
+          is_active: bool,
+          last_sign_in_failed_at: Time?,
+          last_sign_in_succeeded_at: Time?,
+          last_used_at: Time?,
+          status: Telnyx::Models::MeetingBotLoginGroups::MeetingBotLogin::status,
+          updated_at: Time,
+          workspace_domain: String?
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          consecutive_sign_in_failures: Integer,
+          created_at: Time,
+          email: String,
+          is_active: bool,
+          last_sign_in_failed_at: Time?,
+          last_sign_in_succeeded_at: Time?,
+          last_used_at: Time?,
+          status: Telnyx::Models::MeetingBotLoginGroups::MeetingBotLogin::status,
+          updated_at: Time,
+          workspace_domain: String?
+        }
+
+        type status = :unused | :ready | :failing
+
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          UNUSED: :unused
+          READY: :ready
+          FAILING: :failing
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingBotLoginGroups::MeetingBotLogin::status]
+        end
+      end
+    end
+  end
+end

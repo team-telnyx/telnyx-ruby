@@ -15,6 +15,7 @@ module Telnyx
         sig do
           params(
             name: String,
+            region: String,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(Telnyx::Storage::SqlDatabaseResponseWrapper)
         end
@@ -22,6 +23,11 @@ module Telnyx
           # Database name. Lowercase letters, numbers, and hyphens only; must start and end
           # with a letter or number.
           name:,
+          # Region to host the database in, for example `us-east-2` or `eu-west-1`. The
+          # region is fixed at creation and cannot be changed later. Omitted values place
+          # the database in the platform's default region; regional responses expose the
+          # value as `region`.
+          region: nil,
           request_options: {}
         )
         end
