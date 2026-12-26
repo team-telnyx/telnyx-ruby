@@ -62,7 +62,7 @@ class RubyReleasePRGateTests(unittest.TestCase):
     def test_readiness_remains_trusted_dry_run(self):
         workflow = (ROOT / ".github/workflows/release-pr-readiness.yml").read_text()
         self.assertIn("pull_request_target:", workflow)
-        self.assertIn("default_branch || 'master'", workflow)
+        self.assertIn("ref: refs/heads/master", workflow)
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("--expected-head", workflow)
         self.assertIn("--dry-run", workflow)
