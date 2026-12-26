@@ -1,6 +1,8 @@
 name: Steep fanout diagnostic
 "on":
-  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
 permissions:
   contents: read
 concurrency: steep-fanout-diagnostic
@@ -11,7 +13,7 @@ concurrency: steep-fanout-diagnostic
 # This measures hosted scheduling, not the production dispatch/poll overhead.
 jobs:
   eight:
-    if: github.ref == 'refs/heads/master'
+    if: github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/steep-pair'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -37,7 +39,7 @@ jobs:
 
   four:
     needs: eight
-    if: github.ref == 'refs/heads/master'
+    if: github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/steep-pair'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:

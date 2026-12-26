@@ -14,7 +14,7 @@ class SteepPairTest(unittest.TestCase):
         path = ROOT / ".github/workflows/steep-pair.yml"
         self.assertTrue(path.is_file())
         workflow = yaml.safe_load(path.read_text())
-        self.assertEqual(workflow["on"], {"workflow_dispatch": None})
+        self.assertEqual(workflow["on"], {"pull_request": {"branches": ["master"], "types": ["opened", "synchronize", "reopened"]}})
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         jobs = workflow["jobs"]
         self.assertEqual(set(jobs), {"eight", "four"})
@@ -25,7 +25,7 @@ class SteepPairTest(unittest.TestCase):
         self.assertTrue(expected)
         for name, count in (("eight", 8), ("four", 4)):
             job = jobs[name]
-            self.assertEqual(job["if"], "github.ref == 'refs/heads/master'")
+            self.assertEqual(job["if"], "github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/steep-pair'")
             self.assertEqual(job["runs-on"], "ubuntu-24.04")
             self.assertNotIn("permissions", job)
             self.assertEqual(job["steps"], jobs["eight"]["steps"])
