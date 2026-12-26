@@ -30,6 +30,10 @@ module Telnyx
     #     expires_at: "2027-01-01T00:00:00Z",
     #     token_material: {kid: "v1", tel_token: "...", signing_secret: "..."}
     #   ).to_jwt
+    #
+    # Some accounts get `token_material` without `tel_token` (only `kid` and
+    # `signing_secret`). The token is then minted without the `tel_token` claim;
+    # everything else is the same.
     class AccessToken
       DEFAULT_TTL = 3600
       MAX_TTL = 86_400
@@ -46,7 +50,8 @@ module Telnyx
       # @param credential_id [String] the telephony credential `id`
       # @param user_id [String] the credential's `user_id`
       # @param identity [String] the credential's `sip_username`
-      # @param token_material [Hash, Telnyx::Internal::Type::BaseModel] `kid`, `tel_token`, `signing_secret`
+      # @param token_material [Hash, Telnyx::Internal::Type::BaseModel] `kid`, `signing_secret` and,
+      #   when the account has one, `tel_token`
       # @param expires_at [String, nil] the credential's `expires_at`, as the API returns it
       # @param ttl [Integer] token lifetime in seconds, 1..86400; default one hour
       def initialize(credential_id:, user_id:, identity:, token_material:, expires_at: nil, ttl: DEFAULT_TTL)
@@ -66,17 +71,10 @@ module Telnyx
       def to_jwt(now: Time.now)
         iat = now.to_i
         header = {alg: ALGORITHM, typ: "JWT", cty: CONTENT_TYPE, kid: @material.fetch(:kid)}
-        payload = {
-          sub: credential_id,
-          user_id: user_id,
-          identity: identity,
-          cred_exp: expires_at,
-          tel_token: @material.fetch(:tel_token),
-          iat: iat,
-          nbf: iat,
-          exp: iat + ttl,
-          jti: "#{credential_id}-#{iat}"
-        }
+        payload = {sub: credential_id, user_id: user_id, identity: identity, cred_exp: expires_at}
+        # Without a tel_token in the material, the claim is left out entirely.
+        payload[:tel_token] = @material.fetch(:tel_token) if @material.key?(:tel_token)
+        payload.merge!(iat: iat, nbf: iat, exp: iat + ttl, jti: "#{credential_id}-#{iat}")
 
         signing_input = "#{encode(JSON.generate(header))}.#{encode(JSON.generate(payload))}"
         "#{signing_input}.#{encode(self.class.sign(signing_input, @material.fetch(:signing_secret)))}"
@@ -129,11 +127,13 @@ module Telnyx
         hash = material.respond_to?(:to_hash) ? material.to_hash : material
         raise ArgumentError.new("token_material is required to mint a token") unless hash.is_a?(Hash)
 
-        MATERIAL_FIELDS.to_h do |field|
+        MATERIAL_FIELDS.each_with_object({}) do |field, out|
           value = hash[field] || hash[field.to_s]
+          # Material without a tel_token is valid: the token then carries no tel_token claim.
+          next if field == :tel_token && value.nil?
           raise ArgumentError.new("token_material.#{field} is missing") if value.nil? || value.to_s.empty?
 
-          [field, value.to_s]
+          out[field] = value.to_s
         end
       end
     end
