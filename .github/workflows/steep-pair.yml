@@ -1,0 +1,57 @@
+name: Steep fanout diagnostic
+"on":
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency: steep-fanout-diagnostic
+
+# Compare complete attempts only. From Actions job timestamps, measure each
+# wave from eligibility (run start / last eight completion) to last finish.
+# Separate start delays, install and Steep step times; repeat before deciding.
+# This measures hosted scheduling, not the production dispatch/poll overhead.
+jobs:
+  eight:
+    if: github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/steep-pair'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps: &worker
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: ruby/setup-ruby@c4e5b1316158f92e3d49443a9d58b31d25ac0f8f
+        with:
+          bundler-cache: false
+      - name: Align local gem version
+        run: |
+          ruby -Ilib -rtelnyx/version -e '
+            lock = File.read("Gemfile.lock")
+            entry = /^    telnyx \([0-9.]+\)$/
+            abort "Expected one local gem" unless lock.scan(entry).size == 1
+            File.write("Gemfile.lock", lock.sub(entry, "    telnyx (#{Telnyx::VERSION})"))
+          '
+      - run: bundle install
+        env:
+          BUNDLE_FROZEN: 'true'
+      - name: Run Steep shard
+        run: >-
+          python3 .github/scripts/run_steep_shard.py
+          --shard-index ${{ matrix.index }} --shard-count ${{ strategy.job-total }} --jobs 2
+
+  four:
+    needs: eight
+    if: github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/steep-pair'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3]
+    steps: *worker
