@@ -35,13 +35,13 @@ class SteepPairTest(unittest.TestCase):
         self.assertEqual(workflow["on"], {"pull_request": {"branches": ["master"], "types": ["opened", "synchronize", "reopened"]}})
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         jobs = workflow["jobs"]
-        self.assertEqual(set(jobs), {"eight", "four"})
-        self.assertEqual(jobs["four"]["needs"], "eight")
+        self.assertEqual(set(jobs), {"eight", "twelve"})
+        self.assertEqual(jobs["twelve"]["needs"], "eight")
         expected = [p.relative_to(ROOT).as_posix() for directory, pattern in
                     (("lib", "*.rb"), ("sig", "*.rbs"))
                     for p in (ROOT / directory).rglob(pattern) if p.is_file()]
         self.assertTrue(expected)
-        for name, count in (("eight", 8), ("four", 4)):
+        for name, count in (("eight", 8), ("twelve", 12)):
             job = jobs[name]
             self.assertEqual(job["if"], "github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'ci/steep-pair'")
             self.assertEqual(job["runs-on"], "ubuntu-24.04")
