@@ -347,7 +347,8 @@ class RunSteepShardsTest(unittest.TestCase):
         runs = [dict(run, status="queued") for run in api.find_runs(correlation)]
         runs.insert(1, dict(runs[0], id=112))
         runs.append(dict(runs[0], id=113, status="completed"))
-        runs.append(dict(runs[0], id=110, display_title="unrelated"))
+        runs.append(dict(runs[0], id=114, display_title="unrelated"))
+        self.assertEqual(len({run["id"] for run in runs}), len(runs))
         api.find_runs = mock.Mock(side_effect=[runs, OSError("offline")])
         with self.assertRaisesRegex(RuntimeError, "multiple worker runs"):
             module.orchestrate(api, "ci/steep-workers", "a" * 40, correlation, None, 0)
