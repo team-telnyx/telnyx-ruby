@@ -22,7 +22,7 @@ on:
         required: true
         type: string
       shard_count:
-        description: Total Steep shards (4 or 8)
+        description: Total Steep shards (4, 8 or 12)
         required: false
         type: string
         default: '4'
@@ -68,7 +68,7 @@ jobs:
           CORRELATION_ID: ${{ inputs.correlation_id }}
         run: |-
           [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$SHARD_COUNT:$SHARD_INDEX" =~ ^(4:[0-3]|8:[0-7])$ ]] || exit 1
+          [[ "$SHARD_COUNT:$SHARD_INDEX" =~ ^(4:[0-3]|8:[0-7]|12:([0-9]|1[01]))$ ]] || exit 1
           [[ "$CORRELATION_ID" =~ ^[0-9]+-[0-9]+-[0-9a-f]{40}$ ]]
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
