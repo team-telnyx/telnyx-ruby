@@ -2162,7 +2162,7 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineSonioxConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineParakeetConfig::OrHash,
-                Telnyx::Calls::TranscriptionEngineHumainConfig::OrHash,
+                Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineReson8Config::OrHash,
                 Telnyx::Calls::TranscriptionEngineFishAudioConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,

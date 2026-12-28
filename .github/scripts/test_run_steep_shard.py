@@ -55,6 +55,26 @@ class RunSteepShardTest(unittest.TestCase):
                 for kind in ("resources", "models", "sig"):
                     self.assertEqual(sum(p.stat().st_size for p in shard if p.parent.name == kind), 140)
 
+    def test_large_core_file_offsets_generated_ruby_work(self) -> None:
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "lib").mkdir()
+            (root / "lib/telnyx.rb").write_bytes(b"x" * 120)
+            for family in ("models", "resources"):
+                parent = root / "lib/telnyx" / family
+                parent.mkdir(parents=True)
+                for i in range(12):
+                    (parent / f"{i}.rb").write_bytes(b"x" * 10)
+
+            shards = module.partition_steep_files(root, shard_count=2)
+            # Independent family byte balancing leaves the entire 120-byte gap.
+            totals = [sum(p.stat().st_size for p in shard) for shard in shards]
+            self.assertLessEqual(abs(totals[0] - totals[1]), 50)
+            for shard in shards:
+                for family in ("models", "resources"):
+                    self.assertGreaterEqual(sum(p.parent.name == family for p in shard), 4)
+
     def test_greedy_partition_balances_input_bytes(self) -> None:
         module = load_module()
         with tempfile.TemporaryDirectory() as directory:
