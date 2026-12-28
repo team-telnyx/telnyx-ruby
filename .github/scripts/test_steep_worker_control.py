@@ -37,7 +37,7 @@ class SteepWorkerControlTest(unittest.TestCase):
     def test_worker_validates_shard_pairs_before_checkout(self) -> None:
         validation = self.workflow.split('Validate immutable worker inputs')[1].split('- uses: actions/checkout')[0]
         script = validation.split('run: |-')[1]
-        for count, index, valid in [('8', '7', True), ('4', '3', True), ('4', '4', False),
+        for count, index, valid in [('12', str(i), True) for i in range(12)] + [('12', '12', False), ('12', '01', False), ('8', '7', True), ('4', '3', True), ('4', '4', False),
                                     ('8', '8', False), ('5', '0', False), ('8', '-1', False),
                                     ('8', '01', False), ('', '0', False), ('4+4', '0', False)]:
             with self.subTest(count=count, index=index):
