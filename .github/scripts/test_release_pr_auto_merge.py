@@ -337,9 +337,12 @@ class ReleasePRAutoMergeGateTests(unittest.TestCase):
             self.assertEqual(main(args), 75)
             self.assertEqual(main(args[:-1]), 1)
 
-    def test_completion_and_schedule_recheck(self):
+    def test_supported_readiness_triggers(self):
         workflow = Path('.github/workflows/release-pr-readiness.yml').read_text()
-        for required in ['workflow_run:', 'schedule:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ matrix.head_sha }}']:
+        triggers = workflow.split('jobs:', 1)[0]
+        for blocked in ('workflow_run:', 'schedule:'):
+            self.assertNotIn(blocked, triggers)
+        for required in ['pull_request_target:', 'workflow_dispatch:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ matrix.head_sha }}']:
             self.assertIn(required, workflow)
 
     def test_failure_after_pending_is_terminal(self):
@@ -610,9 +613,9 @@ esac
         self.assertEqual(calls, [cmd, 'sleep 60', cmd])
 
     def test_recheck_exhaustion_leaves_pending(self):
-        result, calls = self.attest([75] * 16 + [0])
+        result, calls = self.attest([75] * 31 + [0])
         self.assertEqual(result, {'state': 'waiting'})
-        self.assertEqual(calls, [calls[0], 'sleep 60'] * 15 + [calls[0]])
+        self.assertEqual(calls, [calls[0], 'sleep 60'] * 30 + [calls[0]])
         self.step(PUBLISH, OUTCOME='success', RESULT=result['state'])
         self.assertEqual(self.posts.read_text(), '')
 
