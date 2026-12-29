@@ -17,6 +17,25 @@ def load_module():
 
 
 class RunSteepShardTest(unittest.TestCase):
+    def test_twelve_workers_schedule_signatures_by_time_not_size(self) -> None:
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            models = root / "sig/telnyx/models"
+            models.mkdir(parents=True)
+            paths = [models / f"new{i:02}.rbs" for i in range(12)]
+            measured = models / "call_dial_params.rbs"
+            for path in paths + [measured]:
+                path.write_bytes(b"x")
+            large = root / "sig/large.rbs"
+            large.write_bytes(b"x" * 1000)
+            shards = module.partition_steep_files(root, 12)
+            # Measured model > model median > other median. Ties use path then index.
+            self.assertEqual(shards[0], [measured])
+            self.assertEqual(shards[1], [paths[0], paths[11]])
+            self.assertEqual(shards[2], [large, paths[1]])
+            self.assertCountEqual(sum(shards, []), paths + [measured, large])
+
     def test_shards_are_deterministic_disjoint_and_complete(self) -> None:
         module = load_module()
         with tempfile.TemporaryDirectory() as directory:

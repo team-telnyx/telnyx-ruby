@@ -1,10 +1,37 @@
 #!/usr/bin/env python3
-"""Run one deterministic, size-balanced shard of Ruby and RBS Steep inputs."""
+"""Run one deterministic, load-balanced shard of Ruby and RBS Steep inputs."""
 
 import argparse
 import subprocess
 from pathlib import Path
 from typing import List, Optional, Sequence
+
+
+# Frozen means of two local Steep 1.10.0 job timings (ns), sampled from
+# workers 6 and 11 at 5e90bdf2. Unseen files use their family median.
+SAMPLE_NS = {
+    "sig/telnyx/internal/cursor_flat_pagination.rbs": 995_288_500,
+    "sig/telnyx/internal/type/array_of.rbs": 830_841_500,
+    "sig/telnyx/internal/type/enum.rbs": 768_696_500,
+    "sig/telnyx/models/call_dial_params.rbs": 1_617_395_500,
+    "sig/telnyx/models/calls/action_transfer_params.rbs": 1_466_658_000,
+    "sig/telnyx/models/compute/func_list_params.rbs": 1_558_878_500,
+    "sig/telnyx/models/iam/role_list_params.rbs": 1_423_803_500,
+    "sig/telnyx/resources/ai/assistants.rbs": 868_307_000,
+    "sig/telnyx/resources/email_inboxes.rbs": 790_476_000,
+    "sig/telnyx/resources/iam/grants.rbs": 747_849_500,
+    "sig/telnyx/resources/texml/accounts/conferences/participants.rbs": 784_527_500,
+}
+
+
+def estimate_ns(path: str) -> int:
+    if path in SAMPLE_NS:
+        return SAMPLE_NS[path]
+    if path.startswith("sig/telnyx/models/"):
+        return 1_512_768_250
+    if path.startswith("sig/telnyx/resources/"):
+        return 787_501_750
+    return 830_841_500
 
 
 def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
@@ -55,6 +82,18 @@ def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
         shards[index].append(path)
         load[index] += sizes[path]
         totals[index] += sizes[path]
+
+    # Keep the byte pass intact: its tie breakers affect Ruby placement.
+    # Only trial timing weights when every production worker can get RBS.
+    signatures = [p for p in files if p.suffix == ".rbs"]
+    if shard_count == 12 and len(signatures) >= shard_count:
+        shards = [[p for p in shard if p.suffix != ".rbs"] for shard in shards]
+        weights = {p: estimate_ns(p.relative_to(root).as_posix()) for p in signatures}
+        loads = [0] * shard_count
+        for path in sorted(signatures, key=lambda p: (-weights[p], p.as_posix())):
+            index = min(range(shard_count), key=lambda i: (loads[i], i))
+            shards[index].append(path)
+            loads[index] += weights[path]
 
     for shard in shards:
         shard.sort(key=lambda path: path.as_posix())
