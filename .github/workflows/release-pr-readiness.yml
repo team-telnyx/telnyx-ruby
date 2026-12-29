@@ -4,12 +4,8 @@ on:
   pull_request_target:
     branches: [master]
     types: [opened, reopened, synchronize, ready_for_review]
-  workflow_run:
-    workflows: [CI, CodeQL, Release Doctor, Release PR Guard]
-    types: [completed]
-    branches: ['release-please--**']
-  schedule:
-    - cron: '13,43 * * * *'
+  # GitHub denies completion and scheduled events here. Use the bounded
+  # trusted PR check and exact-head manual recovery instead.
   workflow_dispatch:
     inputs:
       pr_number:
@@ -231,7 +227,7 @@ jobs:
           attempts=1
           if [[ "$GITHUB_EVENT_NAME" == pull_request_target ]]; then
             # Only pending checks warrant another exact-head dry run.
-            attempts=16
+            attempts=31
           fi
           for ((i=1; i<=attempts; i++)); do
             rc=0
