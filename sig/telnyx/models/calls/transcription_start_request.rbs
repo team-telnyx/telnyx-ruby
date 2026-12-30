@@ -61,7 +61,6 @@ module Telnyx
           | :Speechmatics
           | :Soniox
           | :Parakeet
-          | :Humain
           | :Reson8
           | :Cohere
           | :FishAudio
@@ -83,7 +82,6 @@ module Telnyx
           SPEECHMATICS: :Speechmatics
           SONIOX: :Soniox
           PARAKEET: :Parakeet
-          HUMAIN: :Humain
           RESON8: :Reson8
           COHERE: :Cohere
           FISH_AUDIO: :FishAudio
@@ -106,7 +104,6 @@ module Telnyx
           | Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig
           | Telnyx::Calls::TranscriptionEngineSonioxConfig
           | Telnyx::Calls::TranscriptionEngineParakeetConfig
-          | Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig
           | Telnyx::Calls::TranscriptionEngineReson8Config
           | Telnyx::Calls::TranscriptionEngineFishAudioConfig
           | Telnyx::Calls::TranscriptionEngineCohereConfig
@@ -116,78 +113,6 @@ module Telnyx
 
         module TranscriptionEngineConfig
           extend Telnyx::Internal::Type::Union
-
-          type transcription_engine_humain_config =
-            {
-              language: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language,
-              transcription_engine: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine,
-              transcription_model: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model
-            }
-
-          class TranscriptionEngineHumainConfig < Telnyx::Internal::Type::BaseModel
-            attr_reader language: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language?
-
-            def language=: (
-              Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language
-            ) -> Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language
-
-            attr_reader transcription_engine: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine?
-
-            def transcription_engine=: (
-              Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine
-            ) -> Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine
-
-            attr_reader transcription_model: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model?
-
-            def transcription_model=: (
-              Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model
-            ) -> Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model
-
-            def initialize: (
-              ?language: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language,
-              ?transcription_engine: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine,
-              ?transcription_model: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model
-            ) -> void
-
-            def to_hash: -> {
-              language: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language,
-              transcription_engine: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine,
-              transcription_model: Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model
-            }
-
-            type language = :ar | :en | :codeswitch | :auto
-
-            module Language
-              extend Telnyx::Internal::Type::Enum
-
-              AR: :ar
-              EN: :en
-              CODESWITCH: :codeswitch
-              AUTO: :auto
-
-              def self?.values: -> ::Array[Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::language]
-            end
-
-            type transcription_engine = :Humain
-
-            module TranscriptionEngine
-              extend Telnyx::Internal::Type::Enum
-
-              HUMAIN: :Humain
-
-              def self?.values: -> ::Array[Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_engine]
-            end
-
-            type transcription_model = :"humain/realtime"
-
-            module TranscriptionModel
-              extend Telnyx::Internal::Type::Enum
-
-              HUMAIN_REALTIME: :"humain/realtime"
-
-              def self?.values: -> ::Array[Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngineConfig::TranscriptionEngineHumainConfig::transcription_model]
-            end
-          end
 
           def self?.variants: -> ::Array[Telnyx::Models::Calls::TranscriptionStartRequest::transcription_engine_config]
         end

@@ -42,7 +42,6 @@ module Telnyx
         | :xai
         | :soniox
         | :parakeet
-        | :humain
         | :reson8
         | :fish
         | :cohere
@@ -63,7 +62,6 @@ module Telnyx
         XAI: :xai
         SONIOX: :soniox
         PARAKEET: :parakeet
-        HUMAIN: :humain
         RESON8: :reson8
         FISH: :fish
         COHERE: :cohere

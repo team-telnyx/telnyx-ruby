@@ -167,11 +167,6 @@ module Telnyx
             :parakeet,
             Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol
           )
-        HUMAIN =
-          T.let(
-            :humain,
-            Telnyx::SpeechToTextListProvidersParams::Provider::TaggedSymbol
-          )
         RESON8 =
           T.let(
             :reson8,

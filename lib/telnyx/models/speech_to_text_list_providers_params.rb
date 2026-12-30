@@ -62,8 +62,6 @@ module Telnyx
 
         variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::PARAKEET }
 
-        variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::HUMAIN }
-
         variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::RESON8 }
 
         variant const: -> { Telnyx::Models::SpeechToTextListProvidersParams::Provider::FISH }
@@ -96,7 +94,6 @@ module Telnyx
         XAI = :xai
         SONIOX = :soniox
         PARAKEET = :parakeet
-        HUMAIN = :humain
         RESON8 = :reson8
         FISH = :fish
         COHERE = :cohere

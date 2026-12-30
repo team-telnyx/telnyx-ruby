@@ -143,7 +143,6 @@ module Telnyx
         SPEECHMATICS = :Speechmatics
         SONIOX = :Soniox
         PARAKEET = :Parakeet
-        HUMAIN = :Humain
         RESON8 = :Reson8
         COHERE = :Cohere
         FISH_AUDIO = :FishAudio
@@ -176,7 +175,6 @@ module Telnyx
         SONIOX_STT_RT_V6 = :"soniox/stt-rt-v6"
         NVIDIA_PARAKEET_V3 = :"nvidia/parakeet-v3"
         OMI_HEALTH_OMI_MED_STT_V1 = :"omi-health/omi-med-stt-v1"
-        HUMAIN_REALTIME = :"humain/realtime"
         RESON8_TURNS = :"reson8/turns"
         FISH_TRANSCRIBE_STREAM_2 = :"fish/transcribe-stream-2"
         COHERE_AR_STT = :"cohere/ar-stt"
