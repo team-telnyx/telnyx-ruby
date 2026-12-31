@@ -17,6 +17,26 @@ class CiRunnerPolicyTest(unittest.TestCase):
     def setUp(self) -> None:
         self.workflow = WORKFLOW.read_text()
 
+    def test_locked_gem_cache_is_limited_to_trusted_hosted_jobs(self):
+        import re
+        jobs = dict(re.findall(
+            r"^  ([\w-]+):\n(.*?)(?=^  [\w-]+:|\Z)",
+            self.workflow.split("jobs:\n", 1)[1], re.MULTILINE | re.DOTALL,
+        ))
+        guard = "if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository"
+        self.assertNotIn("actions/cache@", jobs["lint-steep"])
+        for name in ("lint-rubocop", "lint-sorbet", "test"):
+            with self.subTest(job=name):
+                body = jobs[name]
+                cache, = [step for step in body.split("\n      - ") if "actions/cache@" in step]
+                self.assertIn(guard, [line.strip() for line in cache.splitlines()])
+                self.assertIn("path: ${{ runner.temp }}/ci-bundle", cache)
+                self.assertIn("${{ github.repository }}-ubuntu-24.04-${{ runner.arch }}-", cache)
+                self.assertIn("hashFiles('.ruby-version', 'Gemfile', 'Gemfile.lock', '*.gemspec')", cache)
+                self.assertNotIn("restore-keys", cache)
+                self.assertIn("BUNDLE_PATH=$RUNNER_TEMP/ci-bundle", body)
+                self.assertLess(body.index("actions/cache@"), body.index("bundle install"))
+
     def test_ruby_jobs_use_supported_hosted_image(self) -> None:
         # Inspect actual job blocks, including the conditional fork-safe path.
         import re
