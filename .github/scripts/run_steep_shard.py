@@ -2,6 +2,7 @@
 """Run one deterministic, load-balanced shard of Ruby and RBS Steep inputs."""
 
 import argparse
+import hashlib
 import subprocess
 from pathlib import Path
 from typing import List, Optional, Sequence
@@ -32,6 +33,14 @@ def estimate_ns(path: str) -> int:
     if path.startswith("sig/telnyx/resources/"):
         return 787_501_750
     return 830_841_500
+
+
+def hosted_process(path: str) -> int:
+    # Steep 1.10.0 Services::PathAssignment hashes target::absolute_path.
+    # Model the two hosted jobs with a fixed checkout prefix so workers always
+    # agree on coverage. A runner path or Steep change only affects balance.
+    key = f"lib::/home/runner/work/telnyx-ruby/telnyx-ruby/{path}"
+    return hashlib.md5(key.encode(), usedforsecurity=False).digest()[-1] % 2
 
 
 def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
@@ -89,9 +98,15 @@ def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
     if shard_count == 12 and len(signatures) >= shard_count:
         shards = [[p for p in shard if p.suffix != ".rbs"] for shard in shards]
         weights = {p: estimate_ns(p.relative_to(root).as_posix()) for p in signatures}
+        # A shard finishes when its slower Steep process finishes. Balance
+        # estimated signature cost independently for each process, using
+        # total cost to break ties. Ruby placement stays unchanged.
+        process_loads = [[0] * shard_count for _ in range(2)]
         loads = [0] * shard_count
         for path in sorted(signatures, key=lambda p: (-weights[p], p.as_posix())):
-            index = min(range(shard_count), key=lambda i: (loads[i], i))
+            process = process_loads[hosted_process(path.relative_to(root).as_posix())]
+            index = min(range(shard_count), key=lambda i: (process[i], loads[i], i))
+            process[index] += weights[path]
             shards[index].append(path)
             loads[index] += weights[path]
 
