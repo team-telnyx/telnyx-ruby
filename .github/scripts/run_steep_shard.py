@@ -116,6 +116,9 @@ def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
     return shards
 
 
+STEEP = ["bundle", "exec", "ruby", "-r./.github/scripts/steep_deprecation_cache.rb", "-S", "steep", "check"]
+
+
 def command_for_shard(
     root: Path, shard_index: int, shard_count: int, jobs: int
 ) -> List[str]:
@@ -127,7 +130,7 @@ def command_for_shard(
     root = root.resolve()
     shards = partition_steep_files(root, shard_count)
     selected = [path.relative_to(root).as_posix() for path in shards[shard_index]]
-    return ["bundle", "exec", "steep", "check", f"--jobs={jobs}", *selected]
+    return [*STEEP, f"--jobs={jobs}", *selected]
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
@@ -147,7 +150,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         shard_count=args.shard_count,
         jobs=args.jobs,
     )
-    selected = command[5:]
+    selected = command[len(STEEP) + 1:]
     total_bytes = sum((root / path).stat().st_size for path in selected)
     ruby_count = sum(path.endswith(".rb") for path in selected)
     rbs_count = sum(path.endswith(".rbs") for path in selected)

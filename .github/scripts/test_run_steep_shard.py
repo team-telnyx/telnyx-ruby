@@ -157,7 +157,7 @@ class RunSteepShardTest(unittest.TestCase):
             root = Path(directory).resolve()
             (root / "sig").mkdir()
             (root / "sig/test.rbs").touch()
-            command = ["bundle", "exec", "steep", "check", "--jobs=2", "sig/test.rbs"]
+            command = [*module.STEEP, "--jobs=2", "sig/test.rbs"]
             with mock.patch.object(module.Path, "cwd", return_value=root), \
                     mock.patch.dict(module.os.environ, {"RUBYOPT": "-w"}), \
                     mock.patch.object(module.subprocess, "run") as run:
@@ -188,12 +188,13 @@ class RunSteepShardTest(unittest.TestCase):
             ]
             for command in commands:
                 self.assertEqual(
-                    command[:5],
-                    ["bundle", "exec", "steep", "check", "--jobs=2"],
+                    command[:8],
+                    ["bundle", "exec", "ruby", "-r./.github/scripts/steep_deprecation_cache.rb",
+                     "-S", "steep", "check", "--jobs=2"],
                 )
                 self.assertNotIn("--validate=skip", command)
-                self.assertTrue(command[5:])
-            selected = [path for command in commands for path in command[5:]]
+                self.assertTrue(command[8:])
+            selected = [path for command in commands for path in command[8:]]
             self.assertTrue(any(path.startswith("lib/") for path in selected))
             self.assertTrue(any(path.startswith("sig/") for path in selected))
 
