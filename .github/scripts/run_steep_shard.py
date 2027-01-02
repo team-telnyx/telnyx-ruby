@@ -2,6 +2,8 @@
 """Run one deterministic, load-balanced shard of Ruby and RBS Steep inputs."""
 
 import argparse
+import hashlib
+import os
 import subprocess
 from pathlib import Path
 from typing import List, Optional, Sequence
@@ -32,6 +34,14 @@ def estimate_ns(path: str) -> int:
     if path.startswith("sig/telnyx/resources/"):
         return 787_501_750
     return 830_841_500
+
+
+def hosted_process(path: str) -> int:
+    # Steep 1.10.0 Services::PathAssignment hashes target::absolute_path.
+    # Model the two hosted jobs with a fixed checkout prefix so workers always
+    # agree on coverage. A runner path or Steep change only affects balance.
+    key = f"lib::/home/runner/work/telnyx-ruby/telnyx-ruby/{path}"
+    return hashlib.md5(key.encode(), usedforsecurity=False).digest()[-1] % 2
 
 
 def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
@@ -89,15 +99,24 @@ def partition_steep_files(root: Path, shard_count: int) -> List[List[Path]]:
     if shard_count == 12 and len(signatures) >= shard_count:
         shards = [[p for p in shard if p.suffix != ".rbs"] for shard in shards]
         weights = {p: estimate_ns(p.relative_to(root).as_posix()) for p in signatures}
+        # A shard finishes when its slower Steep process finishes. Balance
+        # estimated signature cost independently for each process, using
+        # total cost to break ties. Ruby placement stays unchanged.
+        process_loads = [[0] * shard_count for _ in range(2)]
         loads = [0] * shard_count
         for path in sorted(signatures, key=lambda p: (-weights[p], p.as_posix())):
-            index = min(range(shard_count), key=lambda i: (loads[i], i))
+            process = process_loads[hosted_process(path.relative_to(root).as_posix())]
+            index = min(range(shard_count), key=lambda i: (process[i], loads[i], i))
+            process[index] += weights[path]
             shards[index].append(path)
             loads[index] += weights[path]
 
     for shard in shards:
         shard.sort(key=lambda path: path.as_posix())
     return shards
+
+
+STEEP = ["bundle", "exec", "ruby", "-r./.github/scripts/steep_deprecation_cache.rb", "-S", "steep", "check"]
 
 
 def command_for_shard(
@@ -111,7 +130,7 @@ def command_for_shard(
     root = root.resolve()
     shards = partition_steep_files(root, shard_count)
     selected = [path.relative_to(root).as_posix() for path in shards[shard_index]]
-    return ["bundle", "exec", "steep", "check", f"--jobs={jobs}", *selected]
+    return [*STEEP, f"--jobs={jobs}", *selected]
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
@@ -131,7 +150,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         shard_count=args.shard_count,
         jobs=args.jobs,
     )
-    selected = command[5:]
+    selected = command[len(STEEP) + 1:]
     total_bytes = sum((root / path).stat().st_size for path in selected)
     ruby_count = sum(path.endswith(".rb") for path in selected)
     rbs_count = sum(path.endswith(".rbs") for path in selected)
@@ -141,7 +160,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"{total_bytes} input bytes",
         flush=True,
     )
-    subprocess.run(command, cwd=root, check=True)
+    # Match staging's JIT setting only for Steep and its worker processes.
+    env = os.environ.copy()
+    env["RUBYOPT"] = f"{env.get('RUBYOPT', '')} --yjit".strip()
+    subprocess.run(command, cwd=root, env=env, check=True)
     return 0
 
 

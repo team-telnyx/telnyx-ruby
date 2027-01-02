@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 import importlib.util
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).with_name("run_steep_shard.py")
 
@@ -29,12 +31,37 @@ class RunSteepShardTest(unittest.TestCase):
                 path.write_bytes(b"x")
             large = root / "sig/large.rbs"
             large.write_bytes(b"x" * 1000)
-            shards = module.partition_steep_files(root, 12)
+            with mock.patch.object(module, "hosted_process", return_value=0):
+                shards = module.partition_steep_files(root, 12)
             # Measured model > model median > other median. Ties use path then index.
             self.assertEqual(shards[0], [measured])
             self.assertEqual(shards[1], [paths[0], paths[11]])
             self.assertEqual(shards[2], [large, paths[1]])
             self.assertCountEqual(sum(shards, []), paths + [measured, large])
+
+    def test_hosted_process_matches_steep_1_10_path_assignment(self) -> None:
+        module = load_module()
+        # Reference values from PathAssignment.index_for on the hosted path.
+        self.assertEqual(module.hosted_process("sig/telnyx/client.rbs"), 0)
+        self.assertEqual(module.hosted_process("sig/telnyx/file_part.rbs"), 1)
+
+    def test_twelve_workers_balance_both_steep_processes(self) -> None:
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "sig").mkdir()
+            paths = [root / "sig" / f"{i:02}.rbs" for i in range(48)]
+            for path in paths:
+                path.touch()
+            # A byte or total-cost round robin puts all even paths on even shards.
+            def process(path):
+                return int(Path(path).stem) % 2
+
+            with mock.patch.object(module, "hosted_process", side_effect=process):
+                shards = module.partition_steep_files(root, 12)
+            self.assertCountEqual(sum(shards, []), paths)
+            for shard in shards:
+                self.assertCountEqual([process(p) for p in shard], [0, 0, 1, 1])
 
     def test_shards_are_deterministic_disjoint_and_complete(self) -> None:
         module = load_module()
@@ -124,6 +151,24 @@ class RunSteepShardTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "shard index"):
                 module.command_for_shard(root, shard_index=2, shard_count=2, jobs=2)
 
+    def test_yjit_is_scoped_to_steep_and_failures_propagate(self) -> None:
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "sig").mkdir()
+            (root / "sig/test.rbs").touch()
+            command = [*module.STEEP, "--jobs=2", "sig/test.rbs"]
+            with mock.patch.object(module.Path, "cwd", return_value=root), \
+                    mock.patch.dict(module.os.environ, {"RUBYOPT": "-w"}), \
+                    mock.patch.object(module.subprocess, "run") as run:
+                run.side_effect = subprocess.CalledProcessError(1, command)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    module.main(["--shard-count", "1", "--shard-index", "0"])
+                self.assertEqual(module.os.environ["RUBYOPT"], "-w")
+                run.assert_called_once_with(
+                    command, cwd=root, env=dict(module.os.environ, RUBYOPT="-w --yjit"), check=True
+                )
+
     def test_command_checks_selected_ruby_and_rbs_files(self) -> None:
         module = load_module()
         with tempfile.TemporaryDirectory() as directory:
@@ -143,12 +188,13 @@ class RunSteepShardTest(unittest.TestCase):
             ]
             for command in commands:
                 self.assertEqual(
-                    command[:5],
-                    ["bundle", "exec", "steep", "check", "--jobs=2"],
+                    command[:8],
+                    ["bundle", "exec", "ruby", "-r./.github/scripts/steep_deprecation_cache.rb",
+                     "-S", "steep", "check", "--jobs=2"],
                 )
                 self.assertNotIn("--validate=skip", command)
-                self.assertTrue(command[5:])
-            selected = [path for command in commands for path in command[5:]]
+                self.assertTrue(command[8:])
+            selected = [path for command in commands for path in command[8:]]
             self.assertTrue(any(path.startswith("lib/") for path in selected))
             self.assertTrue(any(path.startswith("sig/") for path in selected))
 

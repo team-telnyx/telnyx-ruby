@@ -71,6 +71,8 @@ jobs:
           CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: |-
           bundle install
+      - name: Test Steep annotation lookup
+        run: bundle exec ruby .github/scripts/test_steep_deprecation_cache.rb
       - name: Run rubocop
         shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
         env:
@@ -121,7 +123,7 @@ jobs:
         if: github.repository == 'team-telnyx/telnyx-ruby' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
         run: |-
           bundle install
-          bundle exec steep check --jobs=2
+          RUBYOPT=--yjit bundle exec ruby -r./.github/scripts/steep_deprecation_cache.rb -S steep check --jobs=2
 
   lint-sorbet:
     needs: classify-production-ci
