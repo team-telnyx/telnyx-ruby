@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import os
 import subprocess
 from pathlib import Path
 from typing import List, Optional, Sequence
@@ -156,7 +157,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"{total_bytes} input bytes",
         flush=True,
     )
-    subprocess.run(command, cwd=root, check=True)
+    # Match staging's JIT setting only for Steep and its worker processes.
+    env = os.environ.copy()
+    env["RUBYOPT"] = f"{env.get('RUBYOPT', '')} --yjit".strip()
+    subprocess.run(command, cwd=root, env=env, check=True)
     return 0
 
 

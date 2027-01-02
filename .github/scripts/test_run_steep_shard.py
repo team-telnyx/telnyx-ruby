@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import importlib.util
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -149,6 +150,24 @@ class RunSteepShardTest(unittest.TestCase):
                 module.partition_steep_files(root, shard_count=0)
             with self.assertRaisesRegex(ValueError, "shard index"):
                 module.command_for_shard(root, shard_index=2, shard_count=2, jobs=2)
+
+    def test_yjit_is_scoped_to_steep_and_failures_propagate(self) -> None:
+        module = load_module()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "sig").mkdir()
+            (root / "sig/test.rbs").touch()
+            command = ["bundle", "exec", "steep", "check", "--jobs=2", "sig/test.rbs"]
+            with mock.patch.object(module.Path, "cwd", return_value=root), \
+                    mock.patch.dict(module.os.environ, {"RUBYOPT": "-w"}), \
+                    mock.patch.object(module.subprocess, "run") as run:
+                run.side_effect = subprocess.CalledProcessError(1, command)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    module.main(["--shard-count", "1", "--shard-index", "0"])
+                self.assertEqual(module.os.environ["RUBYOPT"], "-w")
+                run.assert_called_once_with(
+                    command, cwd=root, env=dict(module.os.environ, RUBYOPT="-w --yjit"), check=True
+                )
 
     def test_command_checks_selected_ruby_and_rbs_files(self) -> None:
         module = load_module()
