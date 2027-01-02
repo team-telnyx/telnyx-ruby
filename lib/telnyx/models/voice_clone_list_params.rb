@@ -7,6 +7,13 @@ module Telnyx
       extend Telnyx::Internal::Type::RequestParameters::Converter
       include Telnyx::Internal::Type::RequestParameters
 
+      # @!attribute filter_importable
+      #   When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+      #   uploaded clones with their own stored audio that do not back a voice sample yet.
+      #
+      #   @return [Boolean, nil]
+      optional :filter_importable, Telnyx::Internal::Type::Boolean
+
       # @!attribute filter_model_id
       #   Filter by TTS model. Case-insensitive.
       #
@@ -24,6 +31,13 @@ module Telnyx
       #
       #   @return [Symbol, Telnyx::Models::VoiceCloneListParams::FilterProvider, nil]
       optional :filter_provider, enum: -> { Telnyx::VoiceCloneListParams::FilterProvider }
+
+      # @!attribute filter_voice_sample_id
+      #   Only voice clones created from, or turned into, this voice sample. A malformed
+      #   ID returns an empty list.
+      #
+      #   @return [String, nil]
+      optional :filter_voice_sample_id, String
 
       # @!attribute page_number
       #   Page number for pagination (1-based).
@@ -43,12 +57,19 @@ module Telnyx
       #   @return [Symbol, Telnyx::Models::VoiceCloneListParams::Sort, nil]
       optional :sort, enum: -> { Telnyx::VoiceCloneListParams::Sort }
 
-      # @!method initialize(filter_model_id: nil, filter_name: nil, filter_provider: nil, page_number: nil, page_size: nil, sort: nil, request_options: {})
+      # @!method initialize(filter_importable: nil, filter_model_id: nil, filter_name: nil, filter_provider: nil, filter_voice_sample_id: nil, page_number: nil, page_size: nil, sort: nil, request_options: {})
+      #   Some parameter documentations has been truncated, see
+      #   {Telnyx::Models::VoiceCloneListParams} for more details.
+      #
+      #   @param filter_importable [Boolean] When `true`, only voice clones that `POST /voice_samples/from_clone` accepts: up
+      #
       #   @param filter_model_id [Symbol, Telnyx::Models::VoiceCloneListParams::FilterModelID] Filter by TTS model. Case-insensitive.
       #
       #   @param filter_name [String] Case-insensitive substring filter on the name field.
       #
       #   @param filter_provider [Symbol, Telnyx::Models::VoiceCloneListParams::FilterProvider] Filter by voice synthesis provider. Case-insensitive.
+      #
+      #   @param filter_voice_sample_id [String] Only voice clones created from, or turned into, this voice sample. A malformed I
       #
       #   @param page_number [Integer] Page number for pagination (1-based).
       #

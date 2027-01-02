@@ -8,6 +8,7 @@ module Telnyx
         android_push_credential_id: String?,
         bridge_generate_comfort_noise_on_cn: bool,
         call_cost_in_webhooks: bool,
+        confirm_blind_transfer: bool,
         default_on_hold_comfort_noise_enabled: bool,
         dtmf_type: Telnyx::Models::dtmf_type,
         encode_contact_header_enabled: bool,
@@ -58,6 +59,10 @@ module Telnyx
       attr_reader call_cost_in_webhooks: bool?
 
       def call_cost_in_webhooks=: (bool) -> bool
+
+      attr_reader confirm_blind_transfer: bool?
+
+      def confirm_blind_transfer=: (bool) -> bool
 
       attr_reader default_on_hold_comfort_noise_enabled: bool?
 
@@ -162,6 +167,7 @@ module Telnyx
         ?android_push_credential_id: String?,
         ?bridge_generate_comfort_noise_on_cn: bool,
         ?call_cost_in_webhooks: bool,
+        ?confirm_blind_transfer: bool,
         ?default_on_hold_comfort_noise_enabled: bool,
         ?dtmf_type: Telnyx::Models::dtmf_type,
         ?encode_contact_header_enabled: bool,
@@ -194,6 +200,7 @@ module Telnyx
         android_push_credential_id: String?,
         bridge_generate_comfort_noise_on_cn: bool,
         call_cost_in_webhooks: bool,
+        confirm_blind_transfer: bool,
         default_on_hold_comfort_noise_enabled: bool,
         dtmf_type: Telnyx::Models::dtmf_type,
         encode_contact_header_enabled: bool,

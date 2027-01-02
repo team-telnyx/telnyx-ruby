@@ -7,7 +7,9 @@ module Telnyx
           created_at: Time,
           name: String,
           record_type: String,
+          region: String,
           status: Telnyx::Models::Storage::SqlDatabase::status,
+          storage_region: String,
           updated_at: Time
         }
 
@@ -28,11 +30,19 @@ module Telnyx
 
         def record_type=: (String) -> String
 
+        attr_reader region: String?
+
+        def region=: (String) -> String
+
         attr_reader status: Telnyx::Models::Storage::SqlDatabase::status?
 
         def status=: (
           Telnyx::Models::Storage::SqlDatabase::status
         ) -> Telnyx::Models::Storage::SqlDatabase::status
+
+        attr_reader storage_region: String?
+
+        def storage_region=: (String) -> String
 
         attr_reader updated_at: Time?
 
@@ -43,7 +53,9 @@ module Telnyx
           ?created_at: Time,
           ?name: String,
           ?record_type: String,
+          ?region: String,
           ?status: Telnyx::Models::Storage::SqlDatabase::status,
+          ?storage_region: String,
           ?updated_at: Time
         ) -> void
 
@@ -52,7 +64,9 @@ module Telnyx
           created_at: Time,
           name: String,
           record_type: String,
+          region: String,
           status: Telnyx::Models::Storage::SqlDatabase::status,
+          storage_region: String,
           updated_at: Time
         }
 

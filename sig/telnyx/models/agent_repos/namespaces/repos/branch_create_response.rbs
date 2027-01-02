@@ -1,0 +1,17 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      module Namespaces
+        module Repos
+          type branch_create_response = {  }
+
+          class BranchCreateResponse < Telnyx::Models::Envelope
+            def initialize: -> void
+
+            def to_hash: -> {  }
+          end
+        end
+      end
+    end
+  end
+end

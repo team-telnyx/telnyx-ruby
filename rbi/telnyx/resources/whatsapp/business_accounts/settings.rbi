@@ -6,7 +6,7 @@ module Telnyx
       class BusinessAccounts
         # Manage Whatsapp business accounts
         class Settings
-          # Returns account-level settings for the specified WhatsApp Business Account.
+          # Retrieve the settings of a WhatsApp Business Account.
           sig do
             params(
               id: String,
@@ -22,8 +22,7 @@ module Telnyx
           )
           end
 
-          # Updates the supplied account-level settings for the specified WhatsApp Business
-          # Account.
+          # Update the settings of a WhatsApp Business Account.
           sig do
             params(
               id: String,

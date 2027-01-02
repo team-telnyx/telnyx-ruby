@@ -37,7 +37,6 @@ module Telnyx
         MINIMAX = :minimax
         RESEMBLE = :resemble
         XAI = :xai
-        HUMAIN = :humain
         SONIOX = :soniox
 
         # @!method self.values

@@ -57,6 +57,16 @@ module Telnyx
       sig { params(call_cost_in_webhooks: T::Boolean).void }
       attr_writer :call_cost_in_webhooks
 
+      # Whether confirmed blind-transfer handling is requested for this SIP connection.
+      # Optional. Defaults to false when omitted on creation. Only JSON true and false
+      # are accepted. Null and non-boolean values return HTTP 422. Call handling depends
+      # on runtime support.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :confirm_blind_transfer
+
+      sig { params(confirm_blind_transfer: T::Boolean).void }
+      attr_writer :confirm_blind_transfer
+
       # When enabled, Telnyx will generate comfort noise when you place the call on
       # hold. If disabled, you will need to generate comfort noise or on hold music to
       # avoid RTP timeout.
@@ -240,6 +250,7 @@ module Telnyx
           android_push_credential_id: T.nilable(String),
           bridge_generate_comfort_noise_on_cn: T::Boolean,
           call_cost_in_webhooks: T::Boolean,
+          confirm_blind_transfer: T::Boolean,
           default_on_hold_comfort_noise_enabled: T::Boolean,
           dtmf_type: Telnyx::DtmfType::OrSymbol,
           encode_contact_header_enabled: T::Boolean,
@@ -286,6 +297,11 @@ module Telnyx
         bridge_generate_comfort_noise_on_cn: nil,
         # Specifies if call cost webhooks should be sent for this connection.
         call_cost_in_webhooks: nil,
+        # Whether confirmed blind-transfer handling is requested for this SIP connection.
+        # Optional. Defaults to false when omitted on creation. Only JSON true and false
+        # are accepted. Null and non-boolean values return HTTP 422. Call handling depends
+        # on runtime support.
+        confirm_blind_transfer: nil,
         # When enabled, Telnyx will generate comfort noise when you place the call on
         # hold. If disabled, you will need to generate comfort noise or on hold music to
         # avoid RTP timeout.
@@ -362,6 +378,7 @@ module Telnyx
             android_push_credential_id: T.nilable(String),
             bridge_generate_comfort_noise_on_cn: T::Boolean,
             call_cost_in_webhooks: T::Boolean,
+            confirm_blind_transfer: T::Boolean,
             default_on_hold_comfort_noise_enabled: T::Boolean,
             dtmf_type: Telnyx::DtmfType::OrSymbol,
             encode_contact_header_enabled: T::Boolean,

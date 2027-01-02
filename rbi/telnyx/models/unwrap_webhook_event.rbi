@@ -19,6 +19,7 @@ module Telnyx
             Telnyx::CallConversationCreatedWebhookEvent,
             Telnyx::CallConversationEndedWebhookEvent,
             Telnyx::CallConversationInsightsGeneratedWebhookEvent,
+            Telnyx::CallConversationMessagesAddedWebhookEvent,
             Telnyx::CallConversationStartFailedWebhookEvent,
             Telnyx::CallCostWebhookEvent,
             Telnyx::CallDeepfakeDetectionErrorWebhookEvent,

@@ -11,7 +11,7 @@ module Telnyx
         #   its legacy aliases `assemblyai/universal-3-6-pro`,
         #   `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
         #   `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-        #   `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
+        #   `reson8/turns`, or `fish/transcribe-stream-2`.
         #
         #   @return [Symbol, Telnyx::Models::AI::TranscriptionFallbackModel::Model]
         required :model, enum: -> { Telnyx::AI::TranscriptionFallbackModel::Model }
@@ -53,7 +53,7 @@ module Telnyx
         # its legacy aliases `assemblyai/universal-3-6-pro`,
         # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
         # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-        # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
+        # `reson8/turns`, or `fish/transcribe-stream-2`.
         #
         # @see Telnyx::Models::AI::TranscriptionFallbackModel#model
         module Model
@@ -70,7 +70,6 @@ module Telnyx
           SONIOX_STT_RT_V4 = :"soniox/stt-rt-v4"
           SONIOX_STT_RT_V5 = :"soniox/stt-rt-v5"
           SONIOX_STT_RT_V6 = :"soniox/stt-rt-v6"
-          HUMAIN_REALTIME = :"humain/realtime"
           RESON8_TURNS = :"reson8/turns"
           FISH_TRANSCRIBE_STREAM_2 = :"fish/transcribe-stream-2"
 

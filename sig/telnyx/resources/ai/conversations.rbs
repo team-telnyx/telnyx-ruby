@@ -56,6 +56,7 @@ module Telnyx
           String conversation_id,
           role: String,
           ?content: String,
+          ?ended_at: Time?,
           ?metadata: ::Hash[Symbol, Telnyx::Models::AI::ConversationAddMessageParams::metadata],
           ?name: String,
           ?sent_at: Time,

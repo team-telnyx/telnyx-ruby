@@ -88,7 +88,7 @@ module Telnyx
       #
       # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
       #
-      # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::WireguardPeer>]
+      # @return [Telnyx::Internal::DefaultFlatPagination<Telnyx::Models::NetappsWireguardPeer>]
       #
       # @see Telnyx::Models::WireguardPeerListParams
       def list(params = {})
@@ -99,7 +99,7 @@ module Telnyx
           path: "wireguard_peers",
           query: query.transform_keys(page_number: "page[number]", page_size: "page[size]"),
           page: Telnyx::Internal::DefaultFlatPagination,
-          model: Telnyx::WireguardPeer,
+          model: Telnyx::NetappsWireguardPeer,
           options: options
         )
       end

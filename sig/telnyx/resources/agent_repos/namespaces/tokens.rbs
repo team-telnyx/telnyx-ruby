@@ -1,0 +1,25 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Namespaces
+        class Tokens
+          def create: (
+            String namespace,
+            repo: String,
+            ?scope: Telnyx::Models::AgentRepos::Namespaces::TokenCreateParams::scope,
+            ?ttl: Integer,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::TokenCreateResponse
+
+          def delete: (
+            String id,
+            namespace: String,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::AgentRepos::Namespaces::TokenDeleteResponse
+
+          def initialize: (client: Telnyx::Client) -> void
+        end
+      end
+    end
+  end
+end

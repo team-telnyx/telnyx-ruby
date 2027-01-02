@@ -31,6 +31,10 @@ module Telnyx
       sig { returns(Telnyx::Resources::AgentGateways::Teams) }
       attr_reader :teams
 
+      # Custom CA certificates an instance trusts for outbound HTTPS calls.
+      sig { returns(Telnyx::Resources::AgentGateways::CaCertificates) }
+      attr_reader :ca_certificates
+
       # Creates an Agent Gateway instance on one of the account's WireGuard Interfaces.
       # The instance starts `pending`, moves to `provisioning`, and then to `ready` or
       # `failed`. It joins the WireGuard Interface as a peer named `agw-<instance id>`,

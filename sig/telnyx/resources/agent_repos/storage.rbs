@@ -1,0 +1,21 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Storage
+        def create: (
+          region: String,
+          ?bucket: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::StorageCreateResponse
+
+        def list: (
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::StorageListResponse
+
+        def delete_all: (?request_options: Telnyx::request_opts) -> nil
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

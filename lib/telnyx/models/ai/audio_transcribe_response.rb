@@ -23,10 +23,10 @@ module Telnyx
         # @!attribute segments
         #   Segments of the transcribed text and their corresponding details. Returned by
         #   `distil-whisper/distil-large-v2`, the `deepgram/*` models, `reson8/prerecorded`,
-        #   and `fish/transcribe-2-pro` when `response_format` is `verbose_json`; Deepgram,
-        #   `reson8/prerecorded`, and `fish/transcribe-2-pro` segments also carry nested
-        #   `words`, and `speakers` when diarized. Not returned by
-        #   `openai/whisper-large-v3-turbo`.
+        #   `fish/transcribe-2-pro`, and the Parakeet models with `diarize` when
+        #   `response_format` is `verbose_json`; Deepgram, `reson8/prerecorded`,
+        #   `fish/transcribe-2-pro`, and Parakeet segments also carry nested `words`, and
+        #   `speakers` when diarized. Not returned by `openai/whisper-large-v3-turbo`.
         #
         #   @return [Array<Telnyx::Models::AI::AudioTranscribeResponse::Segment>, nil]
         optional :segments,
@@ -48,11 +48,12 @@ module Telnyx
         #   `openai/whisper-large-v3-turbo` returns `text` only. The `deepgram/*` models
         #   return `text` and, depending on `model_config`, may include `words` with
         #   per-word timestamps and speaker labels. The Parakeet models
-        #   (`nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`) return `text` only.
-        #   `reson8/prerecorded` returns `text` and, in `verbose_json` mode, `duration` and
-        #   `segments` with `words`; with `diarize`, one segment per speaker turn with
-        #   speaker labels. `fish/transcribe-2-pro` returns the same shape as
-        #   `reson8/prerecorded`.
+        #   (`nvidia/parakeet-v3`, `omi-health/omi-med-stt-v1`) return `text` only; with
+        #   `diarize`, in `verbose_json` mode, they also return `duration` and one segment
+        #   per speaker turn with `words` and speaker labels. `reson8/prerecorded` returns
+        #   `text` and, in `verbose_json` mode, `duration` and `segments` with `words`; with
+        #   `diarize`, one segment per speaker turn with speaker labels.
+        #   `fish/transcribe-2-pro` returns the same shape as `reson8/prerecorded`.
         #
         #   @param text [String] The transcribed text for the audio file.
         #
@@ -98,9 +99,9 @@ module Telnyx
 
           # @!attribute speakers
           #   Speaker indices heard in this segment. Returned by the `deepgram/*` models,
-          #   `reson8/prerecorded`, and `fish/transcribe-2-pro` when `diarize` is enabled via
-          #   `model_config`. With `multichannel`, speakers are numbered per channel from 0,
-          #   so identify a speaker by (`channel`, speaker).
+          #   `reson8/prerecorded`, `fish/transcribe-2-pro`, and the Parakeet models when
+          #   `diarize` is enabled via `model_config`. With `multichannel`, speakers are
+          #   numbered per channel from 0, so identify a speaker by (`channel`, speaker).
           #
           #   @return [Array<Integer>, nil]
           optional :speakers, Telnyx::Internal::Type::ArrayOf[Integer]

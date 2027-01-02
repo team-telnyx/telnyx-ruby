@@ -10,8 +10,8 @@ module Telnyx
 
         # @!attribute gpu
         #   The GPU type and a count from its `allowed_counts`, as listed by
-        #   `GET /ai/sandbox-gpu-types`. Currently that's the node's GPU count, so the
-        #   sandbox gets a whole node of that type, with the type's CPU, memory and disk.
+        #   `GET /ai/sandbox-gpu-types`. The sandbox gets that many GPUs of the type, with
+        #   the type's per-GPU CPU, memory and disk × the count.
         #
         #   @return [Telnyx::Models::AI::GPUSpec]
         required :gpu, -> { Telnyx::AI::GPUSpec }
@@ -50,7 +50,8 @@ module Telnyx
         # @!attribute env
         #   Environment variables, on top of the image's. Names must be POSIX names and
         #   can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256
-        #   KiB in total (else `invalid_env`).
+        #   KiB in total (else `invalid_env`). A secret wins over a plain variable of the
+        #   same name.
         #
         #   @return [Hash{Symbol=>String}, nil]
         optional :env, Telnyx::Internal::Type::HashOf[String]
@@ -102,6 +103,20 @@ module Telnyx
         #   @return [Telnyx::Models::AI::ReadinessProbe::TcpPortProbe, Telnyx::Models::AI::ReadinessProbe::ExecProbe, nil]
         optional :readiness_probe, union: -> { Telnyx::AI::ReadinessProbe }, nil?: true
 
+        # @!attribute secrets
+        #   Identifiers of integration secrets, each given to the sandbox as an environment
+        #   variable named by the identifier in upper case (`hf_token` → `HF_TOKEN`),
+        #   holding the secret's value when the sandbox starts. Identifiers must be
+        #   lowercase letters, digits and `_`, not starting with a digit, at most 253
+        #   characters; at most 32 secrets, none twice (else `invalid_env`). Only `bearer`
+        #   secrets of your organization can be named (else `unknown_secret`). A secret wins
+        #   over an `env` variable of the same name. Values are never stored or returned. If
+        #   a secret is deleted before the sandbox starts, the sandbox ends with
+        #   `secret_not_found`.
+        #
+        #   @return [Array<String>, nil]
+        optional :secrets, Telnyx::Internal::Type::ArrayOf[String]
+
         # @!attribute tags
         #   Your own key/value labels, e.g. `{"project": "llm-ft"}`. At most 20 tags; keys
         #   1–63 characters, values up to 255. Filter on them with
@@ -130,7 +145,7 @@ module Telnyx
         #   @return [String, nil]
         optional :idempotency_key, String
 
-        # @!method initialize(gpu:, image:, block_network: nil, cidr_allowlist: nil, command: nil, env: nil, idle_timeout: nil, log_bucket: nil, name: nil, queue_timeout: nil, readiness_probe: nil, tags: nil, timeout: nil, workdir: nil, idempotency_key: nil, request_options: {})
+        # @!method initialize(gpu:, image:, block_network: nil, cidr_allowlist: nil, command: nil, env: nil, idle_timeout: nil, log_bucket: nil, name: nil, queue_timeout: nil, readiness_probe: nil, secrets: nil, tags: nil, timeout: nil, workdir: nil, idempotency_key: nil, request_options: {})
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::AI::SandboxCreateParams} for more details.
         #
@@ -155,6 +170,8 @@ module Telnyx
         #   @param queue_timeout [Integer] How long to wait before placement, in seconds: resolving the image, waiting for
         #
         #   @param readiness_probe [Telnyx::Models::AI::ReadinessProbe::TcpPortProbe, Telnyx::Models::AI::ReadinessProbe::ExecProbe, nil] How to tell the sandbox is ready; drives the `ready` field. Set exactly one of `
+        #
+        #   @param secrets [Array<String>] Identifiers of integration secrets, each given to the sandbox as an environment
         #
         #   @param tags [Hash{Symbol=>String}] Your own key/value labels, e.g. `{"project": "llm-ft"}`. At most 20 tags; keys 1
         #

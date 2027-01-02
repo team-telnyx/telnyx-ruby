@@ -1,0 +1,54 @@
+module Telnyx
+  module Resources
+    class VoiceSamples
+      def create: (
+        audio_file: Telnyx::Internal::file_input,
+        language: String,
+        name: String,
+        ?ref_text: String,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::VoiceSampleResponse
+
+      def retrieve: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::VoiceSampleResponse
+
+      def list: (
+        ?filter_name: String,
+        ?page_number: Integer,
+        ?page_size: Integer,
+        ?sort: Telnyx::Models::VoiceSampleListParams::sort,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::VoiceSampleData]
+
+      def delete: (String id, ?request_options: Telnyx::request_opts) -> nil
+
+      def from_clone: (
+        voice_clone_id: String,
+        ?language: String,
+        ?name: String,
+        ?ref_text: String,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::VoiceSampleResponse
+
+      def retrieve_audio: (
+        String id,
+        ?language: String,
+        ?model_id: Telnyx::Models::VoiceSampleRetrieveAudioParams::model_id,
+        ?provider: Telnyx::Models::VoiceSampleRetrieveAudioParams::provider,
+        ?request_options: Telnyx::request_opts
+      ) -> StringIO
+
+      def retrieve_reference: (
+        String id,
+        ?language: String,
+        ?model_id: Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id,
+        ?provider: Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::VoiceSampleRetrieveReferenceResponse
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

@@ -1,0 +1,42 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      module Namespaces
+        type repo_retrieve_file_params =
+          { namespace: String, name: String, path: String, ref: String }
+          & Telnyx::Internal::Type::request_parameters
+
+        class RepoRetrieveFileParams < Telnyx::Internal::Type::BaseModel
+          extend Telnyx::Internal::Type::RequestParameters::Converter
+          include Telnyx::Internal::Type::RequestParameters
+
+          attr_accessor namespace: String
+
+          attr_accessor name: String
+
+          attr_accessor path: String
+
+          attr_reader ref: String?
+
+          def ref=: (String) -> String
+
+          def initialize: (
+            namespace: String,
+            name: String,
+            path: String,
+            ?ref: String,
+            ?request_options: Telnyx::request_opts
+          ) -> void
+
+          def to_hash: -> {
+            namespace: String,
+            name: String,
+            path: String,
+            ref: String,
+            request_options: Telnyx::RequestOptions
+          }
+        end
+      end
+    end
+  end
+end

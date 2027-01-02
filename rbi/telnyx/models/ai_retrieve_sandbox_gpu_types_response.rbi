@@ -62,9 +62,9 @@ module Telnyx
             )
           end
 
-        # The GPU counts that can be requested as `gpu.count`. Currently each type lists
-        # exactly one, its node's GPU count, so a sandbox rents the whole node. Read
-        # `gpu.count` from this list rather than hard-coding it.
+        # The GPU counts that can be requested as `gpu.count`, in ascending order. The
+        # largest is the number of GPUs on a node of this type, so it rents the whole
+        # node. Read `gpu.count` from this list rather than hard-coding it.
         sig { returns(T::Array[Integer]) }
         attr_accessor :allowed_counts
 
@@ -97,7 +97,10 @@ module Telnyx
         sig { params(memory_mib: Telnyx::IntRange::OrHash).void }
         attr_writer :memory_mib
 
-        # Prices, billed per second while running; `null` until published.
+        # Your organization's current price for this type, billed per second while a
+        # sandbox runs. A sandbox costs `amount` × `gpu.count` per minute. Prices can
+        # change, and a change applies to running sandboxes too. `null` when the price
+        # isn't available right now; it doesn't mean the type is free.
         sig do
           returns(
             T.nilable(
@@ -119,8 +122,7 @@ module Telnyx
         sig { returns(String) }
         attr_accessor :type
 
-        # A GPU type you can rent; only types you can rent now are listed. Currently a
-        # sandbox of this type gets a whole node.
+        # A GPU type you can rent; only types you can rent now are listed.
         sig do
           params(
             allowed_counts: T::Array[Integer],
@@ -139,9 +141,9 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
-          # The GPU counts that can be requested as `gpu.count`. Currently each type lists
-          # exactly one, its node's GPU count, so a sandbox rents the whole node. Read
-          # `gpu.count` from this list rather than hard-coding it.
+          # The GPU counts that can be requested as `gpu.count`, in ascending order. The
+          # largest is the number of GPUs on a node of this type, so it rents the whole
+          # node. Read `gpu.count` from this list rather than hard-coding it.
           allowed_counts:,
           # CPU cores per GPU: a sandbox of this type gets `default` × its GPU count.
           cpu:,
@@ -150,7 +152,10 @@ module Telnyx
           disk_gib:,
           # Memory in MiB per GPU: a sandbox of this type gets `default` × its GPU count.
           memory_mib:,
-          # Prices, billed per second while running; `null` until published.
+          # Your organization's current price for this type, billed per second while a
+          # sandbox runs. A sandbox costs `amount` × `gpu.count` per minute. Prices can
+          # change, and a change applies to running sandboxes too. `null` when the price
+          # isn't available right now; it doesn't mean the type is free.
           prices:,
           # Limit in GiB of the root filesystem: the image plus everything written outside
           # `/data`. It's for the whole sandbox, whatever its GPU count. Going past it ends
@@ -231,15 +236,15 @@ module Telnyx
           sig { returns(String) }
           attr_accessor :currency
 
-          # Billing SKU, e.g. `sandbox.node.b300`.
+          # Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`.
           sig { returns(String) }
           attr_accessor :sku
 
-          # Billing unit, e.g. `node-second`.
+          # What `amount` pays for: `gpu-minute`, one GPU for one minute.
           sig { returns(String) }
           attr_accessor :unit
 
-          # One billed unit.
+          # What one unit of a type costs.
           sig do
             params(
               amount: String,
@@ -253,9 +258,9 @@ module Telnyx
             amount:,
             # ISO 4217 currency code, e.g. `USD`.
             currency:,
-            # Billing SKU, e.g. `sandbox.node.b300`.
+            # Billing code the type is charged under, e.g. `SANDBOXES-B300-USA`.
             sku:,
-            # Billing unit, e.g. `node-second`.
+            # What `amount` pays for: `gpu-minute`, one GPU for one minute.
             unit:
           )
           end

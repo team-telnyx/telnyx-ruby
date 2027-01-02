@@ -1,0 +1,98 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      module Namespaces
+        type repo_retrieve_tokens_response =
+          {
+            data: ::Array[Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Data],
+            meta: Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Meta
+          }
+
+        class RepoRetrieveTokensResponse < Telnyx::Internal::Type::BaseModel
+          attr_accessor data: ::Array[Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Data]
+
+          attr_accessor meta: Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Meta
+
+          def initialize: (
+            data: ::Array[Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Data],
+            meta: Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Meta
+          ) -> void
+
+          def to_hash: -> {
+            data: ::Array[Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Data],
+            meta: Telnyx::Models::AgentRepos::Namespaces::RepoRetrieveTokensResponse::Meta
+          }
+
+          type data =
+            {
+              id: String,
+              created_at: Time,
+              expires_at: Time,
+              scope: String,
+              state: String
+            }
+
+          class Data < Telnyx::Internal::Type::BaseModel
+            attr_accessor id: String
+
+            attr_accessor created_at: Time
+
+            attr_accessor expires_at: Time
+
+            attr_accessor scope: String
+
+            attr_accessor state: String
+
+            def initialize: (
+              id: String,
+              created_at: Time,
+              expires_at: Time,
+              scope: String,
+              state: String
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              created_at: Time,
+              expires_at: Time,
+              scope: String,
+              state: String
+            }
+          end
+
+          type meta =
+            {
+              page_number: Integer,
+              page_size: Integer,
+              total_pages: Integer,
+              total_results: Integer
+            }
+
+          class Meta < Telnyx::Internal::Type::BaseModel
+            attr_accessor page_number: Integer
+
+            attr_accessor page_size: Integer
+
+            attr_accessor total_pages: Integer
+
+            attr_accessor total_results: Integer
+
+            def initialize: (
+              page_number: Integer,
+              page_size: Integer,
+              total_pages: Integer,
+              total_results: Integer
+            ) -> void
+
+            def to_hash: -> {
+              page_number: Integer,
+              page_size: Integer,
+              total_pages: Integer,
+              total_results: Integer
+            }
+          end
+        end
+      end
+    end
+  end
+end

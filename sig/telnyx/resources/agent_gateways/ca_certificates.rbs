@@ -1,0 +1,35 @@
+module Telnyx
+  module Resources
+    class AgentGateways
+      class CaCertificates
+        def create: (
+          String instance_id,
+          certificate: String,
+          name: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AgentGateways::AgentGatewayCaCertificateResponse
+
+        def retrieve: (
+          String certificate_id,
+          instance_id: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AgentGateways::AgentGatewayCaCertificateResponse
+
+        def list: (
+          String instance_id,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Internal::DefaultFlatPagination[Telnyx::AgentGateways::AgentGatewayCaCertificate]
+
+        def delete: (
+          String certificate_id,
+          instance_id: String,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::AgentGateways::AgentGatewayCaCertificateResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

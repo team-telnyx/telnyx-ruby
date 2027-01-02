@@ -19,7 +19,7 @@ module Telnyx
         sig { params(filter_principal_id: String).void }
         attr_writer :filter_principal_id
 
-        # Keeps the grants to users or to service accounts.
+        # Keep grants for this principal type: `user`, `service_account`, or `group`.
         sig do
           returns(
             T.nilable(
@@ -72,7 +72,7 @@ module Telnyx
         def self.new(
           # Keeps the grants to this user or service account.
           filter_principal_id: nil,
-          # Keeps the grants to users or to service accounts.
+          # Keep grants for this principal type: `user`, `service_account`, or `group`.
           filter_principal_type: nil,
           # Keeps the grants of this role.
           filter_role_id: nil,
@@ -100,7 +100,7 @@ module Telnyx
         def to_hash
         end
 
-        # Keeps the grants to users or to service accounts.
+        # Keep grants for this principal type: `user`, `service_account`, or `group`.
         module FilterPrincipalType
           extend Telnyx::Internal::Type::Enum
 
@@ -118,6 +118,11 @@ module Telnyx
           SERVICE_ACCOUNT =
             T.let(
               :service_account,
+              Telnyx::Iam::GrantListParams::FilterPrincipalType::TaggedSymbol
+            )
+          GROUP =
+            T.let(
+              :group,
               Telnyx::Iam::GrantListParams::FilterPrincipalType::TaggedSymbol
             )
 

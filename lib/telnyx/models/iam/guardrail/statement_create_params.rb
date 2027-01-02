@@ -17,17 +17,24 @@ module Telnyx
           #   @return [Array<String>]
           required :actions, Telnyx::Internal::Type::ArrayOf[String]
 
+          # @!attribute conditions
+          #
+          #   @return [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions, nil]
+          optional :conditions, -> { Telnyx::Iam::Guardrail::IamGuardrailStatementConditions }
+
           # @!attribute effect
           #   Whether the statement allows or denies its actions.
           #
           #   @return [Symbol, Telnyx::Models::Iam::Guardrail::StatementCreateParams::Effect, nil]
           optional :effect, enum: -> { Telnyx::Iam::Guardrail::StatementCreateParams::Effect }
 
-          # @!method initialize(actions:, effect: nil, request_options: {})
+          # @!method initialize(actions:, conditions: nil, effect: nil, request_options: {})
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::Iam::Guardrail::StatementCreateParams} for more details.
           #
           #   @param actions [Array<String>] Exact action IDs from `GET /v2/iam/actions`, wildcards such as `number.*`, which
+          #
+          #   @param conditions [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions]
           #
           #   @param effect [Symbol, Telnyx::Models::Iam::Guardrail::StatementCreateParams::Effect] Whether the statement allows or denies its actions.
           #

@@ -64,6 +64,13 @@ module Telnyx
         #   @return [String]
         required :action, String
 
+        # @!attribute auth_method
+        #   Authentication method of the hypothetical request. Actual API-key scopes are not
+        #   evaluated.
+        #
+        #   @return [Symbol, Telnyx::Models::IamSimulateParams::Request::AuthMethod]
+        required :auth_method, enum: -> { Telnyx::IamSimulateParams::Request::AuthMethod }
+
         # @!attribute ip
         #   The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without
         #   it, a matching statement with an IP condition counts as a deny.
@@ -71,13 +78,31 @@ module Telnyx
         #   @return [String, nil]
         optional :ip, String, nil?: true
 
-        # @!method initialize(action:, ip: nil)
+        # @!method initialize(action:, auth_method:, ip: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::IamSimulateParams::Request} for more details.
         #
         #   @param action [String] An exact action ID from the catalog. A wildcard is refused.
         #
+        #   @param auth_method [Symbol, Telnyx::Models::IamSimulateParams::Request::AuthMethod] Authentication method of the hypothetical request. Actual API-key scopes are not
+        #
         #   @param ip [String, nil] The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it
+
+        # Authentication method of the hypothetical request. Actual API-key scopes are not
+        # evaluated.
+        #
+        # @see Telnyx::Models::IamSimulateParams::Request#auth_method
+        module AuthMethod
+          extend Telnyx::Internal::Type::Enum
+
+          V2_API_KEY = :v2_api_key
+          OAUTH2 = :oauth2
+          SERVICE_ACCOUNT_TOKEN = :service_account_token
+          WORKLOAD_IDENTITY_TOKEN = :workload_identity_token
+
+          # @!method self.values
+          #   @return [Array<Symbol>]
+        end
       end
     end
   end

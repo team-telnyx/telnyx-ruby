@@ -64,7 +64,7 @@ module Telnyx
       # `Authorization: Bearer <API_KEY>` header.
       #
       # Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`,
-      # `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.
+      # `Speechmatics`, `Soniox`, `Parakeet`, `Reson8`, `Cohere`, `FishAudio`.
       #
       # **Connection flow:**
       #

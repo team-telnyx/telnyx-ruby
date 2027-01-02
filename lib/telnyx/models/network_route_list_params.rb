@@ -144,7 +144,7 @@ module Telnyx
         optional :after, String
 
         # @!attribute limit
-        #   The number of results per page.
+        #   The number of results per page. Values above 100 are clamped to 100.
         #
         #   @return [Integer, nil]
         optional :limit, Integer
@@ -155,7 +155,7 @@ module Telnyx
         #
         #   @param after [String] The cursor from `meta.cursors.after` of the previous page.
         #
-        #   @param limit [Integer] The number of results per page.
+        #   @param limit [Integer] The number of results per page. Values above 100 are clamped to 100.
       end
 
       # Sorts the results by a field, ascending, or descending with a leading `-`. The

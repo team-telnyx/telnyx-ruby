@@ -61,7 +61,7 @@ class Telnyx::Test::Resources::PhoneNumbers::VoiceTest < Telnyx::Test::ResourceT
         cnam_listing: Telnyx::PhoneNumbers::NumbersCnamListing | nil,
         connection_id: String | nil,
         customer_reference: String | nil,
-        emergency: Telnyx::PhoneNumbers::EmergencySettings | nil,
+        emergency: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::Emergency | nil,
         inbound_call_screening: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings::InboundCallScreening | nil,
         media_features: Telnyx::PhoneNumbers::MediaFeatures | nil,
         phone_number: String | nil,

@@ -104,7 +104,7 @@ multitask(:"format:rbs") do
   sed = xargs + [sed_bin, "-E", *inplace, "-e"]
   # annotate unprocessable aliases with a unique comment
   pre = sed + ["s/(class|module) ([^ ]+) = (.+$)/# \\1 #{uuid}\\n\\2: \\3/", "--"]
-  fmt = stree_xargs + %w[stree write --plugin=rbs --]
+  fmt = stree_xargs + %w[ruby -r ./scripts/rbs_format -S stree write --plugin=rbs --]
   # remove the unique comment and unprocessable aliases to type aliases
   subst = <<~SED
     s/# (class|module) #{uuid}/\\1/

@@ -46,7 +46,11 @@ module Telnyx
       }
 
       type filter =
-        { name: String, status: Telnyx::Models::interface_status, type: String }
+        {
+          name: String,
+          status: Telnyx::Models::NetworkListInterfacesParams::Filter::status,
+          type: String
+        }
 
       class Filter < Telnyx::Internal::Type::BaseModel
         attr_reader name: String?
@@ -61,9 +65,24 @@ module Telnyx
 
         def to_hash: -> {
           name: String,
-          status: Telnyx::Models::interface_status,
+          status: Telnyx::Models::NetworkListInterfacesParams::Filter::status,
           type: String
         }
+
+        type status =
+          :created | :provisioning | :provisioned | :deleting | :failed
+
+        module Status
+          extend Telnyx::Internal::Type::Enum
+
+          CREATED: :created
+          PROVISIONING: :provisioning
+          PROVISIONED: :provisioned
+          DELETING: :deleting
+          FAILED: :failed
+
+          def self?.values: -> ::Array[Telnyx::Models::NetworkListInterfacesParams::Filter::status]
+        end
       end
     end
   end

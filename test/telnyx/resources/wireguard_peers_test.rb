@@ -14,7 +14,7 @@ class Telnyx::Test::Resources::WireguardPeersTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::WireguardPeer | nil
+        data: Telnyx::NetappsWireguardPeer | nil
       }
     end
   end
@@ -30,7 +30,7 @@ class Telnyx::Test::Resources::WireguardPeersTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::WireguardPeer | nil
+        data: Telnyx::NetappsWireguardPeer | nil
       }
     end
   end
@@ -46,7 +46,7 @@ class Telnyx::Test::Resources::WireguardPeersTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::WireguardPeer | nil
+        data: Telnyx::NetappsWireguardPeer | nil
       }
     end
   end
@@ -64,7 +64,7 @@ class Telnyx::Test::Resources::WireguardPeersTest < Telnyx::Test::ResourceTest
     return if row.nil?
 
     assert_pattern do
-      row => Telnyx::WireguardPeer
+      row => Telnyx::NetappsWireguardPeer
     end
   end
 
@@ -79,7 +79,7 @@ class Telnyx::Test::Resources::WireguardPeersTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => {
-        data: Telnyx::WireguardPeer | nil
+        data: Telnyx::NetappsWireguardPeer | nil
       }
     end
   end

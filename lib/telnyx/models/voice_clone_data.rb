@@ -74,13 +74,15 @@ module Telnyx
       optional :record_type, enum: -> { Telnyx::VoiceCloneData::RecordType }
 
       # @!attribute source_voice_design_id
-      #   UUID of the source voice design. `null` for upload-based clones.
+      #   UUID of the source voice design. `null` for clones created from an upload or a
+      #   voice sample.
       #
       #   @return [String, nil]
       optional :source_voice_design_id, String, nil?: true
 
       # @!attribute source_voice_design_version
-      #   Version of the source voice design used. `null` for upload-based clones.
+      #   Version of the source voice design used. `null` for clones created from an
+      #   upload or a voice sample.
       #
       #   @return [Integer, nil]
       optional :source_voice_design_version, Integer, nil?: true
@@ -98,7 +100,14 @@ module Telnyx
       #   @return [Time, nil]
       optional :updated_at, Time
 
-      # @!method initialize(id: nil, created_at: nil, gender: nil, label: nil, language: nil, model_id: nil, name: nil, provider: nil, provider_supported_models: nil, provider_voice_id: nil, record_type: nil, source_voice_design_id: nil, source_voice_design_version: nil, status: nil, updated_at: nil)
+      # @!attribute voice_sample_id
+      #   UUID of the voice sample this clone was created from or backs, if any. Becomes
+      #   `null` when that voice sample is deleted.
+      #
+      #   @return [String, nil]
+      optional :voice_sample_id, String, nil?: true
+
+      # @!method initialize(id: nil, created_at: nil, gender: nil, label: nil, language: nil, model_id: nil, name: nil, provider: nil, provider_supported_models: nil, provider_voice_id: nil, record_type: nil, source_voice_design_id: nil, source_voice_design_version: nil, status: nil, updated_at: nil, voice_sample_id: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::VoiceCloneData} for more details.
       #
@@ -126,13 +135,15 @@ module Telnyx
       #
       #   @param record_type [Symbol, Telnyx::Models::VoiceCloneData::RecordType] Identifies the resource type.
       #
-      #   @param source_voice_design_id [String, nil] UUID of the source voice design. `null` for upload-based clones.
+      #   @param source_voice_design_id [String, nil] UUID of the source voice design. `null` for clones created from an upload or a v
       #
-      #   @param source_voice_design_version [Integer, nil] Version of the source voice design used. `null` for upload-based clones.
+      #   @param source_voice_design_version [Integer, nil] Version of the source voice design used. `null` for clones created from an uploa
       #
       #   @param status [Symbol, Telnyx::Models::VoiceCloneData::Status] Clone status. pending for Ultra clones while on-prem import is in progress, acti
       #
       #   @param updated_at [Time] Timestamp when the voice clone was last updated.
+      #
+      #   @param voice_sample_id [String, nil] UUID of the voice sample this clone was created from or backs, if any. Becomes `
 
       # Gender of the voice clone.
       #

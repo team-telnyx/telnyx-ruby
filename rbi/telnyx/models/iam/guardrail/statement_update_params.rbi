@@ -33,12 +33,31 @@ module Telnyx
           end
           attr_accessor :effect
 
+          # Omitting conditions or auth_methods on replacement clears the existing
+          # condition. Null conditions are invalid.
+          sig do
+            returns(
+              T.nilable(Telnyx::Iam::Guardrail::IamGuardrailStatementConditions)
+            )
+          end
+          attr_reader :conditions
+
+          sig do
+            params(
+              conditions:
+                Telnyx::Iam::Guardrail::IamGuardrailStatementConditions::OrHash
+            ).void
+          end
+          attr_writer :conditions
+
           sig do
             params(
               statement_id: String,
               actions: T::Array[String],
               effect:
                 Telnyx::Iam::Guardrail::StatementUpdateParams::Effect::OrSymbol,
+              conditions:
+                Telnyx::Iam::Guardrail::IamGuardrailStatementConditions::OrHash,
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(T.attached_class)
           end
@@ -50,6 +69,9 @@ module Telnyx
             actions:,
             # Whether the statement allows or denies its actions.
             effect:,
+            # Omitting conditions or auth_methods on replacement clears the existing
+            # condition. Null conditions are invalid.
+            conditions: nil,
             request_options: {}
           )
           end
@@ -61,6 +83,8 @@ module Telnyx
                 actions: T::Array[String],
                 effect:
                   Telnyx::Iam::Guardrail::StatementUpdateParams::Effect::OrSymbol,
+                conditions:
+                  Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
                 request_options: Telnyx::RequestOptions
               }
             )

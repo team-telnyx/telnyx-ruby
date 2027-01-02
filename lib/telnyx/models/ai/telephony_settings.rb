@@ -75,6 +75,20 @@ module Telnyx
         #   @return [Telnyx::Models::AI::TelephonySettings::RecordingSettings, nil]
         optional :recording_settings, -> { Telnyx::AI::TelephonySettings::RecordingSettings }
 
+        # @!attribute send_conversation_message_events
+        #   Whether the assistant sends a
+        #   [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+        #   webhook carrying only the messages added since the previous one, once per
+        #   conversation turn. A lighter alternative to `send_message_history_updates`,
+        #   which sends the full history each time. On TeXML the event is delivered as a
+        #   callback with `CallStatus=conversation_messages_added` to the
+        #   `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's
+        #   `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's
+        #   data retention is enabled: the messages are reported as they are stored.
+        #
+        #   @return [Boolean, nil]
+        optional :send_conversation_message_events, Telnyx::Internal::Type::Boolean
+
         # @!attribute send_message_history_updates
         #   Whether the assistant sends a `call.ai_gather.message_history_updated` webhook
         #   with the full message history every time the conversation history changes. Leave
@@ -83,7 +97,10 @@ module Telnyx
         #   Setting it here is authoritative: `true` turns the webhooks on even when the
         #   start command did not request them, and `false` turns them off even when it did.
         #   Messages exchanged during a private warm transfer acceptance phase are never
-        #   included.
+        #   included. On TeXML the update is delivered as a callback with
+        #   `CallStatus=message_history_updated` and the history in `MessageHistory`, to the
+        #   `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's
+        #   `StatusCallback` and every `StatusCallbacks` URL.
         #
         #   @return [Boolean, nil]
         optional :send_message_history_updates, Telnyx::Internal::Type::Boolean
@@ -147,7 +164,7 @@ module Telnyx
         #   @return [Telnyx::Models::AI::TelephonySettings::VoicemailDetection, nil]
         optional :voicemail_detection, -> { Telnyx::AI::TelephonySettings::VoicemailDetection }
 
-        # @!method initialize(conversation_ended_full_history: nil, default_texml_app_id: nil, disable_dtmf: nil, fallback_destination: nil, greeting_delay_ms: nil, noise_suppression: nil, noise_suppression_config: nil, recording_settings: nil, send_message_history_updates: nil, supports_unauthenticated_web_calls: nil, time_limit_secs: nil, user_idle_reply_secs: nil, user_idle_timeout_secs: nil, voicemail_detection: nil)
+        # @!method initialize(conversation_ended_full_history: nil, default_texml_app_id: nil, disable_dtmf: nil, fallback_destination: nil, greeting_delay_ms: nil, noise_suppression: nil, noise_suppression_config: nil, recording_settings: nil, send_conversation_message_events: nil, send_message_history_updates: nil, supports_unauthenticated_web_calls: nil, time_limit_secs: nil, user_idle_reply_secs: nil, user_idle_timeout_secs: nil, voicemail_detection: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::AI::TelephonySettings} for more details.
         #
@@ -166,6 +183,8 @@ module Telnyx
         #   @param noise_suppression_config [Telnyx::Models::AI::TelephonySettings::NoiseSuppressionConfig] Configuration for noise suppression. Applicable fields depend on the engine: 'at
         #
         #   @param recording_settings [Telnyx::Models::AI::TelephonySettings::RecordingSettings] Configuration for call recording format and channel settings.
+        #
+        #   @param send_conversation_message_events [Boolean] Whether the assistant sends a [`call.conversation.messages_added`](/api-referenc
         #
         #   @param send_message_history_updates [Boolean] Whether the assistant sends a `call.ai_gather.message_history_updated` webhook w
         #

@@ -41,12 +41,25 @@ module Telnyx
         end
         attr_writer :check_frequency
 
+        # Name of the Telnyx LOA form the document was generated from, as returned in
+        # `template_version` by `GET .../reputation/loa` at the time you rendered it. Copy
+        # that value; do not hard-code a form name. Recorded with the document so Telnyx
+        # knows which form was signed. Omit when uploading a letter that was not generated
+        # by Telnyx. `400` (error code `10015`) when the value is not a known Telnyx
+        # reputation LOA template name.
+        sig { returns(T.nilable(String)) }
+        attr_reader :loa_template_version
+
+        sig { params(loa_template_version: String).void }
+        attr_writer :loa_template_version
+
         sig do
           params(
             enterprise_id: String,
             loa_document_id: String,
             check_frequency:
               Telnyx::Enterprises::ReputationCheckFrequency::OrSymbol,
+            loa_template_version: String,
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(T.attached_class)
         end
@@ -59,6 +72,13 @@ module Telnyx
           # How often Telnyx refreshes the stored reputation data for this enterprise's
           # registered numbers.
           check_frequency: nil,
+          # Name of the Telnyx LOA form the document was generated from, as returned in
+          # `template_version` by `GET .../reputation/loa` at the time you rendered it. Copy
+          # that value; do not hard-code a form name. Recorded with the document so Telnyx
+          # knows which form was signed. Omit when uploading a letter that was not generated
+          # by Telnyx. `400` (error code `10015`) when the value is not a known Telnyx
+          # reputation LOA template name.
+          loa_template_version: nil,
           request_options: {}
         )
         end
@@ -70,6 +90,7 @@ module Telnyx
               loa_document_id: String,
               check_frequency:
                 Telnyx::Enterprises::ReputationCheckFrequency::OrSymbol,
+              loa_template_version: String,
               request_options: Telnyx::RequestOptions
             }
           )

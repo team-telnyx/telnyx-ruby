@@ -1,0 +1,49 @@
+module Telnyx
+  module Models
+    class AgentGatewayCaCertificate = AgentGateways::AgentGatewayCaCertificate
+
+    module AgentGateways
+      type agent_gateway_ca_certificate =
+        {
+          id: String,
+          certificate: String,
+          created_at: Time,
+          expires_at: Time,
+          :fingerprint_sha256 => String,
+          name: String
+        }
+
+      class AgentGatewayCaCertificate < Telnyx::Internal::Type::BaseModel
+        attr_accessor id: String
+
+        attr_accessor certificate: String
+
+        attr_accessor created_at: Time
+
+        attr_accessor expires_at: Time
+
+        attr_accessor fingerprint_sha256: String
+
+        attr_accessor name: String
+
+        def initialize: (
+          id: String,
+          certificate: String,
+          created_at: Time,
+          expires_at: Time,
+          fingerprint_sha256: String,
+          name: String
+        ) -> void
+
+        def to_hash: -> {
+          id: String,
+          certificate: String,
+          created_at: Time,
+          expires_at: Time,
+          :fingerprint_sha256 => String,
+          name: String
+        }
+      end
+    end
+  end
+end

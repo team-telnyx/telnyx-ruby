@@ -28,6 +28,12 @@ module Telnyx
         sig { params(content: String).void }
         attr_writer :content
 
+        # When the message turn ended. On user messages, the time end-of-speech was
+        # detected; on assistant messages, the time the response finished. Optional on
+        # message create; null while the message has not ended.
+        sig { returns(T.nilable(Time)) }
+        attr_accessor :ended_at
+
         sig do
           returns(
             T.nilable(
@@ -103,6 +109,7 @@ module Telnyx
             conversation_id: String,
             role: String,
             content: String,
+            ended_at: T.nilable(Time),
             metadata:
               T::Hash[
                 Symbol,
@@ -123,6 +130,10 @@ module Telnyx
           conversation_id:,
           role:,
           content: nil,
+          # When the message turn ended. On user messages, the time end-of-speech was
+          # detected; on assistant messages, the time the response finished. Optional on
+          # message create; null while the message has not ended.
+          ended_at: nil,
           metadata: nil,
           name: nil,
           sent_at: nil,
@@ -140,6 +151,7 @@ module Telnyx
               conversation_id: String,
               role: String,
               content: String,
+              ended_at: T.nilable(Time),
               metadata:
                 T::Hash[
                   Symbol,

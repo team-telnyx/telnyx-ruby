@@ -1,0 +1,26 @@
+module Telnyx
+  module Models
+    class PhoneNumberWithEmbeddedVoiceSettings = PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings
+
+    module PhoneNumbers
+      type phone_number_with_embedded_voice_settings =
+        { voice: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings }
+
+      class PhoneNumberWithEmbeddedVoiceSettings < Telnyx::Models::NumbersPhoneNumberDetailed
+        def voice: -> Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
+
+        def voice=: (
+          Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings _
+        ) -> Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
+
+        def initialize: (
+          voice: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
+        ) -> void
+
+        def to_hash: -> {
+          voice: Telnyx::PhoneNumbers::NumbersPhoneNumberWithVoiceSettings
+        }
+      end
+    end
+  end
+end

@@ -21,12 +21,12 @@ module Telnyx
         end
         attr_accessor :data
 
-        sig { returns(Telnyx::AI::Assistants::Tests::TestSuites::Meta) }
+        sig { returns(Telnyx::AI::Assistants::InferenceEmbeddingMeta) }
         attr_reader :meta
 
         sig do
           params(
-            meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta::OrHash
+            meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta::OrHash
           ).void
         end
         attr_writer :meta
@@ -37,7 +37,7 @@ module Telnyx
               T::Array[
                 Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data::OrHash
               ],
-            meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta::OrHash
+            meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta::OrHash
           ).returns(T.attached_class)
         end
         def self.new(data:, meta:)
@@ -50,7 +50,7 @@ module Telnyx
                 T::Array[
                   Telnyx::Models::AI::ConversationRetrieveConversationsInsightsResponse::Data
                 ],
-              meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+              meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
             }
           )
         end

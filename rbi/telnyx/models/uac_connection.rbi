@@ -68,6 +68,15 @@ module Telnyx
       sig { params(call_cost_in_webhooks: T::Boolean).void }
       attr_writer :call_cost_in_webhooks
 
+      # Whether confirmed blind-transfer handling is requested for this SIP connection.
+      # Returns the saved value. The preference defaults to false on creation. Call
+      # handling depends on runtime support.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :confirm_blind_transfer
+
+      sig { params(confirm_blind_transfer: T::Boolean).void }
+      attr_writer :confirm_blind_transfer
+
       sig { returns(T.nilable(String)) }
       attr_reader :connection_name
 
@@ -353,6 +362,7 @@ module Telnyx
           authentication: Telnyx::UacConnection::Authentication::OrSymbol,
           bridge_generate_comfort_noise_on_cn: T::Boolean,
           call_cost_in_webhooks: T::Boolean,
+          confirm_blind_transfer: T::Boolean,
           connection_name: String,
           created_at: String,
           default_on_hold_comfort_noise_enabled: T::Boolean,
@@ -413,6 +423,10 @@ module Telnyx
         bridge_generate_comfort_noise_on_cn: nil,
         # Specifies if call cost webhooks should be sent for this connection.
         call_cost_in_webhooks: nil,
+        # Whether confirmed blind-transfer handling is requested for this SIP connection.
+        # Returns the saved value. The preference defaults to false on creation. Call
+        # handling depends on runtime support.
+        confirm_blind_transfer: nil,
         connection_name: nil,
         # ISO-8601 formatted date indicating when the resource was created.
         created_at: nil,
@@ -515,6 +529,7 @@ module Telnyx
             authentication: Telnyx::UacConnection::Authentication::TaggedSymbol,
             bridge_generate_comfort_noise_on_cn: T::Boolean,
             call_cost_in_webhooks: T::Boolean,
+            confirm_blind_transfer: T::Boolean,
             connection_name: String,
             created_at: String,
             default_on_hold_comfort_noise_enabled: T::Boolean,

@@ -19,7 +19,10 @@ module Telnyx
           required :created_at, Time
 
           # @!attribute expires_at
-          #   When the token expires. `null` for a token that never expires.
+          #   When the token expires. `null` for a token that never expires. When IAM lifetime
+          #   enforcement applies, creation requires an explicit expiry within
+          #   service_account_token_rules.max_lifetime_days from creation. Existing tokens are
+          #   not rewritten.
           #
           #   @return [Time, nil]
           required :expires_at, Time, nil?: true
@@ -75,7 +78,7 @@ module Telnyx
           #
           #   @param created_at [Time] When the token was created.
           #
-          #   @param expires_at [Time, nil] When the token expires. `null` for a token that never expires.
+          #   @param expires_at [Time, nil] When the token expires. `null` for a token that never expires. When IAM lifetime
           #
           #   @param last_used_at [Time, nil] When the token last authenticated a request. `null` until it is used.
           #

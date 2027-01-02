@@ -104,10 +104,12 @@ module Telnyx
 
         # @!attribute voice_settings
         #   Per-node voice override. Only fields set here override the assistant-level voice
-        #   settings; unset fields cascade.
+        #   settings; unset fields cascade. `language_voices` is not accepted here:
+        #   per-language voice switching applies to the whole conversation and can only be
+        #   set on the assistant's `voice_settings`.
         #
-        #   @return [Telnyx::Models::AI::InferenceEmbeddingVoiceSettings, nil]
-        optional :voice_settings, -> { Telnyx::AI::InferenceEmbeddingVoiceSettings }
+        #   @return [Telnyx::Models::AI::FlowNodeReq::VoiceSettings, nil]
+        optional :voice_settings, -> { Telnyx::AI::FlowNodeReq::VoiceSettings }
 
         # @!method initialize(id:, instructions:, external_llm: nil, instructions_mode: nil, llm_api_key_ref: nil, model: nil, name: nil, position: nil, shared_tool_ids: nil, tools_mode: nil, transcription: nil, type: nil, voice_settings: nil)
         #   Some parameter documentations has been truncated, see
@@ -142,7 +144,7 @@ module Telnyx
         #
         #   @param type [Symbol, Telnyx::Models::AI::FlowNodeReq::Type] Node kind discriminator. `prompt` (default) is an LLM-driven step; `tool` is a s
         #
-        #   @param voice_settings [Telnyx::Models::AI::InferenceEmbeddingVoiceSettings] Per-node voice override. Only fields set here override the assistant-level voice
+        #   @param voice_settings [Telnyx::Models::AI::FlowNodeReq::VoiceSettings] Per-node voice override. Only fields set here override the assistant-level voice
 
         # How `instructions` combine with the assistant-level instructions. `replace`
         # (default): the node's instructions are used alone. `append`: the node's
@@ -186,6 +188,15 @@ module Telnyx
 
           # @!method self.values
           #   @return [Array<Symbol>]
+        end
+
+        # @see Telnyx::Models::AI::FlowNodeReq#voice_settings
+        class VoiceSettings < Telnyx::Models::AI::InferenceEmbeddingVoiceSettings
+          # @!method initialize
+          #   Per-node voice override. Only fields set here override the assistant-level voice
+          #   settings; unset fields cascade. `language_voices` is not accepted here:
+          #   per-language voice switching applies to the whole conversation and can only be
+          #   set on the assistant's `voice_settings`.
         end
       end
     end

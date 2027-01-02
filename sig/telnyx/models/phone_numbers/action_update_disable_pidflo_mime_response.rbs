@@ -1,0 +1,20 @@
+module Telnyx
+  module Models
+    module PhoneNumbers
+      type action_update_disable_pidflo_mime_response =
+        { data: Telnyx::PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings }
+
+      class ActionUpdateDisablePidfloMimeResponse < Telnyx::Internal::Type::BaseModel
+        attr_accessor data: Telnyx::PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings
+
+        def initialize: (
+          data: Telnyx::PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings
+        ) -> void
+
+        def to_hash: -> {
+          data: Telnyx::PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings
+        }
+      end
+    end
+  end
+end

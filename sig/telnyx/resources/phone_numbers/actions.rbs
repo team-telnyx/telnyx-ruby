@@ -15,6 +15,16 @@ module Telnyx
           ?request_options: Telnyx::request_opts
         ) -> Telnyx::Models::PhoneNumbers::ActionEnableEmergencyResponse
 
+        def update_disable_pidflo_mime: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::PhoneNumbers::ActionUpdateDisablePidfloMimeResponse
+
+        def update_enable_pidflo_mime: (
+          String id,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::PhoneNumbers::ActionUpdateEnablePidfloMimeResponse
+
         def verify_ownership: (
           phone_numbers: ::Array[String],
           ?request_options: Telnyx::request_opts

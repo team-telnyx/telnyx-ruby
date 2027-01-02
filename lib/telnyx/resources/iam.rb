@@ -48,12 +48,15 @@ module Telnyx
       # `allow` whether or not IAM is enabled. Explain does not check that the principal
       # exists, so an unknown ID is decided like a principal without grants.
       #
-      # Only the organization owner can call this endpoint. Its action is `iam.explain`.
-      # Other users and service account tokens get `403`.
+      # Its action is `iam.explain`. The organization owner can always call this
+      # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+      # the action. Service account tokens get `403`.
       #
-      # @overload explain(action:, principal_id:, principal_type:, ip: nil, request_options: {})
+      # @overload explain(action:, auth_method:, principal_id:, principal_type:, ip: nil, request_options: {})
       #
       # @param action [String] An exact action ID from the catalog. A wildcard is refused.
+      #
+      # @param auth_method [Symbol, Telnyx::Models::IamExplainParams::AuthMethod] Authentication method of the hypothetical request. Actual API-key scopes are not
       #
       # @param principal_id [String] The ID of the user or service account to decide for.
       #
@@ -97,8 +100,9 @@ module Telnyx
       # hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as
       # `page[after]` to get the next page.
       #
-      # Only the organization owner can call this endpoint. Its action is
-      # `iam_access_logs.read`. Other users and service account tokens get `403`.
+      # Its action is `iam_access_logs.read`. The organization owner can always call
+      # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+      # allow the action. Service account tokens get `403`.
       #
       # @overload retrieve_access_logs(end_time: nil, filter_action: nil, filter_cred_id: nil, filter_decision_reason: nil, filter_decision: nil, filter_request_id: nil, filter_role_id: nil, filter_service_account_id: nil, filter_user_id: nil, page_after: nil, page_size: nil, start_time: nil, request_options: {})
       #
@@ -170,8 +174,9 @@ module Telnyx
       # too. The organization owner holds no roles, so the given roles do not change the
       # owner's decisions.
       #
-      # Only the organization owner can call this endpoint. Its action is
-      # `iam.simulate`. Other users and service account tokens get `403`.
+      # Its action is `iam.simulate`. The organization owner can always call this
+      # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+      # the action. Service account tokens get `403`.
       #
       # @overload simulate(principal_id:, principal_type:, requests:, with_role_ids:, request_options: {})
       #

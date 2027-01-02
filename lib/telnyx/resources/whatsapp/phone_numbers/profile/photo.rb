@@ -7,8 +7,7 @@ module Telnyx
         class Profile
           # Manage Whatsapp phone numbers
           class Photo
-            # Returns the current business-profile photo for the specified WhatsApp phone
-            # number.
+            # Retrieve the profile photo of a WhatsApp phone number.
             #
             # @overload retrieve(phone_number, request_options: {})
             #
@@ -22,13 +21,13 @@ module Telnyx
             def retrieve(phone_number, params = {})
               @client.request(
                 method: :get,
-                path: ["v2/whatsapp/phone_numbers/%1$s/profile/photo", phone_number],
+                path: ["whatsapp/phone_numbers/%1$s/profile/photo", phone_number],
                 model: Telnyx::Models::Whatsapp::PhoneNumbers::Profile::PhotoRetrieveResponse,
                 options: params[:request_options]
               )
             end
 
-            # Removes the business-profile photo from the specified WhatsApp phone number.
+            # Delete the profile photo of a WhatsApp phone number.
             #
             # @overload delete(phone_number, request_options: {})
             #
@@ -42,14 +41,13 @@ module Telnyx
             def delete(phone_number, params = {})
               @client.request(
                 method: :delete,
-                path: ["v2/whatsapp/phone_numbers/%1$s/profile/photo", phone_number],
+                path: ["whatsapp/phone_numbers/%1$s/profile/photo", phone_number],
                 model: NilClass,
                 options: params[:request_options]
               )
             end
 
-            # Uploads and assigns a business-profile photo to the specified WhatsApp phone
-            # number.
+            # Upload a new profile photo for a WhatsApp phone number.
             #
             # @overload upload(phone_number, file:, request_options: {})
             #
@@ -66,7 +64,7 @@ module Telnyx
               parsed, options = Telnyx::Whatsapp::PhoneNumbers::Profile::PhotoUploadParams.dump_request(params)
               @client.request(
                 method: :post,
-                path: ["v2/whatsapp/phone_numbers/%1$s/profile/photo", phone_number],
+                path: ["whatsapp/phone_numbers/%1$s/profile/photo", phone_number],
                 headers: {"content-type" => "multipart/form-data"},
                 body: parsed,
                 model: Telnyx::Models::Whatsapp::PhoneNumbers::Profile::PhotoUploadResponse,

@@ -15,9 +15,11 @@ module Telnyx
       ) -> Telnyx::VoiceCloneResponse
 
       def list: (
+        ?filter_importable: bool,
         ?filter_model_id: Telnyx::Models::VoiceCloneListParams::filter_model_id,
         ?filter_name: String,
         ?filter_provider: Telnyx::Models::VoiceCloneListParams::filter_provider,
+        ?filter_voice_sample_id: String,
         ?page_number: Integer,
         ?page_size: Integer,
         ?sort: Telnyx::Models::VoiceCloneListParams::sort,
@@ -35,6 +37,18 @@ module Telnyx
         String id,
         ?request_options: Telnyx::request_opts
       ) -> StringIO
+
+      def from_sample: (
+        name: String,
+        voice_sample_id: String,
+        ?gender: Telnyx::Models::VoiceCloneFromSampleParams::gender,
+        ?label: String,
+        ?language: String,
+        ?model_id: Telnyx::Models::VoiceCloneFromSampleParams::model_id,
+        ?provider: Telnyx::Models::VoiceCloneFromSampleParams::provider,
+        ?ref_text: String,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::VoiceCloneResponse
 
       def initialize: (client: Telnyx::Client) -> void
     end

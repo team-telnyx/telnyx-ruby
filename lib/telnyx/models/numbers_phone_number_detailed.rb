@@ -197,6 +197,13 @@ module Telnyx
         #   @return [Boolean, nil]
         optional :hd_voice_enabled, Telnyx::Internal::Type::Boolean
 
+        # @!attribute pidflo_mime_enabled
+        #   Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone
+        #   number. If the field is omitted, the response does not report this setting.
+        #
+        #   @return [Boolean, nil]
+        optional :pidflo_mime_enabled, Telnyx::Internal::Type::Boolean
+
         # @!attribute source_type
         #   Indicates if the phone number was purchased or ported in. For some numbers this
         #   information may not be available.
@@ -217,7 +224,7 @@ module Telnyx
         optional :updated_at, String
       end
 
-      # @!method initialize(id:, country_iso_alpha2:, created_at:, deletion_lock_enabled:, external_pin:, phone_number:, phone_number_type:, purchased_at:, record_type:, status:, tags:, activated_at: nil, billing_group_id: nil, call_forwarding_enabled: nil, call_recording_enabled: nil, caller_id_name_enabled: nil, cnam_listing_enabled: nil, connection_id: nil, connection_name: nil, customer_reference: nil, emergency_address_id: nil, emergency_enabled: nil, emergency_status: nil, hd_voice_enabled: nil, inbound_call_screening: nil, messaging_campaign_id: nil, messaging_profile_id: nil, messaging_profile_name: nil, source_type: nil, t38_fax_gateway_enabled: nil, updated_at: nil)
+      # @!method initialize(id:, country_iso_alpha2:, created_at:, deletion_lock_enabled:, external_pin:, phone_number:, phone_number_type:, purchased_at:, record_type:, status:, tags:, activated_at: nil, billing_group_id: nil, call_forwarding_enabled: nil, call_recording_enabled: nil, caller_id_name_enabled: nil, cnam_listing_enabled: nil, connection_id: nil, connection_name: nil, customer_reference: nil, emergency_address_id: nil, emergency_enabled: nil, emergency_status: nil, hd_voice_enabled: nil, inbound_call_screening: nil, messaging_campaign_id: nil, messaging_profile_id: nil, messaging_profile_name: nil, pidflo_mime_enabled: nil, source_type: nil, t38_fax_gateway_enabled: nil, updated_at: nil)
       #   Some parameter documentations has been truncated, see
       #   {Telnyx::Models::NumbersPhoneNumberDetailed} for more details.
       #
@@ -276,6 +283,8 @@ module Telnyx
       #   @param messaging_profile_id [String, nil] Identifies the messaging profile associated with the phone number. If the messag
       #
       #   @param messaging_profile_name [String, nil] The name of the messaging profile associated with the phone number. If the messa
+      #
+      #   @param pidflo_mime_enabled [Boolean] Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone nu
       #
       #   @param source_type [Symbol, Telnyx::Models::NumbersPhoneNumberDetailed::SourceType, nil] Indicates if the phone number was purchased or ported in. For some numbers this
       #

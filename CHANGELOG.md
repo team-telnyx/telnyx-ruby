@@ -1,5 +1,25 @@
 # Changelog
 
+## [5.179.0](https://github.com/team-telnyx/telnyx-ruby/compare/v5.178.0...v5.179.0) (2027-01-02)
+
+
+### Features
+
+* promote from staging c201dff ([d81357f](https://github.com/team-telnyx/telnyx-ruby/commit/d81357f511d83818c4b9f2997315e19d1b6d58bf))
+
+
+### Bug Fixes
+
+* **ci:** recover release readiness independently per head SHA ([#404](https://github.com/team-telnyx/telnyx-ruby/issues/404)) ([f4baac1](https://github.com/team-telnyx/telnyx-ruby/commit/f4baac1d1e6f4b386c4f734069b6d70a0896229c))
+* **ci:** retry Ruby readiness on supported PR events ([#410](https://github.com/team-telnyx/telnyx-ruby/issues/410)) ([862e21a](https://github.com/team-telnyx/telnyx-ruby/commit/862e21a25cf6e3878de9c8fce399e7023fda7774))
+* **ci:** wait for active language analysis on provisional neutral CodeQL ([#412](https://github.com/team-telnyx/telnyx-ruby/issues/412)) ([9fb4350](https://github.com/team-telnyx/telnyx-ruby/commit/9fb435057b85e681bce28e61140e20e5da0c057e))
+
+
+### Performance Improvements
+
+* **ci:** offset core Ruby load when assigning Steep families ([#406](https://github.com/team-telnyx/telnyx-ruby/issues/406)) ([5e90bdf](https://github.com/team-telnyx/telnyx-ruby/commit/5e90bdf2cb25c5bf434f407939e15ad551b33970))
+* **ci:** trial time-weighted Steep signature scheduling ([#407](https://github.com/team-telnyx/telnyx-ruby/issues/407)) ([8c590dd](https://github.com/team-telnyx/telnyx-ruby/commit/8c590dde6b0bf92e3915119efa2630255fcd094f))
+
 ## [5.178.0](https://github.com/team-telnyx/telnyx-ruby/compare/v5.177.0...v5.178.0) (2026-12-08)
 
 

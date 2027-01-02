@@ -29,7 +29,7 @@ module Telnyx
         end
         attr_reader :calling_routing
 
-        # Returns WhatsApp phone numbers linked to the authenticated Telnyx account.
+        # Retrieve a list of the phone numbers registered for WhatsApp on your account.
         sig do
           params(
             page_number: Integer,
@@ -37,14 +37,14 @@ module Telnyx
             request_options: Telnyx::RequestOptions::OrHash
           ).returns(
             Telnyx::Internal::DefaultFlatPagination[
-              Telnyx::Models::Whatsapp::PhoneNumberListResponse
+              Telnyx::Whatsapp::WhatsappPhoneResponse
             ]
           )
         end
         def list(page_number: nil, page_size: nil, request_options: {})
         end
 
-        # Removes the specified phone number from Telnyx WhatsApp management.
+        # Delete a phone number's WhatsApp registration from your account.
         sig do
           params(
             phone_number: String,
@@ -69,7 +69,8 @@ module Telnyx
         def get(page_number: nil, page_size: nil, request_options: {})
         end
 
-        # Requests a new verification code for the specified WhatsApp phone number.
+        # Resend the verification code for a phone number that is being registered with
+        # WhatsApp.
         sig do
           params(
             phone_number: String,
@@ -125,7 +126,8 @@ module Telnyx
         )
         end
 
-        # Submits the verification code received for the specified WhatsApp phone number.
+        # Submit the verification code to complete WhatsApp registration of a phone
+        # number.
         sig do
           params(
             phone_number: String,

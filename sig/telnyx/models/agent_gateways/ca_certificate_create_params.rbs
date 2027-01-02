@@ -1,0 +1,34 @@
+module Telnyx
+  module Models
+    module AgentGateways
+      type ca_certificate_create_params =
+        { instance_id: String, certificate: String, name: String }
+        & Telnyx::Internal::Type::request_parameters
+
+      class CaCertificateCreateParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_accessor instance_id: String
+
+        attr_accessor certificate: String
+
+        attr_accessor name: String
+
+        def initialize: (
+          instance_id: String,
+          certificate: String,
+          name: String,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          instance_id: String,
+          certificate: String,
+          name: String,
+          request_options: Telnyx::RequestOptions
+        }
+      end
+    end
+  end
+end

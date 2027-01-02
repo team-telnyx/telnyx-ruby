@@ -54,6 +54,7 @@ module Telnyx
             Telnyx::MeetingSessionCreateParams::RecordingScreenshareParticipants::OrSymbol,
           recording_view:
             Telnyx::MeetingSessionCreateParams::RecordingView::OrSymbol,
+          sign_in: Telnyx::MeetingSessionCreateParams::SignIn::OrHash,
           speak_on_enter: String,
           summarize_on_end: T::Boolean,
           voice: String,
@@ -140,6 +141,13 @@ module Telnyx
         # applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation
         # only; does not enable recording by itself.
         recording_view: nil,
+        # Join as one of the accounts in a login group owned by the authenticated account,
+        # instead of as an anonymous guest. Google Meet and Teams only. The bot uses the
+        # account's own display name and picture; `bot_name` is not shown. A signed-in bot
+        # never falls back to joining as a guest: when its sign-in fails, the session
+        # fails with `failure_reason` `join_failed`. See
+        # [Signed-in bots](/docs/meeting/join-meeting/signed-in-bots).
+        sign_in: nil,
         # Text the bot speaks after joining. Available for sessions without a digital
         # avatar. With an AI Assistant, the greeting waits until the assistant is
         # connected. Rejected with 400 invalid_request when assistant.avatar is true.

@@ -78,7 +78,6 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig,
                 Telnyx::Calls::TranscriptionEngineSonioxConfig,
                 Telnyx::Calls::TranscriptionEngineParakeetConfig,
-                Telnyx::Calls::TranscriptionEngineHumainConfig,
                 Telnyx::Calls::TranscriptionEngineReson8Config,
                 Telnyx::Calls::TranscriptionEngineFishAudioConfig,
                 Telnyx::Calls::TranscriptionEngineCohereConfig,
@@ -109,7 +108,6 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineSonioxConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineParakeetConfig::OrHash,
-                Telnyx::Calls::TranscriptionEngineHumainConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineReson8Config::OrHash,
                 Telnyx::Calls::TranscriptionEngineFishAudioConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
@@ -155,7 +153,6 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineSonioxConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineParakeetConfig::OrHash,
-                Telnyx::Calls::TranscriptionEngineHumainConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineReson8Config::OrHash,
                 Telnyx::Calls::TranscriptionEngineFishAudioConfig::OrHash,
                 Telnyx::Calls::TranscriptionEngineCohereConfig::OrHash,
@@ -217,7 +214,6 @@ module Telnyx
                   Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig,
                   Telnyx::Calls::TranscriptionEngineSonioxConfig,
                   Telnyx::Calls::TranscriptionEngineParakeetConfig,
-                  Telnyx::Calls::TranscriptionEngineHumainConfig,
                   Telnyx::Calls::TranscriptionEngineReson8Config,
                   Telnyx::Calls::TranscriptionEngineFishAudioConfig,
                   Telnyx::Calls::TranscriptionEngineCohereConfig,
@@ -312,11 +308,6 @@ module Telnyx
               :Parakeet,
               Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngine::TaggedSymbol
             )
-          HUMAIN =
-            T.let(
-              :Humain,
-              Telnyx::Calls::TranscriptionStartRequest::TranscriptionEngine::TaggedSymbol
-            )
           RESON8 =
             T.let(
               :Reson8,
@@ -368,7 +359,6 @@ module Telnyx
                 Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig,
                 Telnyx::Calls::TranscriptionEngineSonioxConfig,
                 Telnyx::Calls::TranscriptionEngineParakeetConfig,
-                Telnyx::Calls::TranscriptionEngineHumainConfig,
                 Telnyx::Calls::TranscriptionEngineReson8Config,
                 Telnyx::Calls::TranscriptionEngineFishAudioConfig,
                 Telnyx::Calls::TranscriptionEngineCohereConfig,

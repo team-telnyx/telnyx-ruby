@@ -7,17 +7,11 @@ module Telnyx
       class DefaultGatewayCreateResponse < Telnyx::Internal::Type::BaseModel
         # @!attribute data
         #
-        #   @return [Array<Telnyx::Models::Networks::NetworksDefaultGateway>, nil]
-        optional :data, -> { Telnyx::Internal::Type::ArrayOf[Telnyx::Networks::NetworksDefaultGateway] }
+        #   @return [Telnyx::Models::Networks::NetworksDefaultGateway, nil]
+        optional :data, -> { Telnyx::Networks::NetworksDefaultGateway }
 
-        # @!attribute meta
-        #
-        #   @return [Telnyx::Models::PaginationMeta, nil]
-        optional :meta, -> { Telnyx::PaginationMeta }
-
-        # @!method initialize(data: nil, meta: nil)
-        #   @param data [Array<Telnyx::Models::Networks::NetworksDefaultGateway>]
-        #   @param meta [Telnyx::Models::PaginationMeta]
+        # @!method initialize(data: nil)
+        #   @param data [Telnyx::Models::Networks::NetworksDefaultGateway]
       end
     end
   end

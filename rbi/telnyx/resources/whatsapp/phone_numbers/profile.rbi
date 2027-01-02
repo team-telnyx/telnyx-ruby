@@ -12,7 +12,7 @@ module Telnyx
           end
           attr_reader :photo
 
-          # Returns the business profile displayed for the specified WhatsApp phone number.
+          # Retrieve the WhatsApp business profile associated with a phone number.
           sig do
             params(
               phone_number: String,
@@ -28,8 +28,7 @@ module Telnyx
           )
           end
 
-          # Updates the supplied business-profile fields for the specified WhatsApp phone
-          # number.
+          # Update the WhatsApp business profile associated with a phone number.
           sig do
             params(
               phone_number: String,

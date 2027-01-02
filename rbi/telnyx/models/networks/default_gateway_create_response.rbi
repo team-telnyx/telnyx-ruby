@@ -12,40 +12,24 @@ module Telnyx
             )
           end
 
-        sig do
-          returns(T.nilable(T::Array[Telnyx::Networks::NetworksDefaultGateway]))
-        end
+        sig { returns(T.nilable(Telnyx::Networks::NetworksDefaultGateway)) }
         attr_reader :data
 
         sig do
-          params(
-            data: T::Array[Telnyx::Networks::NetworksDefaultGateway::OrHash]
-          ).void
+          params(data: Telnyx::Networks::NetworksDefaultGateway::OrHash).void
         end
         attr_writer :data
 
-        sig { returns(T.nilable(Telnyx::PaginationMeta)) }
-        attr_reader :meta
-
-        sig { params(meta: Telnyx::PaginationMeta::OrHash).void }
-        attr_writer :meta
-
         sig do
           params(
-            data: T::Array[Telnyx::Networks::NetworksDefaultGateway::OrHash],
-            meta: Telnyx::PaginationMeta::OrHash
+            data: Telnyx::Networks::NetworksDefaultGateway::OrHash
           ).returns(T.attached_class)
         end
-        def self.new(data: nil, meta: nil)
+        def self.new(data: nil)
         end
 
         sig do
-          override.returns(
-            {
-              data: T::Array[Telnyx::Networks::NetworksDefaultGateway],
-              meta: Telnyx::PaginationMeta
-            }
-          )
+          override.returns({ data: Telnyx::Networks::NetworksDefaultGateway })
         end
         def to_hash
         end

@@ -18,6 +18,11 @@ module Telnyx
           #   @return [Array<String>]
           required :actions, Telnyx::Internal::Type::ArrayOf[String]
 
+          # @!attribute conditions
+          #
+          #   @return [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions]
+          required :conditions, -> { Telnyx::Iam::Guardrail::IamGuardrailStatementConditions }
+
           # @!attribute created_at
           #   When the statement was created.
           #
@@ -48,10 +53,12 @@ module Telnyx
           #   @return [Time]
           required :updated_at, Time
 
-          # @!method initialize(id:, actions:, created_at:, effect:, organization_id:, record_type:, updated_at:)
+          # @!method initialize(id:, actions:, conditions:, created_at:, effect:, organization_id:, record_type:, updated_at:)
           #   @param id [String] The guardrail statement's ID.
           #
           #   @param actions [Array<String>] Action IDs, wildcards such as `number.*`, or `*`.
+          #
+          #   @param conditions [Telnyx::Models::Iam::Guardrail::IamGuardrailStatementConditions]
           #
           #   @param created_at [Time] When the statement was created.
           #

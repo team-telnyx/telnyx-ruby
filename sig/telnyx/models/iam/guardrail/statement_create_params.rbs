@@ -5,6 +5,7 @@ module Telnyx
         type statement_create_params =
           {
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect
           }
           & Telnyx::Internal::Type::request_parameters
@@ -15,6 +16,12 @@ module Telnyx
 
           attr_accessor actions: ::Array[String]
 
+          attr_reader conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions?
+
+          def conditions=: (
+            Telnyx::Iam::Guardrail::IamGuardrailStatementConditions
+          ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementConditions
+
           attr_reader effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect?
 
           def effect=: (
@@ -23,12 +30,14 @@ module Telnyx
 
           def initialize: (
             actions: ::Array[String],
+            ?conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             ?effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect,
             ?request_options: Telnyx::request_opts
           ) -> void
 
           def to_hash: -> {
             actions: ::Array[String],
+            conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             effect: Telnyx::Models::Iam::Guardrail::StatementCreateParams::effect,
             request_options: Telnyx::RequestOptions
           }

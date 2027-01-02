@@ -1,0 +1,89 @@
+module Telnyx
+  module Models
+    module Iam
+      module Settings
+        type iam_error =
+          {
+            code: String,
+            title: String,
+            detail: String,
+            meta: Telnyx::Iam::Settings::IamError::Meta,
+            source: Telnyx::Iam::Settings::IamError::Source
+          }
+
+        class IamError < Telnyx::Internal::Type::BaseModel
+          attr_accessor code: String
+
+          attr_accessor title: String
+
+          attr_reader detail: String?
+
+          def detail=: (String) -> String
+
+          attr_reader meta: Telnyx::Iam::Settings::IamError::Meta?
+
+          def meta=: (
+            Telnyx::Iam::Settings::IamError::Meta
+          ) -> Telnyx::Iam::Settings::IamError::Meta
+
+          attr_reader source: Telnyx::Iam::Settings::IamError::Source?
+
+          def source=: (
+            Telnyx::Iam::Settings::IamError::Source
+          ) -> Telnyx::Iam::Settings::IamError::Source
+
+          def initialize: (
+            code: String,
+            title: String,
+            ?detail: String,
+            ?meta: Telnyx::Iam::Settings::IamError::Meta,
+            ?source: Telnyx::Iam::Settings::IamError::Source
+          ) -> void
+
+          def to_hash: -> {
+            code: String,
+            title: String,
+            detail: String,
+            meta: Telnyx::Iam::Settings::IamError::Meta,
+            source: Telnyx::Iam::Settings::IamError::Source
+          }
+
+          type meta = { denied_role_ids: ::Array[String], url: String }
+
+          class Meta < Telnyx::Internal::Type::BaseModel
+            attr_reader denied_role_ids: ::Array[String]?
+
+            def denied_role_ids=: (::Array[String]) -> ::Array[String]
+
+            attr_reader url: String?
+
+            def url=: (String) -> String
+
+            def initialize: (
+              ?denied_role_ids: ::Array[String],
+              ?url: String
+            ) -> void
+
+            def to_hash: -> { denied_role_ids: ::Array[String], url: String }
+          end
+
+          type source = { pointer: String, value: top }
+
+          class Source < Telnyx::Internal::Type::BaseModel
+            attr_reader pointer: String?
+
+            def pointer=: (String) -> String
+
+            attr_reader value: top?
+
+            def value=: (top) -> top
+
+            def initialize: (?pointer: String, ?value: top) -> void
+
+            def to_hash: -> { pointer: String, value: top }
+          end
+        end
+      end
+    end
+  end
+end

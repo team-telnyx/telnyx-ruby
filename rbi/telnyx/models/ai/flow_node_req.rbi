@@ -127,13 +127,15 @@ module Telnyx
         attr_writer :type
 
         # Per-node voice override. Only fields set here override the assistant-level voice
-        # settings; unset fields cascade.
-        sig { returns(T.nilable(Telnyx::AI::InferenceEmbeddingVoiceSettings)) }
+        # settings; unset fields cascade. `language_voices` is not accepted here:
+        # per-language voice switching applies to the whole conversation and can only be
+        # set on the assistant's `voice_settings`.
+        sig { returns(T.nilable(Telnyx::AI::FlowNodeReq::VoiceSettings)) }
         attr_reader :voice_settings
 
         sig do
           params(
-            voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings::OrHash
+            voice_settings: Telnyx::AI::FlowNodeReq::VoiceSettings::OrHash
           ).void
         end
         attr_writer :voice_settings
@@ -157,7 +159,7 @@ module Telnyx
             tools_mode: Telnyx::AI::FlowNodeReq::ToolsMode::OrSymbol,
             transcription: Telnyx::AI::TranscriptionSettings::OrHash,
             type: Telnyx::AI::FlowNodeReq::Type::OrSymbol,
-            voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings::OrHash
+            voice_settings: Telnyx::AI::FlowNodeReq::VoiceSettings::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
@@ -212,7 +214,9 @@ module Telnyx
           # `SpeakNodeReq`).
           type: nil,
           # Per-node voice override. Only fields set here override the assistant-level voice
-          # settings; unset fields cascade.
+          # settings; unset fields cascade. `language_voices` is not accepted here:
+          # per-language voice switching applies to the whole conversation and can only be
+          # set on the assistant's `voice_settings`.
           voice_settings: nil
         )
         end
@@ -233,7 +237,7 @@ module Telnyx
               tools_mode: Telnyx::AI::FlowNodeReq::ToolsMode::OrSymbol,
               transcription: Telnyx::AI::TranscriptionSettings,
               type: Telnyx::AI::FlowNodeReq::Type::OrSymbol,
-              voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings
+              voice_settings: Telnyx::AI::FlowNodeReq::VoiceSettings
             }
           )
         end
@@ -314,6 +318,28 @@ module Telnyx
             )
           end
           def self.values
+          end
+        end
+
+        class VoiceSettings < Telnyx::Models::AI::InferenceEmbeddingVoiceSettings
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::AI::FlowNodeReq::VoiceSettings,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Per-node voice override. Only fields set here override the assistant-level voice
+          # settings; unset fields cascade. `language_voices` is not accepted here:
+          # per-language voice switching applies to the whole conversation and can only be
+          # set on the assistant's `voice_settings`.
+          sig { returns(T.attached_class) }
+          def self.new
+          end
+
+          sig { override.returns({}) }
+          def to_hash
           end
         end
       end

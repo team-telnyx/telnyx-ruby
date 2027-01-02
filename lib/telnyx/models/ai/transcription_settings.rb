@@ -44,15 +44,11 @@ module Telnyx
         #   `soniox/stt-rt-v5`, and `soniox/stt-rt-v6`, `auto` omits the language hint and
         #   lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward
         #   that language; `settings.language_hints` can pin multiple languages at once
-        #   instead. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch`
-        #   (Arabic/English code-switching), and `auto` (resolves server-side to
-        #   code-switching). Unlike other models, `humain/realtime` does not fall back to
-        #   `auto` when `language` is omitted — omitting it applies `en` instead. For
-        #   `reson8/turns`, supported values are `auto` (or unset) for automatic language
-        #   detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`,
-        #   `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`,
-        #   supported values are `ar` and `en`; unlike other models, this model does not
-        #   auto-detect and defaults to `ar` when `language` is omitted. For
+        #   instead. For `reson8/turns`, supported values are `auto` (or unset) for
+        #   automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`,
+        #   `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For
+        #   `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this
+        #   model does not auto-detect and defaults to `ar` when `language` is omitted. For
         #   `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics'
         #   Realtime language list (67 language codes, including `es-bilingual-en` for
         #   Spanish and English bilingual, and the spelling and script variants `en-US`,
@@ -93,8 +89,6 @@ module Telnyx
         #     language detection.
         #   - `omi-health/omi-med-stt-v1` is an English-only medical transcription model
         #     (Parakeet-based).
-        #   - `humain/realtime` is a streaming model with native Arabic and Arabic/English
-        #     code-switching support.
         #   - `reson8/turns` is a turn-based streaming model covering 10 European languages
         #     with automatic language detection.
         #   - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that
@@ -166,8 +160,6 @@ module Telnyx
         #   language detection.
         # - `omi-health/omi-med-stt-v1` is an English-only medical transcription model
         #   (Parakeet-based).
-        # - `humain/realtime` is a streaming model with native Arabic and Arabic/English
-        #   code-switching support.
         # - `reson8/turns` is a turn-based streaming model covering 10 European languages
         #   with automatic language detection.
         # - `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that
@@ -217,8 +209,6 @@ module Telnyx
 
           variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::OMI_HEALTH_OMI_MED_STT_V1 }
 
-          variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::HUMAIN_REALTIME }
-
           variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::RESON8_TURNS }
 
           variant const: -> { Telnyx::Models::AI::TranscriptionSettings::Model::FISH_TRANSCRIBE_STREAM_2 }
@@ -259,7 +249,6 @@ module Telnyx
           SONIOX_STT_RT_V6 = :"soniox/stt-rt-v6"
           NVIDIA_PARAKEET_V3 = :"nvidia/parakeet-v3"
           OMI_HEALTH_OMI_MED_STT_V1 = :"omi-health/omi-med-stt-v1"
-          HUMAIN_REALTIME = :"humain/realtime"
           RESON8_TURNS = :"reson8/turns"
           FISH_TRANSCRIBE_STREAM_2 = :"fish/transcribe-stream-2"
           COHERE_AR_STT = :"cohere/ar-stt"

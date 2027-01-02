@@ -1,0 +1,88 @@
+module Telnyx
+  module Models
+    type voice_sample_retrieve_reference_response =
+      { data: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data }
+
+    class VoiceSampleRetrieveReferenceResponse < Telnyx::Internal::Type::BaseModel
+      attr_reader data: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data?
+
+      def data=: (
+        Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data
+      ) -> Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data
+
+      def initialize: (
+        ?data: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data
+      ) -> void
+
+      def to_hash: -> {
+        data: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data
+      }
+
+      type data =
+        {
+          duration_s: Float,
+          model_id: String,
+          provider: String,
+          record_type: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type,
+          ref_text: String,
+          voice_sample_id: String
+        }
+
+      class Data < Telnyx::Internal::Type::BaseModel
+        attr_reader duration_s: Float?
+
+        def duration_s=: (Float) -> Float
+
+        attr_reader model_id: String?
+
+        def model_id=: (String) -> String
+
+        attr_reader provider: String?
+
+        def provider=: (String) -> String
+
+        attr_reader record_type: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type?
+
+        def record_type=: (
+          Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type
+        ) -> Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type
+
+        attr_reader ref_text: String?
+
+        def ref_text=: (String) -> String
+
+        attr_reader voice_sample_id: String?
+
+        def voice_sample_id=: (String) -> String
+
+        def initialize: (
+          ?duration_s: Float,
+          ?model_id: String,
+          ?provider: String,
+          ?record_type: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type,
+          ?ref_text: String,
+          ?voice_sample_id: String
+        ) -> void
+
+        def to_hash: -> {
+          duration_s: Float,
+          model_id: String,
+          provider: String,
+          record_type: Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type,
+          ref_text: String,
+          voice_sample_id: String
+        }
+
+        type record_type = :voice_sample_reference
+
+        module RecordType
+          extend Telnyx::Internal::Type::Enum
+
+          VOICE_SAMPLE_REFERENCE: :voice_sample_reference
+
+          def self?.values: -> ::Array[Telnyx::Models::VoiceSampleRetrieveReferenceResponse::Data::record_type]
+        end
+      end
+    end
+  end
+end

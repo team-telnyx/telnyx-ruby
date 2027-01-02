@@ -16,7 +16,8 @@ module Telnyx
         source_voice_design_id: String?,
         source_voice_design_version: Integer?,
         status: Telnyx::Models::VoiceCloneData::status,
-        updated_at: Time
+        updated_at: Time,
+        voice_sample_id: String?
       }
 
     class VoiceCloneData < Telnyx::Internal::Type::BaseModel
@@ -76,6 +77,8 @@ module Telnyx
 
       def updated_at=: (Time) -> Time
 
+      attr_accessor voice_sample_id: String?
+
       def initialize: (
         ?id: String,
         ?created_at: Time,
@@ -91,7 +94,8 @@ module Telnyx
         ?source_voice_design_id: String?,
         ?source_voice_design_version: Integer?,
         ?status: Telnyx::Models::VoiceCloneData::status,
-        ?updated_at: Time
+        ?updated_at: Time,
+        ?voice_sample_id: String?
       ) -> void
 
       def to_hash: -> {
@@ -109,7 +113,8 @@ module Telnyx
         source_voice_design_id: String?,
         source_voice_design_version: Integer?,
         status: Telnyx::Models::VoiceCloneData::status,
-        updated_at: Time
+        updated_at: Time,
+        voice_sample_id: String?
       }
 
       type gender = :male | :female | :neutral

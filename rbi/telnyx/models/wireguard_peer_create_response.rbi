@@ -11,19 +11,21 @@ module Telnyx
           )
         end
 
-      sig { returns(T.nilable(Telnyx::WireguardPeer)) }
+      sig { returns(T.nilable(Telnyx::NetappsWireguardPeer)) }
       attr_reader :data
 
-      sig { params(data: Telnyx::WireguardPeer::OrHash).void }
+      sig { params(data: Telnyx::NetappsWireguardPeer::OrHash).void }
       attr_writer :data
 
       sig do
-        params(data: Telnyx::WireguardPeer::OrHash).returns(T.attached_class)
+        params(data: Telnyx::NetappsWireguardPeer::OrHash).returns(
+          T.attached_class
+        )
       end
       def self.new(data: nil)
       end
 
-      sig { override.returns({ data: Telnyx::WireguardPeer }) }
+      sig { override.returns({ data: Telnyx::NetappsWireguardPeer }) }
       def to_hash
       end
     end

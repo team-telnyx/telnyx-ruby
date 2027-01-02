@@ -1,0 +1,13 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      type usage_retrieve_operations_response = {  }
+
+      class UsageRetrieveOperationsResponse < Telnyx::Models::Envelope
+        def initialize: -> void
+
+        def to_hash: -> {  }
+      end
+    end
+  end
+end

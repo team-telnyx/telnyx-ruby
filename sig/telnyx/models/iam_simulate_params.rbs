@@ -48,16 +48,48 @@ module Telnyx
         def self?.values: -> ::Array[Telnyx::Models::IamSimulateParams::principal_type]
       end
 
-      type request = { action: String, ip: String? }
+      type request =
+        {
+          action: String,
+          auth_method: Telnyx::Models::IamSimulateParams::Request::auth_method,
+          ip: String?
+        }
 
       class Request < Telnyx::Internal::Type::BaseModel
         attr_accessor action: String
 
+        attr_accessor auth_method: Telnyx::Models::IamSimulateParams::Request::auth_method
+
         attr_accessor ip: String?
 
-        def initialize: (action: String, ?ip: String?) -> void
+        def initialize: (
+          action: String,
+          auth_method: Telnyx::Models::IamSimulateParams::Request::auth_method,
+          ?ip: String?
+        ) -> void
 
-        def to_hash: -> { action: String, ip: String? }
+        def to_hash: -> {
+          action: String,
+          auth_method: Telnyx::Models::IamSimulateParams::Request::auth_method,
+          ip: String?
+        }
+
+        type auth_method =
+          :v2_api_key
+          | :oauth2
+          | :service_account_token
+          | :workload_identity_token
+
+        module AuthMethod
+          extend Telnyx::Internal::Type::Enum
+
+          V2_API_KEY: :v2_api_key
+          OAUTH2: :oauth2
+          SERVICE_ACCOUNT_TOKEN: :service_account_token
+          WORKLOAD_IDENTITY_TOKEN: :workload_identity_token
+
+          def self?.values: -> ::Array[Telnyx::Models::IamSimulateParams::Request::auth_method]
+        end
       end
     end
   end

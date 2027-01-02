@@ -30,7 +30,7 @@ module Telnyx
       # and a failed lookup with 503 `assistant_lookup_unavailable`; no bot is created
       # in any of these cases.
       #
-      # @overload create(meeting_url:, assistant: nil, barge_in: nil, bot_name: nil, camera_image: nil, chat_on_enter: nil, idempotency_key: nil, join_at: nil, leave_policy: nil, metadata: nil, recording: nil, recording_export: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil, speak_on_enter: nil, summarize_on_end: nil, voice: nil, webhook_url: nil, request_options: {})
+      # @overload create(meeting_url:, assistant: nil, barge_in: nil, bot_name: nil, camera_image: nil, chat_on_enter: nil, idempotency_key: nil, join_at: nil, leave_policy: nil, metadata: nil, recording: nil, recording_export: nil, recording_retention: nil, recording_screenshare_participants: nil, recording_view: nil, sign_in: nil, speak_on_enter: nil, summarize_on_end: nil, voice: nil, webhook_url: nil, request_options: {})
       #
       # @param meeting_url [String] The meeting URL the bot should join.
       #
@@ -61,6 +61,8 @@ module Telnyx
       # @param recording_screenshare_participants [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingScreenshareParticipants] Where participant video goes in the recording while a screen is shared, on Googl
       #
       # @param recording_view [Symbol, Telnyx::Models::MeetingSessionCreateParams::RecordingView] Recording layout while nobody is sharing a screen. Defaults to speaker_view. gal
+      #
+      # @param sign_in [Telnyx::Models::MeetingSessionCreateParams::SignIn] Join as one of the accounts in a login group owned by the authenticated account,
       #
       # @param speak_on_enter [String] Text the bot speaks after joining. Available for sessions without a digital avat
       #

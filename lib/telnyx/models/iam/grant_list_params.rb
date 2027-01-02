@@ -15,7 +15,7 @@ module Telnyx
         optional :filter_principal_id, String
 
         # @!attribute filter_principal_type
-        #   Keeps the grants to users or to service accounts.
+        #   Keep grants for this principal type: `user`, `service_account`, or `group`.
         #
         #   @return [Symbol, Telnyx::Models::Iam::GrantListParams::FilterPrincipalType, nil]
         optional :filter_principal_type, enum: -> { Telnyx::Iam::GrantListParams::FilterPrincipalType }
@@ -41,7 +41,7 @@ module Telnyx
         # @!method initialize(filter_principal_id: nil, filter_principal_type: nil, filter_role_id: nil, page_number: nil, page_size: nil, request_options: {})
         #   @param filter_principal_id [String] Keeps the grants to this user or service account.
         #
-        #   @param filter_principal_type [Symbol, Telnyx::Models::Iam::GrantListParams::FilterPrincipalType] Keeps the grants to users or to service accounts.
+        #   @param filter_principal_type [Symbol, Telnyx::Models::Iam::GrantListParams::FilterPrincipalType] Keep grants for this principal type: `user`, `service_account`, or `group`.
         #
         #   @param filter_role_id [String] Keeps the grants of this role.
         #
@@ -51,12 +51,13 @@ module Telnyx
         #
         #   @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}]
 
-        # Keeps the grants to users or to service accounts.
+        # Keep grants for this principal type: `user`, `service_account`, or `group`.
         module FilterPrincipalType
           extend Telnyx::Internal::Type::Enum
 
           USER = :user
           SERVICE_ACCOUNT = :service_account
+          GROUP = :group
 
           # @!method self.values
           #   @return [Array<Symbol>]

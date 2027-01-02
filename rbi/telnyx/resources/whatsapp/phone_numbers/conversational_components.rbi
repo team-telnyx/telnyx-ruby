@@ -6,8 +6,8 @@ module Telnyx
       class PhoneNumbers
         # Manage Whatsapp phone numbers
         class ConversationalComponents
-          # Returns the conversational components configured for the specified WhatsApp
-          # phone number.
+          # Retrieve the conversational components configuration for a WhatsApp phone
+          # number.
           sig do
             params(
               phone_number: String,
@@ -23,8 +23,8 @@ module Telnyx
           )
           end
 
-          # Updates the conversational components configured for the specified WhatsApp
-          # phone number.
+          # Update the conversational components configuration, such as welcome messages and
+          # commands, for a WhatsApp phone number.
           sig do
             params(
               phone_number: String,

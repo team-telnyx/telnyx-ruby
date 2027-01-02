@@ -31,6 +31,8 @@ module Telnyx
           sig do
             params(
               actions: T::Array[String],
+              conditions:
+                Telnyx::Iam::Guardrail::IamGuardrailStatementConditions::OrHash,
               effect:
                 Telnyx::Iam::Guardrail::StatementCreateParams::Effect::OrSymbol,
               request_options: Telnyx::RequestOptions::OrHash
@@ -41,6 +43,7 @@ module Telnyx
             # covers every action ID that starts with `number.`, or `*`, which covers every
             # action. Every entry must match the catalog. Duplicates are removed.
             actions:,
+            conditions: nil,
             # Whether the statement allows or denies its actions.
             effect: nil,
             request_options: {}
@@ -60,6 +63,8 @@ module Telnyx
               actions: T::Array[String],
               effect:
                 Telnyx::Iam::Guardrail::StatementUpdateParams::Effect::OrSymbol,
+              conditions:
+                Telnyx::Iam::Guardrail::IamGuardrailStatementConditions::OrHash,
               request_options: Telnyx::RequestOptions::OrHash
             ).returns(Telnyx::Iam::Guardrail::IamGuardrailStatementResponse)
           end
@@ -72,6 +77,9 @@ module Telnyx
             actions:,
             # Whether the statement allows or denies its actions.
             effect:,
+            # Omitting conditions or auth_methods on replacement clears the existing
+            # condition. Null conditions are invalid.
+            conditions: nil,
             request_options: {}
           )
           end

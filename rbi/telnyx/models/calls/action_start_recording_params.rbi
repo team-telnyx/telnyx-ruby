@@ -138,9 +138,9 @@ module Telnyx
         attr_writer :transcription
 
         # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-        # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-        # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-        # a Deepgram engine.
+        # `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+        # Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+        # `redaction` is set, leave this out or set a Deepgram engine.
         sig do
           returns(
             T.nilable(
@@ -178,8 +178,9 @@ module Telnyx
         end
         attr_writer :transcription_language
 
-        # Defines maximum number of speakers in the conversation. Applies to `google`
-        # engine only.
+        # Defines maximum number of speakers in the conversation. Applies to `google` and
+        # `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+        # to 8.
         sig { returns(T.nilable(Integer)) }
         attr_reader :transcription_max_speaker_count
 
@@ -201,7 +202,8 @@ module Telnyx
         sig { params(transcription_profanity_filter: T::Boolean).void }
         attr_writer :transcription_profanity_filter
 
-        # Enables speaker diarization. Applies to `google` engine only.
+        # Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+        # engines only.
         sig { returns(T.nilable(T::Boolean)) }
         attr_reader :transcription_speaker_diarization
 
@@ -299,23 +301,25 @@ module Telnyx
           # Enable post recording transcription. The default value is false.
           transcription: nil,
           # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-          # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-          # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-          # a Deepgram engine.
+          # `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+          # Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+          # `redaction` is set, leave this out or set a Deepgram engine.
           transcription_engine: nil,
           # Language code for transcription. Note: Not all languages are supported by all
           # transcription engines (google, telnyx, deepgram). See engine-specific
           # documentation for supported values.
           transcription_language: nil,
-          # Defines maximum number of speakers in the conversation. Applies to `google`
-          # engine only.
+          # Defines maximum number of speakers in the conversation. Applies to `google` and
+          # `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1
+          # to 8.
           transcription_max_speaker_count: nil,
           # Defines minimum number of speakers in the conversation. Applies to `google`
           # engine only.
           transcription_min_speaker_count: nil,
           # Enables profanity_filter. Applies to `google` engine only.
           transcription_profanity_filter: nil,
-          # Enables speaker diarization. Applies to `google` engine only.
+          # Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3`
+          # engines only.
           transcription_speaker_diarization: nil,
           # When set to `trim-silence`, silence will be removed from the beginning and end
           # of the recording.
@@ -509,9 +513,9 @@ module Telnyx
         end
 
         # Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`,
-        # `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only
-        # `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set
-        # a Deepgram engine.
+        # `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`.
+        # Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When
+        # `redaction` is set, leave this out or set a Deepgram engine.
         module TranscriptionEngine
           extend Telnyx::Internal::Type::Enum
 
@@ -557,6 +561,11 @@ module Telnyx
           SPEECHMATICS_STANDARD =
             T.let(
               :"speechmatics/standard",
+              Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
+            )
+          NVIDIA_PARAKEET_V3 =
+            T.let(
+              :"nvidia/parakeet-v3",
               Telnyx::Calls::ActionStartRecordingParams::TranscriptionEngine::TaggedSymbol
             )
 

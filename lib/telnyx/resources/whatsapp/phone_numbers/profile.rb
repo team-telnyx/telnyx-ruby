@@ -10,7 +10,7 @@ module Telnyx
           # @return [Telnyx::Resources::Whatsapp::PhoneNumbers::Profile::Photo]
           attr_reader :photo
 
-          # Returns the business profile displayed for the specified WhatsApp phone number.
+          # Retrieve the WhatsApp business profile associated with a phone number.
           #
           # @overload retrieve(phone_number, request_options: {})
           #
@@ -24,14 +24,13 @@ module Telnyx
           def retrieve(phone_number, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/phone_numbers/%1$s/profile", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/profile", phone_number],
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ProfileRetrieveResponse,
               options: params[:request_options]
             )
           end
 
-          # Updates the supplied business-profile fields for the specified WhatsApp phone
-          # number.
+          # Update the WhatsApp business profile associated with a phone number.
           #
           # @overload update(phone_number, about: nil, address: nil, category: nil, description: nil, display_name: nil, email: nil, profile_id: nil, website: nil, request_options: {})
           #
@@ -62,7 +61,7 @@ module Telnyx
             parsed, options = Telnyx::Whatsapp::PhoneNumbers::ProfileUpdateParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/phone_numbers/%1$s/profile", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/profile", phone_number],
               body: parsed,
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ProfileUpdateResponse,
               options: options

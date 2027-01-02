@@ -16,9 +16,11 @@ module Telnyx
         # returned with status `pending` and becomes usable once it reaches
         # `provision_ok`.
         #
-        # @overload create(name:, request_options: {})
+        # @overload create(name:, region: nil, request_options: {})
         #
         # @param name [String] Database name. Lowercase letters, numbers, and hyphens only; must start and end
+        #
+        # @param region [String] Region to host the database in, for example `us-east-2` or `eu-west-1`. The regi
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #

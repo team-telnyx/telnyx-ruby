@@ -14,6 +14,7 @@ module Telnyx
           name: String?,
           queue_timeout: Integer,
           readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          secrets: ::Array[String],
           tags: ::Hash[Symbol, String],
           timeout: Integer?,
           workdir: String?,
@@ -53,6 +54,10 @@ module Telnyx
 
         attr_accessor readiness_probe: Telnyx::Models::AI::readiness_probe?
 
+        attr_reader secrets: ::Array[String]?
+
+        def secrets=: (::Array[String]) -> ::Array[String]
+
         attr_reader tags: ::Hash[Symbol, String]?
 
         def tags=: (::Hash[Symbol, String]) -> ::Hash[Symbol, String]
@@ -77,6 +82,7 @@ module Telnyx
           ?name: String?,
           ?queue_timeout: Integer,
           ?readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          ?secrets: ::Array[String],
           ?tags: ::Hash[Symbol, String],
           ?timeout: Integer?,
           ?workdir: String?,
@@ -96,6 +102,7 @@ module Telnyx
           name: String?,
           queue_timeout: Integer,
           readiness_probe: Telnyx::Models::AI::readiness_probe?,
+          secrets: ::Array[String],
           tags: ::Hash[Symbol, String],
           timeout: Integer?,
           workdir: String?,

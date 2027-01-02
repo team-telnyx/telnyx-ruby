@@ -774,6 +774,17 @@ module Telnyx
             sig { params(description: String).void }
             attr_writer :description
 
+            # How long, in seconds, the dialled destination may keep ringing before the
+            # transfer leg is hung up. Mirrors the Call Control dial command's `timeout_secs`
+            # (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds
+            # applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer
+            # consult timer.
+            sig { returns(T.nilable(Integer)) }
+            attr_reader :dial_timeout_secs
+
+            sig { params(dial_timeout_secs: Integer).void }
+            attr_writer :dial_timeout_secs
+
             # The number the inbound call was received on, forwarded so an unverified
             # non-Telnyx `from` can be used as the caller id -- typically to transfer out as
             # the original caller by pairing `from: "{{telnyx_end_user_target}}"` with
@@ -785,6 +796,21 @@ module Telnyx
 
             sig { params(diversion: String).void }
             attr_writer :diversion
+
+            # SIP edge region the transfer leg egresses from (the Call Control dial command's
+            # `sip_region`). When omitted, the default `US` region is used; the platform
+            # validates the value.
+            sig do
+              returns(T.nilable(Telnyx::AI::Assistants::SipRegion::OrSymbol))
+            end
+            attr_reader :sip_region
+
+            sig do
+              params(
+                sip_region: Telnyx::AI::Assistants::SipRegion::OrSymbol
+              ).void
+            end
+            attr_writer :sip_region
 
             # Configuration for voicemail detection (AMD - Answering Machine Detection) on the
             # transferred call. Allows the assistant to detect when a voicemail system answers
@@ -861,7 +887,9 @@ module Telnyx
                     Telnyx::AI::AssistantTool::Transfer::Transfer::CustomHeader::OrHash
                   ],
                 description: String,
+                dial_timeout_secs: Integer,
                 diversion: String,
+                sip_region: Telnyx::AI::Assistants::SipRegion::OrSymbol,
                 voicemail_detection:
                   Telnyx::AI::AssistantTool::Transfer::Transfer::VoicemailDetection::OrHash,
                 warm_message_delay_ms: T.nilable(Integer),
@@ -891,6 +919,12 @@ module Telnyx
               # case the provided value is preserved. Most users should leave this empty and let
               # Telnyx manage it.
               description: nil,
+              # How long, in seconds, the dialled destination may keep ringing before the
+              # transfer leg is hung up. Mirrors the Call Control dial command's `timeout_secs`
+              # (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds
+              # applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer
+              # consult timer.
+              dial_timeout_secs: nil,
               # The number the inbound call was received on, forwarded so an unverified
               # non-Telnyx `from` can be used as the caller id -- typically to transfer out as
               # the original caller by pairing `from: "{{telnyx_end_user_target}}"` with
@@ -898,6 +932,10 @@ module Telnyx
               # that number is still on an active inbound call to this `diversion` number, and
               # the `diversion` number must be one you own or have verified.
               diversion: nil,
+              # SIP edge region the transfer leg egresses from (the Call Control dial command's
+              # `sip_region`). When omitted, the default `US` region is used; the platform
+              # validates the value.
+              sip_region: nil,
               # Configuration for voicemail detection (AMD - Answering Machine Detection) on the
               # transferred call. Allows the assistant to detect when a voicemail system answers
               # the transferred call and take appropriate action.
@@ -938,7 +976,9 @@ module Telnyx
                       Telnyx::AI::AssistantTool::Transfer::Transfer::CustomHeader
                     ],
                   description: String,
+                  dial_timeout_secs: Integer,
                   diversion: String,
+                  sip_region: Telnyx::AI::Assistants::SipRegion::OrSymbol,
                   voicemail_detection:
                     Telnyx::AI::AssistantTool::Transfer::Transfer::VoicemailDetection,
                   warm_message_delay_ms: T.nilable(Integer),

@@ -13,6 +13,7 @@ module Telnyx
           android_push_credential_id: T.nilable(String),
           bridge_generate_comfort_noise_on_cn: T::Boolean,
           call_cost_in_webhooks: T::Boolean,
+          confirm_blind_transfer: T::Boolean,
           connection_name: String,
           default_on_hold_comfort_noise_enabled: T::Boolean,
           dtmf_type: Telnyx::DtmfType::OrSymbol,
@@ -59,6 +60,11 @@ module Telnyx
         bridge_generate_comfort_noise_on_cn: nil,
         # Specifies if call cost webhooks should be sent for this connection.
         call_cost_in_webhooks: nil,
+        # Whether confirmed blind-transfer handling is requested for this SIP connection.
+        # Optional. Defaults to false when omitted on creation. Only JSON true and false
+        # are accepted. Null and non-boolean values return HTTP 422. Call handling depends
+        # on runtime support.
+        confirm_blind_transfer: nil,
         connection_name: nil,
         # When enabled, Telnyx will generate comfort noise when you place the call on
         # hold. If disabled, you will need to generate comfort noise or on hold music to
@@ -147,6 +153,7 @@ module Telnyx
           android_push_credential_id: T.nilable(String),
           bridge_generate_comfort_noise_on_cn: T::Boolean,
           call_cost_in_webhooks: T::Boolean,
+          confirm_blind_transfer: T::Boolean,
           connection_name: String,
           conversation_persistence: T::Boolean,
           default_on_hold_comfort_noise_enabled: T::Boolean,
@@ -196,6 +203,11 @@ module Telnyx
         bridge_generate_comfort_noise_on_cn: nil,
         # Specifies if call cost webhooks should be sent for this connection.
         call_cost_in_webhooks: nil,
+        # Whether confirmed blind-transfer handling is requested for this SIP connection.
+        # Optional. Omit this field to keep the saved value, or send false to disable the
+        # preference. Only JSON true and false are accepted. Null and non-boolean values
+        # return HTTP 422. Call handling depends on runtime support.
+        confirm_blind_transfer: nil,
         connection_name: nil,
         # Whether conversation persistence is enabled for this connection. When enabled,
         # calls handled by the connection are transcribed, stored, and indexed. Defaults

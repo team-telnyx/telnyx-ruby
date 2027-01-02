@@ -50,11 +50,13 @@ module Telnyx
       # Returns a paginated list of voice clones belonging to the authenticated account.
       sig do
         params(
+          filter_importable: T::Boolean,
           filter_model_id:
             Telnyx::VoiceCloneListParams::FilterModelID::OrSymbol,
           filter_name: String,
           filter_provider:
             Telnyx::VoiceCloneListParams::FilterProvider::OrSymbol,
+          filter_voice_sample_id: String,
           page_number: Integer,
           page_size: Integer,
           sort: Telnyx::VoiceCloneListParams::Sort::OrSymbol,
@@ -64,12 +66,18 @@ module Telnyx
         )
       end
       def list(
+        # When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+        # uploaded clones with their own stored audio that do not back a voice sample yet.
+        filter_importable: nil,
         # Filter by TTS model. Case-insensitive.
         filter_model_id: nil,
         # Case-insensitive substring filter on the name field.
         filter_name: nil,
         # Filter by voice synthesis provider. Case-insensitive.
         filter_provider: nil,
+        # Only voice clones created from, or turned into, this voice sample. A malformed
+        # ID returns an empty list.
+        filter_voice_sample_id: nil,
         # Page number for pagination (1-based).
         page_number: nil,
         # Number of results per page.
@@ -130,6 +138,60 @@ module Telnyx
       def download_sample(
         # The voice clone UUID.
         id,
+        request_options: {}
+      )
+      end
+
+      # Clones a stored voice sample with any provider and model. The sample is cut per
+      # model: 10 seconds, cut at a pause for Qwen3TTS, Bayan, and Resemble; up to 60
+      # seconds for Ultra; as is for Minimax. For models that use a transcript
+      # (Qwen3TTS, Bayan), `ref_text` is transcribed from that exact cut unless given.
+      # Automatic transcription is available only in US data locality; elsewhere, Bayan
+      # clones require `ref_text`. Preview the cut and its transcript with
+      # `GET /voice_samples/{id}/reference`. Ultra clones return `202` with status
+      # `pending`; all other models return `201` with status `active`.
+      sig do
+        params(
+          name: String,
+          voice_sample_id: String,
+          gender: Telnyx::VoiceCloneFromSampleParams::Gender::OrSymbol,
+          label: String,
+          language: String,
+          model_id: Telnyx::VoiceCloneFromSampleParams::ModelID::OrSymbol,
+          provider: Telnyx::VoiceCloneFromSampleParams::Provider::OrSymbol,
+          ref_text: String,
+          request_options: Telnyx::RequestOptions::OrHash
+        ).returns(Telnyx::VoiceCloneResponse)
+      end
+      def from_sample(
+        # Name for the voice clone. Must not be blank and must be unique per organization
+        # and provider.
+        name:,
+        # UUID of the voice sample to clone from.
+        voice_sample_id:,
+        # Gender of the voice clone.
+        gender: nil,
+        # Optional custom label describing the voice style.
+        label: nil,
+        # Clone language. Defaults to the voice sample's language, mapped to the model's
+        # language code (for example `en` becomes `en-US` for Resemble `Pro`). A language
+        # the model doesn't support returns `422`.
+        language: nil,
+        # Model to clone with. Valid `provider` and `model_id` pairs: `telnyx` with
+        # `Qwen3TTS`, `Ultra`, or `Bayan`; `minimax` with `speech-2.8-turbo`; `resemble`
+        # with `Pro`, `Turbo`, or `Urdu`. Any other pair returns `422`. Defaults to
+        # `Qwen3TTS` for `telnyx` or `speech-2.8-turbo` for `minimax`; required for
+        # `resemble`.
+        model_id: nil,
+        # Voice clone provider. Defaults to `telnyx`.
+        provider: nil,
+        # Exact transcript of this model's cut, overriding the automatic one. Preview the
+        # cut and its transcript with `GET /voice_samples/{id}/reference`. When omitted,
+        # the sample's own `ref_text` is used if the cut keeps the whole sample; otherwise
+        # the cut is transcribed automatically, in US data locality only. Bayan needs a
+        # transcript, so outside US data locality pass `ref_text` unless the sample's own
+        # `ref_text` applies.
+        ref_text: nil,
         request_options: {}
       )
       end
