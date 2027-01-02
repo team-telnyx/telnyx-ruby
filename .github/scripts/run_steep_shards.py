@@ -18,7 +18,8 @@ from typing import Dict, List, Optional
 from classify_production_ci import superseded_release
 
 WORKFLOW = "ci.yml"
-SHARD_COUNT = 12
+# Smallest pool accepted by ci/steep-workers. Each runs two Steep processes.
+SHARD_COUNT = 4
 TRANSIENT_HTTP_STATUSES = frozenset({500, 502, 503, 504})
 MAX_API_ATTEMPTS = 4
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")

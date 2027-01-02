@@ -83,7 +83,7 @@ class CiRunnerPolicyTest(unittest.TestCase):
 
     def test_fork_steep_uses_yjit_only_for_the_full_check(self) -> None:
         steep = job_block(self.workflow, "lint-steep", "lint-sorbet")
-        self.assertIn("          bundle install\n          RUBYOPT=--yjit bundle exec steep check --jobs=2\n", steep)
+        self.assertIn("          bundle install\n          RUBYOPT=--yjit bundle exec ruby -r./.github/scripts/steep_deprecation_cache.rb -S steep check --jobs=2\n", steep)
         self.assertEqual(self.workflow.count("--yjit"), 1)
 
     def test_existing_rubocop_check_runs_policy_tests(self) -> None:
