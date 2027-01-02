@@ -91,6 +91,31 @@ class Telnyx::Lib::TelephonyCredentialsTest < Minitest::Test
     assert_equal(MATERIAL[:tel_token], claims["tel_token"])
   end
 
+  def test_mints_without_the_tel_token_claim_when_the_create_material_has_none
+    stub_request(:post, "#{BASE}/telephony_credentials")
+      .to_return_json(body: {data: CREDENTIAL.merge(token_material: MATERIAL.except(:tel_token))})
+
+    response = client.telephony_credentials.create(connection_id: "1234567890")
+    claims = decode(client.telephony_credentials.to_jwt(response, ttl: 600))
+
+    refute(claims.key?("tel_token"))
+    assert_equal(CREDENTIAL[:id], claims["sub"])
+    assert_equal(CREDENTIAL[:expires_at], claims["cred_exp"])
+    assert_not_requested(:get, "#{URL}/token_material")
+  end
+
+  def test_mints_without_the_tel_token_claim_when_the_fetched_material_has_none
+    stub_request(:get, URL).to_return_json(body: {data: CREDENTIAL})
+    stub_request(:get, "#{URL}/token_material")
+      .to_return_json(body: {data: MATERIAL.merge(tel_token: nil)})
+
+    claims = decode(client.telephony_credentials.to_jwt(CREDENTIAL[:id]))
+
+    assert_requested(:get, "#{URL}/token_material", times: 1)
+    refute(claims.key?("tel_token"))
+    assert_equal(CREDENTIAL[:sip_username], claims["identity"])
+  end
+
   def test_mints_from_material_the_caller_stored_with_no_request_at_all
     credential = Telnyx::Models::TelephonyCredential.new(**CREDENTIAL)
 
