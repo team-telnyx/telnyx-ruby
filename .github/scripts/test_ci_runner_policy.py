@@ -81,6 +81,11 @@ class CiRunnerPolicyTest(unittest.TestCase):
         self.assertIn("PRIMARY_WORKER_REF: ci/steep-workers", steep)
         self.assertNotIn("ROLLOUT_FALLBACK_REF", steep)
 
+    def test_fork_steep_uses_yjit_only_for_the_full_check(self) -> None:
+        steep = job_block(self.workflow, "lint-steep", "lint-sorbet")
+        self.assertIn("          bundle install\n          RUBYOPT=--yjit bundle exec steep check --jobs=2\n", steep)
+        self.assertEqual(self.workflow.count("--yjit"), 1)
+
     def test_existing_rubocop_check_runs_policy_tests(self) -> None:
         rubocop = job_block(self.workflow, "lint-rubocop", "lint-steep")
         self.assertIn("python3 .github/scripts/test_ci_runner_policy.py", rubocop)
