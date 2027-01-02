@@ -157,12 +157,12 @@ module Telnyx
         attr_writer :type
 
         # Per-node voice override (response form).
-        sig { returns(T.nilable(Telnyx::AI::InferenceEmbeddingVoiceSettings)) }
+        sig { returns(T.nilable(Telnyx::AI::FlowNode::VoiceSettings)) }
         attr_reader :voice_settings
 
         sig do
           params(
-            voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings::OrHash
+            voice_settings: Telnyx::AI::FlowNode::VoiceSettings::OrHash
           ).void
         end
         attr_writer :voice_settings
@@ -204,7 +204,7 @@ module Telnyx
             tools_mode: Telnyx::AI::FlowNode::ToolsMode::OrSymbol,
             transcription: Telnyx::AI::TranscriptionSettings::OrHash,
             type: Telnyx::AI::FlowNode::Type::OrSymbol,
-            voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings::OrHash
+            voice_settings: Telnyx::AI::FlowNode::VoiceSettings::OrHash
           ).returns(T.attached_class)
         end
         def self.new(
@@ -275,7 +275,7 @@ module Telnyx
               tools_mode: Telnyx::AI::FlowNode::ToolsMode::TaggedSymbol,
               transcription: Telnyx::AI::TranscriptionSettings,
               type: Telnyx::AI::FlowNode::Type::TaggedSymbol,
-              voice_settings: Telnyx::AI::InferenceEmbeddingVoiceSettings
+              voice_settings: Telnyx::AI::FlowNode::VoiceSettings
             }
           )
         end
@@ -348,6 +348,25 @@ module Telnyx
             override.returns(T::Array[Telnyx::AI::FlowNode::Type::TaggedSymbol])
           end
           def self.values
+          end
+        end
+
+        class VoiceSettings < Telnyx::Models::AI::InferenceEmbeddingVoiceSettings
+          OrHash =
+            T.type_alias do
+              T.any(
+                Telnyx::AI::FlowNode::VoiceSettings,
+                Telnyx::Internal::AnyHash
+              )
+            end
+
+          # Per-node voice override (response form).
+          sig { returns(T.attached_class) }
+          def self.new
+          end
+
+          sig { override.returns({}) }
+          def to_hash
           end
         end
       end

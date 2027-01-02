@@ -134,7 +134,10 @@ module Telnyx
         type message_history =
           {
             content: String,
-            role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role
+            metadata: ::Hash[Symbol, top],
+            role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role,
+            tool_call_id: String,
+            tool_calls: ::Array[Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall]
           }
 
         class MessageHistory < Telnyx::Internal::Type::BaseModel
@@ -142,31 +145,115 @@ module Telnyx
 
           def content=: (String) -> String
 
+          attr_reader metadata: ::Hash[Symbol, top]?
+
+          def metadata=: (::Hash[Symbol, top]) -> ::Hash[Symbol, top]
+
           attr_reader role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role?
 
           def role=: (
             Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role
           ) -> Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role
 
+          attr_reader tool_call_id: String?
+
+          def tool_call_id=: (String) -> String
+
+          attr_reader tool_calls: ::Array[Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall]?
+
+          def tool_calls=: (
+            ::Array[Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall]
+          ) -> ::Array[Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall]
+
           def initialize: (
             ?content: String,
-            ?role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role
+            ?metadata: ::Hash[Symbol, top],
+            ?role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role,
+            ?tool_call_id: String,
+            ?tool_calls: ::Array[Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall]
           ) -> void
 
           def to_hash: -> {
             content: String,
-            role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role
+            metadata: ::Hash[Symbol, top],
+            role: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role,
+            tool_call_id: String,
+            tool_calls: ::Array[Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall]
           }
 
-          type role = :assistant | :user
+          type role = :assistant | :user | :tool
 
           module Role
             extend Telnyx::Internal::Type::Enum
 
             ASSISTANT: :assistant
             USER: :user
+            TOOL: :tool
 
             def self?.values: -> ::Array[Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::role]
+          end
+
+          type tool_call =
+            {
+              id: String,
+              function: Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function,
+              type: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_
+            }
+
+          class ToolCall < Telnyx::Internal::Type::BaseModel
+            attr_reader id: String?
+
+            def id=: (String) -> String
+
+            attr_reader function: Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function?
+
+            def function=: (
+              Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function
+            ) -> Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function
+
+            attr_reader type: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_?
+
+            def type=: (
+              Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_
+            ) -> Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_
+
+            def initialize: (
+              ?id: String,
+              ?function: Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function,
+              ?type: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_
+            ) -> void
+
+            def to_hash: -> {
+              id: String,
+              function: Telnyx::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::Function,
+              type: Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_
+            }
+
+            type function = { arguments: String, name: String }
+
+            class Function < Telnyx::Internal::Type::BaseModel
+              attr_reader arguments: String?
+
+              def arguments=: (String) -> String
+
+              attr_reader name: String?
+
+              def name=: (String) -> String
+
+              def initialize: (?arguments: String, ?name: String) -> void
+
+              def to_hash: -> { arguments: String, name: String }
+            end
+
+            type type_ = :function
+
+            module Type
+              extend Telnyx::Internal::Type::Enum
+
+              FUNCTION: :function
+
+              def self?.values: -> ::Array[Telnyx::Models::CallAIGatherMessageHistoryUpdated::Payload::MessageHistory::ToolCall::type_]
+            end
           end
         end
       end

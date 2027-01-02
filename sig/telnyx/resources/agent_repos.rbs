@@ -1,0 +1,23 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      attr_reader maintenance: Telnyx::Resources::AgentRepos::Maintenance
+
+      attr_reader namespaces: Telnyx::Resources::AgentRepos::Namespaces
+
+      attr_reader storage: Telnyx::Resources::AgentRepos::Storage
+
+      attr_reader usage: Telnyx::Resources::AgentRepos::Usage
+
+      attr_reader webhook: Telnyx::Resources::AgentRepos::Webhook
+
+      def retrieve_events: (
+        ?cursor: String,
+        ?limit: Integer,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::AgentRepoRetrieveEventsResponse
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

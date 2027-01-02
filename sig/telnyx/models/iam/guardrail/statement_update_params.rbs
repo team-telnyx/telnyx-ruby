@@ -6,7 +6,8 @@ module Telnyx
           {
             statement_id: String,
             actions: ::Array[String],
-            effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect
+            effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect,
+            conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions
           }
           & Telnyx::Internal::Type::request_parameters
 
@@ -20,10 +21,17 @@ module Telnyx
 
           attr_accessor effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect
 
+          attr_reader conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions?
+
+          def conditions=: (
+            Telnyx::Iam::Guardrail::IamGuardrailStatementConditions
+          ) -> Telnyx::Iam::Guardrail::IamGuardrailStatementConditions
+
           def initialize: (
             statement_id: String,
             actions: ::Array[String],
             effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect,
+            ?conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             ?request_options: Telnyx::request_opts
           ) -> void
 
@@ -31,6 +39,7 @@ module Telnyx
             statement_id: String,
             actions: ::Array[String],
             effect: Telnyx::Models::Iam::Guardrail::StatementUpdateParams::effect,
+            conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
             request_options: Telnyx::RequestOptions
           }
 

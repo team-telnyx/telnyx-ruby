@@ -61,7 +61,6 @@ module Telnyx
           | :Speechmatics
           | :Soniox
           | :Parakeet
-          | :Humain
           | :Reson8
           | :Cohere
           | :FishAudio
@@ -83,7 +82,6 @@ module Telnyx
           SPEECHMATICS: :Speechmatics
           SONIOX: :Soniox
           PARAKEET: :Parakeet
-          HUMAIN: :Humain
           RESON8: :Reson8
           COHERE: :Cohere
           FISH_AUDIO: :FishAudio
@@ -106,7 +104,6 @@ module Telnyx
           | Telnyx::Calls::TranscriptionEngineSpeechmaticsConfig
           | Telnyx::Calls::TranscriptionEngineSonioxConfig
           | Telnyx::Calls::TranscriptionEngineParakeetConfig
-          | Telnyx::Calls::TranscriptionEngineHumainConfig
           | Telnyx::Calls::TranscriptionEngineReson8Config
           | Telnyx::Calls::TranscriptionEngineFishAudioConfig
           | Telnyx::Calls::TranscriptionEngineCohereConfig

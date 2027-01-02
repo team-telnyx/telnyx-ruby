@@ -28,8 +28,6 @@ module Telnyx
       LONDON_UK = T.let(:"London, UK", Telnyx::AnchorsiteOverride::TaggedSymbol)
       TORONTO_CANADA =
         T.let(:"Toronto, Canada", Telnyx::AnchorsiteOverride::TaggedSymbol)
-      VANCOUVER_CANADA =
-        T.let(:"Vancouver, Canada", Telnyx::AnchorsiteOverride::TaggedSymbol)
       FRANKFURT_GERMANY =
         T.let(:"Frankfurt, Germany", Telnyx::AnchorsiteOverride::TaggedSymbol)
 

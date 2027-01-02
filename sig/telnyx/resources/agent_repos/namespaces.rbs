@@ -1,0 +1,36 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Namespaces
+        attr_reader repos: Telnyx::Resources::AgentRepos::Namespaces::Repos
+
+        attr_reader tokens: Telnyx::Resources::AgentRepos::Namespaces::Tokens
+
+        def create: (
+          namespace: String,
+          ?region: String,
+          ?storage: Telnyx::Models::AgentRepos::NamespaceCreateParams::storage,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::NamespaceCreateResponse
+
+        def retrieve: (
+          String namespace,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::NamespaceRetrieveResponse
+
+        def list: (
+          ?cursor: String,
+          ?limit: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::NamespaceListResponse
+
+        def delete: (
+          String namespace,
+          ?request_options: Telnyx::request_opts
+        ) -> nil
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

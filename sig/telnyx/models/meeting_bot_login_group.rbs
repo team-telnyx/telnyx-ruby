@@ -1,0 +1,51 @@
+module Telnyx
+  module Models
+    type meeting_bot_login_group =
+      {
+        id: String,
+        created_at: Time,
+        logins: ::Array[Telnyx::MeetingBotLoginGroups::MeetingBotLogin],
+        name: String,
+        platform: Telnyx::Models::MeetingBotLoginGroup::platform
+      }
+
+    class MeetingBotLoginGroup < Telnyx::Internal::Type::BaseModel
+      attr_accessor id: String
+
+      attr_accessor created_at: Time
+
+      attr_accessor logins: ::Array[Telnyx::MeetingBotLoginGroups::MeetingBotLogin]
+
+      attr_accessor name: String
+
+      attr_accessor platform: Telnyx::Models::MeetingBotLoginGroup::platform
+
+      def initialize: (
+        id: String,
+        created_at: Time,
+        logins: ::Array[Telnyx::MeetingBotLoginGroups::MeetingBotLogin],
+        name: String,
+        platform: Telnyx::Models::MeetingBotLoginGroup::platform
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        created_at: Time,
+        logins: ::Array[Telnyx::MeetingBotLoginGroups::MeetingBotLogin],
+        name: String,
+        platform: Telnyx::Models::MeetingBotLoginGroup::platform
+      }
+
+      type platform = :google_meet | :teams
+
+      module Platform
+        extend Telnyx::Internal::Type::Enum
+
+        GOOGLE_MEET: :google_meet
+        TEAMS: :teams
+
+        def self?.values: -> ::Array[Telnyx::Models::MeetingBotLoginGroup::platform]
+      end
+    end
+  end
+end

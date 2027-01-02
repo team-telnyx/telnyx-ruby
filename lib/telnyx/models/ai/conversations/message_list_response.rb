@@ -26,6 +26,14 @@ module Telnyx
           #   @return [Time, nil]
           optional :created_at, Time
 
+          # @!attribute ended_at
+          #   When the message turn ended. On user messages, the time end-of-speech was
+          #   detected; on assistant messages, the time the response finished. Optional on
+          #   message create; null while the message has not ended.
+          #
+          #   @return [Time, nil]
+          optional :ended_at, Time, nil?: true
+
           # @!attribute metadata
           #
           #   @return [Hash{Symbol=>String, Integer, Boolean, Array<String, Integer, Boolean>}, nil]
@@ -45,7 +53,7 @@ module Telnyx
           optional :tool_calls,
                    -> { Telnyx::Internal::Type::ArrayOf[Telnyx::Models::AI::Conversations::MessageListResponse::ToolCall] }
 
-          # @!method initialize(role:, text:, created_at: nil, metadata: nil, sent_at: nil, tool_calls: nil)
+          # @!method initialize(role:, text:, created_at: nil, ended_at: nil, metadata: nil, sent_at: nil, tool_calls: nil)
           #   Some parameter documentations has been truncated, see
           #   {Telnyx::Models::AI::Conversations::MessageListResponse} for more details.
           #
@@ -54,6 +62,8 @@ module Telnyx
           #   @param text [String] The message content. Can be null for tool calls.
           #
           #   @param created_at [Time] The datetime the message was created on the conversation. This does not necesari
+          #
+          #   @param ended_at [Time, nil] When the message turn ended. On user messages, the time end-of-speech was detect
           #
           #   @param metadata [Hash{Symbol=>String, Integer, Boolean, Array<String, Integer, Boolean>}]
           #

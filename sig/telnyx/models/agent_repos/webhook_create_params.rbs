@@ -1,0 +1,36 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      type webhook_create_params =
+        { secret: String, url: String, enabled: bool }
+        & Telnyx::Internal::Type::request_parameters
+
+      class WebhookCreateParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_accessor secret: String
+
+        attr_accessor url: String
+
+        attr_reader enabled: bool?
+
+        def enabled=: (bool) -> bool
+
+        def initialize: (
+          secret: String,
+          url: String,
+          ?enabled: bool,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          secret: String,
+          url: String,
+          enabled: bool,
+          request_options: Telnyx::RequestOptions
+        }
+      end
+    end
+  end
+end

@@ -21,6 +21,19 @@ module Telnyx
           sig { returns(T::Array[String]) }
           attr_accessor :actions
 
+          sig do
+            returns(Telnyx::Iam::Guardrail::IamGuardrailStatementConditions)
+          end
+          attr_reader :conditions
+
+          sig do
+            params(
+              conditions:
+                Telnyx::Iam::Guardrail::IamGuardrailStatementConditions::OrHash
+            ).void
+          end
+          attr_writer :conditions
+
           # When the statement was created.
           sig { returns(Time) }
           attr_accessor :created_at
@@ -53,6 +66,8 @@ module Telnyx
             params(
               id: String,
               actions: T::Array[String],
+              conditions:
+                Telnyx::Iam::Guardrail::IamGuardrailStatementConditions::OrHash,
               created_at: Time,
               effect:
                 Telnyx::Iam::Guardrail::IamGuardrailStatement::Effect::OrSymbol,
@@ -67,6 +82,7 @@ module Telnyx
             id:,
             # Action IDs, wildcards such as `number.*`, or `*`.
             actions:,
+            conditions:,
             # When the statement was created.
             created_at:,
             # Whether the statement allows or denies its actions.
@@ -85,6 +101,8 @@ module Telnyx
               {
                 id: String,
                 actions: T::Array[String],
+                conditions:
+                  Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
                 created_at: Time,
                 effect:
                   Telnyx::Iam::Guardrail::IamGuardrailStatement::Effect::TaggedSymbol,

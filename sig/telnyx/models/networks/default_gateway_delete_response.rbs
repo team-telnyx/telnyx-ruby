@@ -2,31 +2,20 @@ module Telnyx
   module Models
     module Networks
       type default_gateway_delete_response =
-        {
-          data: ::Array[Telnyx::Networks::NetworksDefaultGateway],
-          meta: Telnyx::PaginationMeta
-        }
+        { data: Telnyx::Networks::NetworksDefaultGateway }
 
       class DefaultGatewayDeleteResponse < Telnyx::Internal::Type::BaseModel
-        attr_reader data: ::Array[Telnyx::Networks::NetworksDefaultGateway]?
+        attr_reader data: Telnyx::Networks::NetworksDefaultGateway?
 
         def data=: (
-          ::Array[Telnyx::Networks::NetworksDefaultGateway]
-        ) -> ::Array[Telnyx::Networks::NetworksDefaultGateway]
-
-        attr_reader meta: Telnyx::PaginationMeta?
-
-        def meta=: (Telnyx::PaginationMeta) -> Telnyx::PaginationMeta
+          Telnyx::Networks::NetworksDefaultGateway
+        ) -> Telnyx::Networks::NetworksDefaultGateway
 
         def initialize: (
-          ?data: ::Array[Telnyx::Networks::NetworksDefaultGateway],
-          ?meta: Telnyx::PaginationMeta
+          ?data: Telnyx::Networks::NetworksDefaultGateway
         ) -> void
 
-        def to_hash: -> {
-          data: ::Array[Telnyx::Networks::NetworksDefaultGateway],
-          meta: Telnyx::PaginationMeta
-        }
+        def to_hash: -> { data: Telnyx::Networks::NetworksDefaultGateway }
       end
     end
   end

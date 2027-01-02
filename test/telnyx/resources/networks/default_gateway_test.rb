@@ -14,8 +14,7 @@ class Telnyx::Test::Resources::Networks::DefaultGatewayTest < Telnyx::Test::Reso
 
     assert_pattern do
       response => {
-        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Networks::NetworksDefaultGateway]) | nil,
-        meta: Telnyx::PaginationMeta | nil
+        data: Telnyx::Networks::NetworksDefaultGateway | nil
       }
     end
   end
@@ -31,8 +30,7 @@ class Telnyx::Test::Resources::Networks::DefaultGatewayTest < Telnyx::Test::Reso
 
     assert_pattern do
       response => {
-        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Networks::NetworksDefaultGateway]) | nil,
-        meta: Telnyx::PaginationMeta | nil
+        data: Telnyx::Networks::NetworksDefaultGateway | nil
       }
     end
   end
@@ -48,8 +46,7 @@ class Telnyx::Test::Resources::Networks::DefaultGatewayTest < Telnyx::Test::Reso
 
     assert_pattern do
       response => {
-        data: ^(Telnyx::Internal::Type::ArrayOf[Telnyx::Networks::NetworksDefaultGateway]) | nil,
-        meta: Telnyx::PaginationMeta | nil
+        data: Telnyx::Networks::NetworksDefaultGateway | nil
       }
     end
   end

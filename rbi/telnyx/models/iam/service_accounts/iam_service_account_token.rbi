@@ -21,7 +21,10 @@ module Telnyx
           sig { returns(Time) }
           attr_accessor :created_at
 
-          # When the token expires. `null` for a token that never expires.
+          # When the token expires. `null` for a token that never expires. When IAM lifetime
+          # enforcement applies, creation requires an explicit expiry within
+          # service_account_token_rules.max_lifetime_days from creation. Existing tokens are
+          # not rewritten.
           sig { returns(T.nilable(Time)) }
           attr_accessor :expires_at
 
@@ -83,7 +86,10 @@ module Telnyx
             id:,
             # When the token was created.
             created_at:,
-            # When the token expires. `null` for a token that never expires.
+            # When the token expires. `null` for a token that never expires. When IAM lifetime
+            # enforcement applies, creation requires an explicit expiry within
+            # service_account_token_rules.max_lifetime_days from creation. Existing tokens are
+            # not rewritten.
             expires_at:,
             # When the token last authenticated a request. `null` until it is used.
             last_used_at:,

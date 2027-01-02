@@ -27,19 +27,15 @@ module Telnyx
         #   code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`,
         #   `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`,
         #   `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the
-        #   session to that language. For `humain/realtime`, supported values are `ar`,
-        #   `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves
-        #   server-side to code-switching). Unlike other models, `humain/realtime` does not
-        #   fall back to `auto` when `language` is omitted — omitting it applies `en`
-        #   instead. For `reson8/turns`, supported values are `auto` (or unset) for
-        #   automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`,
-        #   `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For
-        #   `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this
-        #   model does not auto-detect and defaults to `ar` when `language` is omitted. For
-        #   `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics'
-        #   Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults
-        #   to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike
-        #   `speechmatics/standard`, which defaults to `en`). For
+        #   session to that language. For `reson8/turns`, supported values are `auto` (or
+        #   unset) for automatic language detection, and the language codes `nl`, `en`,
+        #   `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription
+        #   language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other
+        #   models, this model does not auto-detect and defaults to `ar` when `language` is
+        #   omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from
+        #   Speechmatics' Realtime language list (see `SpeechmaticsTranscriptionLanguage`);
+        #   unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is
+        #   rejected (unlike `speechmatics/standard`, which defaults to `en`). For
         #   `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`,
         #   `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`,
         #   `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`,
@@ -72,8 +68,6 @@ module Telnyx
         #     detection.
         #   - `omi-health/omi-med-stt-v1` for English-only medical transcription
         #     (Parakeet-based).
-        #   - `humain/realtime` for live streaming transcription with native Arabic and
-        #     Arabic/English code-switching support.
         #   - `reson8/turns` for live streaming turn-based transcription of 10 European
         #     languages with automatic language detection.
         #   - `fish/transcribe-stream-2` for live streaming turn-based transcription with
@@ -132,8 +126,6 @@ module Telnyx
         #   detection.
         # - `omi-health/omi-med-stt-v1` for English-only medical transcription
         #   (Parakeet-based).
-        # - `humain/realtime` for live streaming transcription with native Arabic and
-        #   Arabic/English code-switching support.
         # - `reson8/turns` for live streaming turn-based transcription of 10 European
         #   languages with automatic language detection.
         # - `fish/transcribe-stream-2` for live streaming turn-based transcription with
@@ -188,8 +180,6 @@ module Telnyx
 
           variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::OMI_HEALTH_OMI_MED_STT_V1 }
 
-          variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::HUMAIN_REALTIME }
-
           variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::RESON8_TURNS }
 
           variant const: -> { Telnyx::Models::Calls::TranscriptionConfig::Model::FISH_TRANSCRIBE_STREAM_2 }
@@ -234,7 +224,6 @@ module Telnyx
           SONIOX_STT_RT_V6 = :"soniox/stt-rt-v6"
           NVIDIA_PARAKEET_V3 = :"nvidia/parakeet-v3"
           OMI_HEALTH_OMI_MED_STT_V1 = :"omi-health/omi-med-stt-v1"
-          HUMAIN_REALTIME = :"humain/realtime"
           RESON8_TURNS = :"reson8/turns"
           FISH_TRANSCRIBE_STREAM_2 = :"fish/transcribe-stream-2"
           COHERE_AR_STT = :"cohere/ar-stt"

@@ -97,7 +97,9 @@ module Telnyx
       attr_writer :record_type
 
       # URL for Telnyx to send requests to containing information about call progress
-      # events.
+      # events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx
+      # uses `voice_fallback_url`, the fallback URL shared with TeXML instruction
+      # requests.
       sig { returns(T.nilable(String)) }
       attr_reader :status_callback
 
@@ -136,8 +138,13 @@ module Telnyx
       sig { params(updated_at: String).void }
       attr_writer :updated_at
 
-      # URL to which Telnyx will deliver your XML Translator webhooks if we get an error
-      # response from your voice_url.
+      # Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks
+      # to this URL when `voice_url` returns an error response. Call progress event
+      # callbacks share this fallback: Telnyx also uses this URL when delivery to
+      # `status_callback` fails. `status_callback` has no separate fallback parameter,
+      # so independent failover destinations for TeXML instructions and call progress
+      # callbacks are not available. The endpoint at this URL must handle both request
+      # types.
       sig { returns(T.nilable(String)) }
       attr_reader :voice_fallback_url
 
@@ -217,7 +224,9 @@ module Telnyx
         # Identifies the type of the resource.
         record_type: nil,
         # URL for Telnyx to send requests to containing information about call progress
-        # events.
+        # events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx
+        # uses `voice_fallback_url`, the fallback URL shared with TeXML instruction
+        # requests.
         status_callback: nil,
         # HTTP request method Telnyx should use when requesting the status_callback URL.
         status_callback_method: nil,
@@ -225,8 +234,13 @@ module Telnyx
         tags: nil,
         # ISO 8601 formatted date indicating when the resource was updated.
         updated_at: nil,
-        # URL to which Telnyx will deliver your XML Translator webhooks if we get an error
-        # response from your voice_url.
+        # Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks
+        # to this URL when `voice_url` returns an error response. Call progress event
+        # callbacks share this fallback: Telnyx also uses this URL when delivery to
+        # `status_callback` fails. `status_callback` has no separate fallback parameter,
+        # so independent failover destinations for TeXML instructions and call progress
+        # callbacks are not available. The endpoint at this URL must handle both request
+        # types.
         voice_fallback_url: nil,
         # HTTP request method Telnyx will use to interact with your XML Translator
         # webhooks. Either 'get' or 'post'.

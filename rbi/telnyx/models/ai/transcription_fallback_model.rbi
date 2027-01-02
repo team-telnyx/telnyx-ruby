@@ -18,7 +18,7 @@ module Telnyx
         # its legacy aliases `assemblyai/universal-3-6-pro`,
         # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
         # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-        # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
+        # `reson8/turns`, or `fish/transcribe-stream-2`.
         sig { returns(Telnyx::AI::TranscriptionFallbackModel::Model::OrSymbol) }
         attr_accessor :model
 
@@ -59,7 +59,7 @@ module Telnyx
           # its legacy aliases `assemblyai/universal-3-6-pro`,
           # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
           # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-          # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
+          # `reson8/turns`, or `fish/transcribe-stream-2`.
           model:,
           # The language the fallback transcribes. Omit it or set it to `null` to use the
           # language of `transcription.model`. The request is rejected when the fallback
@@ -92,7 +92,7 @@ module Telnyx
         # its legacy aliases `assemblyai/universal-3-6-pro`,
         # `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`),
         # `xai/grok-stt`, `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, `soniox/stt-rt-v6`,
-        # `humain/realtime`, `reson8/turns`, or `fish/transcribe-stream-2`.
+        # `reson8/turns`, or `fish/transcribe-stream-2`.
         module Model
           extend Telnyx::Internal::Type::Enum
 
@@ -155,11 +155,6 @@ module Telnyx
           SONIOX_STT_RT_V6 =
             T.let(
               :"soniox/stt-rt-v6",
-              Telnyx::AI::TranscriptionFallbackModel::Model::TaggedSymbol
-            )
-          HUMAIN_REALTIME =
-            T.let(
-              :"humain/realtime",
               Telnyx::AI::TranscriptionFallbackModel::Model::TaggedSymbol
             )
           RESON8_TURNS =

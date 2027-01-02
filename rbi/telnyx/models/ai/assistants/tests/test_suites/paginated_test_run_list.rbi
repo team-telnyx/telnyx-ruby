@@ -24,12 +24,12 @@ module Telnyx
               attr_accessor :data
 
               # Pagination metadata including total counts and current page info.
-              sig { returns(Telnyx::AI::Assistants::Tests::TestSuites::Meta) }
+              sig { returns(Telnyx::AI::Assistants::InferenceEmbeddingMeta) }
               attr_reader :meta
 
               sig do
                 params(
-                  meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta::OrHash
+                  meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta::OrHash
                 ).void
               end
               attr_writer :meta
@@ -44,7 +44,7 @@ module Telnyx
                     T::Array[
                       Telnyx::AI::Assistants::Tests::TestRunResponse::OrHash
                     ],
-                  meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta::OrHash
+                  meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta::OrHash
                 ).returns(T.attached_class)
               end
               def self.new(
@@ -60,7 +60,7 @@ module Telnyx
                   {
                     data:
                       T::Array[Telnyx::AI::Assistants::Tests::TestRunResponse],
-                    meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+                    meta: Telnyx::AI::Assistants::InferenceEmbeddingMeta
                   }
                 )
               end

@@ -6,7 +6,7 @@ module Telnyx
       class PhoneNumbers
         # Manage Whatsapp phone numbers
         class CallingSettings
-          # Returns the WhatsApp calling configuration for the specified phone number.
+          # Retrieve the WhatsApp calling settings for a phone number.
           sig do
             params(
               phone_number: String,
@@ -22,7 +22,8 @@ module Telnyx
           )
           end
 
-          # Enables or disables WhatsApp calling for the specified phone number.
+          # Enable or disable WhatsApp calling for a phone number and manage its calling
+          # configuration.
           sig do
             params(
               phone_number: String,

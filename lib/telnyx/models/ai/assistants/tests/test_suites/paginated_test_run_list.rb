@@ -16,8 +16,8 @@ module Telnyx
               # @!attribute meta
               #   Pagination metadata including total counts and current page info.
               #
-              #   @return [Telnyx::Models::AI::Assistants::Tests::TestSuites::Meta]
-              required :meta, -> { Telnyx::AI::Assistants::Tests::TestSuites::Meta }
+              #   @return [Telnyx::Models::AI::Assistants::InferenceEmbeddingMeta]
+              required :meta, -> { Telnyx::AI::Assistants::InferenceEmbeddingMeta }
 
               # @!method initialize(data:, meta:)
               #   Paginated list of test runs with metadata.
@@ -27,7 +27,7 @@ module Telnyx
               #
               #   @param data [Array<Telnyx::Models::AI::Assistants::Tests::TestRunResponse>] Array of test run objects for the current page.
               #
-              #   @param meta [Telnyx::Models::AI::Assistants::Tests::TestSuites::Meta] Pagination metadata including total counts and current page info.
+              #   @param meta [Telnyx::Models::AI::Assistants::InferenceEmbeddingMeta] Pagination metadata including total counts and current page info.
             end
           end
         end

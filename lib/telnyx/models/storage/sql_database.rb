@@ -25,6 +25,13 @@ module Telnyx
         #   @return [String, nil]
         optional :record_type, String
 
+        # @!attribute region
+        #   Region hosting the database, set at creation. Absent for databases hosted in the
+        #   platform's default region.
+        #
+        #   @return [String, nil]
+        optional :region, String
+
         # @!attribute status
         #   Provisioning status. A database is usable once `status` is `provision_ok`. Once
         #   deletion completes, the database no longer appears in the API.
@@ -32,12 +39,19 @@ module Telnyx
         #   @return [Symbol, Telnyx::Models::Storage::SqlDatabase::Status, nil]
         optional :status, enum: -> { Telnyx::Storage::SqlDatabase::Status }
 
+        # @!attribute storage_region
+        #   Region holding the database's artifacts (export dumps and import upload slots),
+        #   mapped from `region` at create. Present only when `region` is set.
+        #
+        #   @return [String, nil]
+        optional :storage_region, String
+
         # @!attribute updated_at
         #
         #   @return [Time, nil]
         optional :updated_at, Time
 
-        # @!method initialize(id: nil, created_at: nil, name: nil, record_type: nil, status: nil, updated_at: nil)
+        # @!method initialize(id: nil, created_at: nil, name: nil, record_type: nil, region: nil, status: nil, storage_region: nil, updated_at: nil)
         #   Some parameter documentations has been truncated, see
         #   {Telnyx::Models::Storage::SqlDatabase} for more details.
         #
@@ -49,7 +63,11 @@ module Telnyx
         #
         #   @param record_type [String]
         #
+        #   @param region [String] Region hosting the database, set at creation. Absent for databases hosted in the
+        #
         #   @param status [Symbol, Telnyx::Models::Storage::SqlDatabase::Status] Provisioning status. A database is usable once `status` is `provision_ok`. Once
+        #
+        #   @param storage_region [String] Region holding the database's artifacts (export dumps and import upload slots),
         #
         #   @param updated_at [Time]
 

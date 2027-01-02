@@ -1,0 +1,108 @@
+module Telnyx
+  module Models
+    type voice_sample_data =
+      {
+        id: String,
+        created_at: Time,
+        duration_s: Float,
+        language: String,
+        name: String,
+        record_type: Telnyx::Models::VoiceSampleData::record_type,
+        ref_text: String?,
+        size: Integer,
+        source: Telnyx::Models::VoiceSampleData::source,
+        updated_at: Time
+      }
+
+    class VoiceSampleData < Telnyx::Internal::Type::BaseModel
+      attr_reader id: String?
+
+      def id=: (String) -> String
+
+      attr_reader created_at: Time?
+
+      def created_at=: (Time) -> Time
+
+      attr_reader duration_s: Float?
+
+      def duration_s=: (Float) -> Float
+
+      attr_reader language: String?
+
+      def language=: (String) -> String
+
+      attr_reader name: String?
+
+      def name=: (String) -> String
+
+      attr_reader record_type: Telnyx::Models::VoiceSampleData::record_type?
+
+      def record_type=: (
+        Telnyx::Models::VoiceSampleData::record_type
+      ) -> Telnyx::Models::VoiceSampleData::record_type
+
+      attr_accessor ref_text: String?
+
+      attr_reader size: Integer?
+
+      def size=: (Integer) -> Integer
+
+      attr_reader source: Telnyx::Models::VoiceSampleData::source?
+
+      def source=: (
+        Telnyx::Models::VoiceSampleData::source
+      ) -> Telnyx::Models::VoiceSampleData::source
+
+      attr_reader updated_at: Time?
+
+      def updated_at=: (Time) -> Time
+
+      def initialize: (
+        ?id: String,
+        ?created_at: Time,
+        ?duration_s: Float,
+        ?language: String,
+        ?name: String,
+        ?record_type: Telnyx::Models::VoiceSampleData::record_type,
+        ?ref_text: String?,
+        ?size: Integer,
+        ?source: Telnyx::Models::VoiceSampleData::source,
+        ?updated_at: Time
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        created_at: Time,
+        duration_s: Float,
+        language: String,
+        name: String,
+        record_type: Telnyx::Models::VoiceSampleData::record_type,
+        ref_text: String?,
+        size: Integer,
+        source: Telnyx::Models::VoiceSampleData::source,
+        updated_at: Time
+      }
+
+      type record_type = :voice_sample
+
+      module RecordType
+        extend Telnyx::Internal::Type::Enum
+
+        VOICE_SAMPLE: :voice_sample
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceSampleData::record_type]
+      end
+
+      type source = :upload | :clone
+
+      module Source
+        extend Telnyx::Internal::Type::Enum
+
+        UPLOAD: :upload
+        CLONE: :clone
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceSampleData::source]
+      end
+    end
+  end
+end

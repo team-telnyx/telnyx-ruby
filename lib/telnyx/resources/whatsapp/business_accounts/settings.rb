@@ -6,7 +6,7 @@ module Telnyx
       class BusinessAccounts
         # Manage Whatsapp business accounts
         class Settings
-          # Returns account-level settings for the specified WhatsApp Business Account.
+          # Retrieve the settings of a WhatsApp Business Account.
           #
           # @overload retrieve(id, request_options: {})
           #
@@ -20,14 +20,13 @@ module Telnyx
           def retrieve(id, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/business_accounts/%1$s/settings", id],
+              path: ["whatsapp/business_accounts/%1$s/settings", id],
               model: Telnyx::Models::Whatsapp::BusinessAccounts::SettingRetrieveResponse,
               options: params[:request_options]
             )
           end
 
-          # Updates the supplied account-level settings for the specified WhatsApp Business
-          # Account.
+          # Update the settings of a WhatsApp Business Account.
           #
           # @overload update(id, name: nil, timezone: nil, webhook_enabled: nil, webhook_events: nil, webhook_failover_url: nil, webhook_url: nil, request_options: {})
           #
@@ -54,7 +53,7 @@ module Telnyx
             parsed, options = Telnyx::Whatsapp::BusinessAccounts::SettingUpdateParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/business_accounts/%1$s/settings", id],
+              path: ["whatsapp/business_accounts/%1$s/settings", id],
               body: parsed,
               model: Telnyx::Models::Whatsapp::BusinessAccounts::SettingUpdateResponse,
               options: options

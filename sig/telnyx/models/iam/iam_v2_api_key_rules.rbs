@@ -1,0 +1,25 @@
+module Telnyx
+  module Models
+    class IamV2APIKeyRules = Iam::IamV2APIKeyRules
+
+    module Iam
+      type iam_v2_api_key_rules =
+        { max_lifetime_days: Integer?, require_scope: bool }
+
+      class IamV2APIKeyRules < Telnyx::Internal::Type::BaseModel
+        attr_accessor max_lifetime_days: Integer?
+
+        attr_reader require_scope: bool?
+
+        def require_scope=: (bool) -> bool
+
+        def initialize: (
+          ?max_lifetime_days: Integer?,
+          ?require_scope: bool
+        ) -> void
+
+        def to_hash: -> { max_lifetime_days: Integer?, require_scope: bool }
+      end
+    end
+  end
+end

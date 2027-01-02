@@ -1,0 +1,86 @@
+module Telnyx
+  module Models
+    type voice_sample_retrieve_reference_params =
+      {
+        id: String,
+        language: String,
+        model_id: Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id,
+        provider: Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider
+      }
+      & Telnyx::Internal::Type::request_parameters
+
+    class VoiceSampleRetrieveReferenceParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      attr_accessor id: String
+
+      attr_reader language: String?
+
+      def language=: (String) -> String
+
+      attr_reader model_id: Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id?
+
+      def model_id=: (
+        Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id
+      ) -> Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id
+
+      attr_reader provider: Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider?
+
+      def provider=: (
+        Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider
+      ) -> Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider
+
+      def initialize: (
+        id: String,
+        ?language: String,
+        ?model_id: Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id,
+        ?provider: Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider,
+        ?request_options: Telnyx::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        id: String,
+        language: String,
+        model_id: Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id,
+        provider: Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider,
+        request_options: Telnyx::RequestOptions
+      }
+
+      type model_id =
+        :Qwen3TTS
+        | :Ultra
+        | :Bayan
+        | :"speech-2.8-turbo"
+        | :Pro
+        | :Turbo
+        | :Urdu
+
+      module ModelID
+        extend Telnyx::Internal::Type::Enum
+
+        QWEN3_TTS: :Qwen3TTS
+        ULTRA: :Ultra
+        BAYAN: :Bayan
+        SPEECH_2_8_TURBO: :"speech-2.8-turbo"
+        PRO: :Pro
+        TURBO: :Turbo
+        URDU: :Urdu
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceSampleRetrieveReferenceParams::model_id]
+      end
+
+      type provider = :telnyx | :minimax | :resemble
+
+      module Provider
+        extend Telnyx::Internal::Type::Enum
+
+        TELNYX: :telnyx
+        MINIMAX: :minimax
+        RESEMBLE: :resemble
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceSampleRetrieveReferenceParams::provider]
+      end
+    end
+  end
+end

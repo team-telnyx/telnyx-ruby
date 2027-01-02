@@ -1,0 +1,19 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Usage
+        def list: (
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::UsageListResponse
+
+        def retrieve_operations: (
+          ?from: Time,
+          ?to: Time,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::UsageRetrieveOperationsResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

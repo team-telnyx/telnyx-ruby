@@ -31,6 +31,13 @@ module Telnyx
         end
       end
 
+      module AgentRepos
+        module Namespaces
+          module Repos
+          end
+        end
+      end
+
       module Agents
       end
 
@@ -249,6 +256,9 @@ module Telnyx
           module Tokens
           end
         end
+
+        module Settings
+        end
       end
 
       module InsightGroups
@@ -286,6 +296,9 @@ module Telnyx
       end
 
       module MeetingBot
+      end
+
+      module MeetingBotLoginGroups
       end
 
       module MeetingSessions
@@ -341,6 +354,9 @@ module Telnyx
 
       module Namespaces
         module Profiles
+        end
+
+        module Repos
         end
       end
 
@@ -412,6 +428,9 @@ module Telnyx
       module Reports
       end
 
+      module Repos
+      end
+
       module Reputation
       end
 
@@ -445,6 +464,9 @@ module Telnyx
       end
 
       module Sessions
+      end
+
+      module Settings
       end
 
       module SimCardGroups

@@ -1021,6 +1021,12 @@ module Telnyx
         #   includes `conversation_id` during startup
         # - `call.conversation.ended`
         # - `call.conversation_insights.generated`
+        # - [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)
+        #   (if the assistant has `telephony_settings.send_conversation_message_events`
+        #   enabled)
+        # - `call.ai_gather.message_history_updated` (if `send_message_history_updates` is
+        #   set to `true`, or the assistant has
+        #   `telephony_settings.send_message_history_updates` enabled)
         #
         # @overload start_ai_assistant(call_control_id, assistant: nil, client_state: nil, command_id: nil, greeting: nil, interruption_settings: nil, message_history: nil, participants: nil, send_message_history_updates: nil, transcription: nil, request_options: {})
         #
@@ -1125,7 +1131,7 @@ module Telnyx
         #
         # @param voice [String] The voice to be used by the voice assistant. Currently we support ElevenLabs, Te
         #
-        # @param voice_settings [Telnyx::Models::Calls::ElevenLabsVoiceSettings, Telnyx::Models::Calls::TelnyxVoiceSettings, Telnyx::Models::Calls::AwsVoiceSettings, Telnyx::Models::MinimaxVoiceSettings, Telnyx::Models::AzureVoiceSettings, Telnyx::Models::ResembleVoiceSettings, Telnyx::Models::InworldVoiceSettings, Telnyx::Models::XaiVoiceSettings, Telnyx::Models::Calls::SonioxVoiceSettings] The settings associated with the voice selected
+        # @param voice_settings [Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ElevenLabsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::TelnyxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AwsVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::MinimaxVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::AzureVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::ResembleVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::InworldVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::XAIVoiceSettings, Telnyx::Models::Calls::ActionStartConversationRelayParams::VoiceSettings::SonioxVoiceSettings] The settings associated with the voice selected. `background_audio` sets audio t
         #
         # @param request_options [Telnyx::RequestOptions, Hash{Symbol=>Object}, nil]
         #
@@ -1323,13 +1329,13 @@ module Telnyx
         #
         # @param transcription_language [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::TranscriptionLanguage] Language code for transcription. Note: Not all languages are supported by all tr
         #
-        # @param transcription_max_speaker_count [Integer] Defines maximum number of speakers in the conversation. Applies to `google` engi
+        # @param transcription_max_speaker_count [Integer] Defines maximum number of speakers in the conversation. Applies to `google` and
         #
         # @param transcription_min_speaker_count [Integer] Defines minimum number of speakers in the conversation. Applies to `google` engi
         #
         # @param transcription_profanity_filter [Boolean] Enables profanity_filter. Applies to `google` engine only.
         #
-        # @param transcription_speaker_diarization [Boolean] Enables speaker diarization. Applies to `google` engine only.
+        # @param transcription_speaker_diarization [Boolean] Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engine
         #
         # @param trim [Symbol, Telnyx::Models::Calls::ActionStartRecordingParams::Trim] When set to `trim-silence`, silence will be removed from the beginning and end o
         #
@@ -1479,7 +1485,7 @@ module Telnyx
         #
         # @param transcription_engine [Symbol, String, Telnyx::Models::Calls::TranscriptionStartRequest::TranscriptionEngine] Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telny
         #
-        # @param transcription_engine_config [Telnyx::Models::Calls::TranscriptionEngineGoogleConfig, Telnyx::Models::Calls::TranscriptionEngineTelnyxConfig, Telnyx::Models::Calls::DeepgramNova2Config, Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig, Telnyx::Models::Calls::DeepgramNova3Config, Telnyx::Models::Calls::DeepgramNova3MedicalConfig, Telnyx::Models::Calls::DeepgramFluxConfig, Telnyx::Models::Calls::DeepgramFluxMultiConfig, Telnyx::Models::Calls::TranscriptionEngineAzureConfig, Telnyx::Models::Calls::TranscriptionEngineXaiConfig, Telnyx::Models::Calls::TranscriptionEngineAssemblyaiConfig, Telnyx::Models::Calls::TranscriptionEngineSpeechmaticsConfig, Telnyx::Models::Calls::TranscriptionEngineSonioxConfig, Telnyx::Models::Calls::TranscriptionEngineParakeetConfig, Telnyx::Models::Calls::TranscriptionEngineHumainConfig, Telnyx::Models::Calls::TranscriptionEngineReson8Config, Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig, Telnyx::Models::Calls::TranscriptionEngineCohereConfig, Telnyx::Models::Calls::TranscriptionEngineAConfig, Telnyx::Models::Calls::TranscriptionEngineBConfig, Telnyx::Models::Calls::TranscriptionEngineCommunityConfig] Engine-specific settings. For a built-in engine, the object matching `transcript
+        # @param transcription_engine_config [Telnyx::Models::Calls::TranscriptionEngineGoogleConfig, Telnyx::Models::Calls::TranscriptionEngineTelnyxConfig, Telnyx::Models::Calls::DeepgramNova2Config, Telnyx::Models::Calls::DeepgramNova2SpecialtyConfig, Telnyx::Models::Calls::DeepgramNova3Config, Telnyx::Models::Calls::DeepgramNova3MedicalConfig, Telnyx::Models::Calls::DeepgramFluxConfig, Telnyx::Models::Calls::DeepgramFluxMultiConfig, Telnyx::Models::Calls::TranscriptionEngineAzureConfig, Telnyx::Models::Calls::TranscriptionEngineXaiConfig, Telnyx::Models::Calls::TranscriptionEngineAssemblyaiConfig, Telnyx::Models::Calls::TranscriptionEngineSpeechmaticsConfig, Telnyx::Models::Calls::TranscriptionEngineSonioxConfig, Telnyx::Models::Calls::TranscriptionEngineParakeetConfig, Telnyx::Models::Calls::TranscriptionEngineReson8Config, Telnyx::Models::Calls::TranscriptionEngineFishAudioConfig, Telnyx::Models::Calls::TranscriptionEngineCohereConfig, Telnyx::Models::Calls::TranscriptionEngineAConfig, Telnyx::Models::Calls::TranscriptionEngineBConfig, Telnyx::Models::Calls::TranscriptionEngineCommunityConfig] Engine-specific settings. For a built-in engine, the object matching `transcript
         #
         # @param transcription_tracks [String] Indicates which leg of the call will be transcribed. Use `inbound` for the leg t
         #

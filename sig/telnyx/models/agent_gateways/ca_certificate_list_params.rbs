@@ -1,0 +1,38 @@
+module Telnyx
+  module Models
+    module AgentGateways
+      type ca_certificate_list_params =
+        { instance_id: String, page_number: Integer, page_size: Integer }
+        & Telnyx::Internal::Type::request_parameters
+
+      class CaCertificateListParams < Telnyx::Internal::Type::BaseModel
+        extend Telnyx::Internal::Type::RequestParameters::Converter
+        include Telnyx::Internal::Type::RequestParameters
+
+        attr_accessor instance_id: String
+
+        attr_reader page_number: Integer?
+
+        def page_number=: (Integer) -> Integer
+
+        attr_reader page_size: Integer?
+
+        def page_size=: (Integer) -> Integer
+
+        def initialize: (
+          instance_id: String,
+          ?page_number: Integer,
+          ?page_size: Integer,
+          ?request_options: Telnyx::request_opts
+        ) -> void
+
+        def to_hash: -> {
+          instance_id: String,
+          page_number: Integer,
+          page_size: Integer,
+          request_options: Telnyx::RequestOptions
+        }
+      end
+    end
+  end
+end

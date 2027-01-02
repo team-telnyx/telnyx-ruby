@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    module AgentRepos
+      module Namespaces
+        type repo_retrieve_get3_response = {  }
+
+        class RepoRetrieveGet3Response < Telnyx::Models::Envelope
+          def initialize: -> void
+
+          def to_hash: -> {  }
+        end
+      end
+    end
+  end
+end

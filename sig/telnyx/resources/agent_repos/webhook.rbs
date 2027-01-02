@@ -1,0 +1,26 @@
+module Telnyx
+  module Resources
+    class AgentRepos
+      class Webhook
+        def create: (
+          secret: String,
+          url: String,
+          ?enabled: bool,
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::WebhookCreateResponse
+
+        def list: (
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::WebhookListResponse
+
+        def delete_all: (?request_options: Telnyx::request_opts) -> nil
+
+        def deliver: (
+          ?request_options: Telnyx::request_opts
+        ) -> Telnyx::Models::AgentRepos::WebhookDeliverResponse
+
+        def initialize: (client: Telnyx::Client) -> void
+      end
+    end
+  end
+end

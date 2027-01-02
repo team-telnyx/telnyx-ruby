@@ -17,6 +17,7 @@ module Telnyx
         recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
         recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
+        sign_in: Telnyx::MeetingSessionCreateParams::SignIn,
         speak_on_enter: String,
         summarize_on_end: bool,
         voice: String,
@@ -100,6 +101,12 @@ module Telnyx
         Telnyx::Models::MeetingSessionCreateParams::recording_view
       ) -> Telnyx::Models::MeetingSessionCreateParams::recording_view
 
+      attr_reader sign_in: Telnyx::MeetingSessionCreateParams::SignIn?
+
+      def sign_in=: (
+        Telnyx::MeetingSessionCreateParams::SignIn
+      ) -> Telnyx::MeetingSessionCreateParams::SignIn
+
       attr_reader speak_on_enter: String?
 
       def speak_on_enter=: (String) -> String
@@ -132,6 +139,7 @@ module Telnyx
         ?recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
         ?recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         ?recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
+        ?sign_in: Telnyx::MeetingSessionCreateParams::SignIn,
         ?speak_on_enter: String,
         ?summarize_on_end: bool,
         ?voice: String,
@@ -155,6 +163,7 @@ module Telnyx
         recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
         recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
+        sign_in: Telnyx::MeetingSessionCreateParams::SignIn,
         speak_on_enter: String,
         summarize_on_end: bool,
         voice: String,
@@ -328,6 +337,43 @@ module Telnyx
         SPEAKER_VIEW_NO_SIDEBAR: :speaker_view_no_sidebar
 
         def self?.values: -> ::Array[Telnyx::Models::MeetingSessionCreateParams::recording_view]
+      end
+
+      type sign_in =
+        {
+          login_group_id: String,
+          mode: Telnyx::Models::MeetingSessionCreateParams::SignIn::mode
+        }
+
+      class SignIn < Telnyx::Internal::Type::BaseModel
+        attr_accessor login_group_id: String
+
+        attr_reader mode: Telnyx::Models::MeetingSessionCreateParams::SignIn::mode?
+
+        def mode=: (
+          Telnyx::Models::MeetingSessionCreateParams::SignIn::mode
+        ) -> Telnyx::Models::MeetingSessionCreateParams::SignIn::mode
+
+        def initialize: (
+          login_group_id: String,
+          ?mode: Telnyx::Models::MeetingSessionCreateParams::SignIn::mode
+        ) -> void
+
+        def to_hash: -> {
+          login_group_id: String,
+          mode: Telnyx::Models::MeetingSessionCreateParams::SignIn::mode
+        }
+
+        type mode = :only_if_required | :always
+
+        module Mode
+          extend Telnyx::Internal::Type::Enum
+
+          ONLY_IF_REQUIRED: :only_if_required
+          ALWAYS: :always
+
+          def self?.values: -> ::Array[Telnyx::Models::MeetingSessionCreateParams::SignIn::mode]
+        end
       end
     end
   end

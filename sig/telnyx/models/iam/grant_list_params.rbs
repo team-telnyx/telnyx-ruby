@@ -55,13 +55,14 @@ module Telnyx
           request_options: Telnyx::RequestOptions
         }
 
-        type filter_principal_type = :user | :service_account
+        type filter_principal_type = :user | :service_account | :group
 
         module FilterPrincipalType
           extend Telnyx::Internal::Type::Enum
 
           USER: :user
           SERVICE_ACCOUNT: :service_account
+          GROUP: :group
 
           def self?.values: -> ::Array[Telnyx::Models::Iam::GrantListParams::filter_principal_type]
         end

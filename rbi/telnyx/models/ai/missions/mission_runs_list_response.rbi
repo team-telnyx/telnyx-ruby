@@ -18,20 +18,16 @@ module Telnyx
           sig { returns(T::Array[Telnyx::AI::Missions::MissionRunData]) }
           attr_accessor :data
 
-          sig { returns(Telnyx::AI::Assistants::Tests::TestSuites::Meta) }
+          sig { returns(Telnyx::AI::InferenceMissionsMeta) }
           attr_reader :meta
 
-          sig do
-            params(
-              meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta::OrHash
-            ).void
-          end
+          sig { params(meta: Telnyx::AI::InferenceMissionsMeta::OrHash).void }
           attr_writer :meta
 
           sig do
             params(
               data: T::Array[Telnyx::AI::Missions::MissionRunData::OrHash],
-              meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta::OrHash
+              meta: Telnyx::AI::InferenceMissionsMeta::OrHash
             ).returns(T.attached_class)
           end
           def self.new(data:, meta:)
@@ -41,7 +37,7 @@ module Telnyx
             override.returns(
               {
                 data: T::Array[Telnyx::AI::Missions::MissionRunData],
-                meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+                meta: Telnyx::AI::InferenceMissionsMeta
               }
             )
           end

@@ -6,7 +6,10 @@ module Telnyx
     class RequirementGroups
       # Creates a regulatory requirement group for a country, number type, and ordering
       # or porting action. Optional customer-reference and requirement values are
-      # retained on the created group.
+      # retained on the created group. Where the requirements that apply depend on who
+      # holds the numbers (currently India, `IN`), `end_user_type` is required: send it
+      # at creation and then read `regulatory_requirements` from
+      # `GET /requirement_groups/{id}` to see which values must be supplied.
       sig do
         params(
           action: Telnyx::RequirementGroupCreateParams::Action::OrSymbol,
@@ -14,6 +17,8 @@ module Telnyx
           phone_number_type:
             Telnyx::RequirementGroupCreateParams::PhoneNumberType::OrSymbol,
           customer_reference: String,
+          end_user_type:
+            Telnyx::RequirementGroupCreateParams::EndUserType::OrSymbol,
           regulatory_requirements:
             T::Array[
               Telnyx::RequirementGroupCreateParams::RegulatoryRequirement::OrHash
@@ -27,6 +32,13 @@ module Telnyx
         country_code:,
         phone_number_type:,
         customer_reference: nil,
+        # Who will hold the phone numbers ordered with this requirement group: a business
+        # (`company`) or a person (`individual`). Accepted for any country. Required where
+        # the regulatory requirements that apply differ for a company and for an
+        # individual, which is currently India (`IN`); omitting it there returns `422`.
+        # Optional elsewhere. This value is accepted on create, cannot be changed
+        # afterwards, and is not returned in the requirement group response.
+        end_user_type: nil,
         regulatory_requirements: nil,
         request_options: {}
       )

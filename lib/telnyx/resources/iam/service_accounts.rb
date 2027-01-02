@@ -13,13 +13,19 @@ module Telnyx
         # @return [Telnyx::Resources::Iam::ServiceAccounts::Tokens]
         attr_reader :tokens
 
+        # Which workloads outside Telnyx, such as a GitHub Actions workflow, act as a
+        # service account with the token their own platform signs.
+        # @return [Telnyx::Resources::Iam::ServiceAccounts::FederatedCredentials]
+        attr_reader :federated_credentials
+
         # Creates a service account, a principal for a workload such as a server, a
         # pipeline, or an integration. It starts `active` and authenticates with tokens of
         # its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles
         # with `POST /v2/iam/grants`.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `service_accounts.create`. Other users and service account tokens get `403`.
+        # Its action is `service_accounts.create`. The organization owner can always call
+        # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        # allow the action. Service account tokens get `403`.
         #
         # @overload create(name:, description: nil, request_options: {})
         #
@@ -45,8 +51,9 @@ module Telnyx
 
         # Returns one of the organization's service accounts.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `service_accounts.read`. Other users and service account tokens get `403`.
+        # Its action is `service_accounts.read`. The organization owner can always call
+        # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        # allow the action. Service account tokens get `403`.
         #
         # @overload retrieve(id, request_options: {})
         #
@@ -69,8 +76,9 @@ module Telnyx
         # Changes a service account's name, its description, or both. A field left out
         # keeps its value.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `service_accounts.update`. Other users and service account tokens get `403`.
+        # Its action is `service_accounts.update`. The organization owner can always call
+        # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        # allow the action. Service account tokens get `403`.
         #
         # @overload update(id, description: nil, name: nil, request_options: {})
         #
@@ -102,8 +110,9 @@ module Telnyx
         # Lists the organization's service accounts, newest first. Deleted service
         # accounts are not listed.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `service_accounts.read`. Other users and service account tokens get `403`.
+        # Its action is `service_accounts.read`. The organization owner can always call
+        # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        # allow the action. Service account tokens get `403`.
         #
         # @overload list(filter_name_contains: nil, filter_status: nil, page_number: nil, page_size: nil, request_options: {})
         #
@@ -141,8 +150,9 @@ module Telnyx
         # Deletes a service account and every token it holds. A deleted service account is
         # no longer listed, and its tokens no longer authenticate.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `service_accounts.delete`. Other users and service account tokens get `403`.
+        # Its action is `service_accounts.delete`. The organization owner can always call
+        # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+        # allow the action. Service account tokens get `403`.
         #
         # @overload delete(id, request_options: {})
         #
@@ -169,6 +179,8 @@ module Telnyx
           @client = client
           @actions = Telnyx::Resources::Iam::ServiceAccounts::Actions.new(client: client)
           @tokens = Telnyx::Resources::Iam::ServiceAccounts::Tokens.new(client: client)
+          @federated_credentials =
+            Telnyx::Resources::Iam::ServiceAccounts::FederatedCredentials.new(client: client)
         end
       end
     end

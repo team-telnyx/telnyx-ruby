@@ -77,7 +77,8 @@ module Telnyx
         attr_accessor :cred_id
 
         # The kind of credential the request used: `apikey`, `tmptok` for a Mission
-        # Control Portal session, `oauth2`, or `sat` for a service account token.
+        # Control Portal session, `oauth2`, `sat` for a service account token, or `wit`
+        # for the token of a workload a service account trusts.
         sig { returns(String) }
         attr_accessor :cred_type
 
@@ -90,8 +91,8 @@ module Telnyx
         attr_accessor :decision
 
         # Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-        # `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
-        # or `guardrail_not_allowed`.
+        # `credential_scope_required`, `credential_scope_denied`,
+        # `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
         sig { returns(String) }
         attr_accessor :decision_reason
 
@@ -168,13 +169,14 @@ module Telnyx
           # The ID of the credential the request used.
           cred_id:,
           # The kind of credential the request used: `apikey`, `tmptok` for a Mission
-          # Control Portal session, `oauth2`, or `sat` for a service account token.
+          # Control Portal session, `oauth2`, `sat` for a service account token, or `wit`
+          # for the token of a workload a service account trusts.
           cred_type:,
           # Whether the request was allowed or refused.
           decision:,
           # Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`,
-          # `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`,
-          # or `guardrail_not_allowed`.
+          # `credential_scope_required`, `credential_scope_denied`,
+          # `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.
           decision_reason:,
           # The granted roles with a deny statement for the action.
           denied_role_ids:,

@@ -1,0 +1,126 @@
+module Telnyx
+  module Models
+    type voice_clone_from_sample_params =
+      {
+        name: String,
+        voice_sample_id: String,
+        gender: Telnyx::Models::VoiceCloneFromSampleParams::gender,
+        label: String,
+        language: String,
+        model_id: Telnyx::Models::VoiceCloneFromSampleParams::model_id,
+        provider: Telnyx::Models::VoiceCloneFromSampleParams::provider,
+        ref_text: String
+      }
+      & Telnyx::Internal::Type::request_parameters
+
+    class VoiceCloneFromSampleParams < Telnyx::Internal::Type::BaseModel
+      extend Telnyx::Internal::Type::RequestParameters::Converter
+      include Telnyx::Internal::Type::RequestParameters
+
+      attr_accessor name: String
+
+      attr_accessor voice_sample_id: String
+
+      attr_reader gender: Telnyx::Models::VoiceCloneFromSampleParams::gender?
+
+      def gender=: (
+        Telnyx::Models::VoiceCloneFromSampleParams::gender
+      ) -> Telnyx::Models::VoiceCloneFromSampleParams::gender
+
+      attr_reader label: String?
+
+      def label=: (String) -> String
+
+      attr_reader language: String?
+
+      def language=: (String) -> String
+
+      attr_reader model_id: Telnyx::Models::VoiceCloneFromSampleParams::model_id?
+
+      def model_id=: (
+        Telnyx::Models::VoiceCloneFromSampleParams::model_id
+      ) -> Telnyx::Models::VoiceCloneFromSampleParams::model_id
+
+      attr_reader provider: Telnyx::Models::VoiceCloneFromSampleParams::provider?
+
+      def provider=: (
+        Telnyx::Models::VoiceCloneFromSampleParams::provider
+      ) -> Telnyx::Models::VoiceCloneFromSampleParams::provider
+
+      attr_reader ref_text: String?
+
+      def ref_text=: (String) -> String
+
+      def initialize: (
+        name: String,
+        voice_sample_id: String,
+        ?gender: Telnyx::Models::VoiceCloneFromSampleParams::gender,
+        ?label: String,
+        ?language: String,
+        ?model_id: Telnyx::Models::VoiceCloneFromSampleParams::model_id,
+        ?provider: Telnyx::Models::VoiceCloneFromSampleParams::provider,
+        ?ref_text: String,
+        ?request_options: Telnyx::request_opts
+      ) -> void
+
+      def to_hash: -> {
+        name: String,
+        voice_sample_id: String,
+        gender: Telnyx::Models::VoiceCloneFromSampleParams::gender,
+        label: String,
+        language: String,
+        model_id: Telnyx::Models::VoiceCloneFromSampleParams::model_id,
+        provider: Telnyx::Models::VoiceCloneFromSampleParams::provider,
+        ref_text: String,
+        request_options: Telnyx::RequestOptions
+      }
+
+      type gender = :male | :female | :neutral
+
+      module Gender
+        extend Telnyx::Internal::Type::Enum
+
+        MALE: :male
+        FEMALE: :female
+        NEUTRAL: :neutral
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceCloneFromSampleParams::gender]
+      end
+
+      type model_id =
+        :Qwen3TTS
+        | :Ultra
+        | :Bayan
+        | :"speech-2.8-turbo"
+        | :Pro
+        | :Turbo
+        | :Urdu
+
+      module ModelID
+        extend Telnyx::Internal::Type::Enum
+
+        QWEN3_TTS: :Qwen3TTS
+        ULTRA: :Ultra
+        BAYAN: :Bayan
+        SPEECH_2_8_TURBO: :"speech-2.8-turbo"
+        PRO: :Pro
+        TURBO: :Turbo
+        URDU: :Urdu
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceCloneFromSampleParams::model_id]
+      end
+
+      type provider = :telnyx | :minimax | :resemble
+
+      module Provider
+        extend Telnyx::Internal::Type::Enum
+
+        TELNYX: :telnyx
+        MINIMAX: :minimax
+        RESEMBLE: :resemble
+
+        def self?.values: -> ::Array[Telnyx::Models::VoiceCloneFromSampleParams::provider]
+      end
+    end
+  end
+end

@@ -21,6 +21,7 @@ module Telnyx
         ?recording_retention: Telnyx::Models::MeetingSessionCreateParams::recording_retention,
         ?recording_screenshare_participants: Telnyx::Models::MeetingSessionCreateParams::recording_screenshare_participants,
         ?recording_view: Telnyx::Models::MeetingSessionCreateParams::recording_view,
+        ?sign_in: Telnyx::MeetingSessionCreateParams::SignIn,
         ?speak_on_enter: String,
         ?summarize_on_end: bool,
         ?voice: String,

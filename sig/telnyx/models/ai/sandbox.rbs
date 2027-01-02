@@ -24,6 +24,7 @@ module Telnyx
           readiness_probe: Telnyx::Models::AI::readiness_probe?,
           ready: bool,
           resolved: Telnyx::AI::Sandbox::Resolved?,
+          secrets: ::Array[String],
           started_at: Time?,
           state: Telnyx::Models::AI::sandbox_state,
           tags: ::Hash[Symbol, String],
@@ -77,6 +78,8 @@ module Telnyx
 
         attr_accessor resolved: Telnyx::AI::Sandbox::Resolved?
 
+        attr_accessor secrets: ::Array[String]
+
         attr_accessor started_at: Time?
 
         attr_accessor state: Telnyx::Models::AI::sandbox_state
@@ -115,6 +118,7 @@ module Telnyx
           readiness_probe: Telnyx::Models::AI::readiness_probe?,
           ready: bool,
           resolved: Telnyx::AI::Sandbox::Resolved?,
+          secrets: ::Array[String],
           started_at: Time?,
           state: Telnyx::Models::AI::sandbox_state,
           tags: ::Hash[Symbol, String],
@@ -147,6 +151,7 @@ module Telnyx
           readiness_probe: Telnyx::Models::AI::readiness_probe?,
           ready: bool,
           resolved: Telnyx::AI::Sandbox::Resolved?,
+          secrets: ::Array[String],
           started_at: Time?,
           state: Telnyx::Models::AI::sandbox_state,
           tags: ::Hash[Symbol, String],
@@ -219,6 +224,7 @@ module Telnyx
           | :terminated_by_user
           | :image_pull_failed
           | :no_command
+          | :secret_not_found
           | :oom_killed
           | :disk_limit_exceeded
           | :account_suspended
@@ -237,6 +243,7 @@ module Telnyx
           TERMINATED_BY_USER: :terminated_by_user
           IMAGE_PULL_FAILED: :image_pull_failed
           NO_COMMAND: :no_command
+          SECRET_NOT_FOUND: :secret_not_found
           OOM_KILLED: :oom_killed
           DISK_LIMIT_EXCEEDED: :disk_limit_exceeded
           ACCOUNT_SUSPENDED: :account_suspended

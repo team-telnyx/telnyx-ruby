@@ -81,6 +81,7 @@ class Telnyx::Test::Resources::PhoneNumbersTest < Telnyx::Test::ResourceTest
         messaging_campaign_id: String | nil,
         messaging_profile_id: String | nil,
         messaging_profile_name: String | nil,
+        pidflo_mime_enabled: Telnyx::Internal::Type::Boolean | nil,
         source_type: Telnyx::NumbersPhoneNumberDetailed::SourceType | nil,
         t38_fax_gateway_enabled: Telnyx::Internal::Type::Boolean | nil,
         updated_at: String | nil

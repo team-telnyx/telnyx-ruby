@@ -6,8 +6,14 @@ module Telnyx
           def update: (
             String enterprise_id,
             loa_document_id: String,
+            ?loa_template_version: String,
             ?request_options: Telnyx::request_opts
           ) -> Telnyx::Enterprises::EnterpriseReputationPublicWrapped
+
+          def list: (
+            String enterprise_id,
+            ?request_options: Telnyx::request_opts
+          ) -> Telnyx::Models::Enterprises::Reputation::LoaListResponse
 
           def render: (
             String enterprise_id,

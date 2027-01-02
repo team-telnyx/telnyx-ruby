@@ -60,6 +60,7 @@ class Telnyx::Test::Resources::Iam::Guardrail::StatementsTest < Telnyx::Test::Re
       row => {
         id: String,
         actions: ^(Telnyx::Internal::Type::ArrayOf[String]),
+        conditions: Telnyx::Iam::Guardrail::IamGuardrailStatementConditions,
         created_at: Time,
         effect: Telnyx::Iam::Guardrail::IamGuardrailStatement::Effect,
         organization_id: String,

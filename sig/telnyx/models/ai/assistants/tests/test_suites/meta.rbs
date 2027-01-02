@@ -4,36 +4,23 @@ module Telnyx
       module Assistants
         module Tests
           module TestSuites
-            type meta =
-              {
-                page_number: Integer,
-                page_size: Integer,
-                total_pages: Integer,
-                total_results: Integer
-              }
+            type meta = { next_cursor: String, page_size: Integer }
 
             class Meta < Telnyx::Internal::Type::BaseModel
-              attr_accessor page_number: Integer
+              attr_reader next_cursor: String?
 
-              attr_accessor page_size: Integer
+              def next_cursor=: (String) -> String
 
-              attr_accessor total_pages: Integer
+              attr_reader page_size: Integer?
 
-              attr_accessor total_results: Integer
+              def page_size=: (Integer) -> Integer
 
               def initialize: (
-                page_number: Integer,
-                page_size: Integer,
-                total_pages: Integer,
-                total_results: Integer
+                ?next_cursor: String,
+                ?page_size: Integer
               ) -> void
 
-              def to_hash: -> {
-                page_number: Integer,
-                page_size: Integer,
-                total_pages: Integer,
-                total_results: Integer
-              }
+              def to_hash: -> { next_cursor: String, page_size: Integer }
             end
           end
         end

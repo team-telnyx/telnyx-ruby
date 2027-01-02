@@ -14,7 +14,7 @@ module Telnyx
         sig { returns(Telnyx::Resources::Whatsapp::BusinessAccounts::Settings) }
         attr_reader :settings
 
-        # Returns the configuration and status of the specified WhatsApp Business Account.
+        # Retrieve the details of a specific WhatsApp Business Account.
         sig do
           params(
             id: String,
@@ -28,7 +28,8 @@ module Telnyx
         )
         end
 
-        # Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.
+        # Retrieve a list of the WhatsApp Business Accounts (WABAs) connected to your
+        # Telnyx account.
         sig do
           params(
             page_number: Integer,
@@ -43,8 +44,7 @@ module Telnyx
         def list(page_number: nil, page_size: nil, request_options: {})
         end
 
-        # Unlinks and deletes the specified WhatsApp Business Account resource from
-        # Telnyx.
+        # Delete a WhatsApp Business Account connection from your Telnyx account.
         sig do
           params(
             id: String,

@@ -11,6 +11,14 @@ module Telnyx
           T.any(Telnyx::VoiceCloneListParams, Telnyx::Internal::AnyHash)
         end
 
+      # When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+      # uploaded clones with their own stored audio that do not back a voice sample yet.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :filter_importable
+
+      sig { params(filter_importable: T::Boolean).void }
+      attr_writer :filter_importable
+
       # Filter by TTS model. Case-insensitive.
       sig do
         returns(
@@ -49,6 +57,14 @@ module Telnyx
       end
       attr_writer :filter_provider
 
+      # Only voice clones created from, or turned into, this voice sample. A malformed
+      # ID returns an empty list.
+      sig { returns(T.nilable(String)) }
+      attr_reader :filter_voice_sample_id
+
+      sig { params(filter_voice_sample_id: String).void }
+      attr_writer :filter_voice_sample_id
+
       # Page number for pagination (1-based).
       sig { returns(T.nilable(Integer)) }
       attr_reader :page_number
@@ -72,11 +88,13 @@ module Telnyx
 
       sig do
         params(
+          filter_importable: T::Boolean,
           filter_model_id:
             Telnyx::VoiceCloneListParams::FilterModelID::OrSymbol,
           filter_name: String,
           filter_provider:
             Telnyx::VoiceCloneListParams::FilterProvider::OrSymbol,
+          filter_voice_sample_id: String,
           page_number: Integer,
           page_size: Integer,
           sort: Telnyx::VoiceCloneListParams::Sort::OrSymbol,
@@ -84,12 +102,18 @@ module Telnyx
         ).returns(T.attached_class)
       end
       def self.new(
+        # When `true`, only voice clones that `POST /voice_samples/from_clone` accepts:
+        # uploaded clones with their own stored audio that do not back a voice sample yet.
+        filter_importable: nil,
         # Filter by TTS model. Case-insensitive.
         filter_model_id: nil,
         # Case-insensitive substring filter on the name field.
         filter_name: nil,
         # Filter by voice synthesis provider. Case-insensitive.
         filter_provider: nil,
+        # Only voice clones created from, or turned into, this voice sample. A malformed
+        # ID returns an empty list.
+        filter_voice_sample_id: nil,
         # Page number for pagination (1-based).
         page_number: nil,
         # Number of results per page.
@@ -103,11 +127,13 @@ module Telnyx
       sig do
         override.returns(
           {
+            filter_importable: T::Boolean,
             filter_model_id:
               Telnyx::VoiceCloneListParams::FilterModelID::OrSymbol,
             filter_name: String,
             filter_provider:
               Telnyx::VoiceCloneListParams::FilterProvider::OrSymbol,
+            filter_voice_sample_id: String,
             page_number: Integer,
             page_size: Integer,
             sort: Telnyx::VoiceCloneListParams::Sort::OrSymbol,

@@ -33,13 +33,14 @@ module Telnyx
           request_options: Telnyx::RequestOptions
         }
 
-        type principal_type = :user | :service_account
+        type principal_type = :user | :service_account | :group
 
         module PrincipalType
           extend Telnyx::Internal::Type::Enum
 
           USER: :user
           SERVICE_ACCOUNT: :service_account
+          GROUP: :group
 
           def self?.values: -> ::Array[Telnyx::Models::Iam::GrantCreateParams::principal_type]
         end

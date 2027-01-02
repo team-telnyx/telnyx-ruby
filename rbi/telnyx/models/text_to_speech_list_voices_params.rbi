@@ -106,11 +106,6 @@ module Telnyx
             :xai,
             Telnyx::TextToSpeechListVoicesParams::Provider::TaggedSymbol
           )
-        HUMAIN =
-          T.let(
-            :humain,
-            Telnyx::TextToSpeechListVoicesParams::Provider::TaggedSymbol
-          )
         SONIOX =
           T.let(
             :soniox,

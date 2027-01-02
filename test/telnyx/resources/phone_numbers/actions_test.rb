@@ -44,6 +44,38 @@ class Telnyx::Test::Resources::PhoneNumbers::ActionsTest < Telnyx::Test::Resourc
     end
   end
 
+  def test_update_disable_pidflo_mime
+    skip("Mock server tests are disabled")
+
+    response = @telnyx.phone_numbers.actions.update_disable_pidflo_mime("1293384261075731499")
+
+    assert_pattern do
+      response => Telnyx::Models::PhoneNumbers::ActionUpdateDisablePidfloMimeResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: Telnyx::PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings
+      }
+    end
+  end
+
+  def test_update_enable_pidflo_mime
+    skip("Mock server tests are disabled")
+
+    response = @telnyx.phone_numbers.actions.update_enable_pidflo_mime("1293384261075731499")
+
+    assert_pattern do
+      response => Telnyx::Models::PhoneNumbers::ActionUpdateEnablePidfloMimeResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: Telnyx::PhoneNumbers::PhoneNumberWithEmbeddedVoiceSettings
+      }
+    end
+  end
+
   def test_verify_ownership_required_params
     skip("Mock server tests are disabled")
 

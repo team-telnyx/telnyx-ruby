@@ -1,0 +1,26 @@
+module Telnyx
+  module Resources
+    class MeetingBotLoginGroups
+      attr_reader logins: Telnyx::Resources::MeetingBotLoginGroups::Logins
+
+      def create: (
+        name: String,
+        platform: Telnyx::Models::MeetingBotLoginGroupCreateParams::platform,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::MeetingBotLoginGroupResponse
+
+      def retrieve: (
+        String id,
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::MeetingBotLoginGroupResponse
+
+      def list: (
+        ?request_options: Telnyx::request_opts
+      ) -> Telnyx::Models::MeetingBotLoginGroupListResponse
+
+      def delete: (String id, ?request_options: Telnyx::request_opts) -> nil
+
+      def initialize: (client: Telnyx::Client) -> void
+    end
+  end
+end

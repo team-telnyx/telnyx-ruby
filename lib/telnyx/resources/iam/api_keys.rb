@@ -19,8 +19,9 @@ module Telnyx
         # Mission Control Portal or at `POST /v2/api_keys`, and a key's value is never
         # returned here.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `organization_api_keys.read`. Other users and service account tokens get `403`.
+        # Its action is `organization_api_keys.read`. The organization owner can always
+        # call this endpoint. Once the organization has enabled IAM, so can a user whose
+        # roles allow the action. Service account tokens get `403`.
         #
         # @overload list(filter_status: nil, filter_status_ne: nil, filter_user_id: nil, page_number: nil, page_size: nil, request_options: {})
         #
@@ -61,9 +62,9 @@ module Telnyx
         # Deletes an API key of any user of the organization, which revokes it for good.
         # The response shows the key as it was just before the deletion.
         #
-        # Only the organization owner can call this endpoint. Its action is
-        # `organization_api_keys.delete`. Other users and service account tokens get
-        # `403`.
+        # Its action is `organization_api_keys.delete`. The organization owner can always
+        # call this endpoint. Once the organization has enabled IAM, so can a user whose
+        # roles allow the action. Service account tokens get `403`.
         #
         # @overload delete(id, request_options: {})
         #

@@ -4,22 +4,22 @@ module Telnyx
       type events_list_response =
         {
           data: ::Array[Telnyx::AI::Missions::Runs::EventData],
-          meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          meta: Telnyx::AI::InferenceMissionsMeta
         }
 
       class EventsListResponse < Telnyx::Internal::Type::BaseModel
         attr_accessor data: ::Array[Telnyx::AI::Missions::Runs::EventData]
 
-        attr_accessor meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+        attr_accessor meta: Telnyx::AI::InferenceMissionsMeta
 
         def initialize: (
           data: ::Array[Telnyx::AI::Missions::Runs::EventData],
-          meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          meta: Telnyx::AI::InferenceMissionsMeta
         ) -> void
 
         def to_hash: -> {
           data: ::Array[Telnyx::AI::Missions::Runs::EventData],
-          meta: Telnyx::AI::Assistants::Tests::TestSuites::Meta
+          meta: Telnyx::AI::InferenceMissionsMeta
         }
       end
     end

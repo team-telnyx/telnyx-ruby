@@ -2,17 +2,25 @@ module Telnyx
   module Models
     type available_service =
       :cloud_vpn
+      | :dns_server
+      | :ng_private_wireless_gateway
       | :private_wireless_gateway
+      | :public_internet_gateway
       | :tailscale_subnet_router
       | :virtual_cross_connect
+      | :wireless_pcef
 
     module AvailableService
       extend Telnyx::Internal::Type::Enum
 
       CLOUD_VPN: :cloud_vpn
+      DNS_SERVER: :dns_server
+      NG_PRIVATE_WIRELESS_GATEWAY: :ng_private_wireless_gateway
       PRIVATE_WIRELESS_GATEWAY: :private_wireless_gateway
+      PUBLIC_INTERNET_GATEWAY: :public_internet_gateway
       TAILSCALE_SUBNET_ROUTER: :tailscale_subnet_router
       VIRTUAL_CROSS_CONNECT: :virtual_cross_connect
+      WIRELESS_PCEF: :wireless_pcef
 
       def self?.values: -> ::Array[Telnyx::Models::available_service]
     end

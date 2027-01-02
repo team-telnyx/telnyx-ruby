@@ -22,7 +22,9 @@ module Telnyx
 
           # @!attribute expires_at
           #   When the token expires, in the future. Leave it out for a token that never
-          #   expires.
+          #   expires. When IAM lifetime enforcement applies, creation requires an explicit
+          #   expiry within service_account_token_rules.max_lifetime_days from creation.
+          #   Existing tokens are not rewritten.
           #
           #   @return [Time, nil]
           optional :expires_at, Time, nil?: true

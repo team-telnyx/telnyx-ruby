@@ -41,7 +41,6 @@ module Telnyx
         | :minimax
         | :resemble
         | :xai
-        | :humain
         | :soniox
 
       module Provider
@@ -54,7 +53,6 @@ module Telnyx
         MINIMAX: :minimax
         RESEMBLE: :resemble
         XAI: :xai
-        HUMAIN: :humain
         SONIOX: :soniox
 
         def self?.values: -> ::Array[Telnyx::Models::TextToSpeechListVoicesParams::provider]

@@ -76,7 +76,8 @@ class Telnyx::Test::Resources::VoiceClonesTest < Telnyx::Test::ResourceTest
         source_voice_design_id: String | nil,
         source_voice_design_version: Integer | nil,
         status: Telnyx::VoiceCloneData::Status | nil,
-        updated_at: Time | nil
+        updated_at: Time | nil,
+        voice_sample_id: String | nil
       }
     end
   end
@@ -123,6 +124,26 @@ class Telnyx::Test::Resources::VoiceClonesTest < Telnyx::Test::ResourceTest
 
     assert_pattern do
       response => StringIO
+    end
+  end
+
+  def test_from_sample_required_params
+    skip("Mock server tests are disabled")
+
+    response =
+      @telnyx.voice_clones.from_sample(
+        name: "Narrator (Qwen3TTS)",
+        voice_sample_id: "7a1c2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d"
+      )
+
+    assert_pattern do
+      response => Telnyx::VoiceCloneResponse
+    end
+
+    assert_pattern do
+      response => {
+        data: Telnyx::VoiceCloneData | nil
+      }
     end
   end
 end

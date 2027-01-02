@@ -7,8 +7,7 @@ module Telnyx
         class Profile
           # Manage Whatsapp phone numbers
           class Photo
-            # Returns the current business-profile photo for the specified WhatsApp phone
-            # number.
+            # Retrieve the profile photo of a WhatsApp phone number.
             sig do
               params(
                 phone_number: String,
@@ -24,7 +23,7 @@ module Telnyx
             )
             end
 
-            # Removes the business-profile photo from the specified WhatsApp phone number.
+            # Delete the profile photo of a WhatsApp phone number.
             sig do
               params(
                 phone_number: String,
@@ -38,8 +37,7 @@ module Telnyx
             )
             end
 
-            # Uploads and assigns a business-profile photo to the specified WhatsApp phone
-            # number.
+            # Upload a new profile photo for a WhatsApp phone number.
             sig do
               params(
                 phone_number: String,

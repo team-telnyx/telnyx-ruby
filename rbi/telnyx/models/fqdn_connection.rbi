@@ -75,6 +75,15 @@ module Telnyx
       sig { params(call_cost_in_webhooks: T::Boolean).void }
       attr_writer :call_cost_in_webhooks
 
+      # Whether confirmed blind-transfer handling is requested for this SIP connection.
+      # Returns the saved value. The preference defaults to false on creation. Call
+      # handling depends on runtime support.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :confirm_blind_transfer
+
+      sig { params(confirm_blind_transfer: T::Boolean).void }
+      attr_writer :confirm_blind_transfer
+
       # Whether conversation persistence is enabled for this connection. When enabled,
       # calls handled by the connection are transcribed, stored, and indexed. Defaults
       # to false.
@@ -362,6 +371,7 @@ module Telnyx
           bridge_generate_comfort_noise_on_cn: T::Boolean,
           call_cost_enabled: T::Boolean,
           call_cost_in_webhooks: T::Boolean,
+          confirm_blind_transfer: T::Boolean,
           conversation_persistence: T::Boolean,
           created_at: String,
           default_on_hold_comfort_noise_enabled: T::Boolean,
@@ -427,6 +437,10 @@ module Telnyx
         call_cost_enabled: nil,
         # Specifies if call cost webhooks should be sent for this connection.
         call_cost_in_webhooks: nil,
+        # Whether confirmed blind-transfer handling is requested for this SIP connection.
+        # Returns the saved value. The preference defaults to false on creation. Call
+        # handling depends on runtime support.
+        confirm_blind_transfer: nil,
         # Whether conversation persistence is enabled for this connection. When enabled,
         # calls handled by the connection are transcribed, stored, and indexed. Defaults
         # to false.
@@ -537,6 +551,7 @@ module Telnyx
             bridge_generate_comfort_noise_on_cn: T::Boolean,
             call_cost_enabled: T::Boolean,
             call_cost_in_webhooks: T::Boolean,
+            confirm_blind_transfer: T::Boolean,
             conversation_persistence: T::Boolean,
             created_at: String,
             default_on_hold_comfort_noise_enabled: T::Boolean,

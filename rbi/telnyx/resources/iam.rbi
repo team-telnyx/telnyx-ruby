@@ -45,11 +45,13 @@ module Telnyx
       # `allow` whether or not IAM is enabled. Explain does not check that the principal
       # exists, so an unknown ID is decided like a principal without grants.
       #
-      # Only the organization owner can call this endpoint. Its action is `iam.explain`.
-      # Other users and service account tokens get `403`.
+      # Its action is `iam.explain`. The organization owner can always call this
+      # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+      # the action. Service account tokens get `403`.
       sig do
         params(
           action: String,
+          auth_method: Telnyx::IamExplainParams::AuthMethod::OrSymbol,
           principal_id: String,
           principal_type: Telnyx::IamExplainParams::PrincipalType::OrSymbol,
           ip: T.nilable(String),
@@ -59,6 +61,9 @@ module Telnyx
       def explain(
         # An exact action ID from the catalog. A wildcard is refused.
         action:,
+        # Authentication method of the hypothetical request. Actual API-key scopes are not
+        # evaluated.
+        auth_method:,
         # The ID of the user or service account to decide for.
         principal_id:,
         # Whether the principal is a user or a service account.
@@ -87,8 +92,9 @@ module Telnyx
       # hold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as
       # `page[after]` to get the next page.
       #
-      # Only the organization owner can call this endpoint. Its action is
-      # `iam_access_logs.read`. Other users and service account tokens get `403`.
+      # Its action is `iam_access_logs.read`. The organization owner can always call
+      # this endpoint. Once the organization has enabled IAM, so can a user whose roles
+      # allow the action. Service account tokens get `403`.
       sig do
         params(
           end_time: Time,
@@ -152,8 +158,9 @@ module Telnyx
       # too. The organization owner holds no roles, so the given roles do not change the
       # owner's decisions.
       #
-      # Only the organization owner can call this endpoint. Its action is
-      # `iam.simulate`. Other users and service account tokens get `403`.
+      # Its action is `iam.simulate`. The organization owner can always call this
+      # endpoint. Once the organization has enabled IAM, so can a user whose roles allow
+      # the action. Service account tokens get `403`.
       sig do
         params(
           principal_id: String,

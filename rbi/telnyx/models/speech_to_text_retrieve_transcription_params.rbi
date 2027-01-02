@@ -313,11 +313,6 @@ module Telnyx
             :Parakeet,
             Telnyx::SpeechToTextRetrieveTranscriptionParams::TranscriptionEngine::TaggedSymbol
           )
-        HUMAIN =
-          T.let(
-            :Humain,
-            Telnyx::SpeechToTextRetrieveTranscriptionParams::TranscriptionEngine::TaggedSymbol
-          )
         RESON8 =
           T.let(
             :Reson8,
@@ -456,11 +451,6 @@ module Telnyx
         OMI_HEALTH_OMI_MED_STT_V1 =
           T.let(
             :"omi-health/omi-med-stt-v1",
-            Telnyx::SpeechToTextRetrieveTranscriptionParams::Model::TaggedSymbol
-          )
-        HUMAIN_REALTIME =
-          T.let(
-            :"humain/realtime",
             Telnyx::SpeechToTextRetrieveTranscriptionParams::Model::TaggedSymbol
           )
         RESON8_TURNS =

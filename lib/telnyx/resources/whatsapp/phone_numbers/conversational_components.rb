@@ -6,8 +6,8 @@ module Telnyx
       class PhoneNumbers
         # Manage Whatsapp phone numbers
         class ConversationalComponents
-          # Returns the conversational components configured for the specified WhatsApp
-          # phone number.
+          # Retrieve the conversational components configuration for a WhatsApp phone
+          # number.
           #
           # @overload list(phone_number, request_options: {})
           #
@@ -21,14 +21,14 @@ module Telnyx
           def list(phone_number, params = {})
             @client.request(
               method: :get,
-              path: ["v2/whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ConversationalComponentListResponse,
               options: params[:request_options]
             )
           end
 
-          # Updates the conversational components configured for the specified WhatsApp
-          # phone number.
+          # Update the conversational components configuration, such as welcome messages and
+          # commands, for a WhatsApp phone number.
           #
           # @overload patch_all(phone_number, commands: nil, ice_breakers: nil, request_options: {})
           #
@@ -48,7 +48,7 @@ module Telnyx
               Telnyx::Whatsapp::PhoneNumbers::ConversationalComponentPatchAllParams.dump_request(params)
             @client.request(
               method: :patch,
-              path: ["v2/whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
+              path: ["whatsapp/phone_numbers/%1$s/conversational_components", phone_number],
               body: parsed,
               model: Telnyx::Models::Whatsapp::PhoneNumbers::ConversationalComponentPatchAllResponse,
               options: options

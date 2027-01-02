@@ -12,13 +12,12 @@ module Telnyx
             T.any(Telnyx::Iam::GrantCreateParams, Telnyx::Internal::AnyHash)
           end
 
-        # The ID of a user of the organization other than the owner, as the Organization
-        # Users API returns it, or the ID of a service account of the organization. Send
-        # it in lower case, as the API returns it.
+        # The ID of the user, service account, or Mission Control organization group (UUID
+        # from `GET /v2/organizations/groups`), in lower case as the API returns it.
         sig { returns(String) }
         attr_accessor :principal_id
 
-        # Whether the principal is a user or a service account.
+        # Whether the principal is a user, a service account, or a group.
         sig { returns(Telnyx::Iam::GrantCreateParams::PrincipalType::OrSymbol) }
         attr_accessor :principal_type
 
@@ -36,11 +35,10 @@ module Telnyx
           ).returns(T.attached_class)
         end
         def self.new(
-          # The ID of a user of the organization other than the owner, as the Organization
-          # Users API returns it, or the ID of a service account of the organization. Send
-          # it in lower case, as the API returns it.
+          # The ID of the user, service account, or Mission Control organization group (UUID
+          # from `GET /v2/organizations/groups`), in lower case as the API returns it.
           principal_id:,
-          # Whether the principal is a user or a service account.
+          # Whether the principal is a user, a service account, or a group.
           principal_type:,
           # The role to grant, one of the organization's roles.
           role_id:,
@@ -62,7 +60,7 @@ module Telnyx
         def to_hash
         end
 
-        # Whether the principal is a user or a service account.
+        # Whether the principal is a user, a service account, or a group.
         module PrincipalType
           extend Telnyx::Internal::Type::Enum
 
@@ -80,6 +78,11 @@ module Telnyx
           SERVICE_ACCOUNT =
             T.let(
               :service_account,
+              Telnyx::Iam::GrantCreateParams::PrincipalType::TaggedSymbol
+            )
+          GROUP =
+            T.let(
+              :group,
               Telnyx::Iam::GrantCreateParams::PrincipalType::TaggedSymbol
             )
 

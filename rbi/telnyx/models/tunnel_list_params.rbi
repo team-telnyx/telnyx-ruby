@@ -172,7 +172,7 @@ module Telnyx
         sig { params(after: String).void }
         attr_writer :after
 
-        # The number of results per page.
+        # The number of results per page. Values above 100 are clamped to 100.
         sig { returns(T.nilable(Integer)) }
         attr_reader :limit
 
@@ -185,7 +185,7 @@ module Telnyx
         def self.new(
           # The cursor from `meta.cursors.after` of the previous page.
           after: nil,
-          # The number of results per page.
+          # The number of results per page. Values above 100 are clamped to 100.
           limit: nil
         )
         end

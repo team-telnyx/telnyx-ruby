@@ -194,6 +194,14 @@ module Telnyx
       sig { params(hd_voice_enabled: T::Boolean).void }
       attr_writer :hd_voice_enabled
 
+      # Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone
+      # number. If the field is omitted, the response does not report this setting.
+      sig { returns(T.nilable(T::Boolean)) }
+      attr_reader :pidflo_mime_enabled
+
+      sig { params(pidflo_mime_enabled: T::Boolean).void }
+      attr_writer :pidflo_mime_enabled
+
       # Indicates if the phone number was purchased or ported in. For some numbers this
       # information may not be available.
       sig do
@@ -252,6 +260,7 @@ module Telnyx
           messaging_campaign_id: T.nilable(String),
           messaging_profile_id: T.nilable(String),
           messaging_profile_name: T.nilable(String),
+          pidflo_mime_enabled: T::Boolean,
           source_type:
             T.nilable(Telnyx::NumbersPhoneNumberDetailed::SourceType::OrSymbol),
           t38_fax_gateway_enabled: T::Boolean,
@@ -339,6 +348,9 @@ module Telnyx
         # messaging profile details could not be retrieved, this value is the string
         # `UNAVAILABLE`.
         messaging_profile_name: nil,
+        # Whether dynamic emergency calling with PIDF-LO MIME is enabled for this phone
+        # number. If the field is omitted, the response does not report this setting.
+        pidflo_mime_enabled: nil,
         # Indicates if the phone number was purchased or ported in. For some numbers this
         # information may not be available.
         source_type: nil,
@@ -383,6 +395,7 @@ module Telnyx
             messaging_campaign_id: T.nilable(String),
             messaging_profile_id: T.nilable(String),
             messaging_profile_name: T.nilable(String),
+            pidflo_mime_enabled: T::Boolean,
             source_type:
               T.nilable(
                 Telnyx::NumbersPhoneNumberDetailed::SourceType::TaggedSymbol

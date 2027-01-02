@@ -289,7 +289,9 @@ module Telnyx
               bridge_beep: Telnyx::AI::AssistantTool::Transfer::Transfer::BridgeBeep,
               custom_headers: ::Array[Telnyx::AI::AssistantTool::Transfer::Transfer::CustomHeader],
               description: String,
+              dial_timeout_secs: Integer,
               diversion: String,
+              sip_region: Telnyx::Models::AI::Assistants::sip_region,
               voicemail_detection: Telnyx::AI::AssistantTool::Transfer::Transfer::VoicemailDetection,
               warm_message_delay_ms: Integer?,
               warm_transfer_acceptance: Telnyx::AI::AssistantTool::Transfer::Transfer::WarmTransferAcceptance,
@@ -317,9 +319,19 @@ module Telnyx
 
             def description=: (String) -> String
 
+            attr_reader dial_timeout_secs: Integer?
+
+            def dial_timeout_secs=: (Integer) -> Integer
+
             attr_reader diversion: String?
 
             def diversion=: (String) -> String
+
+            attr_reader sip_region: Telnyx::Models::AI::Assistants::sip_region?
+
+            def sip_region=: (
+              Telnyx::Models::AI::Assistants::sip_region
+            ) -> Telnyx::Models::AI::Assistants::sip_region
 
             attr_reader voicemail_detection: Telnyx::AI::AssistantTool::Transfer::Transfer::VoicemailDetection?
 
@@ -345,7 +357,9 @@ module Telnyx
               ?bridge_beep: Telnyx::AI::AssistantTool::Transfer::Transfer::BridgeBeep,
               ?custom_headers: ::Array[Telnyx::AI::AssistantTool::Transfer::Transfer::CustomHeader],
               ?description: String,
+              ?dial_timeout_secs: Integer,
               ?diversion: String,
+              ?sip_region: Telnyx::Models::AI::Assistants::sip_region,
               ?voicemail_detection: Telnyx::AI::AssistantTool::Transfer::Transfer::VoicemailDetection,
               ?warm_message_delay_ms: Integer?,
               ?warm_transfer_acceptance: Telnyx::AI::AssistantTool::Transfer::Transfer::WarmTransferAcceptance,
@@ -358,7 +372,9 @@ module Telnyx
               bridge_beep: Telnyx::AI::AssistantTool::Transfer::Transfer::BridgeBeep,
               custom_headers: ::Array[Telnyx::AI::AssistantTool::Transfer::Transfer::CustomHeader],
               description: String,
+              dial_timeout_secs: Integer,
               diversion: String,
+              sip_region: Telnyx::Models::AI::Assistants::sip_region,
               voicemail_detection: Telnyx::AI::AssistantTool::Transfer::Transfer::VoicemailDetection,
               warm_message_delay_ms: Integer?,
               warm_transfer_acceptance: Telnyx::AI::AssistantTool::Transfer::Transfer::WarmTransferAcceptance,

@@ -1,0 +1,15 @@
+module Telnyx
+  module Models
+    type voice_sample_response = { data: Telnyx::VoiceSampleData }
+
+    class VoiceSampleResponse < Telnyx::Internal::Type::BaseModel
+      attr_reader data: Telnyx::VoiceSampleData?
+
+      def data=: (Telnyx::VoiceSampleData) -> Telnyx::VoiceSampleData
+
+      def initialize: (?data: Telnyx::VoiceSampleData) -> void
+
+      def to_hash: -> { data: Telnyx::VoiceSampleData }
+    end
+  end
+end

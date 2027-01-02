@@ -173,18 +173,207 @@ module Telnyx
       end
 
       type voice_settings =
-        Telnyx::Calls::ElevenLabsVoiceSettings
-        | Telnyx::Calls::TelnyxVoiceSettings
-        | Telnyx::Calls::AwsVoiceSettings
-        | Telnyx::MinimaxVoiceSettings
-        | Telnyx::AzureVoiceSettings
-        | Telnyx::ResembleVoiceSettings
-        | Telnyx::InworldVoiceSettings
-        | Telnyx::XaiVoiceSettings
-        | Telnyx::Calls::SonioxVoiceSettings
+        Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::ElevenLabsVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::TelnyxVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::AwsVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::MinimaxVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::AzureVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::ResembleVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::InworldVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::XAIVoiceSettings
+        | Telnyx::ConversationRelayEmbeddedConfig::VoiceSettings::SonioxVoiceSettings
 
       module VoiceSettings
         extend Telnyx::Internal::Type::Union
+
+        type eleven_labs_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class ElevenLabsVoiceSettings < Telnyx::Models::Calls::ElevenLabsVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type telnyx_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class TelnyxVoiceSettings < Telnyx::Models::Calls::TelnyxVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type aws_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class AwsVoiceSettings < Telnyx::Models::Calls::AwsVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type minimax_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class MinimaxVoiceSettings < Telnyx::Models::MinimaxVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type azure_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class AzureVoiceSettings < Telnyx::Models::AzureVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type resemble_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class ResembleVoiceSettings < Telnyx::Models::ResembleVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type inworld_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class InworldVoiceSettings < Telnyx::Models::InworldVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type xai_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class XAIVoiceSettings < Telnyx::Models::XaiVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
+
+        type soniox_voice_settings =
+          {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+
+        class SonioxVoiceSettings < Telnyx::Models::Calls::SonioxVoiceSettings
+          def background_audio: -> Telnyx::Models::Calls::conversation_relay_background_audio?
+
+          def background_audio=: (
+            Telnyx::Models::Calls::conversation_relay_background_audio _
+          ) -> Telnyx::Models::Calls::conversation_relay_background_audio
+
+          def initialize: (
+            ?background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          ) -> void
+
+          def to_hash: -> {
+            background_audio: Telnyx::Models::Calls::conversation_relay_background_audio
+          }
+        end
 
         def self?.variants: -> ::Array[Telnyx::Models::ConversationRelayEmbeddedConfig::voice_settings]
       end
